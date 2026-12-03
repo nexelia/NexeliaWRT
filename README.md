@@ -4,6 +4,8 @@
 
 # NexeliaWRT — TP-Link Archer AX50 v1 EU
 
+**[Polski](README.md) · [English](README.en.md)**
+
 **NexeliaWRT** to rozwijany przez Nexelia wariant OpenWrt dla
 **TP-Link Archer AX50 v1 EU**. Najważniejszy scenariusz:
 **klient Wi-Fi → Internet po Ethernet LAN**, z kontrolą nad systemem,
@@ -16,7 +18,7 @@ wariantem rozwojowym; nasze poprawki przekazujemy również do portu źródłowe
 **Status: wydanie testowe.** Podstawowe testy na AX50 przeszły, ale pełna
 sprawność wszystkich funkcji i długotrwała stabilność nie są jeszcze potwierdzone.
 
-**[Pobierz aktualny obraz testowy](https://github.com/nexelia/NexeliaWRT/releases/tag/next-functions-20261203)**
+**[Pobierz aktualny obraz testowy z PAE](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261203-pae)**
 · [Wyniki testów](docs/ax50/next-functions-validation.md)
 · [Instalacja](docs/nexelia/INSTALLATION.md)
 · [Plan prac](docs/nexelia/ROADMAP.md)
@@ -35,6 +37,12 @@ sprawność wszystkich funkcji i długotrwała stabilność nie są jeszcze potw
 | USB | Huawei HiLink wykrywany jako CDC Ethernet, DHCP i dostęp do modemu |
 | Obsługa systemu | Diody, podpisane lokalne repozytorium APK, polskie tłumaczenia LuCI |
 | Aktualizacja | Własny aktualizator banku A, kontrola obrazu i odczyt SHA256 po zapisie; bank B zachowany |
+
+Wydanie **nexelia-ax50-20261203-pae** zawiera obraz sprawdzony na naszym
+routerze, sumy SHA256, pliki aktualizatora oraz instrukcje PL/EN.
+To aktualizacja dla zgodnego portu OpenWrt działającego w banku A;
+nie jest plikiem do panelu fabrycznego TP-Link. Świeża instalacja nie zawiera
+naszych ustawień Wi-Fi ani haseł — klienta i opcje offloadu konfiguruje użytkownik.
 
 Aktualny obraz korzysta z **Linux 6.12.112**. Testy dotyczą łącznego obrazu;
 poszczególne gałęzie PR nie były osobno wgrywane. Szczegóły i granice testów

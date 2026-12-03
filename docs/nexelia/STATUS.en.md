@@ -1,0 +1,44 @@
+# Current status and remaining work
+
+This describes the PAE test release for Archer AX50 v1 EU, Linux 6.12.112.
+Firmware source is `06a96e43706169abd3516e3e0c96fedfeb8288dd`, kernel ABI
+`6458693b59685e81022e5ec7ae1cec28`. Tests apply to the combined image.
+
+## Hardware validation
+
+- Real bank-A update, matching rootfs readback, preserved configuration/SSH
+  identity, and unchanged bank-B hashes.
+- WPA3 SAE/H2E with PMF, DHCP and Ethernet HTTPS on both client bands.
+- 5 GHz PAE: 32 MiB transfer completed, over 34,000 hardware packets and two
+  sessions; zero sessions after flowtable removal.
+- Repeated 2.4 GHz PAE: 8 MiB completed with hardware hits and correct cleanup.
+  An earlier attempt timed out after 2 MiB; its cause is still open.
+- Two tables: four sessions -> remove A -> two remain and B completes its
+  32 MiB transfer -> remove B -> zero. UDP DNS: 12/12 replies with hardware hits.
+- WAN admin TCP probes rejected; LAN SSH/HTTP available. Factory MACs,
+  temperature readings, LEDs, the local signed APK feed and USB HiLink/DHCP
+  were checked in the combined development work.
+
+The short Internet tests measured roughly 19.7 Mb/s on 5 GHz and 9.9 Mb/s
+on 2.4 GHz. These include the upstream Internet/server and diagnostic time;
+they are not the router's maximum throughput or proof of a performance gain.
+
+## Priorities
+
+| Priority | Remaining work |
+| --- | --- |
+| 1 | Correct HT/VHT/HE negotiation, MCS/NSS, channel width and aggregation; verify actual traffic, not just displayed rates |
+| 1 | Investigate the isolated 2.4 GHz timeout and run longer PAE/reconnection tests on both bands |
+| 1 | Diagnose AP 5 GHz management loss and repeat controlled AP/data tests |
+| 1 | Test real upstream AP loss/return and multi-day stability |
+| 2 | Multiple VAPs/SSIDs, AP+STA combinations and guest isolation |
+| 2 | All LAN ports, physical WAN, VLAN/PVID behavior and broader firewall checks |
+| 2 | IPv6/PD using an upstream that actually supplies IPv6 |
+| 2 | Cellular Internet with an active SIM, modem failover, storage and NCM/QMI devices |
+| 2 | NUT/UPS support, reset/restore, manual bank-B boot and UART SysRq |
+| 2 | Package/feed maintenance and complete hardware-offload traffic accounting |
+| 3 | Validate checksum/segmentation offloads and optimize after correctness is established |
+
+Failed HT and experimental VAP cleanup changes are excluded. Preserving bank B
+does not establish automatic failover. No multi-day stability, full-speed Wi-Fi,
+working cellular Internet, or complete router-functionality claim is made.

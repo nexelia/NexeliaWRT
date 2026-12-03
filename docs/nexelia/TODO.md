@@ -32,3 +32,5 @@ Szczegóły: [audyt wydajności](PERFORMANCE.md),
 [plan rozwoju](ROADMAP.md). Fabryczny bank B jest zachowany. Obraz w wydaniu
 `next-functions-20261203` nie zawiera nowych poprawek PAE; na routerze jest
 osobny obraz trial-v3 z nimi. Szczegóły i ograniczenia są w audycie.
+Ten sam obraz trial-v3 udostępnia nowe wydanie `nexelia-ax50-20261203-pae`.
+Angielskie podsumowanie: [Current status](STATUS.en.md).

@@ -30,8 +30,9 @@ stabilności. Potrzebne dłuższe testy na obu pasmach.
 
 HW offload jest aktywny w bieżącej konfiguracji routera z klientem 5 GHz.
 Laptop korzysta normalnie z Ethernetu, z zachowanym połączeniem Wi-Fi.
-Opublikowane wcześniej wydanie `next-functions-20261203` nadal zawiera stary
-obraz — te nowe obrazy są osobnymi próbami, nie podmieniono starych plików.
+Aktualny obraz trial-v3 jest udostępniony jako osobne wydanie testowe
+`nexelia-ax50-20261203-pae`, z instrukcjami PL/EN i sumami SHA256.
+Starsze `next-functions-20261203` zachowuje swoje pierwotne pliki.
 
 Sama akceleracja nie zwiększyła wyniku internetowego testu. Pozostają do
 naprawienia negocjacja szybkich trybów radia i agregacja. Pomiar Internetu
