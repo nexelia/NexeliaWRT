@@ -1,6 +1,6 @@
 # Instalacja NexeliaWRT
 
-Aktualne obrazy są w [wydaniach projektu](https://github.com/zohan85/NexeliaWRT/releases).
+Aktualne obrazy są w [wydaniach projektu](https://github.com/nexelia/NexeliaWRT/releases).
 Obsługiwany i testowany sprzęt: **TP-Link Archer AX50 v1 EU**. Nie zakładamy
 zgodności z innymi rewizjami ani podobnie nazwanymi modelami.
 

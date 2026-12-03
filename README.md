@@ -16,7 +16,7 @@ wariantem rozwojowym; nasze poprawki przekazujemy również do portu źródłowe
 **Status: wydanie testowe.** Podstawowe testy na AX50 przeszły, ale pełna
 sprawność wszystkich funkcji i długotrwała stabilność nie są jeszcze potwierdzone.
 
-**[Pobierz aktualny obraz testowy](https://github.com/zohan85/NexeliaWRT/releases/tag/next-functions-20261203)**
+**[Pobierz aktualny obraz testowy](https://github.com/nexelia/NexeliaWRT/releases/tag/next-functions-20261203)**
 · [Wyniki testów](docs/ax50/next-functions-validation.md)
 · [Instalacja](docs/nexelia/INSTALLATION.md)
 · [Plan prac](docs/nexelia/ROADMAP.md)
@@ -65,7 +65,7 @@ opublikowanych plików firmware.
 
 ## Autorzy i licencja
 
-NexeliaWRT: **Krzysztof Kucharczyk / Nexelia** i współtwórcy.
+NexeliaWRT: **[Nexelia](https://github.com/nexelia)** i współtwórcy.
 Port sprzętowy AX50 i rozwój sterowników: **Mateusz „mordesku” Przybylski**.
 System bazowy i ekosystem: **OpenWrt oraz autorzy poszczególnych pakietów**.
 

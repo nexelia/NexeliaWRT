@@ -2,10 +2,10 @@
 blank_issues_enabled: true
 contact_links:
   - name: Wydania NexeliaWRT
-    url: https://github.com/zohan85/NexeliaWRT/releases
+    url: https://github.com/nexelia/NexeliaWRT/releases
     about: Obrazy testowe, sumy SHA256 i wyniki testów.
   - name: Plan prac Nexelia
-    url: https://github.com/zohan85/NexeliaWRT/blob/nexelia-wrt/docs/nexelia/ROADMAP.md
+    url: https://github.com/nexelia/NexeliaWRT/blob/nexelia-wrt/docs/nexelia/ROADMAP.md
     about: Sprawdź aktualne ograniczenia i planowane funkcje.
   - name: Port źródłowy AX50
     url: https://github.com/mordesku/openwrt-tp-link-ax50

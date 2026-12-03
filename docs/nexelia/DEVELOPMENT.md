@@ -13,7 +13,7 @@ Nie kompiluj bezpośrednio w katalogu Windows montowanym przez `/mnt/c` lub
 [oryginalny README](../ax50/OPENWRT_README.md).
 
 ```sh
-git clone --branch nexelia-wrt https://github.com/zohan85/NexeliaWRT.git
+git clone --branch nexelia-wrt https://github.com/nexelia/NexeliaWRT.git
 cd NexeliaWRT
 ./scripts/feeds update -a
 ./scripts/feeds install -a
