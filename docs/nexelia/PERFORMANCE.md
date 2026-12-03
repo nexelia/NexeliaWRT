@@ -1,5 +1,43 @@
 # Wydajność NexeliaWRT — audyt 03.12.2026
 
+## Aktualizacja: sprzętowy NAT uruchomiony na obrazie testowym
+
+Poniższy pierwszy audyt jest historycznym punktem odniesienia. Obecny obraz
+na routerze zawiera poprawki `4936e53`, `5e3dc2b` i `06a96e4`:
+
+- Poprawne wiązanie flowtable, wybór skojarzonego AP dla ruchu STA i odczyt
+  rzeczywistych liczników PAE. Odczyty diagnostyczne nie zerują liczników.
+- Sesje należą do konkretnego bloku flowtable. Przy jego odpięciu pozostałe
+  wpisy są usuwane, bez kasowania sesji innej działającej tablicy.
+- Obraz trial-v3 rzeczywiście wgrano do banku A; rootfs odczytany po zapisie
+  ma SHA256 `ef9f025db664caae9c3d9ee3e82618b72987211e77de8d5d4b2f0c6f408fbbf8`.
+  Obie sumy fabrycznego banku B pozostały bez zmian. Kernel/ABI bez zmiany.
+
+Testy sprzętowe:
+
+| Test | Wynik |
+| --- | --- |
+| TCP 5 GHz, 32 MiB | Całość odebrana, około 19,68 Mb/s; dwie sesje, HW_OFFLOAD, ponad 34 tys. pakietów PAE i poprawne usunięcie sesji |
+| TCP 2,4 GHz, 8 MiB | Powtórna próba przeszła, około 9,89 Mb/s; hardware hits i ponad 8 tys. pakietów, po usunięciu tablicy zero sesji |
+| Dwie niezależne tablice | Cztery sesje → po usunięciu A dwie, B nadal przesyła całe 32 MiB → po usunięciu B zero |
+| UDP DNS | 12/12 poprawnych odpowiedzi, dwie sesje sprzętowe i 22 pakiety PAE |
+| Administracja z WAN | TCP 22/23/53/80/443/8080 odrzucone; SSH/HTTP z LAN dostępne |
+
+**Otwarte ograniczenie:** pierwsza próba hardware na 2,4 GHz zatrzymała się
+po 2 MiB; software oraz powtórna próba hardware przeszły. Przyczyna tego
+pojedynczego timeoutu nie została ustalona, więc nie deklarujemy pełnej
+stabilności. Potrzebne dłuższe testy na obu pasmach.
+
+HW offload jest aktywny w bieżącej konfiguracji routera z klientem 5 GHz.
+Laptop korzysta normalnie z Ethernetu, z zachowanym połączeniem Wi-Fi.
+Opublikowane wcześniej wydanie `next-functions-20261203` nadal zawiera stary
+obraz — te nowe obrazy są osobnymi próbami, nie podmieniono starych plików.
+
+Sama akceleracja nie zwiększyła wyniku internetowego testu. Pozostają do
+naprawienia negocjacja szybkich trybów radia i agregacja. Pomiar Internetu
+obejmuje też upstream i serwer; do ustalenia pełnego limitu potrzebny jest
+lokalny test z drugim niezależnym hostem. Nie obiecujemy tu gigabita przez Wi-Fi.
+
 ## Co potwierdzono na routerze
 
 Nie brakuje całej obsługi sprzętowej. Są aktywne CBM/TMU, DMA oraz

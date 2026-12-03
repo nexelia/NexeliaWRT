@@ -7,7 +7,7 @@ Stan po testach 03.12.2026. **Naprawa** oznacza stwierdzony problem;
 | --- | --- | --- |
 | 1 | Szybkie tryby klienta Wi-Fi | Naprawa: dziś legacy rates. HT/VHT/HE, MCS/NSS, szerokość i agregacja muszą dać działający ruch i zmierzoną poprawę, na obu pasmach. |
 | 1 | Programowe przyspieszenie routingu | Weryfikacja: flowtable obecnie wyłączony. Porównać transfer, CPU i poprawność reguł z klasyczną ścieżką. |
-| 1 | Sprzętowy routing/NAT PAE | Błąd bind flowtable poprawiony w źródłach, kompilacja przeszła. Test sprzętowy jeszcze przed nami; potwierdzić sesje, trafienia, HW_OFFLOAD, usuwanie i ruch dwukierunkowy. |
+| 1 | Sprzętowy routing/NAT PAE | Uruchomione i sprawdzone TCP/UDP, rzeczywiste trafienia oraz sprzątanie/izolacja sesji. Dalej długie testy obu pasm i wyjaśnienie pojedynczego timeoutu na 2,4 GHz. |
 | 1 | AP 5 GHz | Naprawa/diagnoza: po wcześniejszym eksperymencie danych zanikł dostęp administracyjny. Ustalić przyczynę i powtórzyć test z możliwością odzyskania. |
 | 1 | Utrata i powrót nadrzędnego AP | Weryfikacja: sprawdzono kontrolowaną awarię sąsiada bramy. Potrzebny rzeczywisty zanik AP, powrót WPA3/DHCP i ciągły ruch po kablu. |
 | 1 | Długa stabilność | Weryfikacja: wielogodzinny/wielodniowy ruch, restart/rekey AP, obciążenie i zmiana pasma bez utraty zarządzania. |
@@ -30,4 +30,5 @@ Nie trzeba oznaczać ich ponownie jako niewdrożonych.
 Szczegóły: [audyt wydajności](PERFORMANCE.md),
 [raport obrazu testowego](../ax50/next-functions-validation.md),
 [plan rozwoju](ROADMAP.md). Fabryczny bank B jest zachowany. Obraz w wydaniu
-nie zawiera jeszcze nowej poprawki hardware flowtable opisanej w audycie.
+`next-functions-20261203` nie zawiera nowych poprawek PAE; na routerze jest
+osobny obraz trial-v3 z nimi. Szczegóły i ograniczenia są w audycie.

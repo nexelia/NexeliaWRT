@@ -13,8 +13,9 @@ Pomiary i stan akceleracji: [audyt wydajności](PERFORMANCE.md).
 - [x] Kontrola lokalnej bramy i kontrolowana próba odzyskania połączenia.
 - [ ] Fizyczny zanik/powrót AP i długie testy ciągłości ruchu.
 - [ ] Poprawna negocjacja szybkich trybów HT/VHT/HE i pomiary przepustowości.
-- [ ] Porównanie programowego flowtable i sprzętowego NAT/PAE. Poprawka
-  wiązania hardware flowtable jest skompilowana, lecz jeszcze niewgrana/testowana.
+- [x] Funkcjonalne testy software flowtable oraz hardware NAT/PAE: TCP/UDP,
+  rzeczywiste liczniki sprzętowe, usuwanie sesji i izolacja dwóch tablic.
+- [ ] Długa stabilność hardware NAT na obu pasmach; wyjaśnienie timeoutu 2,4 GHz.
 
 ## Pozostałe funkcje routera
 

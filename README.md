@@ -29,6 +29,7 @@ sprawność wszystkich funkcji i długotrwała stabilność nie są jeszcze potw
 | --- | --- |
 | Klient Wi-Fi 2,4 i 5 GHz | WPA2 oraz WPA3 SAE/H2E z PMF; DHCP, NAT i rzeczywisty HTTPS z laptopa po kablu |
 | Adresy MAC | Wi-Fi z fabrycznego CIS, Ethernet z zachowanych danych producenta |
+| Akceleracja routingu/NAT | Na obrazie trial-v3: TCP/UDP przez PAE, rzeczywiste trafienia i sprzątanie sesji; dalsze testy stabilności w toku |
 | Odzyskiwanie połączenia | Usługa kontroli lokalnej bramy; kontrolowany test ponownego zestawienia połączenia |
 | Temperatury | Odczyty SoC i radia przez hwmon/RPC/LuCI |
 | USB | Huawei HiLink wykrywany jako CDC Ethernet, DHCP i dostęp do modemu |
