@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/nexelia/banner.svg" alt="Nexelia — otwarty router na bazie OpenWrt" width="100%">
+  <img src="docs/nexelia/banner.svg" alt="NexeliaWRT dla TP-Link Archer AX50 v1 EU" width="100%">
 </p>
 
-# Nexelia
+# NexeliaWRT — TP-Link Archer AX50 v1 EU
 
 **NexeliaWRT** to rozwijany przez Nexelia wariant OpenWrt dla
 **TP-Link Archer AX50 v1 EU**. Najważniejszy scenariusz:
