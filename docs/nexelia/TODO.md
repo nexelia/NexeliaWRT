@@ -1,0 +1,33 @@
+# NexeliaWRT — co pozostało do zrobienia
+
+Stan po testach 03.12.2026. **Naprawa** oznacza stwierdzony problem;
+**weryfikacja** oznacza, że nie mamy jeszcze odpowiedniego testu.
+
+| Priorytet | Zadanie | Stan / kryterium ukończenia |
+| --- | --- | --- |
+| 1 | Szybkie tryby klienta Wi-Fi | Naprawa: dziś legacy rates. HT/VHT/HE, MCS/NSS, szerokość i agregacja muszą dać działający ruch i zmierzoną poprawę, na obu pasmach. |
+| 1 | Programowe przyspieszenie routingu | Weryfikacja: flowtable obecnie wyłączony. Porównać transfer, CPU i poprawność reguł z klasyczną ścieżką. |
+| 1 | Sprzętowy routing/NAT PAE | Błąd bind flowtable poprawiony w źródłach, kompilacja przeszła. Test sprzętowy jeszcze przed nami; potwierdzić sesje, trafienia, HW_OFFLOAD, usuwanie i ruch dwukierunkowy. |
+| 1 | AP 5 GHz | Naprawa/diagnoza: po wcześniejszym eksperymencie danych zanikł dostęp administracyjny. Ustalić przyczynę i powtórzyć test z możliwością odzyskania. |
+| 1 | Utrata i powrót nadrzędnego AP | Weryfikacja: sprawdzono kontrolowaną awarię sąsiada bramy. Potrzebny rzeczywisty zanik AP, powrót WPA3/DHCP i ciągły ruch po kablu. |
+| 1 | Długa stabilność | Weryfikacja: wielogodzinny/wielodniowy ruch, restart/rekey AP, obciążenie i zmiana pasma bez utraty zarządzania. |
+| 2 | Wiele VAP/SSID i pozostałe role Wi-Fi | Naprawa: reklamowane możliwości wykraczają poza statyczne netdevy. Pełny test AP+STA oraz izolacji gości. |
+| 2 | Ethernet i VLAN | Weryfikacja: LAN1 pracuje jako gigabit i przekazuje ruch. Sprawdzić pozostałe porty, WAN, port-port, tagi/PVID i izolację. |
+| 2 | Telemetria | Dopracować per-peer liczniki AP, PHY/MCS/NSS, dropy i wskaźniki offloadu. Nie przedstawiać liczby PHY jako wyniku testu transferu. |
+| 2 | IPv6 | Weryfikacja na upstreamie z IPv6/PD: przydział prefiksu, RA/DHCPv6, DNS, ruch LAN i firewall. Obecny upstream nie dostarczył prefiksu. |
+| 2 | USB i LTE | Wykrywanie HiLink/DHCP działa. Sprawdzić aktywną SIM i Internet LTE, failover uplinków, nośniki USB oraz faktyczne urządzenia NCM/QMI. |
+| 2 | NUT / UPS | Implementacja i test z podłączonym UPS: wykrycie, odczyty, zdarzenia i zachowanie przy utracie zasilania. |
+| 2 | Odzyskiwanie systemu | Serial SysRq wymaga obsługi w sterowniku UART. Sprawdzić przyciski/reset, pełny restore i ręczny start fabrycznego B; jego integralność nie potwierdza bootowania. |
+| 2 | Pakiety i aktualizacje | Lokalny podpisany feed działa; przygotować proces dodawania/odtwarzania pakietów i publikowania kolejnych zgodnych ABI. Szersze repo nie jest jeszcze gotową usługą aktualizacji. |
+| 2 | Szersze testy zabezpieczeń | Wstępnie porty administracyjne od WAN odrzucone. Dalsza weryfikacja IPv6, VLAN/gości, rekonfiguracji reguł i zgodności z offloadem. |
+| 3 | Pozostałe offloady Ethernet | SG/HW_CSUM/TSO są jawnie wyłączone. Sprawdzić deskryptory, poprawność i realną korzyść przed aktywacją. |
+
+**Już sprawdzone:** klient WPA2/WPA3 2,4 i 5 GHz → Ethernet, PMF, fabryczne
+MAC, podstawowe diody i temperatury, lokalny indeks APK, tłumaczenia PL,
+USB HiLink/DHCP oraz rzeczywista aktualizacja A z odczytem kontrolnym.
+Nie trzeba oznaczać ich ponownie jako niewdrożonych.
+
+Szczegóły: [audyt wydajności](PERFORMANCE.md),
+[raport obrazu testowego](../ax50/next-functions-validation.md),
+[plan rozwoju](ROADMAP.md). Fabryczny bank B jest zachowany. Obraz w wydaniu
+nie zawiera jeszcze nowej poprawki hardware flowtable opisanej w audycie.

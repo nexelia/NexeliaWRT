@@ -3,6 +3,9 @@
 Status odnosi się do testów opisanych w
 [raporcie sprzętowym](../ax50/next-functions-validation.md).
 
+Szczegółowe priorytety: [lista pozostałych zadań](TODO.md).
+Pomiary i stan akceleracji: [audyt wydajności](PERFORMANCE.md).
+
 ## Priorytet: stabilny Internet Wi-Fi → kabel
 
 - [x] Klient na 2,4 GHz i 5 GHz, DHCP i NAT do Ethernet LAN.
@@ -10,6 +13,8 @@ Status odnosi się do testów opisanych w
 - [x] Kontrola lokalnej bramy i kontrolowana próba odzyskania połączenia.
 - [ ] Fizyczny zanik/powrót AP i długie testy ciągłości ruchu.
 - [ ] Poprawna negocjacja szybkich trybów HT/VHT/HE i pomiary przepustowości.
+- [ ] Porównanie programowego flowtable i sprzętowego NAT/PAE. Poprawka
+  wiązania hardware flowtable jest skompilowana, lecz jeszcze niewgrana/testowana.
 
 ## Pozostałe funkcje routera
 

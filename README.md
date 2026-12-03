@@ -20,6 +20,8 @@ sprawność wszystkich funkcji i długotrwała stabilność nie są jeszcze potw
 · [Wyniki testów](docs/ax50/next-functions-validation.md)
 · [Instalacja](docs/nexelia/INSTALLATION.md)
 · [Plan prac](docs/nexelia/ROADMAP.md)
+· [Pełna lista zadań](docs/nexelia/TODO.md)
+· [Wydajność i akceleracja](docs/nexelia/PERFORMANCE.md)
 
 ## Co już działa
 
