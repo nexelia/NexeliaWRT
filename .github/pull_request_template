@@ -1,8 +1,14 @@
-Thanks for your contribution to OpenWrt!
+## Zmiana w NexeliaWRT
 
-To help keep the codebase consistent and readable,
-and to help people review your contribution,
-we ask you to follow the rules you find in the wiki at this link
-https://openwrt.org/submitting-patches
+Opisz problem i zachowanie po poprawce. Jeśli dotyczy zgłoszenia, podaj link.
 
-Please remove this message before posting the pull request.
+## Weryfikacja
+
+Podaj model/revizję urządzenia, wersję obrazu i wykonane sprawdzenia.
+Rozróżnij kompilację, testy bez sprzętu i rzeczywiste testy na routerze.
+Wymień pozostałe ograniczenia.
+
+## Współpraca z portem źródłowym
+
+Czy poprawka dotyczy Nexelia, czy nadaje się też do portu AX50/OpenWrt?
+Zachowaj autorstwo i Signed-off-by. Nie dołączaj prywatnych konfiguracji.

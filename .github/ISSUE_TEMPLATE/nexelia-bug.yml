@@ -1,0 +1,41 @@
+name: Błąd NexeliaWRT
+description: Zgłoś problem z działaniem Nexelia na Archer AX50.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sprawdź plan prac i ograniczenia bieżącego wydania.
+        Nie publikuj haseł, kluczy, kopii konfiguracji ani plików kalibracji.
+  - type: input
+    id: device
+    attributes:
+      label: Model i rewizja sprzętu
+      placeholder: TP-Link Archer AX50 v1 EU
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Wydanie lub commit NexeliaWRT
+      placeholder: next-functions-20261203 lub pełny hash commita
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Co się dzieje i jaki wynik był oczekiwany?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Jak odtworzyć problem?
+      description: Podaj tryb Wi-Fi, pasmo, połączenia kablowe i kolejne kroki.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logi i dodatkowe informacje
+      description: Wklej tylko potrzebny fragment logread/dmesg, po usunięciu danych prywatnych.
+      render: text

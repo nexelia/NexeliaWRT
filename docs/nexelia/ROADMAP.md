@@ -1,0 +1,32 @@
+# Plan prac Nexelia
+
+Status odnosi się do testów opisanych w
+[raporcie sprzętowym](../ax50/next-functions-validation.md).
+
+## Priorytet: stabilny Internet Wi-Fi → kabel
+
+- [x] Klient na 2,4 GHz i 5 GHz, DHCP i NAT do Ethernet LAN.
+- [x] WPA3 SAE/H2E z PMF oraz fabryczne adresy MAC.
+- [x] Kontrola lokalnej bramy i kontrolowana próba odzyskania połączenia.
+- [ ] Fizyczny zanik/powrót AP i długie testy ciągłości ruchu.
+- [ ] Poprawna negocjacja szybkich trybów HT/VHT/HE i pomiary przepustowości.
+
+## Pozostałe funkcje routera
+
+- [x] Podstawowe odczyty temperatur, diody i lokalny indeks pakietów.
+- [x] Huawei HiLink jako USB CDC Ethernet, przełączenie trybu i DHCP.
+- [x] Aktualizacja banku A z kontrolą obrazu i zapisu, zachowany bank B.
+- [ ] Naprawa/test AP 5 GHz; pełne testy AP+STA oraz wielu SSID/VAP.
+- [ ] Ethernet WAN, wszystkie porty LAN, VLAN-y i szersze testy izolacji.
+- [ ] IPv6 z działającym upstreamem i delegacją prefiksu.
+- [ ] Rzeczywista transmisja LTE i sprawdzenie przełączania uplinków.
+- [ ] Serial SysRq, reset, odtwarzanie kopii i testy zaniku zasilania.
+
+## Dodatki Nexelia
+
+- [ ] NUT: obsługa UPS przez USB i monitoring zasilania.
+- [ ] Dalsze usprawnienia telemetrii i obsługi systemu.
+- [ ] Rozbudowa interfejsu po ustabilizowaniu funkcji sieciowych.
+
+Nie rezygnujemy obecnie z fabrycznego banku B. Funkcje planowane nie są
+obietnicą ich dostępności w aktualnym obrazie.
