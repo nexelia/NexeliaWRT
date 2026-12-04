@@ -12,7 +12,8 @@ Pomiary i stan akceleracji: [audyt wydajności](PERFORMANCE.md).
 - [x] WPA3 SAE/H2E z PMF oraz fabryczne adresy MAC.
 - [x] Kontrola lokalnej bramy i kontrolowana próba odzyskania połączenia.
 - [ ] Fizyczny zanik/powrót AP i długie testy ciągłości ruchu.
-- [ ] Poprawna negocjacja szybkich trybów HT/VHT/HE i pomiary przepustowości.
+- [x] HT40/VHT80/HE80 i HE20 na 2,4 GHz z rzeczywistymi danymi.
+- [ ] Dalsza optymalizacja agregacji i wydajności; HE nie przewyższył VHT.
 - [x] Funkcjonalne testy software flowtable oraz hardware NAT/PAE: TCP/UDP,
   rzeczywiste liczniki sprzętowe, usuwanie sesji i izolacja dwóch tablic.
 - [ ] Długa stabilność hardware NAT na obu pasmach; wyjaśnienie timeoutu 2,4 GHz.
@@ -25,7 +26,8 @@ Pomiary i stan akceleracji: [audyt wydajności](PERFORMANCE.md).
 - [ ] Naprawa/test AP 5 GHz; pełne testy AP+STA oraz wielu SSID/VAP.
 - [ ] Ethernet WAN, wszystkie porty LAN, VLAN-y i szersze testy izolacji.
 - [ ] IPv6 z działającym upstreamem i delegacją prefiksu.
-- [ ] Rzeczywista transmisja LTE i sprawdzenie przełączania uplinków.
+- [x] Rzeczywista transmisja LTE przez Huawei HiLink, potwierdzona trasą i licznikami.
+- [ ] Sprawdzenie przełączania uplinków i pozostałych trybów modemów.
 - [ ] Serial SysRq, reset, odtwarzanie kopii i testy zaniku zasilania.
 
 ## Dodatki Nexelia

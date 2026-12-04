@@ -1,4 +1,17 @@
-# Current HT20 development release
+# Current hardware status — 4 December 2026
+
+Bank A was updated to source `ee6d59f` with HT40/VHT80/HE support. Kernel
+and rootfs readback matched; bank B remained unchanged. Both client bands
+passed actual data transfers and PAE hit/cleanup tests. The public HT20
+release below is an earlier artifact, not this newer installed HE image.
+See [wide-channel validation](STA-WIDE-CHANNELS.md) for measurements and limits.
+
+Huawei HiLink cellular Internet with an active SIM also passed: 8 MiB HTTPS
+download and 4 MiB upload, 16.42/26.94 Mb/s. Modem routing, NAT replies and
+eth1 counters confirmed the path. Failover, storage media and actual NCM/QMI
+devices remain unverified. No upstream IPv6 prefix is available here.
+
+## Earlier HT20 development release
 
 The 4 December release uses source `e39aaa47a39f6b1a84f34408c4b612993992707a`.
 It was installed in bank A; kernel/rootfs readback matched and B was unchanged.
@@ -6,13 +19,14 @@ Both client bands passed DHCP and wired HTTPS download/upload after flashing.
 HT20 MCS rates up to 144.4 Mb/s, repeated reassociation on both bands,
 explicit disable_ht and hardware PAE forwarding were checked.
 See [HT20 tests and limits](HT20-VALIDATION.md) and [initial installation](FIRST-INSTALL.md).
-HT40/VHT/HE, physical AP outage recovery and multi-day stability remain open.
+That release predates the HT40/VHT/HE work above. Physical AP outage recovery
+and multi-day stability remain open.
 The fullimage container was verified offline; this build's first installation
 from unmodified TP-Link firmware has not been tested on hardware.
 
-## Previous PAE release baseline
+## Historical PAE release baseline
 
-# Current status and remaining work
+The following describes the earlier PAE baseline, not the current HE image.
 
 This describes the PAE test release for Archer AX50 v1 EU, Linux 6.12.112.
 Firmware source is `06a96e43706169abd3516e3e0c96fedfeb8288dd`, kernel ABI
