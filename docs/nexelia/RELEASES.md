@@ -4,12 +4,14 @@ TP-Link Archer AX50 v1 EU.
 
 | Etap / Stage | Wydanie / Release | Rola / Purpose |
 | --- | --- | --- |
-| Alpha | [Pierwsze wydanie / First release](https://github.com/nexelia/NexeliaWRT/releases/tag/next-functions-20261203) | Pierwsza baza rozwoju / Initial development baseline |
-| Alpha — archiwum / archive | [PAE, 03.12.2026](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261203-pae) | Pośredni etap akceleracji / Intermediate offload build |
-| Alpha — archiwum / archive | [HT20 + PAE, 04.12.2026](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-ht20) | Pośredni etap klienta HT20 / Intermediate HT20 client build |
+| Alpha 1 | [Pierwsze wydanie / First release](https://github.com/nexelia/NexeliaWRT/releases/tag/next-functions-20261203) | Pierwsza baza rozwoju / Initial development baseline |
+| Alpha 2 | [PAE, 03.12.2026](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261203-pae) | Drugi etap, akceleracja / Second stage, offload |
+| Alpha 3 | [HT20 + PAE, 04.12.2026](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-ht20) | Trzeci etap, klient HT20 / Third stage, HT20 client |
 | **Beta 1** | [Aktualny obraz / Current image](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay) | **Testy stabilności / Stability testing** |
 
 ## Polski
+
+Aktualna linia rozwoju to **Beta**. Wydania Alpha 1–3 są jej historią rozwoju.
 
 Beta 1 to obecny, wgrany i sprawdzony obraz z klientem HT40/VHT80/HE,
 opcjonalnym relayd IPv4 bez NAT i możliwością użycia WAN jako piątego LAN.
@@ -22,6 +24,8 @@ a relayd jest pseudomostem IPv4. Pełny zakres i ograniczenia są w
 [opisie trybów](CLIENT-MODES.md) i [liście pozostałych prac](TODO.md).
 
 ## English
+
+The current development line is **Beta**. Alpha 1–3 are historical stages.
 
 Beta 1 is the currently installed and hardware-checked image with HT40/VHT80/HE
 client support, optional no-NAT IPv4 relayd and WAN-as-fifth-LAN selection.
