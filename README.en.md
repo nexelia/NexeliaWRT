@@ -16,10 +16,11 @@ and the work of the [OpenWrt community](https://openwrt.org/). NexeliaWRT is
 an independent development fork; hardware and driver fixes are also submitted
 upstream. It is not an official OpenWrt or TP-Link release.
 
-**Status: test release.** Functional hardware checks have passed, but complete
+**Status: Beta 1 — stability testing.** Functional hardware checks have passed, but complete
 router functionality and long-term stability have not been established.
 
-**[Download the no-NAT client + fifth-LAN development release](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay)**
+**[Download Beta 1 for stability testing](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay)**
+· [Alpha and Beta releases](docs/nexelia/RELEASES.md)
 · [Client modes and WAN/LAN](docs/nexelia/CLIENT-MODES.md)
 · [HT40/VHT80/HE](docs/nexelia/STA-WIDE-CHANNELS.md)
 · [Installation](docs/nexelia/INSTALLATION.en.md)

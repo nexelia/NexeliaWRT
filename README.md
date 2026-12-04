@@ -15,10 +15,11 @@ Projekt bazuje na [porcie Mateusza „mordesku” Przybylskiego](https://github.
 i pracy społeczności [OpenWrt](https://openwrt.org/). NexeliaWRT jest niezależnym
 wariantem rozwojowym; nasze poprawki przekazujemy również do portu źródłowego.
 
-**Status: wydanie testowe.** Podstawowe testy na AX50 przeszły, ale pełna
+**Status: Beta 1 — testy stabilności.** Podstawowe testy na AX50 przeszły, ale pełna
 sprawność wszystkich funkcji i długotrwała stabilność nie są jeszcze potwierdzone.
 
-**[Pobierz nowe wydanie testowe: klient bez NAT i piąty LAN](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay)**
+**[Pobierz Beta 1 do testów stabilności](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay)**
+· [Wydania Alpha i Beta](docs/nexelia/RELEASES.md)
 · [Tryby klienta i WAN/LAN](docs/nexelia/CLIENT-MODES.md)
 · [HT40/VHT80/HE](docs/nexelia/STA-WIDE-CHANNELS.md)
 · [Testy HT20](docs/nexelia/HT20-VALIDATION.md)
