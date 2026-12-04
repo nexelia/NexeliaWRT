@@ -1,0 +1,15 @@
+diff --git a/include/target.mk b/include/target.mk
+index fdfda811..f199ac26 100644
+--- a/include/target.mk
++++ b/include/target.mk
+@@ -335,7 +335,9 @@ ifeq ($(DUMP),1)
+       FEATURES += virtio
+     endif
+     ifneq ($(CONFIG_CPU_MIPS32_R2),)
+-      FEATURES += mips16
++      ifneq ($(DISABLE_MIPS16),1)
++        FEATURES += mips16
++      endif
+     endif
+     ifneq ($(CONFIG_CPU_V6),)
+       FEATURES += arm_v6

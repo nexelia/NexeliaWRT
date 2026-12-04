@@ -1,0 +1,10 @@
+diff --git a/target/linux/lantiq/config-6.12 b/target/linux/lantiq/config-6.12
+index 19d5dc0d..752d8ac6 100644
+--- a/target/linux/lantiq/config-6.12
++++ b/target/linux/lantiq/config-6.12
+@@ -187,4 +187,5 @@ CONFIG_TARGET_ISA_REV=2
+ CONFIG_TICK_CPU_ACCOUNTING=y
+ CONFIG_TINY_SRCU=y
+ CONFIG_USE_OF=y
++CONFIG_USB_SUPPORT=y
+ CONFIG_WATCHDOG_CORE=y
