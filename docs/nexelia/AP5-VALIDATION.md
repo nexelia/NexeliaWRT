@@ -18,6 +18,11 @@ so this result is not limited to a live STA-to-AP role transition.
 - Laptop Wi-Fi returned to its upstream profile; Internet access survived.
   A physical power cycle was requested. No firmware/bank-B write occurred.
 
+After the owner power-cycled AX50, LAN1/SSH returned. The test AP was
+disabled and normal STA5 HE80 restored with the ROM module. A wired HTTPS
+request passed and the default route used wlan1; hardware offload was
+restored. No flash recovery or bank switch was needed.
+
 AP5 data forwarding is **not working in this test**. Merely advertising an
 AP and completing SAE does not establish a functional access point. The
 failure's cause is not established; no post-failure kernel log was available.
