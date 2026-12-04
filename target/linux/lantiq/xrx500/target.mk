@@ -14,3 +14,6 @@ DEFAULT_PACKAGES+=kmod-leds-gpio \
 define Target/Description
 	Lantiq / Intel XRX500 / GRX500 (e.g. TP-Link Archer AX50 v1)
 endef
+
+# Experimental kernel port; generic patch stack still requires rebasing.
+KERNEL_PATCHVER:=7.3

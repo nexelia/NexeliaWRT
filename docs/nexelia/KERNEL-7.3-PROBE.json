@@ -1,0 +1,14 @@
+{
+  "version": "7.3.7",
+  "jobs": 6,
+  "checkout": "/home/ax50build/nexelia-openwrt-7.3",
+  "started": "2026-12-04T21:52:11.708938",
+  "stage": "blocked-patch",
+  "boot_tested": false,
+  "flash_allowed": false,
+  "source_sha256": "c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d",
+  "source_dir": "/home/ax50build/nexelia-kernel-probes/7.3.7-20261204-215211/linux-7.3.7",
+  "applied_patches": 1,
+  "failed_patch": "target/linux/generic/backport-7.3/434-v6.19-mtd-spinand-esmt-add-support-for-F50L1G41LC.patch",
+  "error": "checking file drivers/mtd/nand/spi/core.c\nHunk #1 FAILED at 1245.\n1 out of 1 hunk FAILED\nchecking file drivers/mtd/nand/spi/esmt.c\nReversed (or previously applied) patch detected!  Skipping patch.\n3 out of 3 hunks ignored\nchecking file include/linux/mtd/spinand.h\nHunk #1 FAILED at 360.\n1 out of 1 hunk FAILED\n"
+}

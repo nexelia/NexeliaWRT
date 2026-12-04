@@ -1,0 +1,466 @@
+{
+  "kernel": "7.3.7",
+  "original_stack": "Equivalent paths remain under backport-6.18; original authorship preserved in Git.",
+  "removed": [
+    {
+      "patch": "target/linux/generic/backport-7.3/010-v6.19-nvmem-layouts-u-boot-env-add-optional-env-size-property.patch",
+      "sha256": "1626f7ce8216cb7601a315b8ad190e53f048dacfff7fc08e2c4d63488d5c51ec",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/050-v7.3-nvmem-layouts-u-boot-env-check-earlier-ethaddr.patch",
+      "sha256": "9f7ade394de3209166bdd2b8fc7be5f4c60944f6d74f0bc610906a26e4894bd5",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/200-v7.1-driver-core-kconfig-deferred-probe-timeout.patch",
+      "sha256": "6ca1812578434fd2cbec0e2bb41e2f684da45b317f3dcfad11d3cad1d75ba68b",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/211-01-v6.19-bitfield-Add-less-checking-__FIELD_-GET-PREP.patch",
+      "sha256": "264bbae4bae6def5bd51dbe10f9df732d8ec82ebca5c0e76baab31bba6b52665",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/437-v7.3-mtd-spinand-fmsh-fix-FM25G01B-FM25G02B-Quad-IO-read-dummy-cycles.patch",
+      "sha256": "2e823a3b4a3bbc5d6c309b769cbb9436de91fc0129b452f7427e308d4b173b1a",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/440-v7.0-mtd-physmap-core-Prioritize-ofparts-for-OF-probe.patch",
+      "sha256": "ad4f90e67786781428e89b2e0d17bfbb4469e76d7abf59f7d82901383d40505f",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/503-02-v7.3-ksmbd-keep-tcp-timers-alive-for-kernel-sockets.patch",
+      "sha256": "c87fa6d7b402a8f4170f34eefc4faca0bf7c05da646f0ae149e78ac83fce251a",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/613-07-v6.19-net-dsa-b53-allow-VID-0-for-BCM5325-65.patch",
+      "sha256": "b1a964709139777bfd32e9547e886bd29d3d616ce1a99155fe46e6945f28965e",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/650-v7.2-net-pppoe-implement-GRO-GSO-support.patch",
+      "sha256": "7426aa241ae8719a47b5e9c18eb7ad260630f470221239ca0de80ef0c9c1761f",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/700-06-v7.0-selftests-tc-testing-add-selftests-for-cake_mq-qdisc.patch",
+      "sha256": "871e254a9a770b1c738ee32a55ee754ca378f336b2d9af3eef026ba071ab333f",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/701-01-v7.0-net-sched-sch_cake-avoid-sync-overhead-when-unlimite.patch",
+      "sha256": "3fbbd1e48598c22d0747d80411478974525597774b31ca9daab580087bb326ec",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/701-03-v7.2-net-sched-sch_cake-skip-clearing-unused-tins-during-.patch",
+      "sha256": "0cdc4b63d869377fd0f19a8d07aac351791011e59cfc16674ac584822e6bd844",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/702-v7.0-net-phylink-fix-NULL-pointer-deref-in-phylink_major_.patch",
+      "sha256": "60793d30e44b83a11b2a1ba40e375fa6bd0ced6f5593ecffbfe76e626a745cdc",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/703-02-v7.0-net-phylink-introduce-helpers-for-replaying-link-cal.patch",
+      "sha256": "8f41fb12f0f02e9812b52e4d91c400280d95751e6b0d0958c28f6b30ff8574bd",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/704-v7.3-net-phylink-treat-PSGMII-as-an-inband-capable-interface.patch",
+      "sha256": "2f6df52a0311553c48a57de291fa73b56a98fd1a8922cdfd4637664976779fdc",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/705-01-v7.0-net-phy-motorcomm-Support-YT8531S-PHY-in-YT6801-Ethernet.patch",
+      "sha256": "66a82bb94f77211ee252a25c73131573c0e356b49973fb5e8271e2c2210bbc7b",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/710-01-v7.1-net-sfp-add-quirk-for-ZOERAX-SFP-2.5G-T.patch",
+      "sha256": "fdbced25e943221d2ed961033e2c48b5857bd02c6db4bd30e43f7d38be8e3d83",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/711-v7.2-net-phy-sfp-detect-presence-via-I2C-when-no-MOD_DEF0-GPIO.patch",
+      "sha256": "c0148681e0884c94bf48997731fd868a3a5822f111b42a8ae082f717e416bfb5",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/721-02-v7.1-net-dsa-mt7530-untag-VLAN-aware-bridge-PVID.patch",
+      "sha256": "d5363794b0dad7a515398474637d85e0e5f0b7c673436f7a369921ab99abeaf0",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/737-01-v7.3-net-phylink-allow-PHYs-to-be-attached-in-802.3z-inba.patch",
+      "sha256": "60f43b5a6ea016d7171dd2d9d9923340a48cd0c8addc57e9bdebe36b4dbae8bb",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/740-v6.19-r8152-Advertise-software-timestamp-information.patch",
+      "sha256": "4739ffb19dc7493187e2953d17a24008e510150152a9b1603fd614842d7135de",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/745-v7.1-r8152-Add-helper-functions-for-SRAM2.patch",
+      "sha256": "eb979ad09a04de79563a6d6d0f5842fc0a624353373ba8f9fb2215218fcdfe95",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/756-01-v7.3-net-sfp-allow-prefix-matching-in-quirk-lookup.patch",
+      "sha256": "de5e827e1cc4a4254d8ddbee9e3d32fbd01a7f635fc2fb520296bc34b23993b2",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/756-02-v7.3-net-sfp-add-quirks-for-OEM-XGSPONST2001-and-FS-XGS-SFP-ONT-MACI.patch",
+      "sha256": "e120d385d7b844aec11c8ccf8e2e6272c68e06857caace7dd768bb1f4ba2e2db",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/763-v7.0-net-mdio-add-unlocked-mdiodev-C45-bus-accessors.patch",
+      "sha256": "3e1f6281273c860313a855a37c1eefd193dde06a250844daa0437c20ab97e6de",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/765-v7.0-net-dsa-mxl862xx-rename-MDIO-op-arguments.patch",
+      "sha256": "bf2c5fc7b762fbcf353e521e46133d438af23311f517ec5e9dd2760ec40707cb",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/766-v7.0-net-dsa-mxl862xx-don-t-set-user_mii_bus.patch",
+      "sha256": "e179db3d7837f50f0cf3ad938dd1984f7f10c2f4ceb03e23228a66e8437fd1f7",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/773-v7.1-net-dsa-add-bridge-member-iteration-macro.patch",
+      "sha256": "cc2a368ff74417f72e29daa5b56e257874c3fe5c4fd96407ce101cf3bc951c1c",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/774-v7.1-dsa-tag_mxl862xx-set-dsa_default_offload_fwd_mark.patch",
+      "sha256": "7a068b4ec6084b9d8eb52fa73fb7ca4e3d3eb6a71edc981d9d1401655680c909",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/776-v7.1-net-dsa-mxl862xx-reject-DSA_PORT_TYPE_DSA.patch",
+      "sha256": "2b82c2f3c5e444019880b1a892de55bd93546e76e83084d3e16525cfe42883d9",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/777-v7.1-net-dsa-mxl862xx-don-t-skip-early-bridge-port-config.patch",
+      "sha256": "83e5ee9ad09d793d353b3eac75cb71ce55a562b3ddee420e15231346b2d87364",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/781-03-v7.2-net-dsa-mxl862xx-move-API-macros-to-mxl862xx-host.h.patch",
+      "sha256": "17192178b716333e6d6b556be5e9490517a370c0156259995ad041bb5acdb6f0",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/781-04-v7.2-net-dsa-mxl862xx-add-support-for-SerDes-ports.patch",
+      "sha256": "93961fc2ba9b548ec7b855767178d28010500b0970c3d0e7d3a4c8eff54c94aa",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/781-05-v7.2-net-dsa-mxl862xx-avoid-unaligned-16-bit-access-in-ap.patch",
+      "sha256": "7c1fd5180c6feae68b6910d957658662cd1d3b3cd08deefc5585f9affaab26f6",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/781-06-v7.2-net-dsa-mxl862xx-fix-use-after-free-of-DSA-ports-in-.patch",
+      "sha256": "6b0e0123aea9a6b4018c4edd0fe6ab96e3cad5a2c5fe08be41ad34e6f9abb54f",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/781-v7.1-net-mvneta-support-EPROBE_DEFER-when-reading-MAC-add.patch",
+      "sha256": "6ef6435e54e3bcee35edc8b0292e3a4adcf65254dce38f085d0b41b6fb808c6d",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/783-v7.2-net-dsa-pass-extack-to-dsa_switch_ops-port_policer_.patch",
+      "sha256": "9082005fe518bf3ebbeb31eb0b3a8f97ddca7a4938dc32f515d9c31e53bb6dcb",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/785-v7.0-03-dt-bindings-phy-common-props-ensure-protocol-names-a.patch",
+      "sha256": "a385d52a1c4345abd92af6fc5c98c8e8fa79a77694f54bdd1a1b248c775adb0d",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/785-v7.0-06-dt-bindings-net-airoha-en8811h-deprecate-airoha-pnsw.patch",
+      "sha256": "a16ec41b4c4fedfcad59cc9d16bb1ce462d870d3da3d1f4a21e13a186d16bf1b",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/785-v7.0-08-dt-bindings-net-pcs-mediatek-sgmiisys-deprecate-medi.patch",
+      "sha256": "9c1fabf7a3d55b1d46356289559c6211e6f9d42fad586b1ecc71ed4ab7461df7",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/793-v7.0-net-phy-realtek-fix-in-band-capabilities-for-2.5G-PH.patch",
+      "sha256": "7e7b1dc2bbc7af581e4696891902f77853b38ca9bf9368abf24d3e6eb87aad88",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/795-v7.0-net-phy-realtek-simplify-C22-reg-access-via-MDIO_MMD.patch",
+      "sha256": "bb92ffe50d8ac13ac89d7dc2a81451e3a39b273728a009ec5d84d53c873f1e0e",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/797-v7.0-net-phy-realtek-demystify-PHYSR-register-location.patch",
+      "sha256": "847f451485960846420fc05d51ad39abaeb49e1356526e5211ff79b11b6d353c",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/798-v7.1-net-phy-mxl-gpy-add-PHY-level-statistics-via-ethtool.patch",
+      "sha256": "8712ab3aa417e0776cfb4a83e249d87206737d796cac2c28120d54deb5d6cd0a",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/799-v7.2-net-phy-realtek-Add-support-for-PHY-LEDs-on-RTL8221B.patch",
+      "sha256": "9798918d7394f50ce4a204617a7f8adcccfa6fc3dc732473fe183aa0755905f7",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/800-02-v7.3-net-phy-c45-add-setup-and-read-master-slave-helpers.patch",
+      "sha256": "a0987067cedfed211d4fee8cbc52fc2a5825b87e2a5324af0e50428d4a84c275",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/800-05-v7.3-net-phy-realtek-add-support-for-RTL8261D.patch",
+      "sha256": "7dd246829d15cbf3b49d0dd58bf8d3bd466810f53100d415e9c06dfc5a82f6e9",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/810-v6.19-media-dt-bindings-video-interfaces-add-sampling-mode-defines.patch",
+      "sha256": "d62d72ddd30a33e06f4d0b7fd5d2967444aeb5185f7d2db4e8d3afbe8baaa240",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/821-01-v7.0-dt-bindings-gpio-add-gpio-line-mux-controller.patch",
+      "sha256": "50fc80b54ebaad870e54204d80b52c44a680a69c8983a5cc647efc666a2ff461",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/821-03-v7.0-gpio-line-mux-remove-bits-already-handled-by-GPIO-co.patch",
+      "sha256": "3ff4006615723d29de91419ba2c081c747d99afa5df4e3a7431e109794554965",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/822-v6.19-ALSA-usb-audio-Convert-to-common-field_-get-prep-hel.patch",
+      "sha256": "f577cafdfe7e318b5252df360526ececcbaa7440514372c9c82c83c6f3748add",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/823-v6.19-clk-at91-Convert-to-common-field_-get-prep-helpers.patch",
+      "sha256": "60d812cb9d0b15cef6622f49d03dd37253c25e818b77a79424ee2486303d29db",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/824-v6.19-iio-mlx90614-Convert-to-common-field_-get-prep-helpe.patch",
+      "sha256": "cbc61d8d5a847a6187eb8a5dc8634a857bae4058e12d1af379cfd30f70db2407",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/825-v6.19-pinctrl-ma35-Convert-to-common-field_-get-prep-helpe.patch",
+      "sha256": "c7797d3b511c4575c8c8fc9e404c5439731915da92fbe9c87ec1d4a2e9fb0681",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/840-v7.2-dma-buf-heaps-system-Turn-the-heap-into-a-module.patch",
+      "sha256": "72311941d285badc2364e0db1d456c74ccad90ed0c8d4688f97fb8a33239ffa5",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/842-v7.2-hwmon-lm63-make-pwm1_freq-and-lut-hyst-writable.patch",
+      "sha256": "f6180bc5d239133027a4df35e634d5bf0b0104cbb9c263b9cdf29749cde042db",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/851-01-v7.3-dt-bindings-hwmon-add-adi-adt7470.patch",
+      "sha256": "9a768927f930b5286a068e6a22ae8e0497fd1debb3068c44e1fe8029ebfd597e",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/851-02-v7.3-hwmon-adt7470-Add-ADT7470_PWM_MAX-macro.patch",
+      "sha256": "86edd4251917e42effcdcebec70fe77f75f96912ee0ed8b6ef6caaf83ef3dd8a",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/851-03-v7.3-hwmon-adt7470-Expose-fan-control-via-PWM-framework.patch",
+      "sha256": "8575bfc354c0e9ddf2b9f0125fa8d50fa3a4da56bccb3c2298ebfa982e101c5a",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/851-04-v7.3-hwmon-adt7470-Add-thermal-zone-sensor-support.patch",
+      "sha256": "e0743fbdf31bb49a2ab6ef2f526c55225952ba2e159947d048c4785e9c9fe4df",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/852-04-v7.3-media-uapi-v4l2-isp-Add-extensible-statistics.patch",
+      "sha256": "7b8335064435fd978432e5aa04439bbef885c7c809ff9a4f4a434ca7668e25a8",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/852-05-v7.3-media-v4l2-isp-Rename-v4l2_isp_params_buffer_size.patch",
+      "sha256": "5d787878c0cd98a76b82280542d66400c354984a00edfa7e97163fe53d316947",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/852-07-v7.3-media-v4l2-isp-Add-helpers-for-stats-buffer.patch",
+      "sha256": "52bd6161bff4208acd1646ff283c044a8f07a4f42fea0f1a08541f72e4d26c63",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/908-3-v7.0-PCI-dwc-Enable-MSI-affinity-support.patch",
+      "sha256": "9716f9bcdaf76e1e4487a153642a7f86a0c966acaf652ffba3b2cd60f3ba2f9b",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/931-v7.1-crypto-safexcel-Add-support-for-authenc-hmac-md5-sui.patch",
+      "sha256": "06f7e92942c11ca796c814faab7e87332921db6be7c0b7afd9c4618696cd4ae0",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/932-v7.1-crypto-tcrypt-clamp-num_mb-to-avoid-divide-by-zero.patch",
+      "sha256": "732887b1c80420ffa5cb26cdb9605fb844add967429461563f5e8a2ae516c1b3",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/933-v7.1-crypto-tcrypt-stop-ahash-speed-tests-when-setkey-fai.patch",
+      "sha256": "fce89eead6f0d1c94bf45cd8ee68716c85b3a2fa46878545678575c7ae74530d",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/942-09-v7.2-net-dsa-realtek-rtl8365mb-add-bridge-port-flags.patch",
+      "sha256": "256b135862bc4773afe678378ae5f543db9f58cf600f29687bdabc088e0949a0",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/943-02-v7.3-net-dsa-realtek-rtl8365mb-add-HSGMII-support.patch",
+      "sha256": "c300fadf4ca8c5e960fd7999efb2295cb89df1be5338c5217c75436989e6cc1e",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/944-01-v7.2-net-dsa-realtek-rtl8365mb-use-devm_mutex_init-for-mib_lock.patch",
+      "sha256": "97ac0d23fe64d0a809cb131cf1c46cdc4f494cba9d109ee1b872feef391fb649",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/944-04-v7.2-net-dsa-realtek-use-devm_mutex_init-for-l2_lock.patch",
+      "sha256": "9630908643f335f82c541bb299ddee421ed61247de6c86b4e11059efe234b541",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/945-v7.2-net-dsa-mxl862xx-enable-assisted-learning-on-cpu-port.patch",
+      "sha256": "5decf015a168d5215f2c29b228760d62d50e21791ab17b079729b75dd7be9180",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/947-v7.3-net-dsa-mxl862xx-disable-the-stats-poll-on-teardown.patch",
+      "sha256": "17e298f33103a4abddf737cb94800b93172664dba789e3bff0c9fe2717d0a136",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-01-v6.19-net-dsa-introduce-the-dsa-xmit-port-mask-tagging-pro.patch",
+      "sha256": "a027f9c48b38eac02f72ba74054cb7d7d604d981cc6d104d4af4f6cb4d07f3ef",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-01a-v7.0-flow-offload-add-const-qualifiers-to-function-argume.patch",
+      "sha256": "3304d650930f06caad0c98f2e01aecad35083555e2750242182225aec23e56d4",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-04-v6.19-net-dsa-yt921x-Fix-spelling-mistake-stucked-stuck.patch",
+      "sha256": "674083307568832d21c0d7603d19759f8b78134da3b78dce31f231cd9e5754ff",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-06-v6.19-net-dsa-yt921x-Use-macros-for-MIB-locations.patch",
+      "sha256": "0bc7f915702423492eb6ac72a74d1270ea187885627d4cc5af0e7f6f86ab822e",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-09a-v6.19-net-dsa-add-simple-HSR-offload-helpers.patch",
+      "sha256": "bde650a9d4bf4830aa230df18fd29c8c5df9dc5b26e332707396db922392c727",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-13-v6.19-net-dsa-yt921x-Fix-MIB-overflow-wraparound-routine.patch",
+      "sha256": "e3838eca43534da95a27c5c3d5763bae0a49a6f4e59e9f70df78fe97badb8cbf",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-15-v7.0-net-dsa-tag-yt921x-add-priority-support.patch",
+      "sha256": "c3e88713f515526df3e46cfa54898c07a989962b08d24a157e0234b35dc9d821",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-19-v7.1-net-dsa-move-dsa-bridge-ports-helper-to-dsa-h.patch",
+      "sha256": "bc76aaf416090bdf4e2f8b54f10065ba43a122151ea268291d08c8fb963d97d2",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-21a-v7.2-net-sched-tbf-add-extack-to-offload-params.patch",
+      "sha256": "625253358df30e8557c97ecf2756553c80b76018ee6af7d987971ee0eb57e42c",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-23-v7.2-net-dsa-tag-yt921x-handle-ACL-tag-code.patch",
+      "sha256": "3759cc1174e5451ebefc815d4b7689ba3ac99732bf821535dce6be29ee3b44cf",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-25-v7.2-net-dsa-Fix-skb-ownership-in-taggers.patch",
+      "sha256": "dc7c1d3adcd383fb043ffd3b53bedaa05f0e7832938d086d4d09c8fcb436db68",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-26-v7.3-net-dsa-yt921x-Fix-external-port-detection.patch",
+      "sha256": "1cb471ac2744104602d5b9711d896bf72bb3d11e72b9cd47648dc5ae5b9f4419",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-28-v6.19-net-phy-motorcomm-Add-support-for-PHY-LEDs-on-YT8531.patch",
+      "sha256": "4ab33122c863d008746a45d0dcb9facaf17cc41e05f28c4d41775a4be11881db",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-31-v7.2-net-phy-motorcomm-move-mdio-lock-out-from-yt8531-set.patch",
+      "sha256": "3965ee8df1d24393ca1c8f1af9cb33af7db7c1582a4b5631a05cd812269079c4",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-32-v7.2-net-motorcomm-phy-set-drive-strength-in-YT8531s-RGMI.patch",
+      "sha256": "7b2dffed21b01cb6e41e60a7a012bc86bb0ed4c3258607e4154569e6935497b6",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-33-v7.2-net-phy-motorcomm-Add-YT8522-100M-RMII-PHY-support.patch",
+      "sha256": "274ea1d3c1f18195e92247f748202446e23f25859c2a812ee7c020f8059ff440",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-34-v7.3-net-phy-motorcomm-Enable-optional-clock-for-YT8531.patch",
+      "sha256": "38abdc79b7932476df5ba833124165ceed3985afd143e188c2c0fa06acb47bec",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/967-35-v7.3-net-phy-motorcomm-enable-the-reference-clock-for-YT8.patch",
+      "sha256": "9a6f46b48d1c1f5f997bec419c8a97a1151d2a15cc7993167d559b33d3263dba",
+      "reason": "Complete reverse dry-run succeeds against pristine Linux 7.3.7; forward dry-run fails."
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/211-02-v6.19-bitfield-Add-non-constant-field_-prep-get-helpers.patch",
+      "sha256": "0cf5d29b0551a6375aeda9dfa04ae2d3a8d8f9de875c5c94b6035a3101380899",
+      "reason": "Inspected include/linux/bitfield.h: helpers present upstream, with newer C23 auto and __FIELD_* diagnostics; old backport is obsolete."
+    }
+  ]
+}
