@@ -19,7 +19,9 @@ upstream. It is not an official OpenWrt or TP-Link release.
 **Status: test release.** Functional hardware checks have passed, but complete
 router functionality and long-term stability have not been established.
 
-**[Download the current HT20 + PAE test release](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-ht20)**
+**[Download the no-NAT client + fifth-LAN development release](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay)**
+· [Client modes and WAN/LAN](docs/nexelia/CLIENT-MODES.md)
+· [HT40/VHT80/HE](docs/nexelia/STA-WIDE-CHANNELS.md)
 · [Installation](docs/nexelia/INSTALLATION.en.md)
 · [Current status and remaining work](docs/nexelia/STATUS.en.md)
 · [PAE hardware validation](docs/ax50/pae-offload.md)
@@ -30,33 +32,36 @@ router functionality and long-term stability have not been established.
 | Area | Verified scope |
 | --- | --- |
 | 2.4/5 GHz Wi-Fi client | WPA2 and WPA3 SAE/H2E with PMF; DHCP, NAT and actual HTTPS forwarding to an Ethernet laptop |
+| No-NAT client | IPv4 relayd with upstream DHCP; both bands, untranslated conntrack replies, confirmation, timed rollback and reboot paths verified |
+| Ethernet ports | LAN1–4 and optional WAN as fifth LAN: 1 Gb/s, DHCP, SSH and HTTPS |
 | Factory MACs | Radio addresses from factory CIS; Ethernet addresses from preserved vendor data |
 | Hardware routing/NAT | PAE TCP/UDP forwarding, real hardware hits, session cleanup and isolation between two flowtables |
 | Connection recovery | Local gateway health service and a controlled neighbor-failure recovery test |
 | Temperatures | SoC/radio readings through hwmon, RPC and LuCI |
-| USB | Huawei HiLink CDC Ethernet enumeration, DHCP and modem access |
+| USB | Huawei HiLink CDC Ethernet, DHCP and real cellular Internet with an active SIM |
 | System support | LEDs, a signed local APK feed and Polish LuCI dictionaries; native English UI remains available |
 | Updates | Custom bank-A updater with image checks, payload readback and bank-B preservation |
 
 The current image uses **Linux 6.12.112**. Test results apply to the combined
 firmware; the split upstream PR branches have not independently been flashed.
-The HT20/PAE release provides the tested kernel/rootfs, checksums, updater files
-and Polish/English installation notes. Users configure their own Wi-Fi uplink
+The client-relay release provides the tested sysupgrade image, checksums,
+manifest and Polish/English instructions. It requires the compatible bank-A
+updater already installed. Users configure their own Wi-Fi uplink
 and offload settings; no live network credentials are shipped.
 
 ## Known limitations
 
-- HT20 data works on both client bands, with MCS up to 144.4 Mb/s.
-  HT40/VHT/HE and aggregation analysis remain open. Hardware NAT did not establish a higher
-  Internet test result, which also includes the upstream connection/server.
+- HT40/VHT80/HE carry real data; aggregation and maximum throughput remain open.
+  HE did not outperform VHT in the local test. PHY rate is not throughput.
 - One initial 2.4 GHz hardware-offload transfer timed out after 2 MiB.
   Software and repeated hardware tests passed; the cause remains unresolved.
-- A separate AP5GHz/VAP experiment lost management connectivity and required
-  a physical restart. That experiment is excluded from this release.
-- Multiple VAPs/SSIDs, all Ethernet ports/VLANs, IPv6/PD, physical AP outage
+- AP5 can lose management connectivity after a station joins, including with
+  a fresh module startup. It is not a validated working AP.
+- Multiple VAPs/SSIDs, WAN uplink, VLAN isolation, port-to-port throughput, IPv6/PD, physical AP outage
   recovery and multi-day stability need more testing.
-- USB detection/DHCP does not prove working cellular Internet. Other modem
-  modes, storage and NUT/UPS support remain to be tested or implemented.
+- HiLink cellular Internet passed. Other modem modes, storage and NUT/UPS
+  remain to be tested or implemented. Relayd is IPv4 only, without transparent
+  WDS, flow offload or LTE failover for relayed clients.
 - Serial SysRq and automatic bank failover are not established recovery paths.
 
 ## Installation and development

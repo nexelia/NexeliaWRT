@@ -1,10 +1,18 @@
 # Current hardware status — 4 December 2026
 
-Bank A was updated to source `ee6d59f` with HT40/VHT80/HE support. Kernel
+Bank A was updated to source `70e2309` with HT40/VHT80/HE, no-NAT relayd client
+mode and a WAN/fifth-LAN selector. Kernel
 and rootfs readback matched; bank B remained unchanged. Both client bands
 passed actual data transfers and PAE hit/cleanup tests. The public HT20
-release below is an earlier artifact, not this newer installed HE image.
+release below is an earlier artifact. The current [client-relay prerelease](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay)
+is installed and hardware-readback verified.
 See [wide-channel validation](STA-WIDE-CHANNELS.md) for measurements and limits.
+
+All LAN1–4 ports and WAN-as-LAN passed 1 Gb/s, DHCP renewal, SSH and wired
+HTTPS. The optional IPv4 relay profile passed upstream DHCP and no-SNAT HTTPS
+on both bands, real timed rollback, confirmed reboot and unconfirmed-boot
+recovery to routed mode. Details: [client profiles](CLIENT-MODES.md).
+AP5, full WDS/IPv6 relay, VLAN isolation and long stability remain open.
 
 Huawei HiLink cellular Internet with an active SIM also passed: 8 MiB HTTPS
 download and 4 MiB upload, 16.42/26.94 Mb/s. Modem routing, NAT replies and

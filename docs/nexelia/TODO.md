@@ -12,8 +12,8 @@ Stan po testach 04.12.2026. **Naprawa** oznacza stwierdzony problem;
 | 1 | Utrata i powrót nadrzędnego AP | Weryfikacja: sprawdzono kontrolowaną awarię sąsiada bramy. Potrzebny rzeczywisty zanik AP, powrót WPA3/DHCP i ciągły ruch po kablu. |
 | 1 | Długa stabilność | Weryfikacja: wielogodzinny/wielodniowy ruch, restart/rekey AP, obciążenie i zmiana pasma bez utraty zarządzania. |
 | 2 | Wiele VAP/SSID i pozostałe role Wi-Fi | Naprawa: reklamowane możliwości wykraczają poza statyczne netdevy. Pełny test AP+STA oraz izolacji gości. |
-| 2 | Ethernet i VLAN | Weryfikacja: LAN1 pracuje jako gigabit i przekazuje ruch. Sprawdzić pozostałe porty, WAN, port-port, tagi/PVID i izolację. |
-| 2 | Telemetria | Dopracować per-peer liczniki AP, PHY/MCS/NSS, dropy i wskaźniki offloadu. Nie przedstawiać liczby PHY jako wyniku testu transferu. |
+| 2 | Ethernet i VLAN | LAN1–4 i WAN jako piąty LAN sprawdzone: 1 Gb/s, DHCP, SSH, HTTPS. Pozostają WAN jako uplink, port-port, tagi/PVID i izolacja. |
+| 2 | Telemetria | Usunięto niepotwierdzoną szerokość RX kopiowaną z TX. Pozostają per-peer AP, pełne liczniki ruchu omijającego CPU przez PAE, dropy i wskaźniki offloadu. PHY nie jest wynikiem transferu. |
 | 2 | IPv6 | Weryfikacja na upstreamie z IPv6/PD: przydział prefiksu, RA/DHCPv6, DNS, ruch LAN i firewall. Obecny upstream nie dostarczył prefiksu. |
 | 2 | USB i LTE | HiLink z aktywną SIM: HTTPS 8 MiB w dół / 4 MiB w górę, 16,42/26,94 Mb/s; trasę eth1 potwierdzają NAT i liczniki. Pozostają failover, nośniki oraz faktyczne NCM/QMI. |
 | 2 | NUT / UPS | Implementacja i test z podłączonym UPS: wykrycie, odczyty, zdarzenia i zachowanie przy utracie zasilania. |
@@ -30,15 +30,17 @@ Nie trzeba oznaczać ich ponownie jako niewdrożonych.
 Szczegóły: [audyt wydajności](PERFORMANCE.md),
 [raport obrazu testowego](../ax50/next-functions-validation.md),
 [plan rozwoju](ROADMAP.md). Fabryczny bank B jest zachowany. Obraz w wydaniu
-`next-functions-20261203` nie zawiera nowych poprawek PAE; na routerze jest
-osobny obraz trial-v3 z nimi. Szczegóły i ograniczenia są w audycie.
-Ten sam obraz trial-v3 udostępnia nowe wydanie `nexelia-ax50-20261203-pae`.
+`next-functions-20261203` nie zawiera poprawek PAE. Historyczny obraz trial-v3
+z nimi udostępnia wydanie `nexelia-ax50-20261203-pae`; aktualny obraz opisano
+poniżej. Szczegóły i ograniczenia pomiarów są w audycie.
 Angielskie podsumowanie: [Current status](STATUS.en.md).
 
 ## Aktualny obraz sprzętowy (04.12.2026)
 
-Bank A uruchomił źródła `ee6d59f` z HT40/VHT80/HE, z poprawnym odczytem
+Bank A uruchomił źródła `70e2309` z HT40/VHT80/HE, relayd bez NAT i wyborem
+piątego LAN, z poprawnym odczytem
 kontrolnym kernela/rootfs i niezmienionym bankiem B. Oba pasma przeszły
-testy danych i PAE. Publiczne wydanie HT20 pozostaje wcześniejszym obrazem;
-nie należy utożsamiać go z nowszym obrazem HE na routerze.
+testy danych i PAE. Relayd przeszedł DHCP/HTTPS bez SNAT na obu pasmach,
+automatyczne cofnięcie i oba scenariusze restartu. Aktualne wydanie:
+[client-relay](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay).
 Szczegóły: [szerokie kanały STA](STA-WIDE-CHANNELS.md).

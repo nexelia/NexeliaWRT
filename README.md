@@ -18,7 +18,9 @@ wariantem rozwojowym; nasze poprawki przekazujemy również do portu źródłowe
 **Status: wydanie testowe.** Podstawowe testy na AX50 przeszły, ale pełna
 sprawność wszystkich funkcji i długotrwała stabilność nie są jeszcze potwierdzone.
 
-**[Pobierz aktualny obraz testowy z HT20 i PAE](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-ht20)**
+**[Pobierz nowe wydanie testowe: klient bez NAT i piąty LAN](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay)**
+· [Tryby klienta i WAN/LAN](docs/nexelia/CLIENT-MODES.md)
+· [HT40/VHT80/HE](docs/nexelia/STA-WIDE-CHANNELS.md)
 · [Testy HT20](docs/nexelia/HT20-VALIDATION.md)
 · [Wyniki testów](docs/ax50/next-functions-validation.md)
 · [Instalacja](docs/nexelia/INSTALLATION.md)
@@ -31,16 +33,18 @@ sprawność wszystkich funkcji i długotrwała stabilność nie są jeszcze potw
 | Obszar | Potwierdzony zakres |
 | --- | --- |
 | Klient Wi-Fi 2,4 i 5 GHz | WPA2 oraz WPA3 SAE/H2E z PMF; DHCP, NAT i rzeczywisty HTTPS z laptopa po kablu |
+| Klient bez NAT | Relayd IPv4, DHCP od routera nadrzędnego; oba pasma, brak SNAT, potwierdzenie, automatyczny powrót i restart sprawdzone |
+| Porty Ethernet | LAN1–4 oraz opcjonalny WAN jako piąty LAN: 1 Gb/s, DHCP, SSH i HTTPS |
 | Adresy MAC | Wi-Fi z fabrycznego CIS, Ethernet z zachowanych danych producenta |
 | Akceleracja routingu/NAT | Na obrazie HT20/PAE: TCP/UDP przez PAE, rzeczywiste trafienia i sprzątanie sesji; dalsze testy stabilności w toku |
 | Odzyskiwanie połączenia | Usługa kontroli lokalnej bramy; kontrolowany test ponownego zestawienia połączenia |
 | Temperatury | Odczyty SoC i radia przez hwmon/RPC/LuCI |
-| USB | Huawei HiLink wykrywany jako CDC Ethernet, DHCP i dostęp do modemu |
+| USB | Huawei HiLink CDC Ethernet, DHCP i rzeczywista transmisja Internetu z aktywną SIM |
 | Obsługa systemu | Diody, podpisane lokalne repozytorium APK, polskie tłumaczenia LuCI |
 | Aktualizacja | Własny aktualizator banku A, kontrola obrazu i odczyt SHA256 po zapisie; bank B zachowany |
 
-Wydanie **nexelia-ax50-20261204-ht20** zawiera obraz sprawdzony na naszym
-routerze, sumy SHA256, pliki aktualizatora oraz instrukcje PL/EN.
+Wydanie **nexelia-ax50-20261204-client-relay** zawiera obraz sprawdzony na naszym
+routerze, sumy SHA256, manifest oraz instrukcje PL/EN.
 To aktualizacja dla zgodnego portu OpenWrt działającego w banku A;
 nie jest plikiem do panelu fabrycznego TP-Link. Świeża instalacja nie zawiera
 naszych ustawień Wi-Fi ani haseł — klienta i opcje offloadu konfiguruje użytkownik.
@@ -51,10 +55,11 @@ opisuje [raport sprzętowy](docs/ax50/next-functions-validation.md).
 
 ## Co wymaga dopracowania
 
-- **HT20 działa na obu pasmach**, z MCS do 144,4 Mb/s; HT40/VHT/HE i analiza agregacji pozostają do dopracowania.
-- **AP 5 GHz** — wcześniejszy eksperyment utracił dostęp do routera; przyczyna otwarta.
-- Fizyczny zanik i powrót nadrzędnego AP, wiele VAP/SSID, wszystkie porty i VLAN-y.
-- IPv6 uplinku i delegacja prefiksu; transmisja komórkowa LTE na rzeczywistej SIM.
+- HT40/VHT80/HE przekazują dane; wydajność i agregacja wymagają dalszej pracy. HE nie był szybszy od VHT w lokalnym teście.
+- **AP 5 GHz** — po dołączeniu klienta może zaniknąć zarządzanie także po kablu; przyczyna otwarta.
+- Fizyczny zanik i powrót nadrzędnego AP, wiele VAP/SSID, WAN jako uplink oraz VLAN-y i transfer port–port.
+- IPv6 uplinku i delegacja prefiksu. Relayd jest pseudomostem IPv4, bez pełnego WDS, IPv6 i failover LTE klientów.
+- Pozostałe tryby modemów oraz nośniki USB wymagają dalszych testów.
 - Serial SysRq, reset/odtwarzanie konfiguracji i testy długiej stabilności.
 - **NUT/UPS przez USB** oraz dodatki Nexelia — planowane, jeszcze niewdrożone.
 
