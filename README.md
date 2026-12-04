@@ -18,7 +18,8 @@ wariantem rozwojowym; nasze poprawki przekazujemy również do portu źródłowe
 **Status: wydanie testowe.** Podstawowe testy na AX50 przeszły, ale pełna
 sprawność wszystkich funkcji i długotrwała stabilność nie są jeszcze potwierdzone.
 
-**[Pobierz aktualny obraz testowy z PAE](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261203-pae)**
+**[Pobierz aktualny obraz testowy z HT20 i PAE](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-ht20)**
+· [Testy HT20](docs/nexelia/HT20-VALIDATION.md)
 · [Wyniki testów](docs/ax50/next-functions-validation.md)
 · [Instalacja](docs/nexelia/INSTALLATION.md)
 · [Plan prac](docs/nexelia/ROADMAP.md)
@@ -31,14 +32,14 @@ sprawność wszystkich funkcji i długotrwała stabilność nie są jeszcze potw
 | --- | --- |
 | Klient Wi-Fi 2,4 i 5 GHz | WPA2 oraz WPA3 SAE/H2E z PMF; DHCP, NAT i rzeczywisty HTTPS z laptopa po kablu |
 | Adresy MAC | Wi-Fi z fabrycznego CIS, Ethernet z zachowanych danych producenta |
-| Akceleracja routingu/NAT | Na obrazie trial-v3: TCP/UDP przez PAE, rzeczywiste trafienia i sprzątanie sesji; dalsze testy stabilności w toku |
+| Akceleracja routingu/NAT | Na obrazie HT20/PAE: TCP/UDP przez PAE, rzeczywiste trafienia i sprzątanie sesji; dalsze testy stabilności w toku |
 | Odzyskiwanie połączenia | Usługa kontroli lokalnej bramy; kontrolowany test ponownego zestawienia połączenia |
 | Temperatury | Odczyty SoC i radia przez hwmon/RPC/LuCI |
 | USB | Huawei HiLink wykrywany jako CDC Ethernet, DHCP i dostęp do modemu |
 | Obsługa systemu | Diody, podpisane lokalne repozytorium APK, polskie tłumaczenia LuCI |
 | Aktualizacja | Własny aktualizator banku A, kontrola obrazu i odczyt SHA256 po zapisie; bank B zachowany |
 
-Wydanie **nexelia-ax50-20261203-pae** zawiera obraz sprawdzony na naszym
+Wydanie **nexelia-ax50-20261204-ht20** zawiera obraz sprawdzony na naszym
 routerze, sumy SHA256, pliki aktualizatora oraz instrukcje PL/EN.
 To aktualizacja dla zgodnego portu OpenWrt działającego w banku A;
 nie jest plikiem do panelu fabrycznego TP-Link. Świeża instalacja nie zawiera
@@ -50,7 +51,7 @@ opisuje [raport sprzętowy](docs/ax50/next-functions-validation.md).
 
 ## Co wymaga dopracowania
 
-- **Szybkie tryby klienta HT/VHT/HE** — ruch działa, ale pozostają ograniczenia legacy rates.
+- **HT20 działa na obu pasmach**, z MCS do 144,4 Mb/s; HT40/VHT/HE i analiza agregacji pozostają do dopracowania.
 - **AP 5 GHz** — wcześniejszy eksperyment utracił dostęp do routera; przyczyna otwarta.
 - Fizyczny zanik i powrót nadrzędnego AP, wiele VAP/SSID, wszystkie porty i VLAN-y.
 - IPv6 uplinku i delegacja prefiksu; transmisja komórkowa LTE na rzeczywistej SIM.

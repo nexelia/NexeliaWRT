@@ -15,8 +15,8 @@ for installations with the matching bank-A handler.
 `kernel.uImage` and `rootfs.squashfs` are separate recovery/development
 components, not individual LuCI upgrade files. The updater archive contains
 platform support files, not a firmware image. This release does not provide
-a stock-TP-Link factory-web image. Author-format fullimage containers from
-older releases are a separate format and must not be used as sysupgrade tars.
+a stock-TP-Link factory-web image. The author-format fullimage container for [initial installation](FIRST-INSTALL.md)
+is a separate format and must not be used as sysupgrade tars.
 
 ## Before flashing
 
@@ -116,7 +116,7 @@ uci commit firewall
 
 Test actual connectivity afterward. Use packages from the included signed
 feed; do not install kmods from another kernel ABI. Known issues, including
-legacy Wi-Fi client rates and an unresolved 2.4 GHz timeout, are described in
+unfinished HT40/VHT/HE support and an earlier 2.4 GHz timeout, are described in
 [the current status](STATUS.en.md).
 
 ## First installation from stock

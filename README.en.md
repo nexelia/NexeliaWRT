@@ -19,7 +19,7 @@ upstream. It is not an official OpenWrt or TP-Link release.
 **Status: test release.** Functional hardware checks have passed, but complete
 router functionality and long-term stability have not been established.
 
-**[Download the current PAE test release](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261203-pae)**
+**[Download the current HT20 + PAE test release](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-ht20)**
 · [Installation](docs/nexelia/INSTALLATION.en.md)
 · [Current status and remaining work](docs/nexelia/STATUS.en.md)
 · [PAE hardware validation](docs/ax50/pae-offload.md)
@@ -40,14 +40,14 @@ router functionality and long-term stability have not been established.
 
 The current image uses **Linux 6.12.112**. Test results apply to the combined
 firmware; the split upstream PR branches have not independently been flashed.
-The PAE release provides the tested kernel/rootfs, checksums, updater files
+The HT20/PAE release provides the tested kernel/rootfs, checksums, updater files
 and Polish/English installation notes. Users configure their own Wi-Fi uplink
 and offload settings; no live network credentials are shipped.
 
 ## Known limitations
 
-- Client HT/VHT/HE negotiation and aggregation are unfinished; current client
-  traffic uses/reports legacy rates. Hardware NAT alone did not increase the
+- HT20 data works on both client bands, with MCS up to 144.4 Mb/s.
+  HT40/VHT/HE and aggregation analysis remain open. Hardware NAT did not establish a higher
   Internet test result, which also includes the upstream connection/server.
 - One initial 2.4 GHz hardware-offload transfer timed out after 2 MiB.
   Software and repeated hardware tests passed; the cause remains unresolved.

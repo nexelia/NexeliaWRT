@@ -12,10 +12,11 @@ zgodności z innymi rewizjami ani podobnie nazwanymi modelami.
 | --- | --- |
 | `ax50-a-sysupgrade.bin` | Własny format `ax50-a-v1`; wymaga handlera platformy z PR #7 |
 | `ax50-updater-files.tar.gz` | Dwa pliki obsługi aktualizatora dla zgodnego portu OpenWrt w banku A; to nie firmware |
+| `nexelia-ax50-20261204-ht20-fullimage.img` | Kontener dla instalatora sieciowego autora przy przejściu ze stocka; patrz [pierwsza instalacja](FIRST-INSTALL.md) |
 | `kernel.uImage`, `rootfs.squashfs` | Składniki obrazu dla prac rozwojowych i odzyskiwania |
 
 Wydanie PAE udostępnia kompletny sysupgrade z kernelem i rootfs, a nie obraz
-factory do panelu TP-Link. Kontenery fullimage ze starszych wydań są odrębnym
+factory do panelu TP-Link. Kontener fullimage jest odrębnym
 formatem, którego nie można stosować zamiennie z sysupgrade.
 
 **Nie podawaj fullimage jako sysupgrade.** Nie wysyłaj naszego pliku

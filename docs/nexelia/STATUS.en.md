@@ -1,3 +1,17 @@
+# Current HT20 development release
+
+The 4 December release uses source `e39aaa47a39f6b1a84f34408c4b612993992707a`.
+It was installed in bank A; kernel/rootfs readback matched and B was unchanged.
+Both client bands passed DHCP and wired HTTPS download/upload after flashing.
+HT20 MCS rates up to 144.4 Mb/s, repeated reassociation on both bands,
+explicit disable_ht and hardware PAE forwarding were checked.
+See [HT20 tests and limits](HT20-VALIDATION.md) and [initial installation](FIRST-INSTALL.md).
+HT40/VHT/HE, physical AP outage recovery and multi-day stability remain open.
+The fullimage container was verified offline; this build's first installation
+from unmodified TP-Link firmware has not been tested on hardware.
+
+## Previous PAE release baseline
+
 # Current status and remaining work
 
 This describes the PAE test release for Archer AX50 v1 EU, Linux 6.12.112.
