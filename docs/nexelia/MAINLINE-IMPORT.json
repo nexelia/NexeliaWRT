@@ -178,21 +178,6 @@
       "patch": "docs/nexelia/mainline-pending/include__target.mk.patch"
     },
     {
-      "path": "package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh",
-      "reason": "error: patch failed: package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh:83\nerror: package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh: patch does not apply",
-      "patch": "docs/nexelia/mainline-pending/package__network__config__wifi-scripts__files-ucode__lib__netifd__wireless__mac80211.sh.patch"
-    },
-    {
-      "path": "package/network/config/wifi-scripts/files/lib/netifd/wireless/mac80211.sh",
-      "reason": "error: patch failed: package/network/config/wifi-scripts/files/lib/netifd/wireless/mac80211.sh:454\nerror: package/network/config/wifi-scripts/files/lib/netifd/wireless/mac80211.sh: patch does not apply",
-      "patch": "docs/nexelia/mainline-pending/package__network__config__wifi-scripts__files__lib__netifd__wireless__mac80211.sh.patch"
-    },
-    {
-      "path": "package/network/config/wifi-scripts/files/usr/share/hostap/wdev.uc",
-      "reason": "error: patch failed: package/network/config/wifi-scripts/files/usr/share/hostap/wdev.uc:9\nerror: package/network/config/wifi-scripts/files/usr/share/hostap/wdev.uc: patch does not apply",
-      "patch": "docs/nexelia/mainline-pending/package__network__config__wifi-scripts__files__usr__share__hostap__wdev.uc.patch"
-    },
-    {
       "path": "target/linux/lantiq/config-6.12",
       "reason": "Review generic delta against 6.18 parent config"
     }
@@ -233,6 +218,9 @@
   ],
   "resolved_manual": [
     "include/target.mk MIPS16 opt-out",
-    "parent USB_SUPPORT carried in xrx500 subtarget"
+    "parent USB_SUPPORT carried in xrx500 subtarget",
+    "Wi-Fi ucode txpower reset preserving current antenna_changed handling",
+    "Legacy HE RTS threshold optional configuration",
+    "Wave600 static netdev roles preserving current netifd MAC allocator"
   ]
 }

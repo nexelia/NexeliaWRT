@@ -965,7 +965,7 @@ static int grx500_pcie_init_intx(struct platform_device *pdev,
 	ltq_w32(0, lpp->app_base + PCIE_IRNEN);
 	ltq_w32(0xF << 13, lpp->app_base + PCIE_IRNCR);
 
-	lpp->intx_domain = irq_domain_add_linear(np, PCI_NUM_INTX,
+	lpp->intx_domain = irq_domain_create_linear(of_fwnode_handle(np), PCI_NUM_INTX,
 						 &grx500_intx_domain_ops, lpp);
 	if (!lpp->intx_domain) {
 		dev_err(dev, "failed to add INTx IRQ domain\n");

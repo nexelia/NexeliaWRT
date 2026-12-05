@@ -1,0 +1,23 @@
+Subject: [PATCH] mtd: guard the buffer-only command helper with FORCE_WORD_WRITE
+
+The Lantiq word-write restriction disables the helper's only callers.
+Keep the new noinline helper under the same existing guard.
+
+--- a/drivers/mtd/chips/cfi_cmdset_0001.c
++++ b/drivers/mtd/chips/cfi_cmdset_0001.c
+@@ -1724,6 +1724,7 @@
+  * Keep noinline: inlined, the map_word temporaries put do_write_buffer() over
+  * the frame-size limit with MTD_MAP_BANK_WIDTH_32 and KASAN_STACK.
+  */
++#if !FORCE_WORD_WRITE
+ static noinline void __xipram cfi_write_cmd(struct map_info *map,
+ 					    unsigned long cmd, unsigned long adr)
+ {
+@@ -1732,7 +1733,6 @@
+ 	map_write(map, CMD(cmd), adr);
+ }
+ 
+-#if !FORCE_WORD_WRITE
+ static int __xipram do_write_buffer(struct map_info *map, struct flchip *chip,
+ 				    unsigned long adr, const struct kvec **pvec,
+ 				    unsigned long *pvec_seek, int len)

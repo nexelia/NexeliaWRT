@@ -1,0 +1,1603 @@
+{
+  "kernel": "7.3.7",
+  "source_dir": "/home/ax50build/nexelia-kernel-probes/sequence-20261205-081937/linux-7.3.7",
+  "diagnostic_only": true,
+  "warning": "Unresolved patches were omitted only in this throwaway diagnostic tree. Do not compile or flash this tree.",
+  "patches": [
+    {
+      "patch": "target/linux/generic/backport-7.3/060-v7.4-dt-bindings-wireless-ath12k-drop-qcom-ath12k-calibra.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/445-01-v7.5-mmc-core-sdio-retry-without-UHS-if-UHS-init-fails.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/445-02-v7.5-mmc-core-sdio-skip-CMD11-if-signalling-is-already-1.8V.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/735-v7.3-net-ethernet-mtk_wed-Fix-dma_unmap_single-size.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/757-v7.5-net-sfp-add-quirk-for-OEM-SFP-ONU-XGSPON.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/786-02-v7.4-net-phy-add-notify_phy_attach_detach-hooks-to-struct-mii_bus.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/787-v7.5-net-phy-realtek-return-MDIO-read-errors-from-hwmon.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/800-06-v7.4-net-phy-realtek-add-support-for-RTL8261CE_CG.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/801-v7.4-net-phy-mxl-gpy-add-2.5G-for-MXL86211C.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/802-01-v7.4-net-usb-lan78xx-register-the-PHY-interrupt-with-the-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/802-02-v7.4-net-usb-smsc95xx-register-the-PHY-interrupt-with-the.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/802-03-v7.4-net-phy-take-the-interrupt-back-from-the-bus-on-deta.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/802-04-v7.4-net-phy-restore-the-interrupt-when-the-generic-bind-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/935-v7.3-bus-mhi-host-pci_generic-Add-Quectel-RM500Q-AE-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/946-v7.4-net-dsa-realtek-rtl8365mb-define-masks-using-BIT-and-GENMASK.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/100-compiler.h-only-include-asm-rwonce.h-for-kernel-code.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/102-MIPS-only-process-negative-stack-offsets-on-stack-tr.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/103-kbuild-export-SUBARCH.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/111-watchdog-max63xx_wdt-Add-support-for-specifying-WDI-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/140-jffs2-use-.rename2-and-add-RENAME_WHITEOUT-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/141-jffs2-add-RENAME_EXCHANGE-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/142-jffs2-add-splice-ops.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/150-bridge_allow_receiption_on_disabled_port.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/151-net-bridge-do-not-send-arp-replies-if-src-and-target.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/190-rtc-rs5c372-support_alarms_up_to_1_week.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/191-rtc-rs5c372-let_the_alarm_to_be_used_as_wakeup_source.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/200-ARM-9404-1-arm32-fix-boot-hang-with-HAVE_LD_DEAD_COD.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/205-backtrace_module_info.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/206-kbuild-map-the-kernel-tree-for-external-modules.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/240-remove-unsane-filenames-from-deps_initramfs-list.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/250-kernel-fork-Increase-minimum-number-of-allowed-threa.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/270-platform-mikrotik-build-bits.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/300-mips_expose_boot_raw.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/301-MIPS-Add-barriers-between-dcache-icache-flushes.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/302-mips_no_branch_likely.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/303-MIPS-vdso-keep-the-prefix-map-flags.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/304-LoongArch-vdso-keep-the-prefix-map-flags.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/305-powerpc-build-the-vDSO-after-the-stack-protector-flags.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/308-mips32r2_tune.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/310-arm_module_unresolved_weak_sym.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/330-MIPS-kexec-Accept-command-line-parameters-from-users.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/342-powerpc-Enable-kernel-XZ-compression-option-on-PPC_8.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/343-powerpc-lib-prefetch-ahead-in-__csum_partial.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/344-MIPS-lib-use-maddu-and-prefetch-in-csum_partial.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/350-mips-kernel-fix-detect_memory_region-function.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/400-mtd-mtdsplit-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/402-mtd-spi-nor-write-support-for-minor-aligned-partitions.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/417-mtd-spi-nand-macronix-disable-continuous-read-for-MX.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/420-mtd-redboot_space.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/430-mtd-add-myloader-partition-parser.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/431-mtd-bcm47xxpart-check-for-bad-blocks-when-calculatin.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/432-mtd-bcm47xxpart-detect-T_Meter-partition.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/435-mtd-add-routerbootpart-parser-config.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/450-block-allow-setting-partition-of_node.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/451-block-partitions-of-assign-Device-Tree-node-to-parti.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/453-partitions-efi-allow-assigning-partition-Device-Tree.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/454-block-add-support-for-notifications.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/455-block-add-new-genhd-flag-GENHD_FL_NVMEM.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/456-nvmem-implement-block-NVMEM-provider.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/457-mmc-block-set-GENHD_FL_NVMEM.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/460-mtd-cfi_cmdset_0002-no-erase_suspend.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/461-mtd-cfi_cmdset_0002-add-buffer-write-cmd-timeout.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/476-mtd-spi-nor-add-eon-en25q128.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/477-mtd-spi-nor-add-eon-en25qx128a.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/479-mtd-spi-nor-add-xtx-xt25f128b.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/481-mtd-spi-nor-add-support-for-Gigadevice-GD25D05.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/482-mtd-spi-nor-add-gd25q512.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/484-mtd-spi-nor-add-esmt-f25l16pa.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/485-mtd-spi-nor-add-xmc-xm25qh128c.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/488-mtd-spi-nor-add-xmc-xm25qh64c.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/490-ubi-auto-attach-mtd-device-named-ubi-or-data-on-boot.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/491-ubi-auto-create-ubiblock-device-for-rootfs.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/492-try-auto-mounting-ubi0-rootfs-in-init-do_mounts.c.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/493-ubi-set-ROOT_DEV-to-ubiblock-rootfs-if-unset.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/494-mtd-ubi-add-EOF-marker-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/496-dt-bindings-add-bindings-for-mtd-concat-devices.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/497-mtd-mtdconcat-add-dt-driver-for-concat-devices.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/500-fs_cdrom_dependencies.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/510-block-add-uImage.FIT-subimage-block-driver.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/511-init-bypass-device-lookup-for-dev-fit-rootfs.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/530-jffs2_make_lzma_available.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/532-jffs2_eofdetect.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/550-drm-amd-display-fix-frame-size-warning.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/600-netfilter_conntrack_flush.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/630-packet_socket_type.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/640-net-bridge-fix-switchdev-host-mdb-entry-updates.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/641-net-bridge-switchdev-Don-t-drop-packets-between-port.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/642-net-bridge-switchdev-add-br_switchdev_fdb_find_port.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/643-net-dsa-fix-host-fdb-refcount-when-a-bridge-fdb-entry-roams.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/644-net-dsa-pass-bridge-VLAN-protocol-changes-to-drivers.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/645-net-dsa-pass-bridge-multicast-snooping-changes-to-drivers.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/655-increase_skb_pad.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/666-Add-support-for-MAP-E-FMRs-mesh-mode.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/670-ipv6-allow-rejecting-with-source-address-failed-policy.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/671-net-provide-defines-for-_POLICY_FAILED-until-all-cod.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/681-net-remove-NETIF_F_GSO_FRAGLIST-from-NETIF_F_GSO_SOF.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/683-of_net-add-mac-address-to-of-tree.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/700-netfilter-nft_flow_offload-handle-netdevice-events-f.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/701-netfilter-nf_tables-ignore-EOPNOTSUPP-on-flowtable-d.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/702-net-ethernet-mtk_eth_soc-enable-threaded-NAPI.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/703-phy-add-detach-callback-to-struct-phy_driver.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/704-net-dsa-support-EPROBE_DEFER-when-reading-the-port-M.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/705-net-dsa-tag_mtk-add-padding-for-tx-packets.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/706-net-phy-populate-host_interfaces-when-attaching-PHY.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/708-00-net-mlx5e-ignore-FLOW_ACTION_PRIORITY-on-flowtable-offload.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/708-netfilter-flowtable-carry-a-priority-into-the-offload.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/708-netfilter-flowtable-tear-down-direct-xmit-flows-when.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/709-netfilter-flowtable-advertise-the-vlan-match-in-used_keys.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/710-bridge-add-knob-for-filtering-rx-tx-BPDU-pack.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-01-net-dsa-qca8k-implement-lag_fdb_add-del-ops.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-02-net-dsa-qca8k-enable-flooding-to-both-CPU-port.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-03-net-dsa-qca8k-add-support-for-port_change_master.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-04-net-dsa-qca8k-skip-host-FDB-entries-on-CPU-ports-purge-stale.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-06-net-dsa-qca8k-support-PHY-to-PHY-CPU-link.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-07-net-dsa-qca8k-use-correct-CPU-port-when-having-multi.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-08-net-dsa-qca8k-implement-ds-ops-preferred_default_loc.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/712-net-dsa-qca8k-enable-assisted-learning-on-CPU-port.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/713-net-phy-c45-check-validity-of-10GbE-link-partner.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/715-net-phy-aquantia-add-support-for-CUX3410.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/720-01-net-phy-realtek-use-genphy_soft_reset-for-2.5G-PHYs.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/720-03-net-phy-realtek-make-sure-paged-read-is-protected-by.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/720-04-net-phy-realtek-setup-aldps.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/720-05-net-phy-realtek-detect-early-version-of-RTL8221B.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/720-06-net-phy-realtek-mark-existing-MMDs-as-present.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/720-07-net-phy-realtek-disable-MDIO-broadcast.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/720-08-net-phy-realtek-rate-adapter-in-C22-mode.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/721-01-net-phy-realtek-apply-SerDes-lane-polarity-on-RTL8261.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/721-02-net-phy-realtek-add-LED-support-for-RTL8261C-D.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/731-net-permit-ieee80211_ptr-even-with-no-CFG82111-suppo.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/732-00-net-ethernet-mtk_eth_soc-compile-out-netsys-v2-code-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/732-01-net-ethernet-mtk_eth_soc-work-around-issue-with-send.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/732-03-net-ethernet-mtk_eth_soc-optimize-dma-ring-address-i.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/732-04-net-ethernet-mtk_eth_soc-shrink-struct-mtk_tx_buf.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/732-05-net-ethernet-mtk_eth_soc-add-support-for-sending-fra.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/733-01-net-ethernet-mtk_eth_soc-use-napi_build_skb.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/734-net-ethernet-mediatek-enlarge-DMA-reserve-buffer.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/736-03-net-ethernet-mtk_eth_soc-improve-keeping-track-of-of.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/736-04-net-ethernet-mediatek-fix-ppe-flow-accounting-for-L2.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/736-05-net-ethernet-mtk_eth_soc-zero-initialize-PPE-flow-ta.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-01-net-phylink-keep-and-use-MAC-supported_interfaces-in.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-02-net-phylink-introduce-internal-phylink-PCS-handling.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-03-net-pcs-implement-Firmware-node-support-for-PCS-driv.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-04-net-phylink-save-phylink-instance-fwnode-on-phylink_.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-05-net-phylink-support-PCS-provider-release.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-06-net-phylink-support-late-PCS-provider-attach.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-07-net-phylink-add-.pcs_link_down-PCS-OP.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-08-dt-bindings-net-ethernet-controller-permit-to-define.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-09-net-ethernet-mtk_eth_soc-improve-probe-deferal.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-10-net-ethernet-mtk_eth_soc-add-paths-and-SerDes-modes-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/738-01-net-ethernet-mtk_eth_soc-reduce-rx-ring-size-for-older.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/738-02-net-ethernet-mtk_eth_soc-do-not-enable-page-pool-sta.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/739-04-dt-bindings-net-pcs-add-bindings-for-MediaTek-USXGMI.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/739-05-net-pcs-add-driver-for-MediaTek-USXGMII-PCS.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/740-net-phy-motorcomm-Add-missing-include.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/741-net-phy-broadcom-update-dependency-condition.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/742-net-phy-realtek-add-5G-and-10G-PHY-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/743-net-phy-realtek-reset-RTL8261N-USXGMII-SerDes-on-lin.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/744-net-phy-realtek-register-hwmon-thermal-zone.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/750-net-sfp-add-quirk-for-QINIYEK-BJ-SFP-10G-T-copper-SF.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/751-net-sfp-add-quirk-for-TP-LINK-SM410U.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/752-net-sfp-add-LED-triggers-for-module-state-and-faults.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/753-net-sfp-add-quirk-for-ZYXEL-PMG3000-D20B.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/759-net-dsa-mxl862xx-ignore-inner-tpid-on-untagged-egress.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-00-net-dsa-mxl862xx-wait-for-firmware-boot-time-configu.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-01-net-dsa-mxl862xx-add-SerDes-ethtool-statistics.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-02-dsa-add-devlink-flash_update-callback-to-dsa.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-03-dsa-mxl862xx-add-SMDIO-clause-22-register-ac.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-04-driver-core-add-device_schedule_reprobe.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-05-dsa-mxl862xx-add-devlink-flash_update-and-in.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-06-dsa-mxl862xx-recover-switch-stuck-in-MCUboot.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-07-net-dsa-tag_mxl862xx-leave-offload_fwd_mark-unset-on.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-08-net-dsa-mxl862xx-trap-link-local-and-multicast-snoop.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-09-net-dsa-mxl862xx-warn-about-old-firmware-default-PCE.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-10-net-dsa-add-802.1Q-VLAN-based-tag-driver-for-MxL862x.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-11-net-dsa-mxl862xx-add-link-aggregation-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-12-net-dsa-mxl862xx-add-support-for-mirror-port.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-13-net-dsa-mxl862xx-implement-port-MTU-configuration.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-14-net-dsa-mxl862xx-support-BR_HAIRPIN_MODE-bridge-flag.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-15-net-dsa-mxl862xx-support-BR_ISOLATED-bridge-flag.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-16-DO-NOT-SUBMIT-net-dsa-mxl862xx-re-introduce-PCE-work.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-17-DO-NOT-SUBMIT-net-dsa-mxl862xx-legacy-SFP-API-fallba.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-18-DO-NOT-SUBMIT-net-dsa-mxl862xx-increase-CMD-timeout.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/780-ARM-kirkwood-add-missing-linux-if_ether.h-for-ETH_AL.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/790-bus-mhi-core-add-SBL-state-callback.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/791-tg3-Fix-DMA-allocations-on-57766-devices.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/792-wireguard-socket-fix-sticky-source-address-on-p2p.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/794-net-ethernet-mtk_wed-bypass-the-RROQM-when-hw_rro-is.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-01-net-ethernet-mtk_ppe_offload-use-rhashtable_lookup_f.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-02-net-ethernet-mtk_ppe-set-tport_idx-on-netsys_v3-for-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-03-net-ethernet-mtk_ppe_offload-set-output-device-befor.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-04-net-ethernet-mtk_eth_soc-per-SoC-QDMA-TX-queue-count.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-05-net-ethernet-mtk_eth_soc-add-per-conduit-DSA-user-po.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-06-net-ethernet-mtk_eth_soc-use-DSA-queue-map-in-TX-pat.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-07-net-ethernet-mtk_ppe_offload-use-DSA-queue-map-in-fl.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-08-net-dsa-tag_mxl862xx_8021q-set-skb-queue_mapping-to-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-09-net-ethernet-mtk_ppe-offload-flows-to-MxL862xx-switc.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/797-00-wifi-cfg80211-add-the-flow-key-and-flow-description-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/797-01-net-ethernet-mtk_eth_soc-query-the-wireless-driver-f.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/797-02-net-ethernet-mtk_eth_soc-report-the-idle-time-of-off.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/798-net-ethernet-mtk_wed-free-the-hw_rro-buffers-once-in.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/799-01-net-ethernet-mtk_wed-clear-the-rx-buffer-pointers-af.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/799-02-net-ethernet-mtk_wed-free-the-rx-buffers-when-the-wo.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/799-03-net-ethernet-mtk_wed-handle-a-failed-init_rx_buf.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/799-net-ethernet-mtk_wed-attach-a-PCIe-device-of-domain-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/800-bcma-get-SoC-device-struct-copy-its-DMA-params-to-th.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/801-01-net-phy-add-PHY_DETACH_NO_HW_RESET-PHY-flag.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/801-02-net-phy-as21xxx-add-flag-PHY_DETACH_NO_HW_RESET.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/802-01-net-phy-as21xxx-handle-corner-case-with-link-and-aut.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/802-02-net-phy-as21xxx-fix-read_status-speed-handling.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/802-03-net-phy-as21xxx-force-C45-OPs-for-AUTONEG.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/802-OPP-Provide-old-opp-to-config_clks-on-_set_opp.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/803-rust-opp-pass-old-opp-to-config_clks.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/804-net-phy-as21xxx-implement-read-workaround-for-C45-re.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/804-nvmem-core-support-mac-base-fixed-layout-cells.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/805-01-nvmem-u-boot-env-post-process-ignore-quotes.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/805-02-nvmem-u-boot-env-post-process-more-macaddr-names.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/805-03-nvmem-u-boot-env-post-process-ethaddr-numbered.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/805-04-nvmem-u-boot-env-post-process-radioaddr-numbered.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/809-01-nvmem-core-generalize-mac-base-cells-handling.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/809-02-nvmem-layouts-add-support-for-ascii-env-driver.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/809-03-nvmem-layouts-ascii-env-handle-CRLF-while-parsing.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/810-pci_disable_common_quirks.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/811-pci_disable_usb_common_quirks.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/830-01-mailbox-qcom-share-TME-L-QMP-client-header.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/830-02-dt-bindings-remoteproc-qcom-document-hexagon-based-wcss-secure-pil.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/830-03-remoteproc-qcom-add-hexagon-based-wcss-secure-pil-driver.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/830-04-remoteproc-qcom-wcss-sec-add-split-firmware-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/830-05-dt-bindings-remoteproc-wcss-sec-describe-split-firmware.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/834-ledtrig-libata.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/835-01-leds-trigger-netdev-put-netdev-on-activate-error-path.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/835-02-leds-trigger-netdev-access-net-dev-under-trigger-data-lock-in-the-worker.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/835-03-leds-trigger-netdev-fix-sysfs-update-group-races.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/835-04-leds-trigger-netdev-report-invalid-interval-to-user-space.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/835-05-leds-trigger-netdev-serialize-mode-interval-stores-with-trigger-lock.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/840-hwrng-bcm2835-set-quality-to-1000.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/850-0023-PCI-aardvark-Make-main-irq_chip-structure-a-static-d.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/860-01-media-az6007-fix-CAM-status-polling-after-disconnect.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/860-02-media-az6007-propagate-USB-errors-from-I2C-transfers.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/860-03-media-drxk-stop-retrying-after-disconnect.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/860-04-media-drxk-stop-accessing-a-disconnected-device.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/860-05-media-dvb-core-dmxdev-wake-up-readers-on-release.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/860-06-media-dvb-core-wake-up-CA-users-on-release.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/880-01-dt-bindings-input-touchscreen-hynitron-cst816x-axes-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/880-02-Input-hynitron-cst816x-respect-touchscreen-DT-proper.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/880-03-Input-hynitron-cst816x-release-gesture-keys.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/880-04-Input-hynitron-cst816x-time-out-gesture-key-release.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/880-05-Input-hynitron-cst816x-set-INPUT_PROP_DIRECT.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/890-usb-serial-add-support-for-CH348.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/895-00a-net-pse-pd-disable-IRQ-before-freeing-PI-data-in-unregister.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/895-00b-net-pse-pd-guard-against-freed-PI-data-on-regulator-disable.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/896-01-net-pse-pd-add-notifier-chain-for-controller-lifecyc.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/896-02-net-pse-pd-fire-lifecycle-events-on-controller-regis.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/896-03-net-phy-own-phydev-psec-via-PSE-notifier-and-remove-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/897-00-dt-bindings-net-pse-pd-add-poll-interval-ms.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/897-01-net-pse-pd-add-devm_pse_poll_helper.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/897-02-net-pse-pd-add-LED-trigger-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/897-03-net-pse-pd-add-fault-LED-trigger.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/897-04-dt-bindings-net-pse-pd-skyworks-si3474-add-interrupts.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/897-05-net-pse-pd-si3474-report-over-current-faults-via-INTb.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/900-net-ag71xx-fix-qca9530-and-qca9550-mdio-probe.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/920-mangle_bootargs.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/936-bus-mhi-host-pci_generic-Disable-doorbell-burst-mode-for-Quectel-RM500Q-AE.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-27-net-dsa-yt92xx-Add-support-for-Motorcomm-YT922x.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-36-net-phy-Add-driver-for-Motorcomm-Quad-2.5GbE-phy.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-40-net-dsa-yt922x-add-selectable-four-byte-port-tag.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-41-net-mediatek-ppe-support-yt922x-four-byte-port-tag.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-42-net-dsa-yt922x-add-hardware-bridge-offload.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-43-net-mediatek-ppe-match-yt922x-bridge-flows.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-44-net-mediatek-ppe-retire-expired-bridge-subflow.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-45-net-dsa-yt922x-add-unicast-fdb-management.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-46-net-dsa-yt922x-track-default-vid-fdb-aliases.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-48-net-dsa-yt922x-complete-clause22-pcs-negotiation.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-49-net-dsa-yt922x-offload-multicast-database.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-50-net-dsa-yt922x-add-8021q-vlan-offload.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-51-net-dsa-yt922x-ignore-auxiliary-vid0-fdb.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-52-net-dsa-yt922x-sync-mdb-with-bridge-snooping.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-53-net-ethernet-mediatek-keep-yt922x-vlan-flows-in-software.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-54-net-dsa-yt922x-apply-the-board-mdi-swap.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-55-net-dsa-yt922x-expose-mib-statistics.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/200-tools_portability.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/201-gen_init_cpio_portability.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/202-objtool_portability.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/204-module_strip.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/205-kconfig-abort-configuration-on-unset-symbol.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/210-darwin_scripts_include.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/211-darwin-uuid-typedef-clash.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/214-spidev_h_portability.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/230-openwrt_lzma_options.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/249-udp-tunnel-selection.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/251-kconfig.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/253-ksmbd-config.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/259-regmap_dynamic.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/261-lib-arc4-unhide.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/280-rfkill-stubs.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/300-MIPS-r4k_cache-use-more-efficient-cache-blast.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/301-01-mm-permit-to-declare-custom-execmem-alloc-free-funct.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/301-02-mips-replace-mlong-calls-with-mno-long-calls-if-poss.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/301-03-mips-keep-module-code-out-of-the-first-32-KiB-of-a-segment.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/402-mtd-blktrans-call-add-disks-after-mtd-device.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/420-mtd-support-OpenWrt-s-MTD_ROOTFS_ROOT_DEV.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/421-drivers-mtd-parsers-add-nvmem-support-to-cmdlinepart.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/430-mtk-bmt-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/499-LEGACY-block-partitions-populate-fwnode.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/600-net-enable-fraglist-GRO-by-default.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/610-net-page_pool-try-to-free-deferred-skbs-while-waitin.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/645-netfilter-connmark-introduce-set-dscpmark.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/650-netfilter-add-xt_FLOWOFFLOAD-target.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/651-wireless_mesh_header.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/660-fq_codel_defaults.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/661-kernel-ct-size-the-hashtable-more-adequately.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/700-swconfig_switch_drivers.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/710-net-sched-sch_cake-configure-sync_time-via-debugfs.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/711-net-dsa-mv88e6xxx-disable-ATU-violation.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/721-net-add-packet-mangeling.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/722-net-phy-aquantia-enable-AQR112-and-AQR412.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/723-net-phy-aquantia-fix-system-side-protocol-mi.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/725-net-phy-aquantia-add-PHY_IDs-for-AQR112-variants.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/726-net-phy-aquantia-provision-USXGMII-system-interface.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/730-net-ethernet-mtk_eth_soc-add-hw-dump-for-forced-rese.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/739-net-ethernet-mtk_eth_soc-fix-offload-with-incompatible-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/755-net-phy-motorcomm-yt8821-bus-collision-workaround.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/760-net-usb-r8152-add-LED-configuration-from-OF.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/761-dt-bindings-net-add-RTL8152-binding-documentation.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/766-net-phy-mediatek-ge-add-LED-configuration-interface.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/780-usb-net-MeigLink_modem_support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/781-usb-net-rndis-support-asr.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/790-net-phy-skip-MMD-30-for-RTL8221B-when-reading-C45-PH.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/791-net-phy-ax88796b-build-the-Rust-driver-next-to-the-C.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/800-GPIO-add-named-gpio-exports.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/805-nvmem-u-boot-env-probe-defer-on-corrupt-crc.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/810-bcma-ssb-fallback-sprom.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/820-ledtrig-network-module.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/830-video_hdmi_module.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/831-video_videomode_helpers_module.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/832-drm_mipi_dsi_module.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/833-phy_mipi_dphy_module.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/834-drm_no_kcmp.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/902-debloat_proc.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/905-io_uring-zcrx-Use-IS_REACHABLE-instead-of-IS_ENABLED.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/907-iio_dma_buf_select.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/910-kobject_uevent.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/911-kobject_add_broadcast_uevent.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/920-device_tree_cmdline.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/926-crypto-eip93-use-AES-fallback-for-small-requests.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/930-Revert-Revert-Revert-driver-core-Set-fw_devlink-on-b.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/940-kbuild-extract-modules-builtin-modinfo-from-vmlinux_o.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/950-silence-unused-variable-warnings.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/960-silence-uninitialized-variable-warnings.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/967-39-fix-mtk-yt922x-tx-checksum-offload.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/970-mux-expose-core-config.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/001-MIPS-lantiq-add-pcie-driver.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/004-MIPS-lantiq-add-atm-hack.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/008-MIPS-lantiq-backport-old-timer-code.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/018-MTD-nand-lots-of-xrx200-fixes.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/020-MTD-lantiq-handle-NO_XIP-on-cfi0001-flash.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/028-NET-lantiq-various-etop-fixes.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/031-I2C-MIPS-lantiq-add-FALC-ON-i2c-bus-master.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/035-owrt-lantiq-wifi-and-ethernet-eeprom-handling.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/042-arch-mips-increase-io_space_limit.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/050-mips-lantiq-add-grx500-soc.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/051-mips-lantiq-grx500-eva-load-address.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/052-mips-lantiq-grx500-eva-spaces.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/053-mips-lantiq-grx500-select-cps-smp.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/054-mips-grx500-cps-primary-core-test.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/055-mips-grx500-report-core-reset-mapping.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/056-mips-gic-grx500-preserve-firmware-ipi.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/057-mips-grx500-cps-vmb-core1-handoff.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/059-mtd-xway-nand-grx500-eva-read-only.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/060-mips-grx500-reserve-kernel-before-dynamic-pools.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/061-mips-grx500-classify-module-direct-map.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/062-of-reserved-memory-rebind-names-after-dtb-copy.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/063-mips-lantiq-grx500-gptc-timer-option.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/064-mips-lantiq-clk-support-optional-and-dummy-clocks.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/065-mips-dma-noncoherent-account-for-phys-offset.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/101-find_active_root.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/152-lantiq-VPE.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/154-lantiq-pci-bar11mask-fix.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/155-lantiq-VPE-nosmp.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/160-owrt-lantiq-multiple-flash.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/200-MIPS-lantiq-xway-vmmc-use-platform_get_irq-to-get-ir.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/300-MTD-cfi-cmdset-0001-disable-buffered-writes.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/301-xrx200-add-gphy-clk-src-device-tree-binding.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/302-mtd-cfi_cmdset_0001-Disable-write-buffer-functions-i.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/400-mtd-rawnand-xway-don-t-yield-while-holding-spinlock.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/410-net-mdio-add-grx500-gswip-controller.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/411-net-ethernet-add-grx500-datapath.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/412-gpio-add-grx500-gpio-controller.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/413-pci-add-grx500-pcie-controller.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/414-net-wireless-add-wave600.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/415-net-wireless-regdb-allow-unsigned.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/416-net-dsa-add-grx500-tag-protocol.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/417-net-dsa-add-grx500-switch.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/418-net-ethernet-add-grx500-pae.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/419-net-ethernet-add-grx500-umt.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/420-tty-serial-lantiq-bound-console-tx-loop.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/701-NET-lantiq-etop-of-mido.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/801-net-ethernet-lantiq-xrx200-handle-EPROBE_DEFER-for-MAC-address.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/999-grx500-hwmon.patch",
+      "result": "applied"
+    }
+  ],
+  "counts": {
+    "applied": 398
+  }
+}

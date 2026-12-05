@@ -1,0 +1,6 @@
+{
+  "test": "New packer format against existing Beta1 payload, sysupgrade -T only; NO FLASH",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

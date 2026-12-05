@@ -1,0 +1,16 @@
+{
+  "changes": [
+    "irq_domain_add_legacy/linear -> irq_domain_create_legacy/linear with OF fwnode",
+    "from_timer -> timer_container_of; callback semantics unchanged",
+    "GPIO set callback returns int under current gpiolib; successful MMIO write returns0."
+  ],
+  "files": [
+    "arch/mips/lantiq/grx500/dma.c",
+    "arch/mips/lantiq/grx500/ltq_dma.c",
+    "arch/mips/lantiq/grx500/irq.c",
+    "arch/mips/pci/pcie-xrx500.c",
+    "drivers/net/ethernet/grx500-datapath.c",
+    "drivers/gpio/gpio-xrx500.c"
+  ],
+  "validation": "Incremental diagnostic compile pending; no firmware image yet."
+}

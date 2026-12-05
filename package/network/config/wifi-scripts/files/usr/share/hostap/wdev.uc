@@ -11,10 +11,21 @@ let command = shift(ARGV);
 let phydev;
 let ubus;
 
+function wave600_static(ifname)
+{
+	let driver = readlink(`/sys/class/net/${ifname}/device/driver`);
+	return driver && basename(driver) == "wave600_wifi";
+}
+
 function iface_stop(wdev)
 {
 	if (keep_devices[wdev.ifname])
 		return;
+
+	if (wave600_static(wdev.ifname)) {
+		wdev_set_up(wdev.ifname, false);
+		return;
+	}
 
 	wdev_remove(wdev.ifname);
 }
@@ -56,6 +67,26 @@ function iface_start(wdev)
 
 	if (wdev.mode != "monitor")
 		macaddr = iface_macaddr(wdev);
+
+	/* Keep the preallocated Wave600 netdev and the current netifd MAC allocator. */
+	if (wave600_static(ifname)) {
+		let type = wdev.mode == "sta" ? "managed" :
+			   wdev.mode == "ap" ? "__ap" : null;
+		if (!type) {
+			warn(`Wave600 does not support ${wdev.mode} on ${ifname}\n`);
+			exit(1);
+		}
+		if (!macaddr)
+			return;
+		wdev_set_up(ifname, false);
+		if (system(["ip", "link", "set", "dev", ifname, "address", macaddr]) ||
+		    system(["iw", "dev", ifname, "set", "type", type])) {
+			warn(`Could not configure Wave600 ${ifname} MAC/type\n`);
+			exit(1);
+		}
+		wdev_set_up(ifname, true);
+		return;
+	}
 
 	if (readfile(`/sys/class/net/${ifname}/ifindex`)) {
 		wdev_set_up(ifname, false);

@@ -461,6 +461,811 @@
       "patch": "target/linux/generic/backport-7.3/211-02-v6.19-bitfield-Add-non-constant-field_-prep-get-helpers.patch",
       "sha256": "0cf5d29b0551a6375aeda9dfa04ae2d3a8d8f9de875c5c94b6035a3101380899",
       "reason": "Inspected include/linux/bitfield.h: helpers present upstream, with newer C23 auto and __FIELD_* diagnostics; old backport is obsolete."
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "b98994cb9bc24f5c7575c86650f96c384576fdfa",
+      "patch": "target/linux/generic/backport-7.3/434-v6.19-mtd-spinand-esmt-add-support-for-F50L1G41LC.patch",
+      "sha256": "3facf73bf971b0109cbc1e31192bb7ba02cbccd6783890aaeaaef34f8c93beef"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "f6dffe2a9ed1bdcee1879e2728310fb1e08602cf",
+      "patch": "target/linux/generic/backport-7.3/435-v6.19-mtd-spinand-add-support-for-FudanMicro-FM25S01BI3.patch",
+      "sha256": "41da863e6b78c944d44436a2f8eaff96b4ca40de114c0948d47bb8568e9df3a5"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "a8374683868634012ac873d628fa581fcc452e9c",
+      "patch": "target/linux/generic/backport-7.3/436-v7.3-mtd-spinand-add-support-for-HeYangTek-HYF1GQ4UDACAE.patch",
+      "sha256": "30787ea1e6f61ad1e3f9579d3963f91e9e502fa68dfb21860153c97389d456f8"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "d5a5c9eb2ee9ff5b4cc0be15ac7f4879d4c2f247",
+      "patch": "target/linux/generic/backport-7.3/436-v7.3-mtd-spinand-fmsh-add-support-for-FM25G01B-FM25G02B.patch",
+      "sha256": "981c6679ce2eb99e22ae6729af4dd2194ec2a6ffff5dac17a33948a4bc7213bf"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "eb37011395f12138056a4d124159f1a8436662d3",
+      "patch": "target/linux/generic/backport-7.3/601-v7.1-net-add-netdev_from_priv-helper.patch",
+      "sha256": "a8b5b88c258764ac8a28da8bafc3505c5711d412034d5a85dd3ab58ae9c2dfc5"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "f197902cd21ae833850679b216bb62c0d056bbb3",
+      "patch": "target/linux/generic/backport-7.3/626-25-v6.19-net-pse-pd-pd692x0-Replace-__free-macro.patch",
+      "sha256": "5732145187b4c6aa79009688442e4f012a2a59a6524f899a06b376dd449b15df"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "6fa1f8b64a47edd7d8420d8fd1008507aee2853e",
+      "patch": "target/linux/generic/backport-7.3/626-26-v6.19-net-pse-pd-pd692x0-Separate-configuration-parsing.patch",
+      "sha256": "dc959481856c4bc96c17f78be80f5cb795cc1ca5edb3c55050ad671bd470fc4d"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "8f3d044b34fe99b894046edb84605456195cabc0",
+      "patch": "target/linux/generic/backport-7.3/626-27-v6.19-net-pse-pd-pd692x0-Preserve-PSE-configuration.patch",
+      "sha256": "24dbeaa3a0e49372943225965163f73f22d4dc77647f626734c08da5c5dcabe2"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "4d07797faaa19aa8e80e10a04ca1a72c643ef5cf",
+      "patch": "target/linux/generic/backport-7.3/626-28-v6.19-net-pse-pd-tps23881-Add-support-for-TPS23881B.patch",
+      "sha256": "f470891b6b450fd2502a660389c45f534318fc1dafacf49334701ebf7a730ed8"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "15c2715a52645fd8e6e18b7abc3449292d118c7c",
+      "patch": "target/linux/generic/backport-7.3/701-02-v7.0-net-sched-sch_cake-fixup-cake_mq-rate-adjustment-for.patch",
+      "sha256": "e87e175f4618587097de6a3c02832b1b58591999fc99ec1b5d2880cd99d3c8cb"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "7bf588dc62a05c1866efe098e1b188fd879aa2cf",
+      "patch": "target/linux/generic/backport-7.3/703-01-v7.0-net-phylink-simplify-phylink_resolve-phylink_major_c.patch",
+      "sha256": "a03bcb17daadf3aca16a8b66ed858a0a8c709b25d3bb938268e2f99a760ffc51"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "02ff155ea2812ea25a086665522fd4fa196ef0ce",
+      "patch": "target/linux/generic/backport-7.3/705-02-v7.0-net-stmmac-Add-glue-driver-for-Motorcomm-YT6801-ethernet.patch",
+      "sha256": "d4f95be317ab24ca02bbb0c3731b47d0568b149787f610eb668ce3a873b90dac"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "95133a416809c7e822da4023b7f4193ef2620796",
+      "patch": "target/linux/generic/backport-7.3/706-01-v7.3-net-pass-net_device_path_ctx-to-dev_fill_forward_path.patch",
+      "sha256": "a542d0095baed4a1c4caacf70148daab9d2286410b800e825dbdb9286319a17f"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "3ae37eafd36694bb2d3227f60ac98fbf602470a2",
+      "patch": "target/linux/generic/backport-7.3/706-02-v7.3-netfilter-flowtable-restore-ieee80211-forward-path.patch",
+      "sha256": "313f1c59a0a50b174a7d0a30258d54771e367099b42c00faff4aedb34a865825"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "871df5007edaacaf2eac58a2871af6044a444ad4",
+      "patch": "target/linux/generic/backport-7.3/706-03-v7.2-netfilter-flowtable-bail-out-if-forward-path-cannot-b.patch",
+      "sha256": "d13e7cbca5797c3845afc4f33a8697f59b0b82b7a4f4506cc6017cff21058ff3"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "46444df9ff474b6edc4fa55dd23b238ad8662ff4",
+      "patch": "target/linux/generic/backport-7.3/720-v7.2-net-phy-intel-xway-add-PHY-level-statistics-via-etht.patch",
+      "sha256": "8d05f01fd437a1e20f6a66b08d24cafca1d0c975b7af8e1334f7ca0532ba3ee2"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "2c4c76cacc9d5553f4c3342eb332d7123a4c3f14",
+      "patch": "target/linux/generic/backport-7.3/721-01-v7.1-net-dsa-mt7530-fix-CPU-port-VLAN-not-being-reset.patch",
+      "sha256": "74e75e897895f0f0f5fb63358bc44b854ef1be5fd8d8ee0f6dabdccdec5fa1a0"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "9d844da693d6d0813714d9b5b7a58ac05c4cf7f0",
+      "patch": "target/linux/generic/backport-7.3/730-10-v6.19-net-phy-mxl-gpy-add-support-for-MxL86211C.patch",
+      "sha256": "3c60f92f5e94cfe72bcbc5e7c2876c31554cf357b85a4bf4ef21bc4fc5fc3bf3"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "9da9633f2f02df7da67ab3b6f84eda4956ae1c5a",
+      "patch": "target/linux/generic/backport-7.3/730-11-v7.0-net-phy-mxl-gpy-implement-SGMII-in-band-configuratio.patch",
+      "sha256": "dd0fdf2285a2d5d7d943b5e9a8abaf909b0a587bbf3b93b36bafcab985999672"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "e8e83b67960c20a9e60d4181631509d59f03488b",
+      "patch": "target/linux/generic/backport-7.3/741-v7.1-r8152-Add-2500baseT-EEE-status-configuration-support.patch",
+      "sha256": "ee9fcb8962eb3f6ee7ccb7de060a0d55f267be6edda2ab1d604ad755ad6882ba"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "d16133f177fea620d6b413990683b6a8b2641be5",
+      "patch": "target/linux/generic/backport-7.3/743-v7.1-r8152-add-helper-functions-for-PLA-USB-OCP-registers.patch",
+      "sha256": "4e47b2ca6ab001a3bad7ce8b4644011510c902d88e10c4c898c112b0b3d37e15"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "7db154aa58e18bb663cc317f0b62631f8b3d2b87",
+      "patch": "target/linux/generic/backport-7.3/744-v7.1-r8152-add-helper-functions-for-PHY-OCP-registers.patch",
+      "sha256": "8b5ebd96b4364c66cb1fec36947a853392df2caa8a5a9547527b7f087de94dc5"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "ebe5fd2ed20af5ae176dd41dd4a85a3cdc738b8a",
+      "patch": "target/linux/generic/backport-7.3/746-v7.1-r8152-Add-support-for-5Gbit-Link-Speeds-and-EEE.patch",
+      "sha256": "ee365b37ba9cd9fad6010e5bae404f8ffc890a6034b516f9d822a64df9c623a5"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "fd3c7d080df53136c7e7e37f753fb7bd4640ca42",
+      "patch": "target/linux/generic/backport-7.3/747-v7.1-r8152-Add-support-for-the-RTL8157-hardware.patch",
+      "sha256": "19d12cb0ee01ead0242ed50b2c19cdf3d276f59ddf1d9925d4ba9fd7a59e8261"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "65de36f5eae1c540115bf8f705f853718e9b6451",
+      "patch": "target/linux/generic/backport-7.3/750-v7.0-net-phy-move-mmd_phy_read-and-mmd_phy_write-to-phyli.patch",
+      "sha256": "68eb96c848910f1a56b32a7546bb87a47969e3d85ecdfdbf04fe3c565fd55baa"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "de1e5c9333f426348571f7a3b034f99490d3f926",
+      "patch": "target/linux/generic/backport-7.3/761-v6.19-net-phy-mxl-gpy-add-support-for-mxl86252-and-mxl86282.patch",
+      "sha256": "2174871d4cdd3083f064bb2e58b39f9c89ea7625de8d4a71d731ab6bd14375bd"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "e9abf1da0af3f787a03b249945e5ca726c1b8013",
+      "patch": "target/linux/generic/backport-7.3/771-v7.1-net-dsa-mxl862xx-cancel-pending-work-on-probe-error.patch",
+      "sha256": "2e5fff23b72a04de785d821a5f9d426fd667e002d885f7c300148f6538a0a079"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "b0a79590d10847f190ed377d2664377d7068191d",
+      "patch": "target/linux/generic/backport-7.3/772-v7.1-net-dsa-move-dsa_bridge_ports-helper-to-dsa.h.patch",
+      "sha256": "7ae19db4b4a1b429a8f2c5c527b04f463da76b65c0a57caf528f2b89af2a8e7c"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "340bdf984613c4a9241d678915e513824f5a9b19",
+      "patch": "target/linux/generic/backport-7.3/775-v7.1-net-dsa-mxl862xx-implement-bridge-offloading.patch",
+      "sha256": "6f36b157e69daab7d8409927fe461d56d23ebcccd96ddba0f021eeb798fc271e"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "d587f9b6dcc98c1e8aeb5c189a7bfac60d6d29ac",
+      "patch": "target/linux/generic/backport-7.3/778-v7.1-net-dsa-mxl862xx-implement-VLAN-functionality.patch",
+      "sha256": "f299b318c591413417887e578f5233eececdf8725304c94cff8d8e5a19551aea"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "e6295d124644b14a12b55edf5d3e89cf86a4a2ce",
+      "patch": "target/linux/generic/backport-7.3/779-v7.1-net-dsa-mxl862xx-add-ethtool-statistics-support.patch",
+      "sha256": "efbca2083e0249633888e069e156c85491fb4fa20430b5c48d8a2862d386a558"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "a21d33a5265f0b31d935a8b9b2b6faefb5185911",
+      "patch": "target/linux/generic/backport-7.3/780-v7.1-net-dsa-mxl862xx-implement-.get_stats64.patch",
+      "sha256": "0d97e305eca31b8c81ed7ea170cc82a8929a7a318bac2571b68f52dfa4dd496e"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "c22ba07c827f2ac84573ac788383a8e1eafe21bc",
+      "patch": "target/linux/generic/backport-7.3/782-v7.0-net-dsa-eliminate-local-type-for-tc-policers.patch",
+      "sha256": "bd7b9fecd39361c6061edf91eaabb9ce23f0fb3cf2b471a0c3b011f5d0a7ec78"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "61958b33ef0bab1c1874c933cd3910f495526782",
+      "patch": "target/linux/generic/backport-7.3/784-06-v6.19-net-phy-realtek-Add-RTL8224-cable-testing-support.patch",
+      "sha256": "c4e461089c38c9cedd21e30b69101a724b9d23f089b6012ecafaa00e95cff0e9"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "18aa36238a4d835c1644dcccd63d32c7fdd4b310",
+      "patch": "target/linux/generic/backport-7.3/784-07-v6.19-net-phy-realtek-add-interrupt-support-for-RTL8221B.patch",
+      "sha256": "0053029ed35d401d321ade0cf4079dea78f499b1c4a758fcfdd13c93591de8b6"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "b7b4dcd96e3dfbb955d152c9ce4b490498b0f4b4",
+      "patch": "target/linux/generic/backport-7.3/785-v7.0-01-dt-bindings-phy-rename-transmit-amplitude.yaml-to-ph.patch",
+      "sha256": "47d9fc91dbb3537edac34ceb8f4981857f2bb2d86021b9ba0d58beb64cf45abd"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "33c79865c7d3cc84705ed133c101794902e60269",
+      "patch": "target/linux/generic/backport-7.3/785-v7.0-02-dt-bindings-phy-common-props-create-a-reusable-proto.patch",
+      "sha256": "a26abe86aa83bbc3e9265edb6b07d784a43c06101b36dc5d95dcbccd46ef2890"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "fceb17ac05e772ffc82f1f008e876bf7752f0576",
+      "patch": "target/linux/generic/backport-7.3/785-v7.0-04-dt-bindings-phy-common-props-RX-and-TX-lane-polarity.patch",
+      "sha256": "af19f325daac783eaa3ade9c1a505219eeb2fcf996d18c765ab5e4270e8722de"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "e7556b59ba65179612bce3fa56bb53d1b4fb20db",
+      "patch": "target/linux/generic/backport-7.3/785-v7.0-05-phy-add-phy_get_rx_polarity-and-phy_get_tx_polarity.patch",
+      "sha256": "f25a75091ab31332547d17a9ec36caae33e29d4993893e9cc433ca1fdca06783"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "66d8a334b57e64e43810623b3d88f0ce9745270b",
+      "patch": "target/linux/generic/backport-7.3/785-v7.0-07-net-phy-air_en8811h-deprecate-airoha-pnswap-rx-and-a.patch",
+      "sha256": "c22b56fe01d8a4db73e42d683d60793eed12a5917cdd6593a5e1f97ce3e736f2"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "bde1ae2d52ab3599e1c7ca68a90af8407d20f91d",
+      "patch": "target/linux/generic/backport-7.3/785-v7.0-09-net-pcs-pcs-mtk-lynxi-pass-SGMIISYS-OF-node-to-PCS.patch",
+      "sha256": "b7128976ce979c5416370f5908fb2aaed80ad684e06a9767e8538584be5b85f5"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "8871389da15165198c3407584d40e7295bceaca5",
+      "patch": "target/linux/generic/backport-7.3/785-v7.0-10-net-pcs-pcs-mtk-lynxi-deprecate-mediatek-pnswap.patch",
+      "sha256": "061da6aa9dcd07311d6a2573b318d9bb6eb5766d5b6e35e624ad50fa4c045124"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "3ddcd24b4d8454b2b9b2d013a0d61986ae8bbbe7",
+      "patch": "target/linux/generic/backport-7.3/785-v7.0-11-phy-enter-drivers-phy-Makefile-even-without-CONFIG_G.patch",
+      "sha256": "cfcd10ed144ed4504070ec59f30f20c52d6658cfd9a48b65e5fc74f5c7a90121"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "03b4702fc5e311cbac9ba8654021a88f0dac914c",
+      "patch": "target/linux/generic/backport-7.3/786-v7.3-net-phy-air_en8811h-move-LED-GPIO-configuration-to-config_init.patch",
+      "sha256": "b2efc198a6d3b1213c7038b120591d72c5668a674e58de18c22111dbb93c602e"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "50326b48f0cfbd9324668c5d2e08b39b59dc199f",
+      "patch": "target/linux/generic/backport-7.3/788-v7.0-net-phy-realtek-fix-whitespace-in-struct-phy_driver-.patch",
+      "sha256": "967ca9bf4337bc8a838fb849612c28897a6946b31ef1ccc300888f5b425f7ab6"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "10fbd71fc5f9bef5018a35103d493307683ddca1",
+      "patch": "target/linux/generic/backport-7.3/789-v7.0-net-phy-realtek-implement-configuring-in-band-an.patch",
+      "sha256": "3f27037f5c260dd30ff8b67ee902e6caa3f5304ee5684acd6a1058c38ac60d0c"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "1850ec20d6e71218c02329e5975591075dc972d3",
+      "patch": "target/linux/generic/backport-7.3/790-v7.0-net-phy-realtek-use-paged-access-for-MDIO_MMD_VEND2-.patch",
+      "sha256": "c9f1e4ac4152d30b51567ec0cd3766c733ba16b0c909a348d275085153dc34ff"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "d8489935f5979b72e73de585037fe6fde7088bc3",
+      "patch": "target/linux/generic/backport-7.3/791-v7.0-net-phy-realtek-get-rid-of-magic-number-in-rtlgen_re.patch",
+      "sha256": "db9c2f87135b4e9c3ae20a3e34ae5da8f7fa2f6c4035b5838685fcb0a9e81444"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "c4277d21ab694c7964a48759a5452e5bbbe12965",
+      "patch": "target/linux/generic/backport-7.3/792-v7.0-net-phy-realtek-add-dummy-PHY-driver-for-RTL8127ATF.patch",
+      "sha256": "8ad8fa3d936f9b13b5c01eac1c9fb02057efa74d87826fb4d46a855e0e57c41f"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "84fb8b93fae2a4c53323b2bf6d81e7ddcc8e7cf4",
+      "patch": "target/linux/generic/backport-7.3/794-v7.0-net-phy-realtek-support-interrupt-also-for-C22-varia.patch",
+      "sha256": "c099001d551d90fbaaa85d7268ba2449e5c10ce944a523517a8d7276e52b4e6f"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "85f75da86a0adc4798d3675aab3365e721a1dbf5",
+      "patch": "target/linux/generic/backport-7.3/796-v7.0-net-phy-realtek-reunify-C22-and-C45-drivers.patch",
+      "sha256": "e7bd78207f03630f7106088f84d0aa80660547ca2da49188f073a310d928226b"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "650e55f224a575cdb18c984b95036109519502d1",
+      "patch": "target/linux/generic/backport-7.3/798-v7.0-net-phy-realtek-simplify-bogus-paged-operations.patch",
+      "sha256": "fa12d79e39aa62f3ff711e1cbbea6a9105a8cf5530937e8899f4a64e31a7846d"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "3b63c19e64f859f446c00da9d97e7a6cf79ee1ac",
+      "patch": "target/linux/generic/backport-7.3/800-01-v7.3-net-phy-c45-add-genphy_c45_pma_soft_reset.patch",
+      "sha256": "7eaea769956d97b9690e87cc212271f0cff6e82808b6c9163d857c032291d2da"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "b772b5ae4537fc4c1a3d5a233a85a6fcdd073185",
+      "patch": "target/linux/generic/backport-7.3/800-03-v7.3-net-phy-realtek-add-support-for-RTL8261C_CG.patch",
+      "sha256": "7b3d6bc18f37b3a44e24b642f556c4e31eac14e9e4d10c5fb4a168b359f5b3d6"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "a04171a1cf326092b2d769efeb4ea5a3f9ad7ff4",
+      "patch": "target/linux/generic/backport-7.3/800-04-v7.3-net-phy-realtek-load-firmware-for-RTL8261C_CG.patch",
+      "sha256": "aa60cd46d31fe2ecc3483d6b2e34795a4102986430fae279fae19769ae0a07a2"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "2b03d9a40cd1fea42fd65d2b66df80edc0f374c8",
+      "patch": "target/linux/generic/backport-7.3/821-02-v7.0-gpio-add-gpio-line-mux-driver.patch",
+      "sha256": "a16fe57f42d01b328c9cc90362fe8241f52fb17621f307890399e3f525455cde"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "bfd0103be5d85751fc8b7c6c8c7553d71022efe0",
+      "patch": "target/linux/generic/backport-7.3/830-v7.0-hwmon-emc2305-Simplify-with-scoped-for-each-OF-child.patch",
+      "sha256": "9bfd5e7e9b5a5a41b1c9bf142b7ff2f837bd9867cdb00e234edbf8596aa74c8f"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "042aad8d0db6607ac9789fc43b6221909bd6a3bc",
+      "patch": "target/linux/generic/backport-7.3/856-02-v7.3-xhci-prevent-endpoint-recovery-after-roothub-disconnect.patch",
+      "sha256": "f9c090998b3cb2b09aa686d66a2c9f3d50b2a31eb86c9f30088dfdaefd6d063a"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "7e0ef4332ed9b70309fa1f22ec26a8c3c63686ea",
+      "patch": "target/linux/generic/backport-7.3/856-03-v7.3-xhci-avoid-xhc-endpoint-changes-after-disconnect-or-link-error.patch",
+      "sha256": "a7116d77a2dc595f247f7ec866c56ab8b53cadffd70fb9b7d66db959acc1f267"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "455a65260f526cedd4680d4836ebdf2eaf1ab4c6",
+      "patch": "target/linux/generic/backport-7.3/907-v6.19-genirq-Change-hwirq-parameter-to-irq_hw_number_t.patch",
+      "sha256": "39460275559a5100e60aa234318eee860c5ece6f698469454fcb9ee0878141bc"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "fcc1d0dabdb65ca069f77e5b76d3b20277be4a15",
+      "patch": "target/linux/generic/backport-7.3/908-1-v7.0-genirq-Add-interrupt-redirection-infrastructure.patch",
+      "sha256": "c9cc9a01f1a06c312d98644a74314e5a6fd57b876fdd3d383db4acc75c48ba9e"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "f1875091a01dd634ff5f8b6fc57ab874f755c415",
+      "patch": "target/linux/generic/backport-7.3/908-2-v7.0-PCI-dwc-Code-cleanup.patch",
+      "sha256": "631d44d8d492cd634ebd36faf24bbb04e6dc82cfaffb2b8c315b55e7b1f6cfe5"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "df439718afaf23b5aa7b5711b6c14e87b5836cae",
+      "patch": "target/linux/generic/backport-7.3/909-v7.0-genirq-Update-effective-affinity-for-redirected-inte.patch",
+      "sha256": "2bef134338624897b218c39c81c9e5154c7974a87cdccc29265ce6d29b678d5d"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "c637f3e4a59d710ffd80da1c11d2ebed162d8ff0",
+      "patch": "target/linux/generic/backport-7.3/910-v6.19-crypto-testmgr-Add-missing-DES-weak-and-semi-weak-ke.patch",
+      "sha256": "8b611935be18248712a42a7659017616211f98b6fa550329c7a5c7b8a713ef50"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "030218dedee2628ea3f035d71431e1b7c4191cfb",
+      "patch": "target/linux/generic/backport-7.3/911-v7.0-crypto-testmgr-Add-test-vectors-for-authenc-hmac-sha.patch",
+      "sha256": "7a2ea9ddb049b063104af0ae39859e9c76e6d34ad8a45898d219c4fc748e30f9"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "a22d48cbe55814061d46db2f87090ba5e36aaf7f",
+      "patch": "target/linux/generic/backport-7.3/912-v7.0-crypto-testmgr-Add-test-vectors-for-authenc-hmac-sha.patch",
+      "sha256": "57e6bb1bd4d7e8fa8621f5f678714116aea9bca3c164c9ae5feb2ab124218f6b"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "dc8f3d9ae804e8bb47dd49b051fe8b303db3b95c",
+      "patch": "target/linux/generic/backport-7.3/913-v7.0-crypto-testmgr-Add-test-vectors-for-authenc-hmac-md5.patch",
+      "sha256": "4df4f50dbf5f9b8ef5c3fdd92fb22c47608a55809d016aac6d9b99d08f3d1e91"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "e1dc530d0c082c903e74bf6e16d8a38843d3d1d7",
+      "patch": "target/linux/generic/backport-7.3/914-v7.0-crypto-testmgr-allow-authenc-sha224-rfc3686-variant-.patch",
+      "sha256": "38d08f6964854362664fc9ba0a57aeff8f75498802370d7995b55e1467632e56"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "404ba6b46b6e234384b962210a98931f7423f139",
+      "patch": "target/linux/generic/backport-7.3/915-v7.1-crypto-testmgr-Add-test-vectors-for-authenc-hmac-md5.patch",
+      "sha256": "5a85cf2eb0d017ee9a056eba20c83a8bddf2c897ca32e1dccf85aa79445c9c8f"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "b45b4314d3e55be70b597baa1f0ab9283e68003b",
+      "patch": "target/linux/generic/backport-7.3/916-v7.1-crypto-testmgr-Add-test-vectors-for-authenc-hmac-sha.patch",
+      "sha256": "bbacb353a95e0f40ead2f641b46fccd1c1389fda6e328cc69cb39acacbb7150b"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "d46c27c01f132082095342b5abf4e83e250b70b8",
+      "patch": "target/linux/generic/backport-7.3/917-v7.1-crypto-testmgr-Add-test-vectors-for-authenc-hmac-sha.patch",
+      "sha256": "7b770033161c435306340ced248ecacbca16f152011be59a396efbd6821a1d04"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "5ac6b904c70ff163fd2f9e152056300ce5ed6c26",
+      "patch": "target/linux/generic/backport-7.3/918-v7.1-crypto-testmgr-Add-test-vectors-for-authenc-hmac-sha.patch",
+      "sha256": "1391196d6378eae6abd5bba6e8f29595b1695afc822ae5f067c1567cfb8abf35"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "2f0814271715f974ae1fc6247c9918906c83e24b",
+      "patch": "target/linux/generic/backport-7.3/919-v7.1-crypto-testmgr-Add-test-vectors-for-authenc-hmac-sha.patch",
+      "sha256": "3d38796ac920712cd3be5934284f8982b1dc64e681634d844672cf96d51993be"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "82fc2b17fa5b9b12d34770afcc8e3c4288735429",
+      "patch": "target/linux/generic/backport-7.3/920-v7.1-crypto-testmgr-Add-test-vectors-for-authenc-hmac-sha.patch",
+      "sha256": "17a2752bb60bd70179c479fa5f943460f411f9ae636c0278166d3952cc938dd2"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "0441ee8d35ad6998da5043c65c4124904e8daee2",
+      "patch": "target/linux/generic/backport-7.3/921-v7.1-crypto-tesmgr-allow-authenc-hmac-sha224-sha384-cbc-a.patch",
+      "sha256": "df4230b707712facefbec56e6457dd3c5758cd1d1a94d4923c3e0d8f5366ba4d"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "d0c0a414cc1893b195b9523ecdfbeee00b98fd0d",
+      "patch": "target/linux/generic/backport-7.3/922-v7.1-crypto-testmgr-Add-test-vectors-for-authenc-hmac-md5.patch",
+      "sha256": "66637b67d729a2c3164127b07991b3d3a9d2c7d20023555c7b05733827a39b8f"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "c8aadd63ab58ee75713ab487730563e7a160cc35",
+      "patch": "target/linux/generic/backport-7.3/923-v7.1-crypto-testmgr-Add-test-vectors-for-authenc-hmac-md5.patch",
+      "sha256": "232f89105b08596360ab7a96a18ba1028543256b7332dd2fa907533ca9700c53"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "c75daa3730132c55dea7cc9c0f8818aea491fe0c",
+      "patch": "target/linux/generic/backport-7.3/930-v7.1-crypto-safexcel-Group-authenc-ciphersuites.patch",
+      "sha256": "71c1c49cff482e885f4fad21b9412d79a83bc135cc65276bc5a87ebe4a787dad"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "297e1f411ed4927a912c7e207ba6f978cb1f9f0e",
+      "patch": "target/linux/generic/backport-7.3/940-01-v7.1-net-dsa-tag_rtl8_4-update-format-description.patch",
+      "sha256": "39b58237f36e30111d7b913c428b7c3a36bab30a957ecbe75ddc6af024216bf0"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "82f37bd9a4d779495479c0c13152208d5400c8a4",
+      "patch": "target/linux/generic/backport-7.3/940-02-v7.1-net-dsa-tag_rtl8_4-set-KEEP-flag.patch",
+      "sha256": "fb904a043689eb86f6c4737f20b58abee33f0c38bed579526882d24957d1f9a2"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "a543687227d86b1f4401f395abaf7f3f710fe964",
+      "patch": "target/linux/generic/backport-7.3/942-01-v7.2-net-dsa-realtek-rtl8365mb-use-ERR_PTR.patch",
+      "sha256": "133c63fb254c02248836628e2bf21994bfce3e7293168925a4a7ffb240f37630"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "36c572fd60d6bf2f9631088833c162203907c9ca",
+      "patch": "target/linux/generic/backport-7.3/942-02-v7.2-net-dsa-realtek-rtl8365mb-reject-unsupported-topolog.patch",
+      "sha256": "18995b437d671d12d874b3beb83e0bc0fc4c5007931f7953d94beeee0020481a"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "51a4a22301b023610a1321614e8dc61251ef9064",
+      "patch": "target/linux/generic/backport-7.3/942-03-v7.2-net-dsa-realtek-rtl8365mb-use-dsa-helpers-for-port-i.patch",
+      "sha256": "43ec152b59aa55113cf21a19a206f4335cf0887ca04182f1ded6c669c727fd17"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "0e692c27fe84db294866fe726f9944f7e125b817",
+      "patch": "target/linux/generic/backport-7.3/942-04-v7.2-net-dsa-realtek-rtl8365mb-prepare-for-multiple-sourc.patch",
+      "sha256": "4b8e993f3646b7d2756e8803e0fd0ad9bf161550ebc21ea82d6473434ecb351d"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "fbafdd3b224a03b7b335de144f44a600de937586",
+      "patch": "target/linux/generic/backport-7.3/942-05-v7.2-net-dsa-realtek-rtl8365mb-add-table-lookup-interface.patch",
+      "sha256": "92e49041d64869ca25bfb844da9e5334976fbb61574f5017dea2b72cfbde935a"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "9da2c8672f77108a1f09232320f22225ab53dde9",
+      "patch": "target/linux/generic/backport-7.3/942-06-v7.2-net-dsa-realtek-rtl8365mb-add-VLAN-support.patch",
+      "sha256": "e5695f906481351b50df5c27b21eb0864d94137a754be84decc897ba373c3153"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "336e3e4a1ab37b6826fae27e53cd2ac43c9a96ca",
+      "patch": "target/linux/generic/backport-7.3/942-07-v7.2-net-dsa-realtek-rtl8365mb-add-FDB-support.patch",
+      "sha256": "e6f253c350477d225882d044af1baf73443cf2b1e17127ab72c85b761a0b870f"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "183bd68b1fe1d5ad584355a7449eea32da79334a",
+      "patch": "target/linux/generic/backport-7.3/942-08-v7.2-net-dsa-realtek-rtl8365mb-add-port_bridge_-join-leav.patch",
+      "sha256": "23e0ed2f8b48a8c17e2cca627a0c87f4ec29ed2ee9d879dfd65505c5cc8bc6cc"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "0b577e2fe06c023ab996c3d7684538dbbf6e99bc",
+      "patch": "target/linux/generic/backport-7.3/943-01-v7.3-net-dsa-realtek-rtl8365mb-add-SGMII-support.patch",
+      "sha256": "001985af7b4f2c404521f58dd4bd4cb545e6a91d1614f50f4e9f6b95390fe1e6"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "050e07f8765d84b4e74fae239ff7a9f29eb6869c",
+      "patch": "target/linux/generic/backport-7.3/944-02-v7.2-net-dsa-realtek-use-devm_mutex_init-for-regmap-lock.patch",
+      "sha256": "2331f1bfa93bd7ddecc4db8cbb5aaf5828ca351271168ebe9adbb9fa2bab5ce2"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "a95f3e9b8985fc0e21bfcf727e941c1f03476927",
+      "patch": "target/linux/generic/backport-7.3/944-03-v7.2-net-dsa-realtek-use-devm_mutex_init-for-vlan_lock.patch",
+      "sha256": "f6847aa801af57e01cbca62cb827403810e1d6380c3a43f4f90ef087652bbebf"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "ca4709843b7e72f96976cd6b35bca148a4071673",
+      "patch": "target/linux/generic/backport-7.3/967-02-v6.19-net-dsa-tag-yt921x-add-support-for-Motorcomm-YT921x.patch",
+      "sha256": "4287ef15788fc4bd1eb68e0b762c80ccf7a2b8627b78d95f1a4001ec2aa69ff1"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "186623f4aa724c46cbb4dbd5235cf6942215f5b5",
+      "patch": "target/linux/generic/backport-7.3/967-03-v6.19-net-dsa-yt921x-Add-support-for-Motorcomm-YT921x.patch",
+      "sha256": "e91b7307ce7ebb83a8c1a9779f331b530eb72f7e05e5ef3043e285b1fba2854c"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "510026a39849ae7066dce17343caba4550e2a977",
+      "patch": "target/linux/generic/backport-7.3/967-05-v6.19-net-dsa-yt921x-Fix-parsing-MIB-attributes.patch",
+      "sha256": "7618db8d3b0780f937b3d9b6ad77a3e11c9be0c78cfb195802b191f153c79803"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "64b0d2edb61aba9009a1c957568ad674059841a0",
+      "patch": "target/linux/generic/backport-7.3/967-07-v6.19-net-dsa-tag-yt921x-use-the-dsa-xmit-port-mask-helper.patch",
+      "sha256": "fb3acbb3b25d16765981ab2683dbbe8cc5c68d3bd2769c12fda7426106fea6a7"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "ea2d3befcf29cca5221d0572d54e4d71b683175d",
+      "patch": "target/linux/generic/backport-7.3/967-08-v6.19-net-dsa-yt921x-Set-ageing-time-min-ageing-time-max.patch",
+      "sha256": "2488f375d947887f7d197f3d93361a2d42be489ac968a86a9b7286e7b39adecb"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "d973ac83ad0d0292c81d4bcbb4a335834f90aa5d",
+      "patch": "target/linux/generic/backport-7.3/967-09-v6.19-net-dsa-yt921x-Use-ULL-bitfield-macros-for-VLAN-CTRL.patch",
+      "sha256": "878e315fbfa40c8624c4c4428583bba11e63cf2c39991ffa5bff09cca3be4ede"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "633b1d010ce838bd5e9dd71e738328e16e3df81d",
+      "patch": "target/linux/generic/backport-7.3/967-10-v6.19-net-dsa-yt921x-Add-STP-MST-support.patch",
+      "sha256": "95c618a323e6eaa6cb98b8ec6b4373cf022ab0ac83ce11352ee424cb29b5a7e2"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "42e63b1373a32bd136dc51325684727f3b9a4986",
+      "patch": "target/linux/generic/backport-7.3/967-11-v6.19-net-dsa-yt921x-use-simple-HSR-offloading-helpers.patch",
+      "sha256": "6c878073c1c60cdb50d6e52cbcb08459dbc75bd993829746b0f8961bc98ada28"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "0b42aeb46873c0204c15ff3f11d31f3a4133776b",
+      "patch": "target/linux/generic/backport-7.3/967-12-v7.0-net-dsa-yt921x-Add-LAG-offloading-support.patch",
+      "sha256": "5572d6a28d97f740b112685041fce6d5e1eddd940c1c8b47fa111560a249d413"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "a63daf73a5870d73929546a525fca3b3fc08fece",
+      "patch": "target/linux/generic/backport-7.3/967-14-v7.0-net-dsa-tag-yt921x-clarify-priority-and-code-fields.patch",
+      "sha256": "cfc2c8bbf2986664e6410a93b03bb3ec71685660438181bbb02103d71a17a2ae"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "75b85703fd48bc63fcc91bf9206f71c4a2c592ec",
+      "patch": "target/linux/generic/backport-7.3/967-16-v7.0-net-dsa-yt921x-Refactor-VLAN-awareness-setting.patch",
+      "sha256": "bb4b161b448ef75b79f63e47bff2b4e8dfaab60a374bfb90a7b8902eb05ebf4f"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "95e6bcab3c08e8a717c253631a14cd1a5e46eb8a",
+      "patch": "target/linux/generic/backport-7.3/967-17-v7.0-net-dsa-yt921x-Refactor-yt921x-chip-setup.patch",
+      "sha256": "9e52d2cb47936d661f774ae99f975ae39b9f7a9a2eb00165c01bd0f558535075"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "d5f778353fd443efd55069b93f3cd0447cfb9276",
+      "patch": "target/linux/generic/backport-7.3/967-18-v7.0-net-dsa-yt921x-Add-DCB-QoS-support.patch",
+      "sha256": "e20be78af42e817c36a942754ed6e19eee2b31a348d10062ca15b12d80e6c315"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "9f8888984eb0957d2e48edcc09601e13f491bab3",
+      "patch": "target/linux/generic/backport-7.3/967-20-v7.2-net-dsa-yt921x-Refactor-long-register-helpers.patch",
+      "sha256": "25c0858a1e89be448379bb6b20bb349df0ea12f2fc5301b18df9487a32e680c4"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "39716c00ed0a7f5d9e37300eea01fcf25cabe13a",
+      "patch": "target/linux/generic/backport-7.3/967-21-v7.2-net-dsa-yt921x-Add-port-police-support.patch",
+      "sha256": "8cbe00ba3185b9b3d23e1f32540c6879057fa0fed7c6998b3c0c77424817b374"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "09ac78477ab9f05fd6a740454bc8190f729938b5",
+      "patch": "target/linux/generic/backport-7.3/967-22-v7.2-net-dsa-yt921x-Add-port-TBF-support.patch",
+      "sha256": "b7b89adfa0dfbb99fe183e85a35f15bc31e6eee8a3b0c2ca506a53db916f7383"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "8eb9e7520b17abdea1a0308f483990ae019aa1c1",
+      "patch": "target/linux/generic/backport-7.3/967-24-v7.2-net-dsa-yt921x-Add-ACL-support.patch",
+      "sha256": "f935fdae7a625ca1f4eaebc3ad4950c8423828e1db78c1022f25639c1ba8594f"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "df3e2150f3ea44256688ad1be9cbd7453fcf0ca2",
+      "patch": "target/linux/generic/backport-7.3/502-v7.3-smb-server-fix-signing-multi-iov-response.patch",
+      "sha256": "3a95860e10d285044c93f7ef7de76c255f8c5ab42897f3e8f695c375c49c998d"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "8b27fd66f519858a4899c9c6d213e6fad7592ead",
+      "patch": "target/linux/generic/backport-7.3/700-01-v7.0-net-sched-Export-mq-functions-for-reuse.patch",
+      "sha256": "23c4f3e40db9bb5f75c547ac155996a863800d2f9f817c910bdcc0245b3cbb1a"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "bc0ce2bad36c28a3d13c5b9b5894e1f86831d917",
+      "patch": "target/linux/generic/backport-7.3/700-02-v7.0-net-sched-sch_cake-Factor-out-config-variables-into-.patch",
+      "sha256": "39f5f319dee124a5f33f4d14c9c39075597bd11e03f5f7c498eca1a98fb77200"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "ebc65a873effc8a076edcec34b1ad719525205b5",
+      "patch": "target/linux/generic/backport-7.3/700-03-v7.0-net-sched-sch_cake-Add-cake_mq-qdisc-for-using-cake-.patch",
+      "sha256": "6970bbc178b61013168489fee8e31220937433bb1a37fed8d6a3260ffe9f7297"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "87826c01837c314c3caada33524fc769e58364a9",
+      "patch": "target/linux/generic/backport-7.3/700-04-v7.0-net-sched-sch_cake-Share-config-across-cake_mq-sub-q.patch",
+      "sha256": "5039bf7851f2dcc4337f5134349f11df0c4fcf13b5cf2874129380696997d9b8"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "1bddd758bac21fbbd8a06af746ec7b6d878a9d2c",
+      "patch": "target/linux/generic/backport-7.3/700-05-v7.0-net-sched-sch_cake-share-shaper-state-across-sub-ins.patch",
+      "sha256": "5972cd275b943b827a68eb7383c1d26bd36edafad30825499b081b8681e51a9f"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "2a85541d95f7b791a8547ea1c2e22d214278079d",
+      "patch": "target/linux/generic/backport-7.3/700-07-v7.0-net-sched-cake-avoid-separate-allocation-of-struct-c.patch",
+      "sha256": "875608bf4ebfb8975bd67706b8b51d4aa1d856f4b9d2fa28a1335e097772a27c"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "85ee98742902735d65ef3a8e14e16870490e5f2f",
+      "patch": "target/linux/generic/backport-7.3/762-v7.0-net-dsa-add-tag-format-for-MxL862xx-switches.patch",
+      "sha256": "95cef00bc5cb8b5d216b1ccfc8e40e21ecce157c5ec93e55a2d35903b2ea756e"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "23794bec1cb606fee9e4876f0e86f592e1301f58",
+      "patch": "target/linux/generic/backport-7.3/764-v7.0-net-dsa-add-basic-initial-driver-for-MxL862xx-switch.patch",
+      "sha256": "ba7c5de24589251997e467654158a8b5b6e7b56c615e016c3da1e56b7edc00ea"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "6b5f49176a08e01deb7b1435658152237bb44173",
+      "patch": "target/linux/generic/backport-7.3/767-v7.0-net-dsa-mxl862xx-don-t-read-out-of-bounds.patch",
+      "sha256": "4114d351ce5cbea975236d0605e995ee65e8a421c051a910feb7bd5814a2bb92"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "458c95de5c55c05b7a149da1509f4f0f68d28625",
+      "patch": "target/linux/generic/backport-7.3/768-v7.1-net-dsa-MxL862xx-don-t-force-enable-MAXLINEAR_GPHY.patch",
+      "sha256": "6b0df90215e3b9be171aebb4079368f6d1ae0f0065454ab1c921dd7ed9d11f9d"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "a319d0c8c8cede3b63538c9f111f84651d078bf6",
+      "patch": "target/linux/generic/backport-7.3/769-v7.1-net-dsa-mxl862xx-add-CRC-for-MDIO-communication.patch",
+      "sha256": "ce449d809dd1314d84948fcab4744c80c79c7c516eadbc0d3a7ddb70e199d7dc"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "7c20f6c1cfb15ad6adc9a312973a48113cbf49f0",
+      "patch": "target/linux/generic/backport-7.3/770-v7.1-net-dsa-mxl862xx-use-RST_DATA-to-skip-writing-zero-w.patch",
+      "sha256": "23923238a99545dadffa7758e0d042a0c5bf010c81cca4e609a62193126f65a2"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "937137db7914ed332ce455cdac94a218e6ae2693",
+      "patch": "target/linux/generic/backport-7.3/781-01-v7.2-net-dsa-mxl862xx-store-firmware-version-for-feature-.patch",
+      "sha256": "cac0aaf460f84ef7d8f914af00bfb0f5d3ec52d3f58e00b59f7cf639b20e9a3b"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "c1034332003fc3f9dc99f0c45f7c0e31c695adb8",
+      "patch": "target/linux/generic/backport-7.3/781-02-v7.2-net-dsa-mxl862xx-move-phylink-stubs-to-mxl862xx-phyl.patch",
+      "sha256": "aba39b8ec00b5fa9493eaf11489d1b2a372ebad284074dcbed901def9fab1bc0"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "e36dbd1cf3dfc4ce18e9f7a80183b53cae257e30",
+      "patch": "target/linux/generic/backport-7.3/852-01-v6.19-media-uapi-Introduce-V4L2-generic-ISP-types.patch",
+      "sha256": "665a0bdad1061e68da9a072f4083321b510ea4ac72f1c09529ee649c30b66993"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "3cb6de6fafb8fca55b14313e63f13ce10ecc6fc4",
+      "patch": "target/linux/generic/backport-7.3/852-02-v6.19-media-v4l2-core-Introduce-v4l2-isp.c.patch",
+      "sha256": "840c4e3d2ce2793e370913dcc3645276ffafd13f48c4c61e957bc6ff660c45a5"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "d619dd9a3d401063cc6d31cada98c99db449d381",
+      "patch": "target/linux/generic/backport-7.3/852-03-v6.19-media-v4l2-isp-Rename-block_info-to-block_type_info.patch",
+      "sha256": "841834c4d6fa5d19fd3b4b9a7eaa1e9d7ccc6127dd5cbb0a2b47e0974319d4dd"
+    },
+    {
+      "reason": "Original upstream commit is an ancestor of official stable v7.3.7.",
+      "commit": "cad05a2e235972aab82bcc5f4eb47e9176418a88",
+      "patch": "target/linux/generic/backport-7.3/852-06-v7.3-media-v4l2-isp-Add-per-block-validation-callback.patch",
+      "sha256": "4a1008d2f0b07d87a165f1d87404f1ef7dd2827bcc2a32c5102df5e5b0d2c223"
+    },
+    {
+      "reason": "upstream-exact",
+      "evidence": "KERNEL-7.3-SEQUENTIAL-AUDIT.json; reverse checks are dry-run only.",
+      "patch": "target/linux/generic/pending-7.3/707-net-pcs-pcs-mtk-lynxi-fix-bpi-r3-serdes-configuratio.patch",
+      "sha256": "9a2a831577fdd738f65a76f81f9aabbd887e5a16641e4460490ec2505957d61f"
+    },
+    {
+      "reason": "upstream-exact",
+      "evidence": "KERNEL-7.3-SEQUENTIAL-AUDIT.json; reverse checks are dry-run only.",
+      "patch": "target/linux/generic/pending-7.3/711-05-net-dsa-qca8k-fall-back-to-ethernet-ports-node-name-.patch",
+      "sha256": "bb74146946d457dced4b6721ccc0bc37834141b6d2c6c038a335443a36e44e44"
+    },
+    {
+      "reason": "upstream-exact",
+      "evidence": "KERNEL-7.3-SEQUENTIAL-AUDIT.json; reverse checks are dry-run only.",
+      "patch": "target/linux/generic/pending-7.3/895-00-net-pse-pd-fix-out-of-bounds-bitmap-access-in-pse_isr-on-32-bit.patch",
+      "sha256": "cb8cd493fbe82b6f7de6743434bf695a6009f015015cc55fe2fdbf56f3893d36"
+    },
+    {
+      "reason": "upstream-exact",
+      "evidence": "KERNEL-7.3-SEQUENTIAL-AUDIT.json; reverse checks are dry-run only.",
+      "patch": "target/linux/generic/hack-7.3/250-netfilter_depends.patch",
+      "sha256": "84a3a76a4a306b8029b8af2bbdbff62d47c21e5f61e1d9c14cd603f031b019c8"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/786-01-v7.4-net-phy-add-phy_detach_internal-helper.patch",
+      "sha256": "f32243f98138ecbaeb52b3d98823b75f2d6fa2349d6e6e6007c3a26c4f0fa49d",
+      "reason": "Helper and public wrapper already exist in stable7.3.7, including later changes to their bodies.",
+      "inspected_file": "drivers/net/phy/phy_device.c"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/812-PCI-sysfs-enforce-single-creation-of-sysfs-entry-for.patch",
+      "sha256": "6c8c4c2e0ac32cce7cce9a707db8479f0dd089c4e46aaf8950d37c70c834ccbd",
+      "reason": "PCI sysfs is now managed through attribute groups. Old late-init/create/remove entry points targeted by the race patch no longer exist.",
+      "inspected_file": "drivers/pci/pci-sysfs.c"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/260-crypto_test_dependencies.patch",
+      "sha256": "c308527cc693a184d63a3691e38d5e834b8529ffe5b57cb0c06be64220aa617d",
+      "reason": "Upstream gates self-test dependency selection on CRYPTO_SELFTESTS and algboss skips testing when disabled; old inverse DISABLE_TESTS hack is obsolete.",
+      "inspected_file": "crypto/Kconfig"
     }
-  ]
+  ],
+  "reverse_check_correction": "Restored entries from fuzzy reverse checks. GNU patch can ignore -R unless --forward is also given; all further reverse diagnostics use both options."
 }

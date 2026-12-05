@@ -1,3 +1,9 @@
+# Bank-A payload compatible with the deployed AX50 preflight/upgrade helper.
+define Build/ax50-a-sysupgrade
+	$(STAGING_DIR_HOST)/bin/python3 $(TOPDIR)/scripts/ax50-pack-sysupgrade.py \
+		--kernel $(IMAGE_KERNEL) --rootfs $(IMAGE_ROOTFS) --output $@
+endef
+
 define Device/NAND/xrx500
   BLOCKSIZE := 128k
   PAGESIZE := 2048
@@ -7,6 +13,9 @@ endef
 
 define Device/tplink_archer-ax50-v1
   $(Device/NAND)
+  FILESYSTEMS := squashfs
+  IMAGES := sysupgrade.bin
+  IMAGE/sysupgrade.bin := ax50-a-sysupgrade | append-metadata
   DEVICE_VENDOR := TP-Link
   DEVICE_MODEL := Archer AX50
   DEVICE_VARIANT := v1

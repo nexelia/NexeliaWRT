@@ -19,7 +19,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  #include <linux/slab.h>
  #include "check.h"
  #include "efi.h"
-@@ -695,6 +696,34 @@ static void utf16_le_to_7bit(const __le1
+@@ -691,6 +692,34 @@
  	}
  }
  
@@ -54,7 +54,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  /**
   * efi_partition - scan for GPT partitions
   * @state: disk parsed partitions
-@@ -720,6 +749,8 @@ int efi_partition(struct parsed_partitio
+@@ -716,6 +745,8 @@
  	gpt_entry *ptes = NULL;
  	u32 i;
  	unsigned ssz = queue_logical_block_size(state->disk->queue) / 512;
@@ -63,13 +63,13 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  
  	if (!find_valid_gpt(state, &gpt, &ptes) || !gpt || !ptes) {
  		kfree(gpt);
-@@ -741,7 +772,8 @@ int efi_partition(struct parsed_partitio
+@@ -735,7 +766,8 @@
  		if (!is_pte_valid(&ptes[i], last_lba(state->disk)))
  			continue;
  
--		put_partition(state, i + 1, start * ssz, size * ssz);
+-		put_partition(state, i+1, start * ssz, size * ssz);
 +		of_put_partition(state, i + 1, start * ssz, size * ssz,
 +				 find_partition_of_node(partitions_np, &ptes[i]));
  
  		/* If this is a RAID volume, tell md */
- 		if (!efi_guidcmp(ptes[i].partition_type_guid,
+ 		if (!efi_guidcmp(ptes[i].partition_type_guid, PARTITION_LINUX_RAID_GUID))

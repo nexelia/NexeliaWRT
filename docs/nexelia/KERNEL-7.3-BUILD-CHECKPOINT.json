@@ -1,0 +1,16 @@
+{
+  "official_openwrt_base": "60c7bca644dd0c7b74f3667f628f5598ee99c617",
+  "luci": "13c437d7501db0f35bd659294271a72b0b2d630f",
+  "kernel": "7.3.7",
+  "strict_stack_test": {
+    "applied": 398
+  },
+  "new_patch_after_strict_test": "303-mtd-cfi-guard-buffer-command-helper.patch",
+  "active_patch_count": 399,
+  "toolchain": "GCC15.3 final compiler build running",
+  "kernel_compile": "Diagnostic full-stack GCC14 build: resolving compile/API errors; not completed.",
+  "image_built": false,
+  "flashed": false,
+  "uart_read_write_verified": true,
+  "packer": "Normal build produces A-only squashfs/uImage payload. Existing Beta1 fixture accepted by sysupgrade -T; no flash."
+}

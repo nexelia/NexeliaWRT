@@ -21,7 +21,7 @@ Signed-off-by: Shi Jiayang <shi05275@163.com>
 ---
 --- a/Documentation/devicetree/bindings/net/dsa/dsa-port.yaml
 +++ b/Documentation/devicetree/bindings/net/dsa/dsa-port.yaml
-@@ -58,6 +58,8 @@ properties:
+@@ -58,6 +58,8 @@
        - rtl8_4
        - rtl8_4t
        - seville
@@ -32,26 +32,16 @@ Signed-off-by: Shi Jiayang <shi05275@163.com>
  if:
 --- a/drivers/net/dsa/yt921x.c
 +++ b/drivers/net/dsa/yt921x.c
-@@ -6142,30 +6142,66 @@ static int yt922x_chip_setup(struct yt92
+@@ -6142,30 +6142,66 @@
  	return 0;
  }
  
 -static int yt922x_cpu_tag_mode_set_8b(struct yt921x_priv *priv)
-+static int yt922x_cpu_tag_mode_set(struct yt921x_priv *priv,
-+				   enum dsa_tag_protocol proto)
- {
+-{
 -	u32 val;
 -	u32 val1;
 -	int res;
-+	static const u32 regs[] = {
-+		YT921X_CPU_TAG_TPID,
-+		YT922X_CPU_TAG_RX_CTRL,
-+		YT922X_CPU_TAG_TX_CTRL,
-+	};
-+	u32 saved[ARRAY_SIZE(regs)], next[ARRAY_SIZE(regs)];
-+	bool four_byte = proto == DSA_TAG_PROTO_YT922X_4B;
-+	int i, res, err;
- 
+-
 -	/* cpu tag mode set to 8b*/
 -	res = yt921x_reg_read(priv, YT922X_CPU_TAG_RX_CTRL, &val);
 -	if (res)
@@ -68,6 +58,18 @@ Signed-off-by: Shi Jiayang <shi05275@163.com>
 -	res = yt921x_reg_write(priv, YT922X_CPU_TAG_TX_CTRL, val1);
 -	if (res)
 -		return res;
++static int yt922x_cpu_tag_mode_set(struct yt921x_priv *priv,
++				   enum dsa_tag_protocol proto)
++{
++	static const u32 regs[] = {
++		YT921X_CPU_TAG_TPID,
++		YT922X_CPU_TAG_RX_CTRL,
++		YT922X_CPU_TAG_TX_CTRL,
++	};
++	u32 saved[ARRAY_SIZE(regs)], next[ARRAY_SIZE(regs)];
++	bool four_byte = proto == DSA_TAG_PROTO_YT922X_4B;
++	int i, res, err;
++
 +	if (proto != DSA_TAG_PROTO_YT922X && !four_byte)
 +		return -EOPNOTSUPP;
 +
@@ -119,7 +121,7 @@ Signed-off-by: Shi Jiayang <shi05275@163.com>
  }
  
  static int yt922x_cpu_port_set(struct yt921x_priv *priv)
-@@ -6175,7 +6211,7 @@ static int yt922x_cpu_port_set(struct yt
+@@ -6175,7 +6211,7 @@
  	int res;
  
  	/* cpu tag mode */
@@ -128,7 +130,7 @@ Signed-off-by: Shi Jiayang <shi05275@163.com>
  	if (res)
  		return res;
  
-@@ -6255,6 +6291,7 @@ static void yt922x_dsa_teardown(struct d
+@@ -6255,6 +6291,7 @@
  static const struct dsa_switch_ops yt922x_dsa_switch_ops = {
  	/* port */
  	.get_tag_protocol	= yt922x_dsa_get_tag_protocol,
@@ -136,7 +138,7 @@ Signed-off-by: Shi Jiayang <shi05275@163.com>
  	.phylink_get_caps	= yt922x_dsa_phylink_get_caps,
  	.port_setup		= yt922x_dsa_port_setup,
  	/* chip */
---- /dev/null
+--- a/include/linux/dsa/yt922x.h
 +++ b/include/linux/dsa/yt922x.h
 @@ -0,0 +1,25 @@
 +/* SPDX-License-Identifier: GPL-2.0-or-later */
@@ -166,22 +168,22 @@ Signed-off-by: Shi Jiayang <shi05275@163.com>
 +#endif
 --- a/include/net/dsa.h
 +++ b/include/net/dsa.h
-@@ -59,6 +59,7 @@ struct tc_action;
+@@ -59,6 +59,7 @@
  #define DSA_TAG_PROTO_MXL862_8021Q_VALUE	31
- #define DSA_TAG_PROTO_YT921X_VALUE		32
+ #define DSA_TAG_PROTO_MXL_GSW1XX_VALUE		31
  #define DSA_TAG_PROTO_YT922X_VALUE		33
 +#define DSA_TAG_PROTO_YT922X_4B_VALUE		34
- 
- enum dsa_tag_protocol {
- 	DSA_TAG_PROTO_NONE		= DSA_TAG_PROTO_NONE_VALUE,
-@@ -95,6 +96,7 @@ enum dsa_tag_protocol {
+ #define DSA_TAG_PROTO_MXL862_VALUE		32
+ #define DSA_TAG_PROTO_NETC_VALUE		33
+ #define DSA_TAG_PROTO_KSZ8463_VALUE		34
+@@ -95,6 +96,7 @@
  	DSA_TAG_PROTO_MXL862_8021Q	= DSA_TAG_PROTO_MXL862_8021Q_VALUE,
- 	DSA_TAG_PROTO_YT921X		= DSA_TAG_PROTO_YT921X_VALUE,
+ 	DSA_TAG_PROTO_RZN1_A5PSW	= DSA_TAG_PROTO_RZN1_A5PSW_VALUE,
  	DSA_TAG_PROTO_YT922X		= DSA_TAG_PROTO_YT922X_VALUE,
 +	DSA_TAG_PROTO_YT922X_4B		= DSA_TAG_PROTO_YT922X_4B_VALUE,
- };
- 
- struct dsa_switch;
+ 	DSA_TAG_PROTO_LAN937X		= DSA_TAG_PROTO_LAN937X_VALUE,
+ 	DSA_TAG_PROTO_VSC73XX_8021Q	= DSA_TAG_PROTO_VSC73XX_8021Q_VALUE,
+ 	DSA_TAG_PROTO_YT921X		= DSA_TAG_PROTO_YT921X_VALUE,
 --- a/net/dsa/tag_yt922x.c
 +++ b/net/dsa/tag_yt922x.c
 @@ -7,6 +7,7 @@
@@ -192,12 +194,10 @@ Signed-off-by: Shi Jiayang <shi05275@163.com>
  
  #include "tag.h"
  
-@@ -101,8 +102,77 @@ static const struct dsa_device_ops yt922
+@@ -101,8 +102,77 @@
  	.needed_headroom = YT922X_TAG_LEN,
  };
  
--MODULE_DESCRIPTION("DSA tag driver for Motorcomm YT922x switches");
--MODULE_LICENSE("GPL");
 +static struct sk_buff *
 +yt922x_4b_tag_xmit(struct sk_buff *skb, struct net_device *netdev)
 +{
@@ -261,15 +261,17 @@ Signed-off-by: Shi Jiayang <shi05275@163.com>
 +
 +DSA_TAG_DRIVER(yt922x_netdev_ops);
 +DSA_TAG_DRIVER(yt922x_4b_netdev_ops);
- MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_YT922X, YT922X_TAG_NAME);
++MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_YT922X, YT922X_TAG_NAME);
 +MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_YT922X_4B, "yt922x_4b");
- 
--module_dsa_tag_driver(yt922x_netdev_ops);
++
 +static struct dsa_tag_driver *yt922x_tag_drivers[] = {
 +	&DSA_TAG_DRIVER_NAME(yt922x_netdev_ops),
 +	&DSA_TAG_DRIVER_NAME(yt922x_4b_netdev_ops),
 +};
 +module_dsa_tag_drivers(yt922x_tag_drivers);
 +
-+MODULE_DESCRIPTION("DSA tag driver for Motorcomm YT922x switches");
-+MODULE_LICENSE("GPL");
+ MODULE_DESCRIPTION("DSA tag driver for Motorcomm YT922x switches");
+ MODULE_LICENSE("GPL");
+-MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_YT922X, YT922X_TAG_NAME);
+-
+-module_dsa_tag_driver(yt922x_netdev_ops);

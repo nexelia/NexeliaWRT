@@ -1,48 +1,76 @@
-# Nexelia AX50: Linux 7.3.7 development snapshot
+# Nexelia AX50 / Linux 7.3.7 — work in progress
 
 ## PL
 
-Eksperymentalna migracja TP-Link Archer AX50 v1 EU na oficjalne OpenWrt main
-e76bf17450cce9ce5cef69841834bf4dbe65840e oraz Linux 7.3.7.
-LuCI master 13c437d7501db0f35bd659294271a72b0b2d630f jest przypięte razem
-z pozostałymi feedami. Konfiguracja zawiera język polski i panel relayd.
-Generowanie defconfig przeszło; metadane celu potwierdzają Linux 7.3.7.
+Cel: kompletny firmware NexeliaWRT dla TP-Link Archer AX50 v1 EU na najnowszym
+OpenWrt, stabilnym Linuksie7.x i LuCI, z zachowaniem funkcji Beta1.
+Nie powstał jeszcze obraz do instalacji i nie wykonano wdrożenia7.x.
 
-To kod do dalszej pracy, nie wydanie firmware. Nie powstał obraz do wgrania.
-Próba przygotowania źródeł zatrzymuje się przed kompilacją, na łatce
-434-v6.19-mtd-spinand-esmt-add-support-for-F50L1G41LC.patch. Nie wolno
-przedstawiać tego jako sprawdzonego portu ani używać do aktualizacji routera.
+Stan 2026-12-05:
+- Sprawdzono398 łat kolejno z zerowym fuzz; dodano następnie poprawkę303 dla pomocnika CFI. Aktywny stos ma399 łat.
+- Przeniesiono integracje Wi-Fi, obsługę rdzeni/VMB i GIC, domeny IRQ,
+  timery, MTD/partycje, MAP-E/FMR, filtr BPDU i synchronizację LED.
+- Defconfig OpenWrt dla AX50/Linux7.3.7 przechodzi; wybrane LuCI i język polski.
+- LuCI13c437d7501db0f35bd659294271a72b0b2d630f jest nadal aktualnym master.
+- Buduje się oficjalny zestaw narzędzi OpenWrt z GCC15.3/binutils2.46.
+- Diagnostyczna kompilacja starszym GCC14 wykryła usunięte API IRQ/timera
+  i nowy typ64bit rejestru startowego; poprawiono wykryte miejsca.
+  Próba ta ma niepełny starszy stos łat i nie jest obrazem do instalacji.
+
+Nie należy utożsamiać przygotowania źródeł ze zbudowaniem firmware.
+Następne etapy: pełna kompilacja, naprawy API sterowników i pakietów,
+kontrola obrazu/banków i test sprzętowy. Działająca Beta1 pozostaje na routerze.
 
 ## EN
 
-Experimental TP-Link Archer AX50 v1 EU migration onto official OpenWrt main
-e76bf17450cce9ce5cef69841834bf4dbe65840e and Linux 7.3.7. Latest checked
-LuCI master is pinned at 13c437d7501db0f35bd659294271a72b0b2d630f, with
-Polish translations and the relayd UI selected. Package/target defconfig
-generation passed and target metadata reports Linux 7.3.7.
+Work in progress toward complete NexeliaWRT for TP-Link Archer AX50 v1 EU
+on current OpenWrt, Linux7.3.7 and current LuCI. No installable7.x image or
+deployment exists yet. The398-patch stack passed sequential preparation with
+zero fuzz; the additional CFI helper fix303 brings the active stack to399. This validates source preparation only, not compilation or boot.
 
-Source preparation is blocked on the ESMT backport named above, before any
-kernel or driver compilation. No image, boot test or flash test exists.
-Keep the deployed Beta 1 firmware as the hardware reference.
+GRX500 SMP/VMB was adapted to upstream cluster_boot_config; IRQ domains,
+timer helpers and reset-vector log types were updated. The current netifd
+MAC allocator is retained in Wave600 integration. MTD, partition nodes,
+MAP-E/FMR, BPDU filtering and netdev LED locking were rebased.
 
-## Migration evidence
+The final GCC15.3 OpenWrt toolchain is building. An explicitly incomplete
+diagnostic GCC14 build is being used to find platform API errors earlier;
+its output must never be packaged or flashed.
 
-- FEED-PINS.json: exact feed revisions checked on 2026-12-04.
-- mainline-7.3.config: reproducible package/target selection.
-- KERNEL-7.3-PATCH-AUDIT.json: 646 independent pristine-kernel dry-runs;
-  252 forward-applicable, 95 reverse-applicable, 289 needing investigation.
-  Independent tests do not model patch ordering and are not a bug count.
-- KERNEL-7.3-RETIRED-BACKPORTS.json: 92 obsolete backports removed from the
-  active 7.3 stack, with hashes and reasons. Originals remain under 6.18.
-- KERNEL-7.3-PROBE.json: latest sequential preparation result, six jobs max.
-- MAINLINE-IMPORT.json / mainline-pending: original AX50 import report;
-  three Wi-Fi integration changes still need manual rebasing.
+## Scope and evidence
 
-Hardware support derives from the Mateusz AX50 port, Nexelia Beta 1 and
-the respective upstream/vendor authors. Existing copyright headers remain.
-This is not a clean-room driver implementation or an official OpenWrt port.
+See KERNEL-7.3-SEQUENTIAL-AUDIT.json (current strict sequence),
+KERNEL-7.3-CONTEXT-REBASE.json (earlier context changes),
+KERNEL-7.3-UPSTREAM-ANCESTRY.json and KERNEL-7.3-RETIRED-BACKPORTS.json
+(upstream inclusion evidence), KERNEL-7.3-GRX-SMP.md and
+KERNEL-7.3-API-UPDATES.json. The old independent audit is historical.
 
-The public experimental branch is a complete source snapshot with its own
-root, to avoid exporting incomplete shallow history. Native WSL worktrees
-retain the original official-upstream commit ancestry for future rebasing.
-Do not use the snapshot history as an upstream pull request series.
+KERNEL-7.3-NATIVE-BASELINE.json records source choices for AX50: keep
+upstream socket diagnostics, compressed symbols and DMA-BUF implementations
+instead of old OpenWrt size/module-splitting hacks. Unrelated display,
+MediaTek PCS, Realtek PCI LED naming and Etron SPI-NAND patches are archived
+outside the active stack. No hardware functionality is removed by those
+device-specific exclusions. Optional DMA-BUF module-package compatibility
+still requires review before publishing extra kernel-module repositories.
+
+Source hardware support derives from Mateusz's AX50 port, Nexelia Beta1 and
+upstream/vendor authors. Existing copyright headers remain. This is not a
+clean-room driver implementation or an officially accepted OpenWrt port.
+The public experimental branch uses complete snapshot history. Native WSL
+branches retain official-upstream ancestry for future rebasing; do not send
+snapshot history as an upstream pull request series.
+
+## Image build integration
+
+The normal image build now emits the A-only format required by the deployed
+sysupgrade checker, with standard OpenWrt metadata appended. The packer
+checks the uImage header/payload CRCs, platform/load addresses, squashfs
+length and volume-size limits. Corruption/reproducibility checks passed.
+The existing Beta1 payload packed by the new code passed sysupgrade -T on
+the router, with no flash operation. This is format validation, not a Linux7
+boot test. Version branding identifies NexeliaWRT and Archer AX50 v1 EU.
+
+Official OpenWrt base was updated to60c7bca644dd0c7b74f3667f628f5598ee99c617
+on2026-12-05; those three additional upstream commits affect Realtek boards.
+UART accepted an executed marker and uname command in both directions;
+the live router still runs6.12.112. BankB and the laptop Wi-Fi are preserved.

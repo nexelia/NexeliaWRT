@@ -1766,7 +1766,7 @@ static void dma_irq_chip_init(struct dma_ctrl *pctrl)
 	if (of_irq_to_resource_table(node, &irqres, 1) == 1) {
 		pctrl->irq_base = DMA0_IRQ_BASE;
 		pctrl->chained_irq = irqres.start;
-		irq_domain_add_legacy(node, pctrl->chans, pctrl->irq_base, 0,
+		irq_domain_create_legacy(of_fwnode_handle(node), pctrl->chans, pctrl->irq_base, 0,
 					&dma_irq_domain_ops, pctrl);
 		setup_irq(irqres.start, &dma_cascade);
 		irq_set_handler_data(irqres.start, pctrl);

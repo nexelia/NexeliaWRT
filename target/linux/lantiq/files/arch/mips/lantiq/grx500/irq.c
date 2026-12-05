@@ -703,7 +703,7 @@ static int __init of_gic_init(struct device_node *node,
 
 	GICREAD(GIC_REG(SHARED, GIC_SH_REVISIONID), gic_rev);
 	pr_info("gic: revision %d.%d\n", (gic_rev >> 8) & 0xff, gic_rev & 0xff);
-	domain = irq_domain_add_legacy(node,
+	domain = irq_domain_create_legacy(of_fwnode_handle(node),
 		GIC_NUM_INTRS + GIC_NUM_LOCAL_INTRS,
 		gic_irq_base, gic_irq_base, &gic_irq_domain_ops, NULL);
 	if (!domain)

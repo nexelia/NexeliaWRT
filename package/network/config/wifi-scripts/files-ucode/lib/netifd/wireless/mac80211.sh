@@ -85,14 +85,17 @@ function setup_phy(phy, config, data) {
 
 	let antenna_changed = (config.txantenna != data?.txantenna || config.rxantenna != data?.rxantenna);
 
-	if (antenna_changed)
+	/* Wave600 must disconnect before changing transmit power. */
+	let wave600 = match(fs.readlink(`/sys/class/ieee80211/${phy}/device/driver`) ?? '', /wave600/);
+	if (antenna_changed || (wave600 && config.txpower != data?.txpower))
 		reset_config(phy, config.radio);
 
 	netifd.set_data({
 		phy,
 		radio: config.radio,
 		txantenna: config.txantenna,
-		rxantenna: config.rxantenna
+		rxantenna: config.rxantenna,
+		txpower: config.txpower
 	});
 
 	if (config.txpower != null)

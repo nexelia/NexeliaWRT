@@ -1,3 +1,15 @@
+# NexeliaWRT — TP-Link Archer AX50 v1 EU
+
+**Experimental Linux 7.3.7 migration. No installable image or deployment yet.**
+
+PL: Trwa kompilacja i migracja sterowników. Kod tej gałęzi nie jest gotowym
+wydaniem firmware do wgrania. [Stan i wyniki sprawdzeń](docs/nexelia/KERNEL-7.3.md).
+
+EN: Driver migration and builds are in progress. See the
+[current status and limitations](docs/nexelia/KERNEL-7.3.md).
+
+---
+
 ![OpenWrt logo](include/logo.png)
 
 OpenWrt Project is a Linux operating system targeting embedded devices. Instead

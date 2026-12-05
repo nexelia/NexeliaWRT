@@ -1,0 +1,71 @@
+{
+  "scope": "AX50 hardware port; preserve upstream implementations instead of rebasing optional size optimizations or unrelated hardware patches.",
+  "limitations": "This does not validate every optional OpenWrt kernel-module package. DMA-BUF packaging must be reviewed before publishing matching extra module repositories.",
+  "patches": [
+    {
+      "original": "target/linux/generic/backport-7.3/826-v7.4-drm-debugfs-Move-HDMI-debugfs-registration-to-state-.patch",
+      "preserved_at": "docs/nexelia/native-kernel-7.3/backport-7.3__826-v7.4-drm-debugfs-Move-HDMI-debugfs-registration-to-state-.patch",
+      "sha256": "e0b2112a0c32c3c25611047d65f9ab0d31687126fe1a8ba6fd227c825f4543fb",
+      "reason": "HDMI/debugfs reorganization for display drivers; AX50 has no display controller and CONFIG_DRM is disabled."
+    },
+    {
+      "original": "target/linux/generic/hack-7.3/835-drm_hdmi_helpers_out_of_core.patch",
+      "preserved_at": "docs/nexelia/native-kernel-7.3/hack-7.3__835-drm_hdmi_helpers_out_of_core.patch",
+      "sha256": "27fb0eabeb1264ef7f585fd992a4227506eeded7dde44dc45f4f0dbd988a9212",
+      "reason": "Display-module size optimization; keep upstream DRM implementation. CONFIG_DRM is disabled on AX50."
+    },
+    {
+      "original": "target/linux/generic/pending-7.3/487-mtd-spinand-Add-support-for-Etron-EM73D044VCx.patch",
+      "preserved_at": "docs/nexelia/native-kernel-7.3/pending-7.3__487-mtd-spinand-Add-support-for-Etron-EM73D044VCx.patch",
+      "sha256": "57a75f927e797c5070a0f8639be4fefb5de877f3e9de8c90bd9be43e5c78a48f",
+      "reason": "Etron SPI NAND for Airoha; AX50 uses XWAY raw NAND and CONFIG_MTD_SPI_NAND is disabled."
+    },
+    {
+      "original": "target/linux/generic/pending-7.3/739-03-net-pcs-pcs-mtk-lynxi-add-platform-driver-for-MT7988.patch",
+      "preserved_at": "docs/nexelia/native-kernel-7.3/pending-7.3__739-03-net-pcs-pcs-mtk-lynxi-add-platform-driver-for-MT7988.patch",
+      "sha256": "a1e4614b8a39c91dde72c33604b3b4f7eb2c155e31cd84bdcc8aced895d04615",
+      "reason": "MediaTek MT7988 PCS provider; AX50 uses GRX500 and its own datapath/PCIe."
+    },
+    {
+      "original": "target/linux/generic/hack-7.3/770-r8169-LED-uses-original-network-port-name.patch",
+      "preserved_at": "docs/nexelia/native-kernel-7.3/hack-7.3__770-r8169-LED-uses-original-network-port-name.patch",
+      "sha256": "5de71303f05b7c6740d74e1774887eccf0e8da5e4722dfad821a4243d30a5128",
+      "reason": "LED naming for Realtek PCI Ethernet; AX50 uses GRX500 GSWIP and CONFIG_R8169 is disabled."
+    },
+    {
+      "original": "target/linux/generic/pending-7.3/203-kallsyms_uncompressed.patch",
+      "preserved_at": "docs/nexelia/native-kernel-7.3/pending-7.3__203-kallsyms_uncompressed.patch",
+      "sha256": "96941813be4a9e632bd68140cc4a3b95450dcad7be466cdd3715de24d32fdbe3",
+      "reason": "Optional symbol compression optimization. Keep upstream compressed kallsyms and full symbol/debug interfaces; do not hide symbols."
+    },
+    {
+      "original": "target/linux/generic/hack-7.3/901-debloat_sock_diag.patch",
+      "preserved_at": "docs/nexelia/native-kernel-7.3/hack-7.3__901-debloat_sock_diag.patch",
+      "sha256": "76de58696da06b657c62878d4acf580642b47d02b65f0e3d29760c847994ec04",
+      "reason": "Optional size reduction. Keep upstream socket diagnostics built into networking."
+    },
+    {
+      "original": "target/linux/generic/hack-7.3/904-debloat_dma_buf.patch",
+      "preserved_at": "docs/nexelia/native-kernel-7.3/hack-7.3__904-debloat_dma_buf.patch",
+      "sha256": "cb6eb8394a90cf7847e35806037be7076efeebd64fa981186ce3b52a52c3d767",
+      "reason": "OpenWrt DMA-BUF size/module splitting. Keep upstream DMA-BUF implementation and dependencies."
+    },
+    {
+      "original": "target/linux/generic/hack-7.3/906-dma_buf_sync_file_module.patch",
+      "preserved_at": "docs/nexelia/native-kernel-7.3/hack-7.3__906-dma_buf_sync_file_module.patch",
+      "sha256": "fbb5881645afb28ea481148e5ad07010bfbb3015906cdd7f43185b0f44ea327a",
+      "reason": "Depends on old DMA-BUF module splitting; keep upstream sync-file implementation."
+    },
+    {
+      "original": "target/linux/generic/hack-7.3/908-dma_buf_heaps_module.patch",
+      "preserved_at": "docs/nexelia/native-kernel-7.3/hack-7.3__908-dma_buf_heaps_module.patch",
+      "sha256": "7cc0120ca0a3942db66903b2a22251d3494ef572e990be9ef764afb25cb07f26",
+      "reason": "Depends on old DMA-BUF module splitting; keep upstream heap implementation."
+    },
+    {
+      "original": "target/linux/generic/pending-7.3/452-partitions-efi-apply-Linux-code-style.patch",
+      "preserved_at": "docs/nexelia/native-kernel-7.3/pending-7.3__452-partitions-efi-apply-Linux-code-style.patch",
+      "reason": "Formatting-only EFI patch. Preserve current upstream style; functional partition/DT changes are independently rebased in453."
+    }
+  ]
+}

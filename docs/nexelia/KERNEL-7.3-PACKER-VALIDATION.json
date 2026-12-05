@@ -1,0 +1,9 @@
+{
+  "fixture": "Existing hardware-tested Beta1 kernel/rootfs; NOT a new Linux7 firmware image.",
+  "results": {
+    "real_beta1_payload_and_reproducibility": "pass",
+    "corrupt_kernel_rejected": "pass",
+    "wrong_rootfs_rejected": "pass",
+    "metadata_append": "pass"
+  }
+}

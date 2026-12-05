@@ -1,0 +1,1962 @@
+{
+  "kernel": "7.3.7",
+  "source_dir": "/home/ax50build/nexelia-kernel-probes/sequence-20261205-075040/linux-7.3.7",
+  "diagnostic_only": true,
+  "warning": "Unresolved patches were omitted only in this throwaway diagnostic tree. Do not compile or flash this tree.",
+  "patches": [
+    {
+      "patch": "target/linux/generic/backport-7.3/060-v7.4-dt-bindings-wireless-ath12k-drop-qcom-ath12k-calibra.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/445-01-v7.5-mmc-core-sdio-retry-without-UHS-if-UHS-init-fails.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/445-02-v7.5-mmc-core-sdio-skip-CMD11-if-signalling-is-already-1.8V.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/502-v7.3-smb-server-fix-signing-multi-iov-response.patch",
+      "result": "upstream-context-changed"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/700-01-v7.0-net-sched-Export-mq-functions-for-reuse.patch",
+      "result": "upstream-context-changed"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/700-02-v7.0-net-sched-sch_cake-Factor-out-config-variables-into-.patch",
+      "result": "needs-rebase",
+      "error": "checking file net/sched/sch_cake.c\nHunk #1 FAILED at 197.\nHunk #2 FAILED at 1198.\nHunk #3 FAILED at 1357.\nHunk #4 FAILED at 1381.\nHunk #5 FAILED at 1588.\nHunk #6 FAILED at 1658.\nHunk #7 FAILED at 1675.\nHunk #8 FAILED at 1748.\nHunk #9 FAILED at 1783.\nHunk #10 FAILED at 1824.\nHunk #11 FAILED at 1833.\nHunk #12 FAILED at 1856.\nHunk #13 FAILED at 1888.\nHunk #14 FAILED at 1908.\nHunk #15 FAILED at 1917.\nHunk #16 FAILED at 2105.\nHunk #17 FAILED at 2118.\nHunk #18 FAILED at 2142.\nHunk #19 FAILED at 2161.\nHunk #20 FAILED at 2173.\nHunk #21 FAILED at 2191.\nHunk #22 FAILED at 2316.\nHunk #23 FAILED at 2324.\nHunk #24 FAILED at 2335.\nHunk #25 FAILED at 2346.\nHunk #26 FAILED at 2424.\nHunk #27 FAILED at 2438.\nHunk #28 FAILED at 2468.\nHunk #29 FAILED at 2479.\nHunk #30 FAILED at 2505.\nHunk #31 FAILED at 2516.\nHunk #32 FAILED at 2532.\nHunk #33 FAILED at 2558.\nHunk #34 FAILED at 2641.\nHunk #35 FAILED at 2709.\nHunk #36 FAILED at 2725.\nHunk #37 FAILED at 2744.\nHunk #38 FAILED at 2786.\n38 out of 38 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/700-03-v7.0-net-sched-sch_cake-Add-cake_mq-qdisc-for-using-cake-.patch",
+      "result": "needs-rebase",
+      "error": "checking file net/sched/sch_cake.c\nReversed (or previously applied) patch detected!  Skipping patch.\n3 out of 3 hunks ignored\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/700-04-v7.0-net-sched-sch_cake-Share-config-across-cake_mq-sub-q.patch",
+      "result": "needs-rebase",
+      "error": "checking file net/sched/sch_cake.c\nReversed (or previously applied) patch detected!  Skipping patch.\n14 out of 14 hunks ignored\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/700-05-v7.0-net-sched-sch_cake-share-shaper-state-across-sub-ins.patch",
+      "result": "needs-rebase",
+      "error": "checking file Documentation/netlink/specs/tc.yaml\nReversed (or previously applied) patch detected!  Skipping patch.\n1 out of 1 hunk ignored\nchecking file include/uapi/linux/pkt_sched.h\nReversed (or previously applied) patch detected!  Skipping patch.\n1 out of 1 hunk ignored\nchecking file net/sched/sch_cake.c\nReversed (or previously applied) patch detected!  Skipping patch.\n9 out of 9 hunks ignored\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/700-07-v7.0-net-sched-cake-avoid-separate-allocation-of-struct-c.patch",
+      "result": "upstream-context-changed"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/735-v7.3-net-ethernet-mtk_wed-Fix-dma_unmap_single-size.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/757-v7.5-net-sfp-add-quirk-for-OEM-SFP-ONU-XGSPON.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/762-v7.0-net-dsa-add-tag-format-for-MxL862xx-switches.patch",
+      "result": "needs-rebase",
+      "error": "checking file include/net/dsa.h\nHunk #1 FAILED at 55.\nHunk #2 FAILED at 87.\n2 out of 2 hunks FAILED\nchecking file net/dsa/Kconfig\nHunk #1 FAILED at 104.\n1 out of 1 hunk FAILED\nchecking file net/dsa/Makefile\nHunk #1 FAILED at 28.\n1 out of 1 hunk FAILED\nThe next patch would create the file net/dsa/tag_mxl862xx.c,\nwhich already exists!  Skipping patch.\n1 out of 1 hunk ignored\nchecking file include/uapi/linux/if_ether.h\nReversed (or previously applied) patch detected!  Skipping patch.\n1 out of 1 hunk ignored\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/764-v7.0-net-dsa-add-basic-initial-driver-for-MxL862xx-switch.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/net/dsa/Kconfig\nHunk #1 FAILED at 74.\n1 out of 1 hunk FAILED\nchecking file drivers/net/dsa/Makefile\nHunk #1 FAILED at 19.\n1 out of 1 hunk FAILED\nThe next patch would create the file drivers/net/dsa/mxl862xx/Kconfig,\nwhich already exists!  Skipping patch.\n1 out of 1 hunk ignored\nThe next patch would create the file drivers/net/dsa/mxl862xx/Makefile,\nwhich already exists!  Skipping patch.\n1 out of 1 hunk ignored\nThe next patch would create the file drivers/net/dsa/mxl862xx/mxl862xx-api.h,\nwhich already exists!  Skipping patch.\n1 out of 1 hunk ignored\nThe next patch would create the file drivers/net/dsa/mxl862xx/mxl862xx-cmd.h,\nwhich already exists!  Skipping patch.\n1 out of 1 hunk ignored\nThe next patch would create the file drivers/net/dsa/mxl862xx/mxl862xx-host.c,\nwhich already exists!  Skipping patch.\n1 out of 1 hunk ignored\nThe next patch would create the file drivers/net/dsa/mxl862xx/mxl862xx-host.h,\nwhich already exists!  Skipping patch.\n1 out of 1 hunk ignored\nThe next patch would create the file drivers/net/dsa/mxl862xx/mxl862xx.c,\nwhich already exists!  Skipping patch.\n1 out of 1 hunk ignored\nThe next patch would create the file drivers/net/dsa/mxl862xx/mxl862xx.h,\nwhich already exists!  Skipping patch.\n1 out of 1 hunk ignored\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/767-v7.0-net-dsa-mxl862xx-don-t-read-out-of-bounds.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/net/dsa/mxl862xx/mxl862xx-host.c\nHunk #1 FAILED at 175.\n1 out of 1 hunk FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/768-v7.1-net-dsa-MxL862xx-don-t-force-enable-MAXLINEAR_GPHY.patch",
+      "result": "upstream-context-changed"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/769-v7.1-net-dsa-mxl862xx-add-CRC-for-MDIO-communication.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/net/dsa/mxl862xx/Kconfig\nReversed (or previously applied) patch detected!  Skipping patch.\n1 out of 1 hunk ignored\nchecking file drivers/net/dsa/mxl862xx/mxl862xx-host.c\nHunk #1 FAILED at 7.\nHunk #2 FAILED at 15.\nHunk #3 FAILED at 27.\nHunk #4 FAILED at 52.\nHunk #5 FAILED at 113.\nHunk #6 FAILED at 151.\nHunk #7 FAILED at 163.\nHunk #8 FAILED at 194.\nHunk #9 FAILED at 210.\nHunk #10 FAILED at 249.\n10 out of 10 hunks FAILED\nchecking file drivers/net/dsa/mxl862xx/mxl862xx-host.h\nHunk #1 FAILED at 5.\n1 out of 1 hunk FAILED\nchecking file drivers/net/dsa/mxl862xx/mxl862xx.c\nHunk #1 FAILED at 424.\nHunk #2 FAILED at 433.\n2 out of 2 hunks FAILED\nchecking file drivers/net/dsa/mxl862xx/mxl862xx.h\nHunk #1 FAILED at 11.\n1 out of 1 hunk FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/770-v7.1-net-dsa-mxl862xx-use-RST_DATA-to-skip-writing-zero-w.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/net/dsa/mxl862xx/mxl862xx-host.c\nReversed (or previously applied) patch detected!  Skipping patch.\n4 out of 4 hunks ignored\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/781-01-v7.2-net-dsa-mxl862xx-store-firmware-version-for-feature-.patch",
+      "result": "upstream-context-changed"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/781-02-v7.2-net-dsa-mxl862xx-move-phylink-stubs-to-mxl862xx-phyl.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/net/dsa/mxl862xx/Makefile\nReversed (or previously applied) patch detected!  Skipping patch.\n1 out of 1 hunk ignored\nThe next patch would create the file drivers/net/dsa/mxl862xx/mxl862xx-phylink.c,\nwhich already exists!  Skipping patch.\n1 out of 1 hunk ignored\nThe next patch would create the file drivers/net/dsa/mxl862xx/mxl862xx-phylink.h,\nwhich already exists!  Skipping patch.\n1 out of 1 hunk ignored\nchecking file drivers/net/dsa/mxl862xx/mxl862xx.c\nHunk #1 FAILED at 22.\nHunk #2 FAILED at 1424.\nHunk #3 FAILED at 2099.\n3 out of 3 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/786-01-v7.4-net-phy-add-phy_detach_internal-helper.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/net/phy/phy_device.c\nHunk #1 FAILED at 1612.\nHunk #2 FAILED at 1821.\n2 out of 2 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/786-02-v7.4-net-phy-add-notify_phy_attach_detach-hooks-to-struct-mii_bus.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/787-v7.5-net-phy-realtek-return-MDIO-read-errors-from-hwmon.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/800-06-v7.4-net-phy-realtek-add-support-for-RTL8261CE_CG.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/801-v7.4-net-phy-mxl-gpy-add-2.5G-for-MXL86211C.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/802-01-v7.4-net-usb-lan78xx-register-the-PHY-interrupt-with-the-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/802-02-v7.4-net-usb-smsc95xx-register-the-PHY-interrupt-with-the.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/802-03-v7.4-net-phy-take-the-interrupt-back-from-the-bus-on-deta.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/802-04-v7.4-net-phy-restore-the-interrupt-when-the-generic-bind-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/826-v7.4-drm-debugfs-Move-HDMI-debugfs-registration-to-state-.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/gpu/drm/display/drm_bridge_connector.c\nHunk #1 FAILED at 256.\n1 out of 1 hunk FAILED\nchecking file drivers/gpu/drm/display/drm_hdmi_state_helper.c\nHunk #2 FAILED at 892.\n1 out of 2 hunks FAILED\nchecking file drivers/gpu/drm/drm_debugfs.c\nHunk #1 FAILED at 633.\nHunk #2 succeeded at 815 (offset 7 lines).\n1 out of 2 hunks FAILED\ncan't find file to patch at input line 379\nPerhaps you used the wrong -p or --strip option?\nThe text leading up to this was:\n--------------------------\n|--- a/drivers/gpu/drm/rockchip/inno_hdmi.c\n|+++ b/drivers/gpu/drm/rockchip/inno_hdmi.c\n--------------------------\nNo file to patch.  Skipping patch.\n1 out of 1 hunk ignored\nchecking file drivers/gpu/drm/sun4i/sun4i_hdmi_enc.c\nHunk #1 succeeded at 292 (offset 25 lines).\nchecking file drivers/gpu/drm/vc4/vc4_hdmi.c\nHunk #1 succeeded at 513 (offset -6 lines).\nchecking file include/drm/display/drm_hdmi_state_helper.h\nHunk #1 FAILED at 3.\n1 out of 2 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/852-01-v6.19-media-uapi-Introduce-V4L2-generic-ISP-types.patch",
+      "result": "needs-rebase",
+      "error": "The next patch would create the file include/uapi/linux/media/v4l2-isp.h,\nwhich already exists!  Skipping patch.\n1 out of 1 hunk ignored\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/852-02-v6.19-media-v4l2-core-Introduce-v4l2-isp.c.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/media/v4l2-core/Kconfig\nReversed (or previously applied) patch detected!  Skipping patch.\n1 out of 1 hunk ignored\nchecking file drivers/media/v4l2-core/Makefile\nReversed (or previously applied) patch detected!  Skipping patch.\n1 out of 1 hunk ignored\nThe next patch would create the file drivers/media/v4l2-core/v4l2-isp.c,\nwhich already exists!  Skipping patch.\n1 out of 1 hunk ignored\nThe next patch would create the file include/media/v4l2-isp.h,\nwhich already exists!  Skipping patch.\n1 out of 1 hunk ignored\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/852-03-v6.19-media-v4l2-isp-Rename-block_info-to-block_type_info.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/media/v4l2-core/v4l2-isp.c\nReversed (or previously applied) patch detected!  Skipping patch.\n3 out of 3 hunks ignored\nchecking file include/media/v4l2-isp.h\nHunk #1 FAILED at 49.\nHunk #2 FAILED at 69.\nHunk #3 FAILED at 85.\n3 out of 3 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/852-06-v7.3-media-v4l2-isp-Add-per-block-validation-callback.patch",
+      "result": "upstream-context-changed"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/935-v7.3-bus-mhi-host-pci_generic-Add-Quectel-RM500Q-AE-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/backport-7.3/946-v7.4-net-dsa-realtek-rtl8365mb-define-masks-using-BIT-and-GENMASK.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/100-compiler.h-only-include-asm-rwonce.h-for-kernel-code.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/102-MIPS-only-process-negative-stack-offsets-on-stack-tr.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/103-kbuild-export-SUBARCH.patch",
+      "result": "context-rebased",
+      "old_sha256": "9fb3b771770cdf58e6907811dcfa4875863ea4098631d463b6bd117180f9daca",
+      "new_sha256": "68f79bb841e204125a6c0c3c4a1be1d564e272fb27ffc0991d8ad2c102287037",
+      "detail": "patching file Makefile\nHunk #1 succeeded at 644 with fuzz 3 (offset 10 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/111-watchdog-max63xx_wdt-Add-support-for-specifying-WDI-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/140-jffs2-use-.rename2-and-add-RENAME_WHITEOUT-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/141-jffs2-add-RENAME_EXCHANGE-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/142-jffs2-add-splice-ops.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/150-bridge_allow_receiption_on_disabled_port.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/151-net-bridge-do-not-send-arp-replies-if-src-and-target.patch",
+      "result": "context-rebased",
+      "old_sha256": "3aaf4ae4c7cc7d58eab51abd3cfa7912bd48432eaaa1debec2a39854d2b197e9",
+      "new_sha256": "3c54785d3886345ff036b70dc627ecd595f5335bc33b1ce4ba723f05ee099434",
+      "detail": "patching file net/bridge/br_arp_nd_proxy.c\nHunk #1 succeeded at 212 with fuzz 2 (offset 2 lines).\nHunk #2 succeeded at 223 (offset 2 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/190-rtc-rs5c372-support_alarms_up_to_1_week.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/191-rtc-rs5c372-let_the_alarm_to_be_used_as_wakeup_source.patch",
+      "result": "context-rebased",
+      "old_sha256": "fb8a33cdba7576c321b9b636fbb1baa9a7292d02fdb37ed299f230f016f00325",
+      "new_sha256": "7858841e5e924e8f7706684f7062c85a02a1930926f9812fd969284c8ae96b54",
+      "detail": "patching file drivers/rtc/rtc-rs5c372.c\nHunk #2 succeeded at 864 with fuzz 2 (offset -5 lines).\nHunk #3 succeeded at 903 (offset -5 lines).\nHunk #4 succeeded at 931 (offset -5 lines).\nHunk #5 succeeded at 948 (offset -5 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/200-ARM-9404-1-arm32-fix-boot-hang-with-HAVE_LD_DEAD_COD.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/203-kallsyms_uncompressed.patch",
+      "result": "needs-rebase",
+      "error": "checking file init/Kconfig\nHunk #1 succeeded at 1747 (offset 114 lines).\nchecking file kernel/kallsyms.c\nchecking file kernel/vmcore_info.c\nHunk #1 FAILED at 218.\n1 out of 1 hunk FAILED\nchecking file scripts/kallsyms.c\nHunk #1 FAILED at 57.\nHunk #2 FAILED at 399.\nHunk #3 FAILED at 416.\nHunk #4 succeeded at 493 (offset -15 lines).\nHunk #5 succeeded at 568 (offset -15 lines).\nHunk #6 FAILED at 723.\n4 out of 6 hunks FAILED\nchecking file scripts/link-vmlinux.sh\nHunk #1 FAILED at 154.\n1 out of 1 hunk FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/205-backtrace_module_info.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/206-kbuild-map-the-kernel-tree-for-external-modules.patch",
+      "result": "context-rebased",
+      "old_sha256": "b12dadc9ee134a19d5594eae32fc72c9bc2dbd9b072d17e472a058a8f5d4dd9c",
+      "new_sha256": "bdde075b23268bbcf1b850aa9a44726d43a0e8589b35c493c43d2f188b132513",
+      "detail": "patching file Makefile\nHunk #1 succeeded at 1199 with fuzz 2 (offset 92 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/240-remove-unsane-filenames-from-deps_initramfs-list.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/250-kernel-fork-Increase-minimum-number-of-allowed-threa.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/270-platform-mikrotik-build-bits.patch",
+      "result": "context-rebased",
+      "old_sha256": "a1f9f07ff63a78f6bfb1d4a5bffc584bb4603413a25364165a401c05f3468e7e",
+      "new_sha256": "32f53ebdbf73c2e1876602c92a91d862e92ee31e6ced93b763f8d294cbf16e6d",
+      "detail": "patching file drivers/platform/Kconfig\nHunk #1 succeeded at 18 with fuzz 3.\npatching file drivers/platform/Makefile\nHunk #1 succeeded at 13 with fuzz 3.\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/300-mips_expose_boot_raw.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/301-MIPS-Add-barriers-between-dcache-icache-flushes.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/302-mips_no_branch_likely.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/303-MIPS-vdso-keep-the-prefix-map-flags.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/304-LoongArch-vdso-keep-the-prefix-map-flags.patch",
+      "result": "context-rebased",
+      "old_sha256": "2079350fb8727e7dfd14ec75d2b8d35bef3fbffcb6926e463b97adcce13da647",
+      "new_sha256": "816c9933038d053387bc5d174bd94edd11dd617b1cd6b5a0627fc8f1d6a93fd5",
+      "detail": "patching file arch/loongarch/vdso/Makefile\nHunk #1 succeeded at 16 with fuzz 1 (offset 3 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/305-powerpc-build-the-vDSO-after-the-stack-protector-flags.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/308-mips32r2_tune.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/310-arm_module_unresolved_weak_sym.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/330-MIPS-kexec-Accept-command-line-parameters-from-users.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/342-powerpc-Enable-kernel-XZ-compression-option-on-PPC_8.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/343-powerpc-lib-prefetch-ahead-in-__csum_partial.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/344-MIPS-lib-use-maddu-and-prefetch-in-csum_partial.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/350-mips-kernel-fix-detect_memory_region-function.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/400-mtd-mtdsplit-support.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/mtd/Kconfig\nchecking file drivers/mtd/Makefile\nHunk #1 succeeded at 10 (offset 1 line).\nchecking file drivers/mtd/mtdpart.c\nHunk #1 FAILED at 15.\nHunk #2 succeeded at 246 (offset 4 lines).\nHunk #3 succeeded at 431 (offset 9 lines).\nHunk #4 succeeded at 580 (offset 14 lines).\nHunk #5 succeeded at 604 (offset 14 lines).\n1 out of 5 hunks FAILED\nchecking file include/linux/mtd/mtd.h\nchecking file include/linux/mtd/partitions.h\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/402-mtd-spi-nor-write-support-for-minor-aligned-partitions.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/417-mtd-spi-nand-macronix-disable-continuous-read-for-MX.patch",
+      "result": "context-rebased",
+      "old_sha256": "a8819f8714a4f76aa76d0a2201b7823834fe6eff0515da95a6ca1e578d53e040",
+      "new_sha256": "b002647cadf269574078b97896cfef7a017c1d58747c0a2a43243f8b2efd725c",
+      "detail": "patching file drivers/mtd/nand/spi/macronix.c\nHunk #1 succeeded at 212 with fuzz 1 (offset 25 lines).\nHunk #2 succeeded at 225 with fuzz 1 (offset 26 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/420-mtd-redboot_space.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/430-mtd-add-myloader-partition-parser.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/431-mtd-bcm47xxpart-check-for-bad-blocks-when-calculatin.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/432-mtd-bcm47xxpart-detect-T_Meter-partition.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/435-mtd-add-routerbootpart-parser-config.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/450-block-allow-setting-partition-of_node.patch",
+      "result": "needs-rebase",
+      "error": "checking file block/partitions/check.h\nHunk #1 FAILED at 1.\nHunk #2 succeeded at 17 (offset 1 line).\nHunk #3 FAILED at 37.\n2 out of 3 hunks FAILED\nchecking file block/partitions/core.c\nHunk #1 FAILED at 9.\nHunk #2 succeeded at 294 (offset 2 lines).\nHunk #3 succeeded at 344 (offset 2 lines).\nHunk #4 succeeded at 451 (offset 2 lines).\nHunk #5 succeeded at 565 (offset 2 lines).\n1 out of 5 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/451-block-partitions-of-assign-Device-Tree-node-to-parti.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/452-partitions-efi-apply-Linux-code-style.patch",
+      "result": "needs-rebase",
+      "error": "checking file block/partitions/efi.c\nHunk #5 FAILED at 211.\nHunk #6 succeeded at 229 (offset -1 lines).\nHunk #7 succeeded at 249 (offset -1 lines).\nHunk #8 succeeded at 274 (offset -1 lines).\nHunk #9 succeeded at 309 (offset -1 lines).\nHunk #10 succeeded at 350 (offset -1 lines).\nHunk #11 succeeded at 360 (offset -1 lines).\nHunk #12 succeeded at 394 (offset -1 lines).\nHunk #13 succeeded at 423 (offset -1 lines).\nHunk #14 succeeded at 435 (offset -1 lines).\nHunk #15 succeeded at 445 (offset -1 lines).\nHunk #16 succeeded at 461 (offset -1 lines).\nHunk #17 succeeded at 481 (offset -1 lines).\nHunk #18 succeeded at 489 (offset -1 lines).\nHunk #19 succeeded at 522 (offset -1 lines).\nHunk #20 FAILED at 599.\nHunk #21 succeeded at 612 (offset -1 lines).\nHunk #22 succeeded at 630 (offset -1 lines).\nHunk #23 succeeded at 727 (offset -1 lines).\nHunk #24 succeeded at 739 (offset -1 lines).\nHunk #25 succeeded at 752 (offset -1 lines).\n2 out of 25 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/453-partitions-efi-allow-assigning-partition-Device-Tree.patch",
+      "result": "needs-rebase",
+      "error": "checking file block/partitions/efi.c\nHunk #2 succeeded at 692 (offset -4 lines).\nHunk #3 succeeded at 745 (offset -4 lines).\nHunk #4 FAILED at 772.\n1 out of 4 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/454-block-add-support-for-notifications.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/455-block-add-new-genhd-flag-GENHD_FL_NVMEM.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/456-nvmem-implement-block-NVMEM-provider.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/457-mmc-block-set-GENHD_FL_NVMEM.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/460-mtd-cfi_cmdset_0002-no-erase_suspend.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/461-mtd-cfi_cmdset_0002-add-buffer-write-cmd-timeout.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/476-mtd-spi-nor-add-eon-en25q128.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/477-mtd-spi-nor-add-eon-en25qx128a.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/479-mtd-spi-nor-add-xtx-xt25f128b.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/481-mtd-spi-nor-add-support-for-Gigadevice-GD25D05.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/482-mtd-spi-nor-add-gd25q512.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/484-mtd-spi-nor-add-esmt-f25l16pa.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/485-mtd-spi-nor-add-xmc-xm25qh128c.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/487-mtd-spinand-Add-support-for-Etron-EM73D044VCx.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/mtd/nand/spi/Makefile\nHunk #1 FAILED at 1.\n1 out of 1 hunk FAILED\nchecking file drivers/mtd/nand/spi/core.c\nHunk #1 FAILED at 1247.\n1 out of 1 hunk FAILED\nchecking file drivers/mtd/nand/spi/etron.c\nchecking file include/linux/mtd/spinand.h\nHunk #1 FAILED at 362.\n1 out of 1 hunk FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/488-mtd-spi-nor-add-xmc-xm25qh64c.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/490-ubi-auto-attach-mtd-device-named-ubi-or-data-on-boot.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/491-ubi-auto-create-ubiblock-device-for-rootfs.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/492-try-auto-mounting-ubi0-rootfs-in-init-do_mounts.c.patch",
+      "result": "context-rebased",
+      "old_sha256": "0112002c05e0218b5a93ff3ac900d7fc9c5d888b3a66e2018462ba0893b7bf1c",
+      "new_sha256": "09bb49420852952b60244a569d80b0c268f80affaba7ece838e4fc42d200d836",
+      "detail": "patching file init/do_mounts.c\nHunk #1 succeeded at 243 with fuzz 2 (offset -7 lines).\nHunk #2 succeeded at 403 (offset -7 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/493-ubi-set-ROOT_DEV-to-ubiblock-rootfs-if-unset.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/494-mtd-ubi-add-EOF-marker-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/496-dt-bindings-add-bindings-for-mtd-concat-devices.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/497-mtd-mtdconcat-add-dt-driver-for-concat-devices.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/500-fs_cdrom_dependencies.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/510-block-add-uImage.FIT-subimage-block-driver.patch",
+      "result": "context-rebased",
+      "old_sha256": "ff605cfeb323c65831d8ca8f6813ea9b5e9a8cbb5b2dde9376fec4a6c55cad8f",
+      "new_sha256": "16ec6cc55bef71834278c256e16ccf297bb40e28acda9307118462f5b70f785d",
+      "detail": "patching file MAINTAINERS\nHunk #1 succeeded at 27946 with fuzz 2 (offset 1651 lines).\npatching file drivers/block/Kconfig\npatching file drivers/block/Makefile\npatching file drivers/block/fitblk.c\npatching file include/uapi/linux/fitblk.h\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/511-init-bypass-device-lookup-for-dev-fit-rootfs.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/530-jffs2_make_lzma_available.patch",
+      "result": "context-rebased",
+      "old_sha256": "465d81510bd3d19885b1bdb47fb5ea1e867c114ddc594e12868d8a2723c83f3a",
+      "new_sha256": "01b6b429a283e7b59b7afa5a6fe72ca5a120a195042ba7247745279d68d3ce20",
+      "detail": "patching file fs/jffs2/Kconfig\npatching file fs/jffs2/Makefile\npatching file fs/jffs2/compr.c\npatching file fs/jffs2/compr.h\npatching file fs/jffs2/compr_lzma.c\npatching file fs/jffs2/super.c\npatching file include/linux/lzma.h\npatching file include/linux/lzma/LzFind.h\npatching file include/linux/lzma/LzHash.h\npatching file include/linux/lzma/LzmaDec.h\npatching file include/linux/lzma/LzmaEnc.h\npatching file include/linux/lzma/Types.h\npatching file include/uapi/linux/jffs2.h\npatching file lib/Kconfig\nHunk #1 succeeded at 213 (offset -3 lines).\npatching file lib/Makefile\nHunk #1 succeeded at 119 (offset 2 lines).\nHunk #2 succeeded at 177 with fuzz 3 (offset 2 lines).\npatching file lib/lzma/LzFind.c\npatching file lib/lzma/LzmaDec.c\npatching file lib/lzma/LzmaEnc.c\npatching file lib/lzma/Makefile\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/532-jffs2_eofdetect.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/550-drm-amd-display-fix-frame-size-warning.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/600-netfilter_conntrack_flush.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/630-packet_socket_type.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/640-net-bridge-fix-switchdev-host-mdb-entry-updates.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/641-net-bridge-switchdev-Don-t-drop-packets-between-port.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/642-net-bridge-switchdev-add-br_switchdev_fdb_find_port.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/643-net-dsa-fix-host-fdb-refcount-when-a-bridge-fdb-entry-roams.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/644-net-dsa-pass-bridge-VLAN-protocol-changes-to-drivers.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/645-net-dsa-pass-bridge-multicast-snooping-changes-to-drivers.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/655-increase_skb_pad.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/666-Add-support-for-MAP-E-FMRs-mesh-mode.patch",
+      "result": "needs-rebase",
+      "error": "checking file include/net/ip6_tunnel.h\nchecking file include/uapi/linux/if_tunnel.h\nchecking file net/ipv6/ip6_tunnel.c\nHunk #2 succeeded at 74 (offset 2 lines).\nHunk #3 FAILED at 119.\nHunk #4 FAILED at 137.\nHunk #5 FAILED at 150.\nHunk #6 succeeded at 198 (offset -1 lines).\nHunk #7 succeeded at 378 (offset -1 lines).\nHunk #8 succeeded at 814 (offset 3 lines).\nHunk #9 succeeded at 980 (offset 3 lines).\nHunk #10 succeeded at 1150 (offset 3 lines).\nHunk #11 succeeded at 1430 (offset 4 lines).\nHunk #12 succeeded at 1530 (offset 4 lines).\nHunk #13 succeeded at 1698 (offset 4 lines).\nHunk #14 succeeded at 1751 (offset 4 lines).\nHunk #15 succeeded at 2180 (offset 49 lines).\nHunk #16 succeeded at 2226 (offset 49 lines).\nHunk #17 succeeded at 2377 (offset 49 lines).\nHunk #18 succeeded at 2412 (offset 49 lines).\nHunk #19 succeeded at 2437 (offset 49 lines).\nHunk #20 succeeded at 2449 (offset 49 lines).\nHunk #21 succeeded at 2509 (offset 49 lines).\n3 out of 21 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/670-ipv6-allow-rejecting-with-source-address-failed-policy.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/671-net-provide-defines-for-_POLICY_FAILED-until-all-cod.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/681-net-remove-NETIF_F_GSO_FRAGLIST-from-NETIF_F_GSO_SOF.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/683-of_net-add-mac-address-to-of-tree.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/700-netfilter-nft_flow_offload-handle-netdevice-events-f.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/701-netfilter-nf_tables-ignore-EOPNOTSUPP-on-flowtable-d.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/702-net-ethernet-mtk_eth_soc-enable-threaded-NAPI.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/703-phy-add-detach-callback-to-struct-phy_driver.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/704-net-dsa-support-EPROBE_DEFER-when-reading-the-port-M.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/705-net-dsa-tag_mtk-add-padding-for-tx-packets.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/706-net-phy-populate-host_interfaces-when-attaching-PHY.patch",
+      "result": "context-rebased",
+      "old_sha256": "91ff240b71d537b86ef02e97041dd9d1c3e27104457a631ae9f20150cf13329d",
+      "new_sha256": "54e3358bdaaab22bf1be12267abaf8d80cc104bae5113fb465214bb2d013a99d",
+      "detail": "patching file drivers/net/phy/phylink.c\nHunk #1 succeeded at 2306 with fuzz 2 (offset 12 lines).\nHunk #2 succeeded at 2334 (offset 10 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/707-net-pcs-pcs-mtk-lynxi-fix-bpi-r3-serdes-configuratio.patch",
+      "result": "upstream-exact"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/708-00-net-mlx5e-ignore-FLOW_ACTION_PRIORITY-on-flowtable-offload.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/708-netfilter-flowtable-carry-a-priority-into-the-offload.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/708-netfilter-flowtable-tear-down-direct-xmit-flows-when.patch",
+      "result": "context-rebased",
+      "old_sha256": "7e3ddffbf0ab2eeeda1283acad9de3e1b1e434b5164c542619aad66fad5d909d",
+      "new_sha256": "3804e56a57d882e8ea1a9376a0c2e8a38dcbade096b8fa1ec54a332aaea23c69",
+      "detail": "patching file include/linux/netfilter.h\npatching file include/net/netfilter/nf_flow_table.h\nHunk #1 succeeded at 136 with fuzz 3.\nHunk #2 succeeded at 219 with fuzz 3.\npatching file net/bridge/Makefile\npatching file net/bridge/br.c\nHunk #1 succeeded at 463 with fuzz 2.\nHunk #2 succeeded at 492 (offset -4 lines).\npatching file net/bridge/br_nf_utils.c\npatching file net/bridge/br_private.h\nHunk #1 succeeded at 2014 (offset 16 lines).\npatching file net/netfilter/core.c\nHunk #1 succeeded at 814 (offset -4 lines).\npatching file net/netfilter/nf_flow_table_core.c\nHunk #2 succeeded at 128 with fuzz 3.\nHunk #3 succeeded at 577 (offset 7 lines).\nHunk #4 succeeded at 623 with fuzz 3 (offset 7 lines).\npatching file net/netfilter/nf_flow_table_path.c\nHunk #1 succeeded at 92 with fuzz 3.\nHunk #2 succeeded at 110 with fuzz 1 (offset 7 lines).\nHunk #3 succeeded at 143 with fuzz 3 (offset 7 lines).\nHunk #4 succeeded at 188 (offset 19 lines).\nHunk #5 succeeded at 263 with fuzz 3 (offset 19 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/709-netfilter-flowtable-advertise-the-vlan-match-in-used_keys.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/710-bridge-add-knob-for-filtering-rx-tx-BPDU-pack.patch",
+      "result": "needs-rebase",
+      "error": "checking file include/linux/if_bridge.h\nchecking file net/bridge/br_forward.c\nHunk #2 FAILED at 221.\n1 out of 2 hunks FAILED\nchecking file net/bridge/br_input.c\nchecking file net/bridge/br_sysfs_if.c\nHunk #1 FAILED at 258.\nHunk #2 succeeded at 314 (offset 4 lines).\n1 out of 2 hunks FAILED\nchecking file net/bridge/br_stp_bpdu.c\nchecking file include/uapi/linux/if_link.h\nHunk #1 FAILED at 1098.\n1 out of 1 hunk FAILED\nchecking file net/bridge/br_netlink.c\nHunk #1 FAILED at 190.\nHunk #2 FAILED at 282.\nHunk #3 FAILED at 902.\nHunk #4 FAILED at 970.\n4 out of 4 hunks FAILED\nchecking file net/core/rtnetlink.c\nReversed (or previously applied) patch detected!  Skipping patch.\n2 out of 2 hunks ignored\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-01-net-dsa-qca8k-implement-lag_fdb_add-del-ops.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-02-net-dsa-qca8k-enable-flooding-to-both-CPU-port.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-03-net-dsa-qca8k-add-support-for-port_change_master.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-04-net-dsa-qca8k-skip-host-FDB-entries-on-CPU-ports-purge-stale.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-05-net-dsa-qca8k-fall-back-to-ethernet-ports-node-name-.patch",
+      "result": "upstream-exact"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-06-net-dsa-qca8k-support-PHY-to-PHY-CPU-link.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-07-net-dsa-qca8k-use-correct-CPU-port-when-having-multi.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/711-08-net-dsa-qca8k-implement-ds-ops-preferred_default_loc.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/712-net-dsa-qca8k-enable-assisted-learning-on-CPU-port.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/713-net-phy-c45-check-validity-of-10GbE-link-partner.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/715-net-phy-aquantia-add-support-for-CUX3410.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/720-01-net-phy-realtek-use-genphy_soft_reset-for-2.5G-PHYs.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/720-03-net-phy-realtek-make-sure-paged-read-is-protected-by.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/720-04-net-phy-realtek-setup-aldps.patch",
+      "result": "context-rebased",
+      "old_sha256": "3928fb852f6f7fed1c4a3e7daef77d46a3459a88c7ad89e383492c54305dadf6",
+      "new_sha256": "8be5c16f3f38dae388283ec1b7b6e25855c1948220676e4791978893c6953121",
+      "detail": "patching file drivers/net/phy/realtek/realtek_main.c\nHunk #1 succeeded at 227 with fuzz 2 (offset 39 lines).\nHunk #2 succeeded at 350 (offset 42 lines).\nHunk #3 succeeded at 1817 (offset 160 lines).\nHunk #4 succeeded at 2057 with fuzz 1 (offset 298 lines).\nHunk #5 succeeded at 2127 (offset 298 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/720-05-net-phy-realtek-detect-early-version-of-RTL8221B.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/720-06-net-phy-realtek-mark-existing-MMDs-as-present.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/720-07-net-phy-realtek-disable-MDIO-broadcast.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/720-08-net-phy-realtek-rate-adapter-in-C22-mode.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/721-01-net-phy-realtek-apply-SerDes-lane-polarity-on-RTL8261.patch",
+      "result": "context-rebased",
+      "old_sha256": "703a0a390a0a68dd539dcf379c31fcc4e387de3891cecfa6190de90b072001e0",
+      "new_sha256": "eda223b4f9dfafb597343de2bdefd224a9d2cd4710d6a6aecbb8f659ad6f0cb9",
+      "detail": "patching file drivers/net/phy/realtek/Kconfig\nHunk #1 succeeded at 1 with fuzz 3.\npatching file drivers/net/phy/realtek/realtek_main.c\nHunk #2 succeeded at 167 (offset 21 lines).\nHunk #3 succeeded at 279 (offset 39 lines).\nHunk #4 succeeded at 719 (offset 42 lines).\nHunk #5 succeeded at 2300 (offset 298 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/721-02-net-phy-realtek-add-LED-support-for-RTL8261C-D.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/731-net-permit-ieee80211_ptr-even-with-no-CFG82111-suppo.patch",
+      "result": "context-rebased",
+      "old_sha256": "39008c5cfef480e5b1ab30642b54f980951e1c9b8c59a415c8c92e7d8ae9bc12",
+      "new_sha256": "2cd640131089d8887b5c00e19c946ceb3ff467b25ce151b150b523445887be76",
+      "detail": "patching file include/linux/netdevice.h\nHunk #1 succeeded at 2379 with fuzz 2 (offset 47 lines).\npatching file net/batman-adv/hard-interface.c\nHunk #1 succeeded at 333 (offset 23 lines).\npatching file net/wireless/Kconfig\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/732-00-net-ethernet-mtk_eth_soc-compile-out-netsys-v2-code-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/732-01-net-ethernet-mtk_eth_soc-work-around-issue-with-send.patch",
+      "result": "context-rebased",
+      "old_sha256": "53784122820ccc902d49c2029f30e392411b1377e7e090ce5fed4a0b3a386a64",
+      "new_sha256": "a8f5a759b04ef432107401039bb63a4c19a2a8edd691cbd05f01e21246bd66b7",
+      "detail": "patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c\nHunk #1 succeeded at 26 with fuzz 3.\nHunk #2 succeeded at 1776 (offset 1 line).\nHunk #3 succeeded at 1826 (offset 1 line).\nHunk #4 succeeded at 1853 (offset 1 line).\npatching file drivers/net/ethernet/mediatek/mtk_eth_soc.h\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/732-03-net-ethernet-mtk_eth_soc-optimize-dma-ring-address-i.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/732-04-net-ethernet-mtk_eth_soc-shrink-struct-mtk_tx_buf.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/732-05-net-ethernet-mtk_eth_soc-add-support-for-sending-fra.patch",
+      "result": "context-rebased",
+      "old_sha256": "4c0b9b31d89cc35d08d080987221e0e494bc346d1227627f1d3a53a1af479712",
+      "new_sha256": "495d4f4999b54e0bd92293780cd11d0ce0669f03c4eb6d9a058bc4c6149a1efb",
+      "detail": "patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c\nHunk #2 succeeded at 29 with fuzz 3.\nHunk #3 succeeded at 1575 (offset 1 line).\nHunk #4 succeeded at 1828 (offset 1 line).\nHunk #5 succeeded at 1841 (offset 1 line).\nHunk #6 succeeded at 1874 (offset 1 line).\nHunk #7 succeeded at 1917 (offset 1 line).\nHunk #8 succeeded at 1947 (offset 1 line).\nHunk #9 succeeded at 1976 (offset 1 line).\npatching file drivers/net/ethernet/mediatek/mtk_eth_soc.h\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/733-01-net-ethernet-mtk_eth_soc-use-napi_build_skb.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/734-net-ethernet-mediatek-enlarge-DMA-reserve-buffer.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/736-03-net-ethernet-mtk_eth_soc-improve-keeping-track-of-of.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/736-04-net-ethernet-mediatek-fix-ppe-flow-accounting-for-L2.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/736-05-net-ethernet-mtk_eth_soc-zero-initialize-PPE-flow-ta.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-01-net-phylink-keep-and-use-MAC-supported_interfaces-in.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-02-net-phylink-introduce-internal-phylink-PCS-handling.patch",
+      "result": "context-rebased",
+      "old_sha256": "7f0da3219c624f60f9b5a7bcfce19421cc8bf214b8caf4d462b41fa61918da20",
+      "new_sha256": "d4ca8b08bbd67ca1b5036aae17268577a2afe32ad1314a560f7e8492c13d43f6",
+      "detail": "patching file drivers/net/phy/phylink.c\nHunk #2 succeeded at 520 (offset 3 lines).\nHunk #3 succeeded at 550 (offset 3 lines).\nHunk #4 succeeded at 579 (offset 3 lines).\nHunk #5 succeeded at 996 (offset 3 lines).\nHunk #6 succeeded at 1306 (offset 3 lines).\nHunk #7 succeeded at 1362 (offset 3 lines).\nHunk #8 succeeded at 1905 (offset 12 lines).\nHunk #9 succeeded at 1964 (offset 12 lines).\nHunk #10 succeeded at 1992 (offset 12 lines).\nHunk #11 succeeded at 2030 (offset 12 lines).\nHunk #12 succeeded at 2073 (offset 12 lines).\nHunk #13 succeeded at 2095 (offset 12 lines).\nHunk #14 succeeded at 2593 (offset 10 lines).\npatching file include/linux/phylink.h\nHunk #2 succeeded at 152 with fuzz 3 (offset 1 line).\nHunk #3 succeeded at 179 with fuzz 3 (offset 4 lines).\nHunk #4 succeeded at 510 (offset 29 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-03-net-pcs-implement-Firmware-node-support-for-PCS-driv.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-04-net-phylink-save-phylink-instance-fwnode-on-phylink_.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-05-net-phylink-support-PCS-provider-release.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-06-net-phylink-support-late-PCS-provider-attach.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-07-net-phylink-add-.pcs_link_down-PCS-OP.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-08-dt-bindings-net-ethernet-controller-permit-to-define.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-09-net-ethernet-mtk_eth_soc-improve-probe-deferal.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/737-10-net-ethernet-mtk_eth_soc-add-paths-and-SerDes-modes-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/738-01-net-ethernet-mtk_eth_soc-reduce-rx-ring-size-for-older.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/738-02-net-ethernet-mtk_eth_soc-do-not-enable-page-pool-sta.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/739-03-net-pcs-pcs-mtk-lynxi-add-platform-driver-for-MT7988.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/net/pcs/pcs-mtk-lynxi.c\nHunk #13 FAILED at 461.\n1 out of 15 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/739-04-dt-bindings-net-pcs-add-bindings-for-MediaTek-USXGMI.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/739-05-net-pcs-add-driver-for-MediaTek-USXGMII-PCS.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/740-net-phy-motorcomm-Add-missing-include.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/741-net-phy-broadcom-update-dependency-condition.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/742-net-phy-realtek-add-5G-and-10G-PHY-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/743-net-phy-realtek-reset-RTL8261N-USXGMII-SerDes-on-lin.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/744-net-phy-realtek-register-hwmon-thermal-zone.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/750-net-sfp-add-quirk-for-QINIYEK-BJ-SFP-10G-T-copper-SF.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/751-net-sfp-add-quirk-for-TP-LINK-SM410U.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/752-net-sfp-add-LED-triggers-for-module-state-and-faults.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/753-net-sfp-add-quirk-for-ZYXEL-PMG3000-D20B.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/759-net-dsa-mxl862xx-ignore-inner-tpid-on-untagged-egress.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-00-net-dsa-mxl862xx-wait-for-firmware-boot-time-configu.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-01-net-dsa-mxl862xx-add-SerDes-ethtool-statistics.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-02-dsa-add-devlink-flash_update-callback-to-dsa.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-03-dsa-mxl862xx-add-SMDIO-clause-22-register-ac.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-04-driver-core-add-device_schedule_reprobe.patch",
+      "result": "context-rebased",
+      "old_sha256": "c1f132b6e94b3f4350a47e372d7ada22ea87fa77eb83f2631b067d0dabdf1060",
+      "new_sha256": "d3766763bc67ff0de0a9e96c066c3d0fb563d62f3c4a5c02806b35221f4eef10",
+      "detail": "patching file drivers/base/base.h\nHunk #1 succeeded at 103 with fuzz 3.\nHunk #2 succeeded at 122 (offset 3 lines).\npatching file drivers/base/dd.c\nHunk #1 succeeded at 591 with fuzz 1 (offset -10 lines).\nHunk #2 succeeded at 634 (offset -8 lines).\nHunk #3 succeeded at 1479 (offset -8 lines).\npatching file include/linux/device.h\nHunk #1 succeeded at 1320 (offset 78 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-05-dsa-mxl862xx-add-devlink-flash_update-and-in.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-06-dsa-mxl862xx-recover-switch-stuck-in-MCUboot.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-07-net-dsa-tag_mxl862xx-leave-offload_fwd_mark-unset-on.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-08-net-dsa-mxl862xx-trap-link-local-and-multicast-snoop.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-09-net-dsa-mxl862xx-warn-about-old-firmware-default-PCE.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-10-net-dsa-add-802.1Q-VLAN-based-tag-driver-for-MxL862x.patch",
+      "result": "context-rebased",
+      "old_sha256": "b977a6ab5ec87f5a17ea21fc16ef897d849bb2975baceaaecd185087a968ecfb",
+      "new_sha256": "76dc57b9ec675192a4f49bf04c567d0baf94a234a1dd5d891b40169ee7842768",
+      "detail": "patching file drivers/net/dsa/mxl862xx/Kconfig\npatching file drivers/net/dsa/mxl862xx/mxl862xx-api.h\npatching file drivers/net/dsa/mxl862xx/mxl862xx-cmd.h\npatching file drivers/net/dsa/mxl862xx/mxl862xx.c\npatching file drivers/net/dsa/mxl862xx/mxl862xx.h\npatching file include/net/dsa.h\nHunk #1 succeeded at 56 with fuzz 3.\nHunk #2 succeeded at 91 with fuzz 3.\npatching file net/dsa/Kconfig\nHunk #1 succeeded at 125 with fuzz 2 (offset 14 lines).\npatching file net/dsa/Makefile\nHunk #1 succeeded at 29 with fuzz 3.\npatching file net/dsa/tag_mxl862xx.c\nHunk #3 succeeded at 91 (offset 3 lines).\npatching file net/dsa/tag_mxl862xx.h\npatching file net/dsa/tag_mxl862xx_8021q.c\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-11-net-dsa-mxl862xx-add-link-aggregation-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-12-net-dsa-mxl862xx-add-support-for-mirror-port.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-13-net-dsa-mxl862xx-implement-port-MTU-configuration.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-14-net-dsa-mxl862xx-support-BR_HAIRPIN_MODE-bridge-flag.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-15-net-dsa-mxl862xx-support-BR_ISOLATED-bridge-flag.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-16-DO-NOT-SUBMIT-net-dsa-mxl862xx-re-introduce-PCE-work.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-17-DO-NOT-SUBMIT-net-dsa-mxl862xx-legacy-SFP-API-fallba.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/760-18-DO-NOT-SUBMIT-net-dsa-mxl862xx-increase-CMD-timeout.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/780-ARM-kirkwood-add-missing-linux-if_ether.h-for-ETH_AL.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/790-bus-mhi-core-add-SBL-state-callback.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/791-tg3-Fix-DMA-allocations-on-57766-devices.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/792-wireguard-socket-fix-sticky-source-address-on-p2p.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/794-net-ethernet-mtk_wed-bypass-the-RROQM-when-hw_rro-is.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-01-net-ethernet-mtk_ppe_offload-use-rhashtable_lookup_f.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-02-net-ethernet-mtk_ppe-set-tport_idx-on-netsys_v3-for-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-03-net-ethernet-mtk_ppe_offload-set-output-device-befor.patch",
+      "result": "context-rebased",
+      "old_sha256": "3f9073d2ba987474adb4c883168e52a73c0c608dd5ff3040b38ec595ac1d7250",
+      "new_sha256": "5858a76b2a0c0bba4737822afde87369120279b6a817ad27d111d1864153c83e",
+      "detail": "patching file drivers/net/ethernet/mediatek/mtk_ppe_offload.c\nHunk #1 succeeded at 482 (offset 4 lines).\nHunk #2 succeeded at 499 with fuzz 3 (offset 4 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-04-net-ethernet-mtk_eth_soc-per-SoC-QDMA-TX-queue-count.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-05-net-ethernet-mtk_eth_soc-add-per-conduit-DSA-user-po.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-06-net-ethernet-mtk_eth_soc-use-DSA-queue-map-in-TX-pat.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-07-net-ethernet-mtk_ppe_offload-use-DSA-queue-map-in-fl.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-08-net-dsa-tag_mxl862xx_8021q-set-skb-queue_mapping-to-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/795-09-net-ethernet-mtk_ppe-offload-flows-to-MxL862xx-switc.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/797-00-wifi-cfg80211-add-the-flow-key-and-flow-description-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/797-01-net-ethernet-mtk_eth_soc-query-the-wireless-driver-f.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/797-02-net-ethernet-mtk_eth_soc-report-the-idle-time-of-off.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/798-net-ethernet-mtk_wed-free-the-hw_rro-buffers-once-in.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/799-01-net-ethernet-mtk_wed-clear-the-rx-buffer-pointers-af.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/799-02-net-ethernet-mtk_wed-free-the-rx-buffers-when-the-wo.patch",
+      "result": "context-rebased",
+      "old_sha256": "c34bdda8758dca2c8f994456639db2938834c2e42be7342ede5eeca15a69086b",
+      "new_sha256": "844fe3eddf35d2d930969cd00926dea85beb131c8e3c5541697989fdf26c0a1c",
+      "detail": "patching file drivers/net/ethernet/mediatek/mtk_wed.c\nHunk #1 succeeded at 782 with fuzz 1.\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/799-03-net-ethernet-mtk_wed-handle-a-failed-init_rx_buf.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/799-net-ethernet-mtk_wed-attach-a-PCIe-device-of-domain-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/800-bcma-get-SoC-device-struct-copy-its-DMA-params-to-th.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/801-01-net-phy-add-PHY_DETACH_NO_HW_RESET-PHY-flag.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/801-02-net-phy-as21xxx-add-flag-PHY_DETACH_NO_HW_RESET.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/802-01-net-phy-as21xxx-handle-corner-case-with-link-and-aut.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/802-02-net-phy-as21xxx-fix-read_status-speed-handling.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/802-03-net-phy-as21xxx-force-C45-OPs-for-AUTONEG.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/802-OPP-Provide-old-opp-to-config_clks-on-_set_opp.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/803-rust-opp-pass-old-opp-to-config_clks.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/804-net-phy-as21xxx-implement-read-workaround-for-C45-re.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/804-nvmem-core-support-mac-base-fixed-layout-cells.patch",
+      "result": "context-rebased",
+      "old_sha256": "baf982cdedc3c149f9e052d3e006aafe70c711639447f50701bf781ea784b7b4",
+      "new_sha256": "5c9690ecb21aef44f250312f1178dac8bdab5d8518a0ad510159b14d8ec53475",
+      "detail": "patching file drivers/nvmem/Kconfig\npatching file drivers/nvmem/core.c\nHunk #1 succeeded at 8 with fuzz 2 (offset 1 line).\nHunk #2 succeeded at 792 (offset 3 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/805-01-nvmem-u-boot-env-post-process-ignore-quotes.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/805-02-nvmem-u-boot-env-post-process-more-macaddr-names.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/805-03-nvmem-u-boot-env-post-process-ethaddr-numbered.patch",
+      "result": "context-rebased",
+      "old_sha256": "ee0035ee3b00d8b108bd819efd1068eb7af37f775ae60695abe9da5db6876f3e",
+      "new_sha256": "1a0272b3ee2e331d3ee3cb7a15a7f04a7c76844ac163213bfc9f5a30d24567ab",
+      "detail": "patching file drivers/nvmem/layouts/u-boot-env.c\nHunk #1 succeeded at 4 with fuzz 1.\nHunk #2 succeeded at 93 (offset 1 line).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/805-04-nvmem-u-boot-env-post-process-radioaddr-numbered.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/809-01-nvmem-core-generalize-mac-base-cells-handling.patch",
+      "result": "context-rebased",
+      "old_sha256": "1d6dfef7808e1e2fc94679b74eb3331d4447e57437ce2502c869e8559762159f",
+      "new_sha256": "c7eca654ebb4af67c8c14b6ad9f9fc4977ed0a0b641d75aba9cc5d89892c2ad0",
+      "detail": "patching file drivers/nvmem/core.c\nHunk #1 succeeded at 8 with fuzz 2 (offset 1 line).\nHunk #2 succeeded at 789 (offset 3 lines).\npatching file drivers/nvmem/layouts.c\npatching file include/linux/nvmem-provider.h\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/809-02-nvmem-layouts-add-support-for-ascii-env-driver.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/809-03-nvmem-layouts-ascii-env-handle-CRLF-while-parsing.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/810-pci_disable_common_quirks.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/811-pci_disable_usb_common_quirks.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/812-PCI-sysfs-enforce-single-creation-of-sysfs-entry-for.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/pci/pci-sysfs.c\nHunk #2 FAILED at 39.\nHunk #3 FAILED at 1710.\nHunk #4 FAILED at 1736.\n3 out of 4 hunks FAILED\nchecking file include/linux/pci.h\nHunk #1 FAILED at 502.\n1 out of 1 hunk FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/830-01-mailbox-qcom-share-TME-L-QMP-client-header.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/830-02-dt-bindings-remoteproc-qcom-document-hexagon-based-wcss-secure-pil.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/830-03-remoteproc-qcom-add-hexagon-based-wcss-secure-pil-driver.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/830-04-remoteproc-qcom-wcss-sec-add-split-firmware-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/830-05-dt-bindings-remoteproc-wcss-sec-describe-split-firmware.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/834-ledtrig-libata.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/835-01-leds-trigger-netdev-put-netdev-on-activate-error-path.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/835-02-leds-trigger-netdev-access-net-dev-under-trigger-data-lock-in-the-worker.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/835-03-leds-trigger-netdev-fix-sysfs-update-group-races.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/leds/trigger/ledtrig-netdev.c\nHunk #1 succeeded at 57 (offset 1 line).\nHunk #2 succeeded at 338 (offset 21 lines).\nHunk #3 FAILED at 513.\nHunk #4 succeeded at 609 (offset 45 lines).\nHunk #5 succeeded at 656 (offset 45 lines).\nHunk #6 succeeded at 663 (offset 45 lines).\nHunk #7 succeeded at 756 (offset 49 lines).\nHunk #8 succeeded at 790 (offset 49 lines).\nHunk #9 succeeded at 816 (offset 49 lines).\n1 out of 9 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/835-04-leds-trigger-netdev-report-invalid-interval-to-user-space.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/835-05-leds-trigger-netdev-serialize-mode-interval-stores-with-trigger-lock.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/leds/trigger/ledtrig-netdev.c\nHunk #1 succeeded at 79 (offset -1 lines).\nHunk #2 succeeded at 173 (offset 15 lines).\nHunk #3 succeeded at 390 (offset 22 lines).\nHunk #4 succeeded at 422 (offset 26 lines).\nHunk #5 FAILED at 411.\nHunk #6 succeeded at 506 (offset 34 lines).\nHunk #7 succeeded at 514 (offset 34 lines).\nHunk #8 succeeded at 708 (offset 40 lines).\n1 out of 8 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/840-hwrng-bcm2835-set-quality-to-1000.patch",
+      "result": "context-rebased",
+      "old_sha256": "c7175e2a234a7d7f144a7f584c176fa54ffdcc03a1357f1a6a40a8f5a3d09949",
+      "new_sha256": "c08a0e2268ed1f02f8ee96098838f0f93841eb644cbc804d2fc40d6c1f8d8c66",
+      "detail": "patching file drivers/char/hw_random/bcm2835-rng.c\nHunk #1 succeeded at 168 with fuzz 1 (offset -1 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/850-0023-PCI-aardvark-Make-main-irq_chip-structure-a-static-d.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/860-01-media-az6007-fix-CAM-status-polling-after-disconnect.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/860-02-media-az6007-propagate-USB-errors-from-I2C-transfers.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/860-03-media-drxk-stop-retrying-after-disconnect.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/860-04-media-drxk-stop-accessing-a-disconnected-device.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/860-05-media-dvb-core-dmxdev-wake-up-readers-on-release.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/860-06-media-dvb-core-wake-up-CA-users-on-release.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/880-01-dt-bindings-input-touchscreen-hynitron-cst816x-axes-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/880-02-Input-hynitron-cst816x-respect-touchscreen-DT-proper.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/880-03-Input-hynitron-cst816x-release-gesture-keys.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/880-04-Input-hynitron-cst816x-time-out-gesture-key-release.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/880-05-Input-hynitron-cst816x-set-INPUT_PROP_DIRECT.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/890-usb-serial-add-support-for-CH348.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/895-00-net-pse-pd-fix-out-of-bounds-bitmap-access-in-pse_isr-on-32-bit.patch",
+      "result": "upstream-exact"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/895-00a-net-pse-pd-disable-IRQ-before-freeing-PI-data-in-unregister.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/895-00b-net-pse-pd-guard-against-freed-PI-data-on-regulator-disable.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/896-01-net-pse-pd-add-notifier-chain-for-controller-lifecyc.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/896-02-net-pse-pd-fire-lifecycle-events-on-controller-regis.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/896-03-net-phy-own-phydev-psec-via-PSE-notifier-and-remove-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/897-00-dt-bindings-net-pse-pd-add-poll-interval-ms.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/897-01-net-pse-pd-add-devm_pse_poll_helper.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/897-02-net-pse-pd-add-LED-trigger-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/897-03-net-pse-pd-add-fault-LED-trigger.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/897-04-dt-bindings-net-pse-pd-skyworks-si3474-add-interrupts.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/897-05-net-pse-pd-si3474-report-over-current-faults-via-INTb.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/900-net-ag71xx-fix-qca9530-and-qca9550-mdio-probe.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/920-mangle_bootargs.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/936-bus-mhi-host-pci_generic-Disable-doorbell-burst-mode-for-Quectel-RM500Q-AE.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-27-net-dsa-yt92xx-Add-support-for-Motorcomm-YT922x.patch",
+      "result": "context-rebased",
+      "old_sha256": "2385a1f7414e9e7ac635da0aaba60bf16cffe54cfaf52638e4ac3271ed0ccbac",
+      "new_sha256": "a2769a4dbe7215b3b5c54f59e6a397ce70e2d64d6b135aa3c631ccf3369aff8f",
+      "detail": "patching file include/net/dsa.h\nHunk #1 succeeded at 58 with fuzz 3.\nHunk #2 succeeded at 94 with fuzz 3.\npatching file net/dsa/Kconfig\nHunk #1 succeeded at 234 (offset 24 lines).\npatching file net/dsa/Makefile\nHunk #1 succeeded at 45 (offset 3 lines).\npatching file net/dsa/tag_yt922x.c\npatching file drivers/net/dsa/Kconfig\nHunk #1 succeeded at 169 (offset 12 lines).\npatching file drivers/net/dsa/Makefile\nHunk #1 succeeded at 15 (offset 1 line).\npatching file drivers/net/dsa/yt921x.c\npatching file drivers/net/dsa/yt921x.h\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-36-net-phy-Add-driver-for-Motorcomm-Quad-2.5GbE-phy.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-40-net-dsa-yt922x-add-selectable-four-byte-port-tag.patch",
+      "result": "context-rebased",
+      "old_sha256": "87b48205f636fa0b7682921fa03f677630752ad53b6b3b5d6914ea4f036039ff",
+      "new_sha256": "fb0281b4375fca099f324a85345fa09c504f0c56a33c4e2ef5732a730c6ebe78",
+      "detail": "patching file Documentation/devicetree/bindings/net/dsa/dsa-port.yaml\npatching file drivers/net/dsa/yt921x.c\npatching file include/linux/dsa/yt922x.h\npatching file include/net/dsa.h\nHunk #1 succeeded at 59 with fuzz 3.\nHunk #2 succeeded at 96 with fuzz 3.\npatching file net/dsa/tag_yt922x.c\n"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-41-net-mediatek-ppe-support-yt922x-four-byte-port-tag.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-42-net-dsa-yt922x-add-hardware-bridge-offload.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-43-net-mediatek-ppe-match-yt922x-bridge-flows.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-44-net-mediatek-ppe-retire-expired-bridge-subflow.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-45-net-dsa-yt922x-add-unicast-fdb-management.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-46-net-dsa-yt922x-track-default-vid-fdb-aliases.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-48-net-dsa-yt922x-complete-clause22-pcs-negotiation.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-49-net-dsa-yt922x-offload-multicast-database.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-50-net-dsa-yt922x-add-8021q-vlan-offload.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-51-net-dsa-yt922x-ignore-auxiliary-vid0-fdb.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-52-net-dsa-yt922x-sync-mdb-with-bridge-snooping.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-53-net-ethernet-mediatek-keep-yt922x-vlan-flows-in-software.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-54-net-dsa-yt922x-apply-the-board-mdi-swap.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/pending-7.3/967-55-net-dsa-yt922x-expose-mib-statistics.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/200-tools_portability.patch",
+      "result": "needs-rebase",
+      "error": "checking file tools/scripts/Makefile.include\nHunk #1 FAILED at 93.\n1 out of 1 hunk FAILED\nchecking file tools/include/linux/types.h\nchecking file tools/objtool/include/objtool/objtool.h\nchecking file tools/include/asm-generic/bitops/fls.h\nchecking file tools/lib/string.c\nchecking file tools/arch/x86/include/asm/insn.h\nchecking file tools/arch/x86/include/asm/orc_types.h\nHunk #1 succeeded at 47 (offset 1 line).\nchecking file tools/include/linux/rbtree.h\nchecking file tools/lib/subcmd/exec-cmd.c\nchecking file tools/objtool/Makefile\nHunk #1 succeeded at 69 (offset 27 lines).\nchecking file tools/arch/x86/lib/insn.c\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/201-gen_init_cpio_portability.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/202-objtool_portability.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/204-module_strip.patch",
+      "result": "context-rebased",
+      "old_sha256": "439c8f133ccf5372b280d283febd7322a88a3216a8efb911dff4485b18e9667d",
+      "new_sha256": "8306341891a2667feafc5772861d108f3436e8576437088f8031172e9ea5a954",
+      "detail": "patching file include/linux/module.h\nHunk #1 succeeded at 233 (offset -6 lines).\nHunk #2 succeeded at 274 (offset -5 lines).\nHunk #3 succeeded at 299 (offset -5 lines).\npatching file include/linux/moduleparam.h\nHunk #1 succeeded at 29 with fuzz 1 (offset 5 lines).\nHunk #2 succeeded at 54 (offset 8 lines).\npatching file kernel/module/Kconfig\nHunk #1 succeeded at 460 (offset -2 lines).\npatching file kernel/module/main.c\nHunk #1 succeeded at 1104 (offset 29 lines).\nHunk #2 succeeded at 1116 (offset 29 lines).\nHunk #3 succeeded at 2645 (offset 52 lines).\nHunk #4 succeeded at 2663 (offset 52 lines).\npatching file scripts/mod/modpost.c\nHunk #1 succeeded at 1646 (offset 27 lines).\nHunk #2 succeeded at 1869 (offset 26 lines).\nHunk #3 succeeded at 1885 (offset 26 lines).\nHunk #4 succeeded at 2044 (offset 25 lines).\nHunk #5 succeeded at 2151 (offset 25 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/205-kconfig-abort-configuration-on-unset-symbol.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/210-darwin_scripts_include.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/211-darwin-uuid-typedef-clash.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/214-spidev_h_portability.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/230-openwrt_lzma_options.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/249-udp-tunnel-selection.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/250-netfilter_depends.patch",
+      "result": "upstream-exact"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/251-kconfig.patch",
+      "result": "context-rebased",
+      "old_sha256": "c5b31a0cebba6548614782d7a9197fa6dd73f34c8dd42aab62601e3d8eae14e7",
+      "new_sha256": "e4fa1580871ec2a3f43a280698553112cd400178d60f7e9d961cf347f3805c45",
+      "detail": "patching file crypto/Kconfig\nHunk #1 succeeded at 53 (offset -2 lines).\nHunk #2 succeeded at 62 (offset -2 lines).\nHunk #3 succeeded at 80 (offset -2 lines).\nHunk #4 succeeded at 90 (offset -2 lines).\nHunk #5 succeeded at 99 (offset -2 lines).\npatching file drivers/bcma/Kconfig\npatching file drivers/ssb/Kconfig\npatching file lib/Kconfig\nHunk #1 succeeded at 317 (offset -3 lines).\npatching file net/netfilter/Kconfig\nHunk #1 succeeded at 109 with fuzz 3 (offset 87 lines).\npatching file sound/core/Kconfig\npatching file net/Kconfig\nHunk #1 succeeded at 488 (offset -4 lines).\npatching file lib/crc/Kconfig\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/253-ksmbd-config.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/259-regmap_dynamic.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/base/regmap/Kconfig\nHunk #1 FAILED at 4.\nHunk #3 FAILED at 32.\n2 out of 3 hunks FAILED\nchecking file drivers/base/regmap/Makefile\nchecking file drivers/base/regmap/regmap.c\nHunk #2 succeeded at 3553 (offset 2 lines).\nchecking file include/linux/regmap.h\nHunk #1 succeeded at 210 (offset 6 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/260-crypto_test_dependencies.patch",
+      "result": "needs-rebase",
+      "error": "checking file crypto/Kconfig\nHunk #1 FAILED at 156.\n1 out of 1 hunk FAILED\nchecking file crypto/algboss.c\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/261-lib-arc4-unhide.patch",
+      "result": "context-rebased",
+      "old_sha256": "f36056613f85c5dd39bef7add4fad38461ede3e78b480f8f127217babc5f6eb7",
+      "new_sha256": "d72d592ddac46a99ab1b72821866a0397c42f7ae3735a48b2c379811b142e8c0",
+      "detail": "patching file lib/crypto/Kconfig\nHunk #1 succeeded at 77 with fuzz 1 (offset 54 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/280-rfkill-stubs.patch",
+      "result": "context-rebased",
+      "old_sha256": "91804a57e9e38bd1cbe8e15654703133068d84b8a41e8c9cc72ebeb9de47c1be",
+      "new_sha256": "144840fd46d42da2fe3e67d72b5eac1af778320cee9a997e7bd618246d039a3e",
+      "detail": "patching file include/linux/rfkill.h\npatching file net/Makefile\nHunk #1 succeeded at 47 with fuzz 2 (offset -4 lines).\npatching file net/rfkill/Kconfig\npatching file net/rfkill/Makefile\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/300-MIPS-r4k_cache-use-more-efficient-cache-blast.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/301-01-mm-permit-to-declare-custom-execmem-alloc-free-funct.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/301-02-mips-replace-mlong-calls-with-mno-long-calls-if-poss.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/301-03-mips-keep-module-code-out-of-the-first-32-KiB-of-a-segment.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/402-mtd-blktrans-call-add-disks-after-mtd-device.patch",
+      "result": "context-rebased",
+      "old_sha256": "68a9c9f595a033cb32437ba7f05a8c9f0013dc0a509536008005e5d514e3f4e8",
+      "new_sha256": "78d1563db63882825de22e1da22febbb8e0ec3068bea3436762eba2565ecc5b2",
+      "detail": "patching file drivers/mtd/mtd_blkdevs.c\npatching file drivers/mtd/mtdcore.c\nHunk #1 succeeded at 34 with fuzz 3.\nHunk #2 succeeded at 1191 (offset 12 lines).\npatching file include/linux/mtd/blktrans.h\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/420-mtd-support-OpenWrt-s-MTD_ROOTFS_ROOT_DEV.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/421-drivers-mtd-parsers-add-nvmem-support-to-cmdlinepart.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/430-mtk-bmt-support.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/499-LEGACY-block-partitions-populate-fwnode.patch",
+      "result": "context-rebased",
+      "old_sha256": "870a82810852943d1a29786c2061afd77847b1de00467a70cb5c51731e77bacb",
+      "new_sha256": "8c0542e7cdb6bf0f3fdbb1a80555a8914b34bf93903a0b6d1f06ef0a4be94155",
+      "detail": "patching file block/partitions/core.c\nHunk #1 succeeded at 12 with fuzz 2 (offset 1 line).\nHunk #2 succeeded at 290 (offset 1 line).\nHunk #3 succeeded at 432 (offset -1 lines).\npatching file drivers/mmc/core/bus.c\npatching file drivers/mmc/core/block.c\nHunk #1 succeeded at 2581 (offset -69 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/600-net-enable-fraglist-GRO-by-default.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/610-net-page_pool-try-to-free-deferred-skbs-while-waitin.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/645-netfilter-connmark-introduce-set-dscpmark.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/650-netfilter-add-xt_FLOWOFFLOAD-target.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/651-wireless_mesh_header.patch",
+      "result": "needs-rebase",
+      "error": "checking file include/linux/netdevice.h\nHunk #1 FAILED at 162.\n1 out of 1 hunk FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/660-fq_codel_defaults.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/661-kernel-ct-size-the-hashtable-more-adequately.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/700-swconfig_switch_drivers.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/710-net-sched-sch_cake-configure-sync_time-via-debugfs.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/711-net-dsa-mv88e6xxx-disable-ATU-violation.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/721-net-add-packet-mangeling.patch",
+      "result": "context-rebased",
+      "old_sha256": "02712eee032bc06c6e60ce2da56e39a1efd8d9d2dc2039a1a76714a8bae5dd6e",
+      "new_sha256": "6cb4e9278b43f98098c4b84f82d264e0268418b0bcae3938eaecdacbc796a1fc",
+      "detail": "patching file include/linux/netdevice.h\nHunk #1 succeeded at 1799 (offset 33 lines).\nHunk #2 succeeded at 2319 (offset 48 lines).\nHunk #3 succeeded at 2401 (offset 47 lines).\npatching file include/linux/skbuff.h\nHunk #1 succeeded at 3361 (offset 14 lines).\nHunk #2 succeeded at 3530 (offset 14 lines).\npatching file net/Kconfig\npatching file net/core/dev.c\nHunk #1 succeeded at 3961 (offset 64 lines).\npatching file net/core/skbuff.c\nHunk #2 succeeded at 257 (offset 2 lines).\npatching file net/ethernet/eth.c\nHunk #1 succeeded at 159 with fuzz 1.\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/722-net-phy-aquantia-enable-AQR112-and-AQR412.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/723-net-phy-aquantia-fix-system-side-protocol-mi.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/725-net-phy-aquantia-add-PHY_IDs-for-AQR112-variants.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/726-net-phy-aquantia-provision-USXGMII-system-interface.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/730-net-ethernet-mtk_eth_soc-add-hw-dump-for-forced-rese.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/739-net-ethernet-mtk_eth_soc-fix-offload-with-incompatible-.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/755-net-phy-motorcomm-yt8821-bus-collision-workaround.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/760-net-usb-r8152-add-LED-configuration-from-OF.patch",
+      "result": "context-rebased",
+      "old_sha256": "f9d15576694180e75864996346ab395e13520b8911576f7d5fafc8c178a6c644",
+      "new_sha256": "3e623d58f2a30803d23deb3cae3f082d2495e986581d85690fa5ca61dc48d4e4",
+      "detail": "patching file drivers/net/usb/r8152.c\nHunk #1 succeeded at 13 with fuzz 1 (offset 1 line).\nHunk #2 succeeded at 7212 (offset 16 lines).\nHunk #3 succeeded at 7260 (offset 16 lines).\nHunk #4 succeeded at 7379 (offset 16 lines).\nHunk #5 succeeded at 7451 (offset 16 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/761-dt-bindings-net-add-RTL8152-binding-documentation.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/766-net-phy-mediatek-ge-add-LED-configuration-interface.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/770-r8169-LED-uses-original-network-port-name.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/net/ethernet/realtek/r8169.h\nHunk #1 succeeded at 86 (offset 2 lines).\nchecking file drivers/net/ethernet/realtek/r8169_leds.c\nHunk #1 FAILED at 129.\nHunk #2 FAILED at 228.\n2 out of 2 hunks FAILED\nchecking file drivers/net/ethernet/realtek/r8169_main.c\nHunk #1 succeeded at 1015 (offset 37 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/780-usb-net-MeigLink_modem_support.patch",
+      "result": "context-rebased",
+      "old_sha256": "b06639b7705f58862f3780c76d8185a08274367bea2d59ac0387c17827a00771",
+      "new_sha256": "c97cfaca9e82af643458aaa003825bdc0f4acff36f57ac6ed1f536b3c61607df",
+      "detail": "patching file drivers/net/usb/qmi_wwan.c\nHunk #1 succeeded at 1082 with fuzz 1.\nHunk #2 succeeded at 1096 (offset 1 line).\npatching file drivers/usb/serial/option.c\nHunk #1 succeeded at 247 (offset -1 lines).\nHunk #2 succeeded at 1165 (offset -1 lines).\nHunk #3 succeeded at 1211 (offset -1 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/781-usb-net-rndis-support-asr.patch",
+      "result": "context-rebased",
+      "old_sha256": "a7b2f8aaa476cbf9982c1814e80d1aaad9503d9c7c0e6ce028d08d807b5e55a0",
+      "new_sha256": "87ffb9ca1967ee41bd73d1d3fca34d29813dbf368a6f8051f322c84d5d17c2d1",
+      "detail": "patching file drivers/net/usb/rndis_host.c\nHunk #1 succeeded at 645 with fuzz 1 (offset 11 lines).\nHunk #2 succeeded at 696 (offset 16 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/790-net-phy-skip-MMD-30-for-RTL8221B-when-reading-C45-PH.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/791-net-phy-ax88796b-build-the-Rust-driver-next-to-the-C.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/800-GPIO-add-named-gpio-exports.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/805-nvmem-u-boot-env-probe-defer-on-corrupt-crc.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/810-bcma-ssb-fallback-sprom.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/820-ledtrig-network-module.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/830-video_hdmi_module.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/831-video_videomode_helpers_module.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/832-drm_mipi_dsi_module.patch",
+      "result": "context-rebased",
+      "old_sha256": "620d1f2f76d26c228cc3919127b4efec0e3c59b5acc768fe79be786ea00ca53b",
+      "new_sha256": "edd92882fb641e26f4eea6774862db65943b0db63ce6b226ddc9c9b28df5fbc3",
+      "detail": "patching file drivers/gpu/drm/Kconfig\npatching file drivers/gpu/drm/drm_mipi_dsi.c\nHunk #2 succeeded at 2072 (offset 28 lines).\npatching file drivers/gpu/drm/drm_of.c\nHunk #1 succeeded at 634 with fuzz 3 (offset 77 lines).\npatching file drivers/gpu/drm/panel/panel-simple.c\nHunk #2 succeeded at 6599 (offset 771 lines).\nHunk #3 succeeded at 6616 (offset 771 lines).\npatching file drivers/gpu/drm/panel/panel-sitronix-st7701.c\nHunk #1 succeeded at 1434 (offset 1 line).\nHunk #2 succeeded at 1449 (offset 1 line).\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/833-phy_mipi_dphy_module.patch",
+      "result": "context-rebased",
+      "old_sha256": "c39dd7361c5c25370d58643dd9989d75dadbf81698f04c0531ac16236680315d",
+      "new_sha256": "9caa6ad948c9cd01663ef8718ba32f481a344d3aaf3f7a68f330cddbff0f2a0c",
+      "detail": "patching file drivers/gpu/drm/rockchip/Kconfig\nHunk #1 succeeded at 15 with fuzz 3.\nHunk #2 succeeded at 94 (offset 4 lines).\nHunk #3 succeeded at 102 (offset 4 lines).\npatching file drivers/phy/Kconfig\nHunk #1 succeeded at 38 (offset -1 lines).\npatching file drivers/phy/phy-core-mipi-dphy.c\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/834-drm_no_kcmp.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/835-drm_hdmi_helpers_out_of_core.patch",
+      "result": "needs-rebase",
+      "error": "checking file Documentation/gpu/drm-kms-helpers.rst\nHunk #1 succeeded at 256 (offset -4 lines).\nchecking file drivers/gpu/drm/Kconfig\nchecking file drivers/gpu/drm/bridge/Kconfig\nHunk #2 succeeded at 125 (offset 7 lines).\nHunk #3 FAILED at 190.\nHunk #4 succeeded at 317 (offset 30 lines).\nHunk #5 succeeded at 328 (offset 30 lines).\n1 out of 5 hunks FAILED\nchecking file drivers/gpu/drm/bridge/analogix/Kconfig\nHunk #1 FAILED at 17.\n1 out of 1 hunk FAILED\nchecking file drivers/gpu/drm/display/Kconfig\nchecking file drivers/gpu/drm/display/drm_hdmi_helper.c\nchecking file drivers/gpu/drm/drm_crtc_internal.h\nHunk #1 FAILED at 42.\nHunk #2 succeeded at 304 (offset 1 line).\n1 out of 2 hunks FAILED\nchecking file drivers/gpu/drm/drm_edid.c\nHunk #1 succeeded at 4425 (offset 26 lines).\nHunk #2 succeeded at 4434 (offset 26 lines).\nHunk #3 succeeded at 4491 (offset 26 lines).\nHunk #4 succeeded at 4517 (offset 26 lines).\nHunk #5 succeeded at 6093 (offset 33 lines).\nHunk #6 FAILED at 7203.\n1 out of 6 hunks FAILED\nchecking file drivers/gpu/drm/exynos/Kconfig\nHunk #2 succeeded at 83 (offset 3 lines).\nchecking file drivers/gpu/drm/loongson/Kconfig\nchecking file drivers/gpu/drm/mediatek/Kconfig\nchecking file drivers/gpu/drm/omapdrm/Kconfig\nchecking file drivers/gpu/drm/radeon/Kconfig\nchecking file drivers/gpu/drm/sti/Kconfig\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/901-debloat_sock_diag.patch",
+      "result": "needs-rebase",
+      "error": "checking file net/Kconfig\nHunk #1 succeeded at 146 (offset -1 lines).\nchecking file net/core/Makefile\nHunk #1 FAILED at 11.\n1 out of 1 hunk FAILED\nchecking file net/core/sock.c\nHunk #2 FAILED at 156.\nHunk #3 succeeded at 595 (offset 1 line).\nHunk #4 succeeded at 2441 (offset 21 lines).\n1 out of 4 hunks FAILED\nchecking file net/core/sock_diag.c\nHunk #1 succeeded at 11 (offset -1 lines).\nHunk #2 succeeded at 20 (offset -1 lines).\nchecking file net/ipv4/Kconfig\nHunk #1 succeeded at 422 (offset -1 lines).\nchecking file net/netlink/Kconfig\nchecking file net/packet/Kconfig\nchecking file net/unix/Kconfig\nchecking file net/xdp/Kconfig\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/902-debloat_proc.patch",
+      "result": "context-rebased",
+      "old_sha256": "53fc3ea00969b28adacfa5dbf45cb157090f0a886cfba2fdf6146e02fe0cfe3a",
+      "new_sha256": "f4e9615f6201c0f70882a80b32537c913b4aaf8565bdef6353632c3bfcbce8d6",
+      "detail": "patching file fs/locks.c\nHunk #1 succeeded at 3130 (offset 156 lines).\npatching file fs/proc/Kconfig\nHunk #1 succeeded at 119 (offset -1 lines).\npatching file fs/proc/consoles.c\npatching file fs/proc/proc_tty.c\npatching file include/net/snmp.h\npatching file ipc/msg.c\npatching file ipc/sem.c\npatching file ipc/shm.c\npatching file ipc/util.c\nHunk #1 succeeded at 141 with fuzz 3.\npatching file kernel/exec_domain.c\npatching file kernel/irq/proc.c\nHunk #1 succeeded at 335 (offset 3 lines).\nHunk #2 succeeded at 391 (offset 3 lines).\nHunk #3 succeeded at 432 (offset 3 lines).\npatching file kernel/time/timer_list.c\nHunk #1 succeeded at 348 (offset -4 lines).\npatching file mm/vmalloc.c\nHunk #1 succeeded at 5397 (offset 242 lines).\npatching file mm/vmstat.c\nHunk #1 succeeded at 2309 (offset 21 lines).\npatching file net/8021q/vlanproc.c\npatching file net/core/net-procfs.c\npatching file net/core/sock.c\nHunk #1 succeeded at 4470 (offset 107 lines).\npatching file net/ipv4/fib_trie.c\nHunk #1 succeeded at 3017 (offset -7 lines).\nHunk #2 succeeded at 3034 (offset -7 lines).\npatching file net/ipv4/proc.c\nHunk #1 succeeded at 552 (offset -16 lines).\npatching file net/ipv4/route.c\npatching file net/ipv4/inet_timewait_sock.c\nHunk #1 succeeded at 292 (offset -11 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/904-debloat_dma_buf.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/base/Kconfig\nchecking file drivers/dma-buf/Makefile\nHunk #1 FAILED at 1.\nHunk #2 FAILED at 15.\n2 out of 2 hunks FAILED\nchecking file drivers/dma-buf/dma-buf.c\nHunk #1 FAILED at 1739.\n1 out of 1 hunk FAILED\nchecking file kernel/sched/core.c\nHunk #1 succeeded at 4580 (offset 157 lines).\nchecking file fs/d_path.c\nHunk #1 FAILED at 314.\n1 out of 1 hunk FAILED\nchecking file net/Kconfig\nHunk #1 FAILED at 75.\n1 out of 1 hunk FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/905-io_uring-zcrx-Use-IS_REACHABLE-instead-of-IS_ENABLED.patch",
+      "result": "context-rebased",
+      "old_sha256": "7b6bdc55d72c7682eb3df9d71eb5df074719f601b2a31a785f4ed1308356f870",
+      "new_sha256": "1d1a42d8e3eb6ea1f5acc845c28623319cfc38eb8cbfae0bda21e61a3529a3ba",
+      "detail": "patching file io_uring/zcrx.c\nHunk #1 succeeded at 129 with fuzz 2 (offset 42 lines).\nHunk #2 succeeded at 164 with fuzz 3 (offset 46 lines).\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/906-dma_buf_sync_file_module.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/dma-buf/Kconfig\nchecking file drivers/dma-buf/Makefile\nHunk #1 FAILED at 6.\n1 out of 1 hunk FAILED\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/907-iio_dma_buf_select.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/908-dma_buf_heaps_module.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/dma-buf/Kconfig\nHunk #1 FAILED at 67.\n1 out of 1 hunk FAILED\nchecking file drivers/dma-buf/Makefile\nHunk #1 FAILED at 3.\n1 out of 1 hunk FAILED\nchecking file drivers/dma-buf/dma-heap.c\nHunk #1 FAILED at 13.\nHunk #2 succeeded at 338 (offset 7 lines).\n1 out of 2 hunks FAILED\nchecking file drivers/dma-buf/heaps/Kconfig\nHunk #1 FAILED at 7.\n1 out of 1 hunk FAILED\nchecking file drivers/tee/Kconfig\n"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/910-kobject_uevent.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/911-kobject_add_broadcast_uevent.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/920-device_tree_cmdline.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/926-crypto-eip93-use-AES-fallback-for-small-requests.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/930-Revert-Revert-Revert-driver-core-Set-fw_devlink-on-b.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/940-kbuild-extract-modules-builtin-modinfo-from-vmlinux_o.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/950-silence-unused-variable-warnings.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/960-silence-uninitialized-variable-warnings.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/967-39-fix-mtk-yt922x-tx-checksum-offload.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/generic/hack-7.3/970-mux-expose-core-config.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/mux/Kconfig\nHunk #1 FAILED at 4.\n1 out of 1 hunk FAILED\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/001-MIPS-lantiq-add-pcie-driver.patch",
+      "result": "context-rebased",
+      "old_sha256": "3f7846ace9d98952b776fb6471c8ca6e8a7796c9735a05b280859b3d56fce140",
+      "new_sha256": "eab0ab850305600f43112a640a79692798253332a6d4eb2e6a4b4f7f5af1e284",
+      "detail": "patching file arch/mips/lantiq/Kconfig\npatching file arch/mips/pci/Makefile\npatching file arch/mips/pci/fixup-lantiq.c\npatching file arch/mips/pci/pci-legacy.c\nHunk #1 succeeded at 281 (offset 3 lines).\npatching file drivers/pci/pcie/Kconfig\nHunk #1 succeeded at 55 (offset -9 lines).\npatching file include/linux/pci.h\nHunk #1 succeeded at 1733 with fuzz 1 (offset 65 lines).\npatching file include/linux/pci_ids.h\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/004-MIPS-lantiq-add-atm-hack.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/008-MIPS-lantiq-backport-old-timer-code.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/018-MTD-nand-lots-of-xrx200-fixes.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/020-MTD-lantiq-handle-NO_XIP-on-cfi0001-flash.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/028-NET-lantiq-various-etop-fixes.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/031-I2C-MIPS-lantiq-add-FALC-ON-i2c-bus-master.patch",
+      "result": "context-rebased",
+      "old_sha256": "f5e440b189e6ab3db217ffd0d23df1abd4533d74bcada411fe974eeb7e7d44c9",
+      "new_sha256": "d1d244d3bfbdaf1deb3710c6e3430899afeabc2170ed1601185a27b075870dfb",
+      "detail": "patching file drivers/i2c/busses/Kconfig\nHunk #1 succeeded at 896 (offset 7 lines).\npatching file drivers/i2c/busses/Makefile\nHunk #1 succeeded at 78 with fuzz 1.\npatching file drivers/i2c/busses/i2c-lantiq.c\npatching file drivers/i2c/busses/i2c-lantiq.h\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/035-owrt-lantiq-wifi-and-ethernet-eeprom-handling.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/042-arch-mips-increase-io_space_limit.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/050-mips-lantiq-add-grx500-soc.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/051-mips-lantiq-grx500-eva-load-address.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/052-mips-lantiq-grx500-eva-spaces.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/053-mips-lantiq-grx500-select-cps-smp.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/054-mips-grx500-cps-primary-core-test.patch",
+      "result": "needs-rebase",
+      "error": "checking file arch/mips/kernel/smp-cps.c\nHunk #1 succeeded at 302 (offset 85 lines).\nHunk #2 FAILED at 266.\nHunk #3 FAILED at 399.\n2 out of 3 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/055-mips-grx500-report-core-reset-mapping.patch",
+      "result": "context-rebased",
+      "old_sha256": "e0cb0eb75499b0a9abb5cfc7a5eae0ee31a8577560878d7ca8a2f70d7c55af1b",
+      "new_sha256": "07049cbcb265d652adca2f58a247da729e756c6426db1de17af4789cf11b1ff2",
+      "detail": "patching file arch/mips/kernel/smp-cps.c\nHunk #1 succeeded at 216 with fuzz 3.\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/056-mips-gic-grx500-preserve-firmware-ipi.patch",
+      "result": "needs-rebase",
+      "error": "checking file drivers/irqchip/irq-mips-gic.c\nHunk #1 FAILED at 187.\nHunk #2 FAILED at 818.\n2 out of 2 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/057-mips-grx500-cps-vmb-core1-handoff.patch",
+      "result": "needs-rebase",
+      "error": "checking file arch/mips/kernel/smp-cps.c\nHunk #1 FAILED at 43.\nHunk #2 FAILED at 250.\nHunk #3 FAILED at 258.\nHunk #4 FAILED at 431.\nHunk #5 FAILED at 465.\nHunk #6 FAILED at 531.\n6 out of 6 hunks FAILED\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/058-mips-grx500-vmb-start-core1-sibling.patch",
+      "result": "context-rebased",
+      "old_sha256": "76aded9bd7754d7250af214a45c5e6d742e4ae52dae89c5fd2f0f73ce2a18f86",
+      "new_sha256": "bc28fa7a031200c06a3b6e14e9022665a0fb8c9d087f4ef9a4ed1b8647d8a1f1",
+      "detail": "patching file arch/mips/kernel/smp-cps.c\nHunk #1 succeeded at 478 with fuzz 2.\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/059-mtd-xway-nand-grx500-eva-read-only.patch",
+      "result": "context-rebased",
+      "old_sha256": "095c3243561b54f0f97217493fc5f00e95e4e42c60b924727190f4b5a9775584",
+      "new_sha256": "dc58cca16eb504ce02b1443aa0d6a0661589ec3b1fe1b30853cef67d63101f50",
+      "detail": "patching file drivers/mtd/nand/raw/Kconfig\nHunk #1 succeeded at 286 (offset -25 lines).\npatching file drivers/mtd/nand/raw/xway_nand.c\nHunk #1 succeeded at 218 (offset 53 lines).\nHunk #2 succeeded at 232 (offset 54 lines).\nHunk #3 succeeded at 277 (offset 63 lines).\nHunk #4 succeeded at 294 with fuzz 1 (offset 60 lines).\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/060-mips-grx500-reserve-kernel-before-dynamic-pools.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/061-mips-grx500-classify-module-direct-map.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/062-of-reserved-memory-rebind-names-after-dtb-copy.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/063-mips-lantiq-grx500-gptc-timer-option.patch",
+      "result": "context-rebased",
+      "old_sha256": "ecc0168f4919e36b1776e9ba4bf825418217386fe10f13874df215e9d1910bf7",
+      "new_sha256": "01d5d2d10af06e99b69c418259869f80ce96ebc405416e9ff918aa73260658d2",
+      "detail": "patching file arch/mips/lantiq/Kconfig\nHunk #1 succeeded at 43 with fuzz 2 (offset -2 lines).\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/064-mips-lantiq-clk-support-optional-and-dummy-clocks.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/065-mips-dma-noncoherent-account-for-phys-offset.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/101-find_active_root.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/152-lantiq-VPE.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/154-lantiq-pci-bar11mask-fix.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/155-lantiq-VPE-nosmp.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/160-owrt-lantiq-multiple-flash.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/200-MIPS-lantiq-xway-vmmc-use-platform_get_irq-to-get-ir.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/300-MTD-cfi-cmdset-0001-disable-buffered-writes.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/301-xrx200-add-gphy-clk-src-device-tree-binding.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/302-mtd-cfi_cmdset_0001-Disable-write-buffer-functions-i.patch",
+      "result": "context-rebased",
+      "old_sha256": "c7765b15222b2c5b93a306443d3f5851adcc74e39cf3c20ccd5ef7f24f500676",
+      "new_sha256": "91b892512c642068fc17043d306809a3a9f715608b8122776c5e7bce2bd2fe2c",
+      "detail": "patching file drivers/mtd/chips/cfi_cmdset_0001.c\nHunk #4 succeeded at 1732 with fuzz 2 (offset 8 lines).\nHunk #5 succeeded at 1959 (offset 6 lines).\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/400-mtd-rawnand-xway-don-t-yield-while-holding-spinlock.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/410-net-mdio-add-grx500-gswip-controller.patch",
+      "result": "context-rebased",
+      "old_sha256": "4c8528bb514f78eeace9e8442245a99016dd33f170cefec633641af87dd345b8",
+      "new_sha256": "305c32de4b2243de8f8867b4c4670951c5637fc452581e0a4c388e622f6e2f92",
+      "detail": "patching file drivers/net/mdio/Kconfig\npatching file drivers/net/mdio/Makefile\nHunk #1 succeeded at 1 with fuzz 2.\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/411-net-ethernet-add-grx500-datapath.patch",
+      "result": "context-rebased",
+      "old_sha256": "c9e22f433cfb25489868f5e8f9a6c55a536a2c66401d926561230095223f682c",
+      "new_sha256": "804ecf2bea5b0a56be1d6e113f1e7bc809752a7121ba15564d901fe9479283e5",
+      "detail": "patching file drivers/net/ethernet/Kconfig\nHunk #1 succeeded at 1 with fuzz 1.\npatching file drivers/net/ethernet/Makefile\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/412-gpio-add-grx500-gpio-controller.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/413-pci-add-grx500-pcie-controller.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/414-net-wireless-add-wave600.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/415-net-wireless-regdb-allow-unsigned.patch",
+      "result": "context-rebased",
+      "old_sha256": "ad0d1d3937627c283dbd4e03d6e9cf921f2ce7d816082c7d2fdb1861dc80e8d3",
+      "new_sha256": "ad0ac4f8a4901d70be3d47703e814ffe7dfaba81c58a4f25d639086e195383f3",
+      "detail": "patching file net/wireless/Kconfig\nHunk #1 succeeded at 92 with fuzz 1 (offset 26 lines).\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/416-net-dsa-add-grx500-tag-protocol.patch",
+      "result": "context-rebased",
+      "old_sha256": "723e9bb7a8362e30c8f8c3546165e08bf88532ccf0a6108e2e0cba0e4a02e8f9",
+      "new_sha256": "1a385bf6c9ee59fe980a58541ebd052104401d5f1046678495154083c82365a2",
+      "detail": "patching file include/net/dsa.h\nHunk #1 succeeded at 55 with fuzz 3.\nHunk #2 succeeded at 87 with fuzz 3.\npatching file net/dsa/Kconfig\nHunk #1 succeeded at 69 with fuzz 2 (offset -1 lines).\npatching file net/dsa/Makefile\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/417-net-dsa-add-grx500-switch.patch",
+      "result": "context-rebased",
+      "old_sha256": "7d57a11f087c82e1833298f98b9828c86207e117b4c97c0890c28f99c5fd5dcc",
+      "new_sha256": "22ea0e61ae5bb010894f9b410fad5fd940612ada9bce8c1f551ca53b7e4b6f0c",
+      "detail": "patching file drivers/net/ethernet/Kconfig\nHunk #1 succeeded at 6 with fuzz 1 (offset -2 lines).\npatching file drivers/net/ethernet/Makefile\n"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/418-net-ethernet-add-grx500-pae.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/419-net-ethernet-add-grx500-umt.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/420-tty-serial-lantiq-bound-console-tx-loop.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/701-NET-lantiq-etop-of-mido.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/801-net-ethernet-lantiq-xrx200-handle-EPROBE_DEFER-for-MAC-address.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/999-grx500-hwmon.patch",
+      "result": "applied"
+    }
+  ],
+  "counts": {
+    "applied": 331,
+    "upstream-context-changed": 6,
+    "needs-rebase": 41,
+    "context-rebased": 54,
+    "upstream-exact": 4
+  }
+}
