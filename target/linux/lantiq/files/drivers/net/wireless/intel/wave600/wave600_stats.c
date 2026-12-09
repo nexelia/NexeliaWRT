@@ -1127,12 +1127,60 @@ static ssize_t fw_stats_show(struct device *dev,
 }
 static DEVICE_ATTR_RO(fw_stats);
 
+/* Query the firmware's effective aggregation limits; never write tuning values.
+ * Payload layout follows vendor mhi_umi.h, including the AMSDU status byte.
+ */
+static ssize_t fw_aggregation_show(struct device *dev,
+                                 struct device_attribute *attr, char *buf)
+{
+	struct wave600_dev *wdev = pci_get_drvdata(to_pci_dev(dev));
+	ssize_t n = 0;
+	int r;
+
+	if (!wdev || wdev->state != W600_STATE_RUNNING ||
+	    atomic_read(&wdev->in_recovery))
+		return -EAGAIN;
+	for (r = 0; r < 2; r++) {
+		struct wave600_radio *radio = &wdev->radios[r];
+		struct wave600_umi_ts_vap_configure ts = {}, ts_cfm = {};
+		struct wave600_umi_msdu_in_amsdu_config msdu = {}, msdu_cfm = {};
+		int ret;
+
+		if (!radio->ndev || !radio->vap_added || !radio->num_stations)
+			continue;
+		ts.get_set_op = W600_API_GET_OPERATION;
+		ts.vap_id = radio->vap_id;
+		ret = wave600_ipc_cmd_radio(wdev, r,
+			WAVE600_UM_MAN_TS_VAP_CONFIGURE_REQ,
+			WAVE600_MC_MAN_TS_VAP_CONFIGURE_CFM,
+			&ts, sizeof(ts), &ts_cfm, sizeof(ts_cfm), 1000, radio->vap_id);
+		n += sysfs_emit_at(buf, n,
+			"radio=%d vap=%u ts_rc=%d status=%u ba=%u amsdu=%u window=%u\n",
+			r, radio->vap_id, ret, ts_cfm.status, ts_cfm.enable_ba,
+			ts_cfm.amsdu_support, le32_to_cpu(ts_cfm.window_size));
+		if (ret)
+			continue;
+		msdu.get_set_op = W600_API_GET_OPERATION;
+		ret = wave600_ipc_cmd_radio(wdev, r,
+			WAVE600_UM_MAN_MSDU_IN_AMSDU_CONFIG_REQ,
+			WAVE600_MC_MAN_MSDU_IN_AMSDU_CONFIG_CFM,
+			&msdu, sizeof(msdu), &msdu_cfm, sizeof(msdu_cfm), 1000, radio->vap_id);
+		n += sysfs_emit_at(buf, n,
+			"radio=%d msdu_rc=%d status=%u ht=%u vht=%u he=%u\n",
+			r, ret, msdu_cfm.status, msdu_cfm.ht_msdu_in_amsdu,
+			msdu_cfm.vht_msdu_in_amsdu, msdu_cfm.he_msdu_in_amsdu);
+	}
+	return n;
+}
+static DEVICE_ATTR_RO(fw_aggregation);
+
+
 /*
  * Read-only diagnostic dump of the RF TX power state:
  *  1. the calibration cache (cal_buf) that the firmware filled during
- *     UM_MAN_CALIBRATE_REQ — shows what TX calibration results FW stored;
+ *     UM_MAN_CALIBRATE_REQ â€” shows what TX calibration results FW stored;
  *  2. the PHY TX TPC registers per band/antenna (vendor HwMemoryMap.h
- *     HYP_TD_ANTENNA_x_TPC_POUT/TSSI/GAIN) — the actual output power /
+ *     HYP_TD_ANTENNA_x_TPC_POUT/TSSI/GAIN) â€” the actual output power /
  *     gain the PHY applies. Vendor bases are chip-physical 0xA0xxxxxx;
  *     BAR0 aliases 0xA0000000, so B0_PHY_TX = 0xBC0000, B1 = 0xFC0000.
  * Antenna stride 0x4000, register deltas: POUT +0x000, TSSI +0x200, GAIN +0x400.
@@ -1331,11 +1379,22 @@ int wave600_stats_sysfs_create(struct wave600_dev *wdev)
 	ret = device_create_file(wdev->dev, &dev_attr_fw_stats);
 	if (ret)
 		return ret;
-	return device_create_file(wdev->dev, &dev_attr_cal_dump);
+	ret = device_create_file(wdev->dev, &dev_attr_cal_dump);
+	if (ret) {
+		device_remove_file(wdev->dev, &dev_attr_fw_stats);
+		return ret;
+	}
+	ret = device_create_file(wdev->dev, &dev_attr_fw_aggregation);
+	if (ret) {
+		device_remove_file(wdev->dev, &dev_attr_cal_dump);
+		device_remove_file(wdev->dev, &dev_attr_fw_stats);
+	}
+	return ret;
 }
 
 void wave600_stats_sysfs_remove(struct wave600_dev *wdev)
 {
 	device_remove_file(wdev->dev, &dev_attr_fw_stats);
 	device_remove_file(wdev->dev, &dev_attr_cal_dump);
+	device_remove_file(wdev->dev, &dev_attr_fw_aggregation);
 }

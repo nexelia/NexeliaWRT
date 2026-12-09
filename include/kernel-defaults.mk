@@ -117,6 +117,7 @@ define Kernel/Configure/Default
 	$(LINUX_CONF_CMD) > $(LINUX_DIR)/.config.target
 # copy CONFIG_KERNEL_* settings over to .config.target
 	awk '/^(#[[:space:]]+)?CONFIG_KERNEL/{sub("CONFIG_KERNEL_","CONFIG_");print}' $(TOPDIR)/.config >> $(LINUX_DIR)/.config.target
+	$(if $(filter 7.3,$(KERNEL_PATCHVER)),$(SED) 's/CONFIG_BOOTPARAM_SOFTLOCKUP_PANIC=y/CONFIG_BOOTPARAM_SOFTLOCKUP_PANIC=1/;s/# CONFIG_BOOTPARAM_SOFTLOCKUP_PANIC is not set/CONFIG_BOOTPARAM_SOFTLOCKUP_PANIC=0/;s/CONFIG_BOOTPARAM_HUNG_TASK_PANIC=y/CONFIG_BOOTPARAM_HUNG_TASK_PANIC=1/;s/# CONFIG_BOOTPARAM_HUNG_TASK_PANIC is not set/CONFIG_BOOTPARAM_HUNG_TASK_PANIC=0/' $(LINUX_DIR)/.config.target)
 	echo "# CONFIG_KALLSYMS_ALL is not set" >> $(LINUX_DIR)/.config.target
 	echo "CONFIG_KALLSYMS_UNCOMPRESSED=y" >> $(LINUX_DIR)/.config.target
 	$(SCRIPT_DIR)/package-metadata.pl kconfig $(TMP_DIR)/.packageinfo $(TOPDIR)/.config $(KERNEL_PATCHVER) > $(LINUX_DIR)/.config.override

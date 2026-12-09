@@ -1,0 +1,2 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "grx500_tplink_archer-ax50-v1.dts"

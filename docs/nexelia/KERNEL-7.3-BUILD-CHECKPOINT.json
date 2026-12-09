@@ -3,14 +3,22 @@
   "luci": "13c437d7501db0f35bd659294271a72b0b2d630f",
   "kernel": "7.3.7",
   "strict_stack_test": {
-    "applied": 398
+    "applied": 401
   },
-  "new_patch_after_strict_test": "303-mtd-cfi-guard-buffer-command-helper.patch",
-  "active_patch_count": 399,
-  "toolchain": "GCC15.3 final compiler build running",
-  "kernel_compile": "Diagnostic full-stack GCC14 build: resolving compile/API errors; not completed.",
-  "image_built": false,
-  "flashed": false,
+  "active_patch_count": 401,
+  "toolchain": "GCC15.3.0 ready",
+  "kernel_compile": "Full world GCC15.3 build passed; normal rootfs/metadata/LZMA layout checks passed; flash boot and pinned SSH verified.",
+  "image_built": true,
+  "flashed": true,
   "uart_read_write_verified": true,
-  "packer": "Normal build produces A-only squashfs/uImage payload. Existing Beta1 fixture accepted by sysupgrade -T; no flash."
+  "packer": "Bank-A sysupgrade: on-device validation, payload readback and bank-B hashes passed. d16 LZMA and overlap guard protect normal U-Boot load address.",
+  "as_of": "2026-12-09",
+  "installed_bank": "A",
+  "factory_bank_B_unchanged": true,
+  "image_sha256": "fcaedeb63d3dc07fef26493a43427aec2f508c9e298ce4dccf6b2a2e68fdb91c",
+  "performance_certified": false,
+  "long_stability_certified": false,
+  "current_source_commit": "d7b6f51c",
+  "new_full_build": "passed; installed and payload hashes verified",
+  "performance_report": "WIFI-PERFORMANCE-20261209.md"
 }

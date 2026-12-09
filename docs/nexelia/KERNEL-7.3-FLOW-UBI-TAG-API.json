@@ -1,0 +1,12 @@
+{
+  "flowtable": "7.3 out.ifidx is the final path device formerly kept as hw_ifidx. Copy bridge/VLAN metadata for all paths, not only tunneled flows.",
+  "ubi": "Pass0 for the new wear-level threshold parameter, preserving the configured default.",
+  "private_tag_protocols": {
+    "DSA_TAG_PROTO_GRX500_VALUE": 128,
+    "DSA_TAG_PROTO_MXL862_8021Q_VALUE": 129,
+    "DSA_TAG_PROTO_YT922X_VALUE": 130,
+    "DSA_TAG_PROTO_YT922X_4B_VALUE": 131
+  },
+  "tag_reason": "Avoid collisions with newly assigned upstream YT921X/MXL/NETC/KSZ tags; on-wire GRX500 tag bytes unchanged.",
+  "validation": "Further strict source preparation, compilation and network validation pending."
+}

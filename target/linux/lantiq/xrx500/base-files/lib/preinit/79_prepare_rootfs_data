@@ -1,5 +1,7 @@
 # Ensure rootfs_data UBI volume exists and is formatted before 80_mount_root
 ensure_rootfs_data() {
+	# RAM boot must never create or format a flash overlay.
+	[ "$INITRAMFS" = "1" ] && return 0
 	if [ -e /dev/ubi0 ] && ! ubinfo /dev/ubi0 -N rootfs_data >/dev/null 2>&1; then
 		local avail_lebs
 		avail_lebs=$(ubinfo /dev/ubi0 2>/dev/null | awk '/Amount of available logical eraseblocks:/ {print $6}')

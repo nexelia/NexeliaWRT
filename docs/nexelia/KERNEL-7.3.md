@@ -1,4 +1,21 @@
-# Nexelia AX50 / Linux 7.3.7 — work in progress
+# Nexelia AX50 / Linux 7.3.7 - experimental firmware
+
+## Aktualny stan - 2026-12-09
+
+Pełny NexeliaWRT7.3.7 został zbudowany i zainstalowany w bankuA TP-Link Archer AX50v1. Start z flasha oraz SSH z zachowaną tożsamością zostały potwierdzone. BankB pozostaje fabryczny, zweryfikowany sumami przed i po instalacji. Działają cztery VPE, watchdog procd, klient WPA3/SAE5GHz, Ethernet, modem Huawei HiLink, LuCI i statystyki. Oba pasma klienta przeszły wcześniej krótkie testy w RAM.
+
+To nadal wersja eksperymentalna. Nie potwierdzono pełnej przepustowości ani długiej stabilności wszystkich funkcji. Pomiary i zakres testów: [WIFI-PERFORMANCE-20261209.md](WIFI-PERFORMANCE-20261209.md). Poprawki WMM i nowe narzędzia diagnostyczne przeszły kompilację i krótkie próby jako moduły/pakiet w RAM; pełny nowy obraz został zbudowany, zweryfikowany i zainstalowany w bankuA. Sumy obu częściA oraz niezmieniony bankB potwierdzono po restarcie.
+
+## Current status - 2026-12-09
+
+A complete NexeliaWRT7.3.7 image was built and installed in bankA of the TP-Link Archer AX50v1. Flash boot and pinned SSH identity were verified; factory bankB hashes remain unchanged. Four VPEs, procd watchdog, WPA3/SAE5GHz client, Ethernet, Huawei HiLink USB, LuCI and system statistics passed short checks. Both client bands also passed earlier RAM checks.
+
+This remains experimental: full throughput and long-term stability of all modes are unproven. See [performance results](WIFI-PERFORMANCE-20261209.md). WMM fixes and aggregation diagnostics were compiled and tested temporarily; a complete image containing those newer changes has now been built, verified and installed in bankA. Both A payload hashes and unchanged bankB were confirmed after reboot.
+
+## Historical source-preparation notes - 2026-12-05
+
+The following text describes the earlier migration stage, before the hardware boot and installation above.
+
 
 ## PL
 
@@ -74,3 +91,19 @@ Official OpenWrt base was updated to60c7bca644dd0c7b74f3667f628f5598ee99c617
 on2026-12-05; those three additional upstream commits affect Realtek boards.
 UART accepted an executed marker and uname command in both directions;
 the live router still runs6.12.112. BankB and the laptop Wi-Fi are preserved.
+
+## 2026-12-05 compilation milestone
+
+PL: Wszystkie400 aktywnych łat przechodzą kolejno z zerowym fuzz.
+Diagnostyczna kompilacja pełnego jądra i modułów GCC14.3 zakończyła się
+exit0, w tym Wave600, GRX500 datapath/DSA oraz tagger. Naprawiono również
+NAPI, callbacki cfg80211, phylink, reset GPIO, limity stosu AP recovery,
+NVMEM i odświeżanie nazw reserved-memory. To nadal nie test startu routera.
+Zestaw narzędzi OpenWrt GCC15.3 jest gotowy. Następny etap: pełny obraz
+OpenWrt z pakietami i tym zestawem narzędzi, potem weryfikacja i wdrożenie.
+
+EN: All400 active patches pass strict sequential preparation. The complete
+configured kernel and modules, including Wave600 and GRX500 datapath/DSA,
+compiled with exit0 using the diagnostic GCC14.3 toolchain. This is not a
+boot or firmware-image test. The normal OpenWrt GCC15.3 toolchain is now
+ready for the full firmware build. See KERNEL-7.3-COMPILE-VALIDATION.json.

@@ -66,26 +66,28 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  struct sk_buff;
 --- a/include/net/netfilter/nf_flow_table.h
 +++ b/include/net/netfilter/nf_flow_table.h
-@@ -136,6 +136,9 @@
- 
- 	int				iifidx;
- 
+@@ -153,6 +153,9 @@
+ 					encap_num:2,
+ 					needs_gso_segment:1,
+ 					tun_num:2,
 +					bridge_path:1,
 +					bridge_vlan:1,
 +					port_vlans:2,
- 	u8				l3proto;
- 	u8				l4proto;
- 	struct {
-@@ -216,6 +219,9 @@
- 	return (__s32)(timeout - nf_flowtable_time_stamp);
- }
- 
-+			u8			bridge_path:1,
+ 					in_vlan_ingress:2;
+ 	u16				mtu;
+ 	u32				dst_cookie;
+@@ -235,7 +238,10 @@
+ 			u32			hw_ifindex;
+ 			u8			h_source[ETH_ALEN];
+ 			u8			h_dest[ETH_ALEN];
+-			u8			needs_gso_segment:1;
++			u8			needs_gso_segment:1,
++						bridge_path:1,
 +						bridge_vlan:1,
 +						port_vlans:2;
- struct nf_flow_route {
- 	struct {
- 		struct dst_entry		*dst;
+ 		} out;
+ 		enum flow_offload_xmit_type	xmit_type;
+ 	} tuple[FLOW_OFFLOAD_DIR_MAX];
 --- a/net/bridge/Makefile
 +++ b/net/bridge/Makefile
 @@ -13,6 +13,8 @@
@@ -234,7 +236,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 +	if (!br_utils)
 +		goto out;
 +
-+	dev = dev_get_by_index_rcu(net, tuple->out.hw_ifidx);
++	dev = dev_get_by_index_rcu(net, tuple->out.ifidx);
 +	for (i = 0; dev && i < tuple->port_vlans; i++)
 +		dev = __vlan_find_dev_deep_rcu(dev, other->encap[i].proto,
 +					       other->encap[i].id);
@@ -285,8 +287,8 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  				info->tun_dst = path->tun.dst;
  				info->num_tuns++;
  			} else {
-+			if (info->bridge_path)
-+				info->port_vlans++;
++				if (info->bridge_path)
++					info->port_vlans++;
  				if (info->num_encaps >= NF_FLOW_TABLE_ENCAP_MAX)
  					goto err_out;
  
@@ -305,13 +307,13 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  			info->xmit_type = FLOW_OFFLOAD_XMIT_DIRECT;
  			break;
  		default:
-@@ -250,6 +263,9 @@
- 		route->tuple[!dir].in.tun.dst_v6 = info.tun.src_v6;
- 		route->tuple[!dir].in.tun.inner_proto = info.tun.inner_proto;
- 		route->tuple[!dir].in.num_tuns = info.num_tuns;
-+		route->tuple[dir].out.bridge_path = info.bridge_path;
-+		route->tuple[dir].out.bridge_vlan = info.bridge_vlan;
-+		route->tuple[dir].out.port_vlans = info.port_vlans;
- 		dst_release(route->tuple[dir].dst);
- 		route->tuple[dir].dst = info.tun_dst;
- 	}
+@@ -239,6 +252,9 @@
+ 
+ 	route->tuple[!dir].in.ifindex = info.dev->ifindex;
+ 	route->tuple[dir].out.ifindex = info.dev->ifindex;
++	route->tuple[dir].out.bridge_path = info.bridge_path;
++	route->tuple[dir].out.bridge_vlan = info.bridge_vlan;
++	route->tuple[dir].out.port_vlans = info.port_vlans;
+ 
+ 	for (i = 0; i < info.num_encaps; i++) {
+ 		route->tuple[!dir].in.encap[i].id = info.encap[i].id;

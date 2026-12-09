@@ -1,0 +1,37 @@
+{
+  "started": "2026-12-05T08:01:44.272438",
+  "source_dir": "/home/ax50build/nexelia-kernel-probes/sequence-20261205-075941/linux-7.3.7",
+  "build_dir": "/home/ax50build/nexelia-kernel-probes/sequence-20261205-075941/api-probe-build",
+  "diagnostic_only": true,
+  "incomplete_patch_stack": false,
+  "image_eligible": false,
+  "omitted_patches": [],
+  "compiler": "GCC14.3 diagnostic; full OpenWrt GCC15.3 toolchain is building separately.",
+  "stage": "compiled-full-stack-diagnostic",
+  "exit_code": 0,
+  "active_patch_count": 400,
+  "build_scope": "All configured kernel builtins/modules, GCC14.3 diagnostic. Full OpenWrt GCC15 build is next.",
+  "artifacts": {
+    "vmlinux": {
+      "size": 61655460,
+      "sha256": "7efd6a3e6fc51f45c64022035dc9540021b014c36b439b66ce16f4c73fcdb8b4"
+    },
+    "drivers/net/wireless/intel/wave600/wave600_wifi.ko": {
+      "size": 833728,
+      "sha256": "bf6e04aaa48b1e73ce69a120b9ac237e27cc4f941fb2fd1793e0b3c1628da72a"
+    },
+    "drivers/net/ethernet/grx500-dsa.ko": {
+      "size": 75200,
+      "sha256": "abc7e1b2bb6e98ec1f3665d74b3b08a7de027c1e297a99a282d2326111357e24"
+    },
+    "drivers/net/ethernet/grx500-datapath.ko": {
+      "size": 233084,
+      "sha256": "a12845580b983b968329dba52d85dff94557cc72c2e39b735d8c9d3a2ae48621"
+    },
+    "net/dsa/tag_grx500.ko": {
+      "size": 43308,
+      "sha256": "5c2f9065a2d8a976b7a0bd60abd00aa0caf5717687e1d9ad94737f2dceba765f"
+    }
+  },
+  "raw_entry_check": "ELF text starts60020000 with __kernel_entry jump to kernel_entry, same geometry as hardware-tested6.12; uImage EVA alias remainsa0020000. Boot not tested."
+}

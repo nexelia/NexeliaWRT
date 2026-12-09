@@ -1,6 +1,6 @@
 {
   "kernel": "7.3.7",
-  "source_dir": "/home/ax50build/nexelia-kernel-probes/sequence-20261205-081937/linux-7.3.7",
+  "source_dir": "/home/ax50build/nexelia-kernel-probes/sequence-20261209-231846/linux-7.3.7",
   "diagnostic_only": true,
   "warning": "Unresolved patches were omitted only in this throwaway diagnostic tree. Do not compile or flash this tree.",
   "patches": [
@@ -1405,6 +1405,10 @@
       "result": "applied"
     },
     {
+      "patch": "target/linux/generic/hack-7.3/999-nvmem-include-hex-conversion-declarations.patch",
+      "result": "applied"
+    },
+    {
       "patch": "target/linux/lantiq/patches-7.3/001-MIPS-lantiq-add-pcie-driver.patch",
       "result": "applied"
     },
@@ -1501,6 +1505,10 @@
       "result": "applied"
     },
     {
+      "patch": "target/linux/lantiq/patches-7.3/066-irqchip-grx500-cm2-local-timer-routing.patch",
+      "result": "applied"
+    },
+    {
       "patch": "target/linux/lantiq/patches-7.3/101-find_active_root.patch",
       "result": "applied"
     },
@@ -1534,6 +1542,10 @@
     },
     {
       "patch": "target/linux/lantiq/patches-7.3/302-mtd-cfi_cmdset_0001-Disable-write-buffer-functions-i.patch",
+      "result": "applied"
+    },
+    {
+      "patch": "target/linux/lantiq/patches-7.3/303-mtd-cfi-guard-buffer-command-helper.patch",
       "result": "applied"
     },
     {
@@ -1598,6 +1610,6 @@
     }
   ],
   "counts": {
-    "applied": 398
+    "applied": 401
   }
 }

@@ -23,7 +23,7 @@
 #include <linux/of_device.h>
 #include <linux/of_pci.h>
 #include <linux/of_irq.h>
-#include <linux/of_gpio.h>
+#include <linux/gpio/consumer.h>
 #include <linux/clk.h>
 #include <linux/reset.h>
 #include <linux/spinlock.h>
@@ -247,7 +247,7 @@ struct grx500_pcie_port {
 
 	struct reset_control *phy_rst;
 	struct clk *core_clk;
-	int reset_gpio;
+	struct gpio_desc *reset_gpio;
 	bool high_active_rst;
 
 	u32 inbound_shift;
@@ -367,24 +367,24 @@ static void grx500_pcie_lcpll_init(struct grx500_pcie_port *lpp)
 
 static inline void pcie_ep_rst_assert(struct grx500_pcie_port *lpp)
 {
-	if (!gpio_is_valid(lpp->reset_gpio))
+	if (!lpp->reset_gpio)
 		return;
 
 	if (lpp->high_active_rst)
-		gpio_set_value(lpp->reset_gpio, 1);
+		gpiod_set_raw_value_cansleep(lpp->reset_gpio, 1);
 	else
-		gpio_set_value(lpp->reset_gpio, 0);
+		gpiod_set_raw_value_cansleep(lpp->reset_gpio, 0);
 }
 
 static inline void pcie_ep_rst_deassert(struct grx500_pcie_port *lpp)
 {
-	if (!gpio_is_valid(lpp->reset_gpio))
+	if (!lpp->reset_gpio)
 		return;
 
 	if (lpp->high_active_rst)
-		gpio_set_value(lpp->reset_gpio, 0);
+		gpiod_set_raw_value_cansleep(lpp->reset_gpio, 0);
 	else
-		gpio_set_value(lpp->reset_gpio, 1);
+		gpiod_set_raw_value_cansleep(lpp->reset_gpio, 1);
 }
 
 static int grx500_pcie_hw_init(struct grx500_pcie_port *lpp)
@@ -393,10 +393,10 @@ static int grx500_pcie_hw_init(struct grx500_pcie_port *lpp)
 	u32 reg;
 
 	/* Step 1: Pre-initialize endpoint reset pin to deasserted state for 100ms (matches vendor pcie_ep_rst_init) */
-	if (gpio_is_valid(lpp->reset_gpio)) {
-		dev_info(lpp->dev, "port %d: pre-initializing reset-gpio %d (deasserted 100ms)\n",
-			 lpp->id, lpp->reset_gpio);
-		gpio_direction_output(lpp->reset_gpio, lpp->high_active_rst ? 0 : 1);
+	if (lpp->reset_gpio) {
+		dev_info(lpp->dev, "port %d: pre-initializing reset GPIO (deasserted 100ms)\n",
+			 lpp->id);
+		gpiod_direction_output_raw(lpp->reset_gpio, lpp->high_active_rst ? 0 : 1);
 		msleep(100);
 	}
 
@@ -558,7 +558,7 @@ static int grx500_pcie_hw_init(struct grx500_pcie_port *lpp)
 	pcie_app_wr(lpp, PCIE_AHB_CTRL_BUS_ERROR_SUPPRESS, PCIE_AHB_CTRL);
 
 	/* Hold endpoint reset for rst_interval (200 ms) while clocks and registers are ready */
-	if (gpio_is_valid(lpp->reset_gpio)) {
+	if (lpp->reset_gpio) {
 		dev_info(lpp->dev, "port %d: holding reset for %d ms before release\n",
 			 lpp->id, lpp->rst_interval);
 		msleep(lpp->rst_interval);
@@ -590,7 +590,7 @@ static int grx500_pcie_hw_init(struct grx500_pcie_port *lpp)
 		u32 rc_dr = pcie_app_rd(lpp, PCIE_RC_DR);
 		u32 lctlsts = pcie_rc_cfg_rd(lpp, PCIE_LCTLSTS);
 		u32 lctlsts2 = pcie_rc_cfg_rd(lpp, PCIE_LCTLSTS2);
-		int gval = gpio_is_valid(lpp->reset_gpio) ? gpio_get_value(lpp->reset_gpio) : -1;
+		int gval = lpp->reset_gpio ? gpiod_get_raw_value_cansleep(lpp->reset_gpio) : -1;
 
 		dev_info(lpp->dev,
 			 "port %d: PHY link down (PHY_SR=0x%08x RC_DR=0x%08x LCTLSTS=0x%08x LCTLSTS2=0x%08x gpio=%d CFG3=0x%08x CFG4=0x%08x)\n",
@@ -1048,21 +1048,15 @@ static int grx500_pcie_probe(struct platform_device *pdev)
 		return PTR_ERR(lpp->core_clk);
 	}
 
-	lpp->reset_gpio = of_get_named_gpio(np, "reset-gpio", 0);
-	if (gpio_is_valid(lpp->reset_gpio)) {
-		ret = devm_gpio_request(dev, lpp->reset_gpio, "pcie-reset");
-		if (ret) {
-			dev_err(dev, "failed to request reset-gpio %d: %d\n",
-				lpp->reset_gpio, ret);
-			return ret;
-		}
-		dev_info(dev, "acquired reset-gpio %d\n", lpp->reset_gpio);
-	} else if (lpp->reset_gpio == -EPROBE_DEFER) {
-		dev_info(dev, "reset-gpio deferred\n");
-		return -EPROBE_DEFER;
-	} else {
-		dev_info(dev, "no valid reset-gpio found (%d)\n", lpp->reset_gpio);
-	}
+	/* Descriptor lookup accepts the legacy reset-gpio DT spelling too.
+	 * Keep raw levels: high_active_rst owns the vendor reset polarity.
+	 */
+	lpp->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_ASIS);
+	if (IS_ERR(lpp->reset_gpio))
+		return dev_err_probe(dev, PTR_ERR(lpp->reset_gpio),
+				     "failed to acquire endpoint reset GPIO\n");
+	if (lpp->reset_gpio)
+		dev_info(dev, "acquired endpoint reset GPIO\n");
 
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "csr");
 	if (!res)

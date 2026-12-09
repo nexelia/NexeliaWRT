@@ -2,7 +2,20 @@
   "changes": [
     "irq_domain_add_legacy/linear -> irq_domain_create_legacy/linear with OF fwnode",
     "from_timer -> timer_container_of; callback semantics unchanged",
-    "GPIO set callback returns int under current gpiolib; successful MMIO write returns0."
+    "GPIO set callback returns int under current gpiolib; successful MMIO write returns0.",
+    "UMT hrtimer_init plus callback assignment -> hrtimer_setup; relative CLOCK_MONOTONIC behavior retained.",
+    "DSA -> phylink_mac_ops via dsa_phylink_to_port; keep existing MAC/PCS bodies.",
+    "Disable broken EEE with current eee_disabled_modes bitmap.",
+    "Wave600 spurious frame notification: explicit non-MLO link_id=-1.",
+    "PCIe reset GPIO descriptor API with raw levels preserving vendor high_active_rst polarity and timings.",
+    "cfg80211 station/key wdev wrappers retain existing netdev-based helpers; management cookies are supplied by cfg80211.",
+    "Transmit power callbacks accept current radio/link indices; each wiphy still represents one Wave600 radio.",
+    "HE operation now comes from beacon data.",
+    "NAPI dummy netdev allocated once with alloc_netdev_dummy and freed on cleanup, retained across recovery detach/re-add.",
+    "Platform remove_new renamed to remove (void callback).",
+    "Reserved-memory name refresh resolves current FDT nodes by name; removed fdt_node field no longer accessed.",
+    "NVMEM explicitly includes linux/hex.h for MAC/hex conversion declarations.",
+    "AP recovery uses a short-lived heap AP-settings buffer as the enlarged cfg80211 struct exceeds the MIPS stack budget; error/free paths explicit."
   ],
   "files": [
     "arch/mips/lantiq/grx500/dma.c",
@@ -10,7 +23,16 @@
     "arch/mips/lantiq/grx500/irq.c",
     "arch/mips/pci/pcie-xrx500.c",
     "drivers/net/ethernet/grx500-datapath.c",
-    "drivers/gpio/gpio-xrx500.c"
+    "drivers/gpio/gpio-xrx500.c",
+    "drivers/net/ethernet/grx500-umt.c",
+    "drivers/net/ethernet/grx500-dsa.c",
+    "drivers/net/wireless/intel/wave600/wave600_ipc.c",
+    "arch/mips/pci/pcie-xrx500.c",
+    "drivers/net/wireless/intel/wave600/wave600_cfg80211.c",
+    "drivers/net/wireless/intel/wave600/wave600_umi.c",
+    "drivers/net/wireless/intel/wave600/wave600_dma.h",
+    "drivers/net/wireless/intel/wave600/wave600_dma.c",
+    "drivers/net/ethernet/grx500-dsa.c"
   ],
   "validation": "Incremental diagnostic compile pending; no firmware image yet."
 }

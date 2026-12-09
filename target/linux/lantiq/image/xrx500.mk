@@ -23,10 +23,12 @@ define Device/tplink_archer-ax50-v1
   KERNEL_INSTALL := 1
   KERNEL_LOADADDR := 0xa0020000
   KERNEL_ENTRY := 0xa0020000
-  KERNEL := kernel-bin | append-dtb | lzma | uImage lzma
+  # 64KiB dictionary keeps compressed input ahead of output at U-Boot 0x80800000.
+  KERNEL := kernel-bin | append-dtb | lzma -d16 | uImage lzma
   KERNEL_INITRAMFS := kernel-bin | append-dtb | lzma | uImage lzma
   DEVICE_PACKAGES := kmod-wave600-wifi wpad-basic-openssl iw wireless-regdb \
 	kmod-usb3 kmod-usb-dwc3 kmod-usb-net-cdc-ether usb-modeswitch
+  DEVICE_PACKAGES += chat comgt comgt-ncm kmod-crypto-crc32c kmod-crypto-hash kmod-fs-ext4 kmod-fs-vfat kmod-lib-crc16 kmod-lib-crc32c kmod-nls-cp437 kmod-nls-iso8859-1 kmod-nls-utf8 kmod-scsi-core kmod-usb-net-huawei-cdc-ncm kmod-usb-serial kmod-usb-serial-option kmod-usb-serial-wwan kmod-usb-storage luci-proto-ncm luci-proto-qmi ucode-mod-math wifi-scripts kmod-grx500-gic-watchdog iperf3 wpa-cli
   SUPPORTED_DEVICES += tplink,archer-ax50-v1
 endef
 TARGET_DEVICES += tplink_archer-ax50-v1

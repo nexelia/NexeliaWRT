@@ -1,0 +1,84 @@
+Subject: irqchip: restore CM2 local timer routing on GRX500
+
+GRX500 boots with the R4K timer routed through the GIC local timer input.
+The current single-cluster path does not program or unmask that input.
+Use the existing CM2 VPE selector sequence for this SoC, preserving the
+new cluster redirect implementation for other platforms. Only the mapped
+local IRQ is changed; firmware-owned inputs are not reset.
+
+--- a/drivers/irqchip/irq-mips-gic.c
++++ b/drivers/irqchip/irq-mips-gic.c
+@@ -530,10 +530,37 @@
+ 	.irq_unmask		=	gic_unmask_local_irq,
+ };
+ 
++#ifdef CONFIG_SOC_GRX500
++/* CM2 uses the GIC VPE selector, not CM3 cluster redirect registers. */
++static void grx500_gic_update_local_irq(struct irq_data *d, bool enable)
++{
++	struct gic_all_vpes_chip_data *cd = irq_data_get_irq_chip_data(d);
++	unsigned int intr = GIC_HWIRQ_TO_LOCAL(d->hwirq);
++	unsigned long flags;
++	int cpu;
++
++	cd->mask = enable;
++	raw_spin_lock_irqsave(&gic_lock, flags);
++	for_each_online_cpu(cpu) {
++		write_gic_vl_other(mips_cm_vp_id(cpu));
++		if (enable)
++			write_gic_vo_smask(BIT(intr));
++		else
++			write_gic_vo_rmask(BIT(intr));
++	}
++	raw_spin_unlock_irqrestore(&gic_lock, flags);
++}
++#endif
++
+ static void gic_mask_local_irq_all_vpes(struct irq_data *d)
+ {
+ 	struct gic_all_vpes_chip_data *cd;
+ 	int intr, cpu;
++
++#ifdef CONFIG_SOC_GRX500
++	grx500_gic_update_local_irq(d, false);
++	return;
++#endif
+ 
+ 	if (!mips_cps_multicluster_cpus())
+ 		return;
+@@ -550,6 +577,11 @@
+ {
+ 	struct gic_all_vpes_chip_data *cd;
+ 	int intr, cpu;
++
++#ifdef CONFIG_SOC_GRX500
++	grx500_gic_update_local_irq(d, true);
++	return;
++#endif
+ 
+ 	if (!mips_cps_multicluster_cpus())
+ 		return;
+@@ -721,10 +753,23 @@
+ 	if (!gic_local_irq_is_routable(intr))
+ 		return -EPERM;
+ 
++#ifdef CONFIG_SOC_GRX500
++	{
++		unsigned long flags;
++
++		raw_spin_lock_irqsave(&gic_lock, flags);
++		for_each_online_cpu(cpu) {
++			write_gic_vl_other(mips_cm_vp_id(cpu));
++			write_gic_vo_map(mips_gic_vx_map_reg(intr), map);
++		}
++		raw_spin_unlock_irqrestore(&gic_lock, flags);
++	}
++#else
+ 	if (mips_cps_multicluster_cpus()) {
+ 		for_each_online_cpu_gic(cpu, &gic_lock)
+ 			write_gic_vo_map(mips_gic_vx_map_reg(intr), map);
+ 	}
++#endif
+ 
+ 	return 0;
+ }

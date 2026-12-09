@@ -310,6 +310,8 @@ struct wave600_umi_msdu_in_amsdu_config {
 	u8 ht_msdu_in_amsdu;
 	u8 vht_msdu_in_amsdu;
 	u8 he_msdu_in_amsdu;
+	u8 status;
+	u8 reserved[3];
 } __packed;
 
 /* Vendor UMI_MAX_MPDU (0x046B) */
