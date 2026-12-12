@@ -3,7 +3,7 @@
 ## Polski
 
 Poniższe wyniki dotyczą prób w RAM na pojedynczym AX50 z Linuksem 7.3.7.
-Obraz 6.18.67 wymaga osobnego testu sprzętowego. Żaden wynik z poniższej
+Wyniki pełnych obrazów 6.18.67 i 7.3.7 są poniżej. Żaden wynik z tej
 tabeli nie potwierdza jeszcze całego obrazu z GitHub Actions.
 
 | Punkt dostępowy | WPA2 | WPA3 SAE z wymaganym PMF |
@@ -24,7 +24,7 @@ nadal udostępnia pozostałe kombinacje. Dla 2,4 GHz sprawdzono HT20.
 ## English
 
 The tests used one AX50 on Linux 7.3.7 with temporary changes in RAM.
-Linux 6.18.67 and the complete CI images still need separate hardware tests.
+See below for complete local RAM images on both kernels. CI builds still need separate tests.
 The phone obtained DHCP and HTTPS 200 with WPA3 SAE and mandatory PMF on
 2.4 GHz HT20 and 5 GHz HT20 or VHT80. WPA2 worked on 2.4 GHz HT20 and
 5 GHz HE20 and HE80. Untested combinations have no stability claim.
@@ -70,3 +70,34 @@ RAM boot guard test parameters included rdinit=/init, maxcpus=4 and
 watchdog.open_timeout=45. The RAM-only module option accepts an armed CPU0
 timer with the expected configuration and reload value. Normal flash
 boot retains the default refusal to take over an active timer.
+
+## 2026-12-13 · AX50 v1 EU · local initramfs
+
+| RAM build | 2.4 GHz WPA2 HT20 | 2.4 GHz WPA3 HT20 | 5 GHz WPA2 HE80 | 5 GHz WPA3 VHT80 |
+| --- | --- | --- | --- | --- |
+| OpenWrt 6.18.67 f8d983e2 | 200 | 200 | 200 | 200 |
+| NexeliaWRT 7.3.7 36c6ec02 | 200 | 200 | 200 | 200 |
+
+PL — Każde pole oznacza udaną próbę HTTPS z Galaxy S25 Ultra po Wi-Fi
+przez modem Huawei HiLink. Telefon uzyskał adres przez DHCP i odpowiedzi
+na ping z LAN oraz Internetu. Kanały 6 i 36, WPA3 z wymaganym PMF.
+W pierwszej próbie WPA2 na 7.3.7 testowa konfiguracja DHCP pomijała bramę.
+Po usunięciu tej opcji próba się powiodła. Oba obrazy uruchomiły cztery
+procesory logiczne, watchdog, LAN1 1 Gb/s, stronę logowania LuCI, odczyt
+temperatur i wyzwalacz diody USB. To krótkie testy AP. Pozostają do
+sprawdzenia stabilność długoterminowa, tryb klienta na tych obrazach
+i pełny most 4addr. Dla WPA3 na 5 GHz nadal używamy VHT80.
+
+EN — Each cell records a successful HTTPS request from a Galaxy S25 Ultra
+over Wi-Fi via Huawei HiLink. DHCP, LAN ping and Internet ping passed.
+Channels 6 and 36, required PMF for WPA3. The first 7.3.7 WPA2 run had
+no gateway due to a lab DHCP override. The repeat passed after removing it.
+Both images showed four logical CPUs, a running watchdog, 1 Gbit/s LAN1,
+the LuCI login page, temperature readings and the USB LED trigger.
+These short AP tests leave long-term stability, station mode on these
+builds and end-to-end 4addr unverified. Keep 5 GHz WPA3 at VHT80.
+
+| RAM image | SHA-256 |
+| --- | --- |
+| f8d983e2 | 9b0fbabe30d9071f423661d34799ba09a640a1cd50c79c08c3a038fbe55803b1 |
+| 36c6ec02 | 8b410a68e2496a2150770b905835d04317f9a6e5f16e5300c37db712a69eef3b |
