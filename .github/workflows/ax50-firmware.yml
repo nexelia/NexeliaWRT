@@ -50,7 +50,7 @@ jobs:
           cd bin/targets/lantiq/xrx500
           set -- *archer-ax50-v1*initramfs-kernel.bin
           test "$#" = 1 && test -s "$1" || exit 1
-          for package in kmod-wave600-wifi kmod-usb-net-cdc-ether wpad-basic-openssl luci; do
+          for package in kmod-wave600-wifi kmod-usb-net-cdc-ether kmod-usb-ledtrig-usbport kmod-grx500-gic-watchdog wpad-basic-openssl luci; do
             grep -h "^$package " *.manifest
           done
           grep -h '^kernel - 6\.18\.67' *.manifest
