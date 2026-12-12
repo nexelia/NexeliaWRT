@@ -49,3 +49,24 @@ Wireless settings still allow other combinations.
 - See [four-address test notes](AX50-4ADDR-LAB.md) for the station bridge scope.
 - Do not flash RAM artifacts. A successful image validation checks format,
   target and integrity. It does not certify boot, recovery or stability.
+
+## 7.3.7 · 1d1fd02a · RAM
+
+PL — Pełny lokalny obraz z RAM uruchomił cztery procesory logiczne.
+Sterownik przejął licznik CPU0 po 2,38 s. Po sześciu minutach watchdog
+nadal działał. LAN1 zestawił 1 Gb/s. Telefon uzyskał DHCP i HTTPS 200
+przez Huawei na 5 GHz VHT80, następnie na 2,4 GHz HT20 przy obu
+aktywnych radiach. Obie próby używały SAE z wymaganym PMF.
+W tym obrazie wykryto konflikt zasobów czujnika SoC i brak wyzwalacza LED USB.
+
+EN — The full local RAM image booted four logical CPUs. The CPU0 watchdog
+handoff took place at 2.38 s and the watchdog was still running after six
+minutes. LAN1 negotiated 1 Gbit/s. A phone obtained DHCP and HTTPS 200 via
+Huawei on 5 GHz VHT80, then on 2.4 GHz HT20 with both radios active.
+Both tests used SAE with required PMF. This revision showed a SoC sensor
+resource conflict and a missing USB LED trigger.
+
+RAM boot guard test parameters included rdinit=/init, maxcpus=4 and
+watchdog.open_timeout=45. The RAM-only module option accepts an armed CPU0
+timer with the expected configuration and reload value. Normal flash
+boot retains the default refusal to take over an active timer.
