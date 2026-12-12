@@ -16,4 +16,4 @@ define Target/Description
 endef
 
 # Experimental kernel port; generic patch stack still requires rebasing.
-KERNEL_PATCHVER:=7.3
+KERNEL_PATCHVER:=6.18

@@ -12,7 +12,7 @@ their existing path while this port is under hardware bring-up.
 
 --- a/arch/mips/kernel/setup.c
 +++ b/arch/mips/kernel/setup.c
-@@ -643,6 +643,13 @@ static void __init arch_mem_init(char **cmdline_p)
+@@ -650,6 +650,13 @@ static void __init arch_mem_init(char **cmdline_p)
  
  	check_kernel_sections_mem();
  

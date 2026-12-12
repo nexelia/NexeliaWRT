@@ -1,28 +1,26 @@
-Subject: [PATCH] of: reserved_mem: refresh dynamic region names after FDT copy
+Subject: [PATCH] of: refresh reserved-memory names from the current DTB
 
-Dynamic regions are recorded before MIPS copies its appended DTB out of
-init memory. Their names still point into the old blob when the reserved
-memory table is used by modules after free_initmem(). Static regions are
-already recorded from the copied blob in fdt_scan_reserved_mem_reg_nodes().
-
-Refresh existing dynamic-region names from the current blob before scanning
-the static regions. Node offsets remain valid across the byte-for-byte copy.
-Keep the original allocation geometry and reservation lifetime unchanged.
+Linux7.3 no longer stores fdt_node in reserved_mem. Resolve dynamic names
+under the current reserved-memory node while the old init blob is alive.
 
 --- a/drivers/of/of_reserved_mem.c
 +++ b/drivers/of/of_reserved_mem.c
-@@ -191,6 +191,14 @@ void __init fdt_scan_reserved_mem_reg_nodes(void)
- 	if (!fdt)
- 		return;
- 
-+	/* The FDT may have been copied since dynamic regions were saved.
-+	 * Do not retain names in the original, potentially init-only blob.
-+	 */
-+	for (int i = 0; i < reserved_mem_count; i++) {
-+		struct reserved_mem *rmem = &reserved_mem[i];
-+
-+		rmem->name = fdt_get_name(fdt, rmem->fdt_node, NULL);
-+	}
- 	node = fdt_path_offset(fdt, "/reserved-memory");
+@@ -256,6 +256,18 @@
  	if (node < 0) {
  		pr_info("Reserved memory: No reserved-memory node in the DT\n");
+ 		return;
++	}
++
++	/* Dynamic names may still refer to the original appended DTB. */
++	for (int i = 0; i < reserved_mem_count; i++) {
++		struct reserved_mem *rmem = &reserved_mem[i];
++		int offset;
++
++		if (!rmem->name)
++			continue;
++		offset = fdt_subnode_offset(fdt, node, rmem->name);
++		if (offset >= 0)
++			rmem->name = fdt_get_name(fdt, offset, NULL);
+ 	}
+ 
+ 	/* Attempt dynamic allocation of a new reserved_mem array */

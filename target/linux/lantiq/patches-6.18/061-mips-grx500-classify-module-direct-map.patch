@@ -8,7 +8,7 @@ The same predicate also selects the physical versus virtual PLT table.
 
 --- a/arch/mips/kernel/module.c
 +++ b/arch/mips/kernel/module.c
-@@ -206,7 +206,11 @@ static inline bool is_phys_addr(void *ptr)
+@@ -221,7 +221,11 @@ static inline bool is_phys_addr(void *ptr)
  {
 -#ifdef CONFIG_64BIT
 +#if defined(CONFIG_SOC_GRX500) && defined(CONFIG_EVA)
