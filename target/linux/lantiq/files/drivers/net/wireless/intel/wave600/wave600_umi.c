@@ -984,8 +984,8 @@ int wave600_send_set_bss(struct wave600_radio *radio,
 		memset(&p.he_mcs_nss[4], 0xff, 4);
 	}
 
-	if (settings && settings->beacon.he_oper) {
-		u32 oper_params = le32_to_cpu(settings->beacon.he_oper->he_oper_params);
+	if (settings && settings->he_oper) {
+		u32 oper_params = le32_to_cpu(settings->he_oper->he_oper_params);
 		p.he_bss_color = (u8)((oper_params & IEEE80211_HE_OPERATION_BSS_COLOR_MASK) >>
 				      IEEE80211_HE_OPERATION_BSS_COLOR_OFFSET);
 	} else {

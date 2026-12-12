@@ -1726,7 +1726,7 @@ static int wave600_cfg80211_change_virt_intf(struct wiphy *wiphy,
 static int wave600_cfg80211_mgmt_tx(struct wiphy *wiphy,
 				    struct wireless_dev *wdev_net,
 				    struct cfg80211_mgmt_tx_params *params,
-				    u64 cookie)
+				    u64 *cookie)
 {
 	struct wave600_radio *radio = wave600_wiphy_to_radio(wiphy);
 	int ret;
@@ -1734,12 +1734,12 @@ static int wave600_cfg80211_mgmt_tx(struct wiphy *wiphy,
 	if (!radio || !params || !params->buf || !params->len)
 		return -EINVAL;
 
-	radio->mgmt_tx_cookie = cookie;
+	*cookie = ++radio->mgmt_tx_cookie;
 
 	if (!radio->ap_started &&
 	    !(wdev_net->iftype == NL80211_IFTYPE_STATION &&
 	      radio->vap_added && radio->radio_enabled)) {
-		cfg80211_mgmt_tx_status(wdev_net, cookie, params->buf, params->len, false, GFP_KERNEL);
+		cfg80211_mgmt_tx_status(wdev_net, *cookie, params->buf, params->len, false, GFP_KERNEL);
 		return 0;
 	}
 
@@ -1747,7 +1747,7 @@ static int wave600_cfg80211_mgmt_tx(struct wiphy *wiphy,
 	if (ret)
 		return ret;
 
-	cfg80211_mgmt_tx_status(wdev_net, cookie, params->buf, params->len, true, GFP_KERNEL);
+	cfg80211_mgmt_tx_status(wdev_net, *cookie, params->buf, params->len, true, GFP_KERNEL);
 	return 0;
 }
 
@@ -2046,70 +2046,6 @@ static const struct ieee80211_txrx_stypes wave600_mgmt_stypes[NUM_NL80211_IFTYPE
 	},
 };
 
-static int wave600_op_add_station(struct wiphy *wiphy, struct wireless_dev *wireless,
-				const u8 *mac, struct station_parameters *params)
-{
-	if (!wireless || !wireless->netdev)
-		return -EOPNOTSUPP;
-	return wave600_cfg80211_add_station(wiphy, wireless->netdev, mac, params);
-}
-
-static int wave600_op_del_station(struct wiphy *wiphy, struct wireless_dev *wireless,
-				struct station_del_parameters *params)
-{
-	if (!wireless || !wireless->netdev)
-		return -EOPNOTSUPP;
-	return wave600_cfg80211_del_station(wiphy, wireless->netdev, params);
-}
-
-static int wave600_op_change_station(struct wiphy *wiphy, struct wireless_dev *wireless,
-				const u8 *mac, struct station_parameters *params)
-{
-	if (!wireless || !wireless->netdev)
-		return -EOPNOTSUPP;
-	return wave600_cfg80211_change_station(wiphy, wireless->netdev, mac, params);
-}
-
-static int wave600_op_get_station(struct wiphy *wiphy, struct wireless_dev *wireless,
-				const u8 *mac, struct station_info *sinfo)
-{
-	if (!wireless || !wireless->netdev)
-		return -EOPNOTSUPP;
-	return wave600_cfg80211_get_station(wiphy, wireless->netdev, mac, sinfo);
-}
-
-static int wave600_op_dump_station(struct wiphy *wiphy, struct wireless_dev *wireless,
-				int idx, u8 *mac, struct station_info *sinfo)
-{
-	if (!wireless || !wireless->netdev)
-		return -EOPNOTSUPP;
-	return wave600_cfg80211_dump_station(wiphy, wireless->netdev, idx, mac, sinfo);
-}
-
-static int wave600_op_add_key(struct wiphy *wiphy, struct wireless_dev *wireless,
-				int link_id, u8 key_index, bool pairwise, const u8 *mac_addr, struct key_params *params)
-{
-	if (!wireless || !wireless->netdev)
-		return -EOPNOTSUPP;
-	return wave600_cfg80211_add_key(wiphy, wireless->netdev, link_id, key_index, pairwise, mac_addr, params);
-}
-
-static int wave600_op_del_key(struct wiphy *wiphy, struct wireless_dev *wireless,
-				int link_id, u8 key_index, bool pairwise, const u8 *mac_addr)
-{
-	if (!wireless || !wireless->netdev)
-		return -EOPNOTSUPP;
-	return wave600_cfg80211_del_key(wiphy, wireless->netdev, link_id, key_index, pairwise, mac_addr);
-}
-
-static int wave600_op_set_default_mgmt_key(struct wiphy *wiphy, struct wireless_dev *wireless,
-				int link_id, u8 key_index)
-{
-	if (!wireless || !wireless->netdev)
-		return -EOPNOTSUPP;
-	return wave600_cfg80211_set_default_mgmt_key(wiphy, wireless->netdev, link_id, key_index);
-}
-
 static const struct cfg80211_ops wave600_cfg80211_ops = {
 	.add_virtual_intf = wave600_cfg80211_add_virt_intf,
 	.del_virtual_intf = wave600_cfg80211_del_virt_intf,
@@ -2126,15 +2062,15 @@ static const struct cfg80211_ops wave600_cfg80211_ops = {
 	.end_cac = wave600_cfg80211_end_cac,
 	.mgmt_tx = wave600_cfg80211_mgmt_tx,
 	.mgmt_tx_cancel_wait = wave600_cfg80211_mgmt_tx_cancel_wait,
-	.add_station = wave600_op_add_station,
-	.del_station = wave600_op_del_station,
-	.change_station = wave600_op_change_station,
-	.get_station = wave600_op_get_station,
-	.dump_station = wave600_op_dump_station,
-	.add_key = wave600_op_add_key,
-	.del_key = wave600_op_del_key,
+	.add_station = wave600_cfg80211_add_station,
+	.del_station = wave600_cfg80211_del_station,
+	.change_station = wave600_cfg80211_change_station,
+	.get_station = wave600_cfg80211_get_station,
+	.dump_station = wave600_cfg80211_dump_station,
+	.add_key = wave600_cfg80211_add_key,
+	.del_key = wave600_cfg80211_del_key,
 	.set_default_key = wave600_cfg80211_set_default_key,
-	.set_default_mgmt_key = wave600_op_set_default_mgmt_key,
+	.set_default_mgmt_key = wave600_cfg80211_set_default_mgmt_key,
 	.auth = wave600_cfg80211_auth,
 	.assoc = wave600_cfg80211_assoc,
 	.deauth = wave600_cfg80211_deauth,
