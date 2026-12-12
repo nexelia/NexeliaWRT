@@ -73,6 +73,7 @@ define KernelPackage/wave600-wifi
     $(LINUX_DIR)/net/wireless/cfg80211.ko \
     $(LINUX_DIR)/drivers/net/wireless/intel/wave600/wave600_wifi.ko
   AUTOLOAD:=$(call AutoLoad,60,cfg80211 wave600_wifi)
+  MODPARAMS.wave600_wifi:=sta_he160=1
 endef
 
 define KernelPackage/wave600-wifi/description

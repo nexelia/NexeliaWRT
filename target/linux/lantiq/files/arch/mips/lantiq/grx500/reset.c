@@ -363,23 +363,20 @@ static int __init grx500_reset_controller_init(void)
 }
 arch_initcall(grx500_reset_controller_init);
 
+/* This board has no software-controlled power cut. */
+static void __noreturn ltq_machine_halt(void)
+{
+	local_irq_disable();
+	for (;;)
+		cpu_relax();
+}
+
 static void ltq_machine_restart(char *command)
 {
 	local_irq_disable();
 	ltq_rcu_w32(ltq_rcu_r32(RCU_RST_REQ) | RCU_RD_SRST, RCU_RST_REQ);
-	unreachable();
-}
-
-static void ltq_machine_halt(void)
-{
-	local_irq_disable();
-	unreachable();
-}
-
-static void ltq_machine_power_off(void)
-{
-	local_irq_disable();
-	unreachable();
+	/* Stay stopped if the reset request does not take effect. */
+	ltq_machine_halt();
 }
 
 static int __init mips_reboot_setup(void)
@@ -406,7 +403,7 @@ static int __init mips_reboot_setup(void)
 
 	_machine_restart = ltq_machine_restart;
 	_machine_halt = ltq_machine_halt;
-	pm_power_off = ltq_machine_power_off;
+	pm_power_off = ltq_machine_halt;
 
 	gphy_rst_assert();
 	switch_reset_and_disable();

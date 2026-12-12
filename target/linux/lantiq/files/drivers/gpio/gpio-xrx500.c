@@ -262,11 +262,12 @@ static void xrx500_gpio_irq_handler(struct irq_desc *desc)
 	chained_irq_enter(chip, desc);
 
 	irncr = ltq_r32(p->port + GPIO_IRNCR);
-	/* acknowledge interrupt */
-	ltq_w32(irncr, p->port + GPIO_IRNCR);
 
-	for_each_set_bit(offset, &irncr, gc->ngpio)
-		generic_handle_domain_irq(gc->irq.domain, offset);
+	/* Child handlers acknowledge mapped lines. Clear only stray IRQs here. */
+	for_each_set_bit(offset, &irncr, gc->ngpio) {
+		if (generic_handle_domain_irq(gc->irq.domain, offset))
+			ltq_w32(BIT(offset), p->port + GPIO_IRNCR);
+	}
 
 	chained_irq_exit(chip, desc);
 }

@@ -261,7 +261,7 @@
 
 		rcu0: reset-controller@0 {
 			compatible = "lantiq,rcu-grx500", "lantiq,rcu-xrx500";
-			reg = <0x000000 0x80000>;
+			reg = <0x000000 0x81000>;
 			#reset-cells = <1>;
 		};
 

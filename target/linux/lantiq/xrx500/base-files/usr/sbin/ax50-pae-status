@@ -1,0 +1,36 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Show only aggregate PAE counters. An idle sample cannot establish inactivity.
+status=/sys/class/net/eth0/device/status
+if [ ! -r "$status" ]; then
+    echo "GRX500 datapath counters unavailable" >&2
+    exit 1
+fi
+
+awk '
+/^pae_bind=|^pae_live / {
+    for (i = 1; i <= NF; i++) {
+        if (split($i, pair, "=") == 2)
+            counter[pair[1]] = pair[2]
+    }
+}
+END {
+    split("tracked sampled hit_entries packets read_errors replace_ok replace_err del", keys)
+    for (i in keys) {
+        if (counter[keys[i]] !~ /^[0-9]+$/) {
+            print "Incomplete PAE counters" > "/dev/stderr"
+            exit 1
+        }
+    }
+    state = "idle"
+    if (counter["sampled"] > 0)
+        state = "no_hits_in_sample"
+    if (counter["hit_entries"] > 0 || counter["packets"] > 0)
+        state = "hardware_hits"
+    if (counter["read_errors"] > 0)
+        state = "read_error"
+    printf "{\"state\":\"%s\"", state
+    for (i = 1; i <= length(keys); i++)
+        printf ",\"%s\":%s", keys[i], counter[keys[i]]
+    print "}"
+}' "$status"
