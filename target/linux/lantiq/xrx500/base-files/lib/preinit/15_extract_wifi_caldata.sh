@@ -25,4 +25,6 @@ extract_wifi_caldata() {
 	esac
 }
 
+# RAM boots skip do_mount_root but still need the factory radio data.
+boot_hook_add initramfs extract_wifi_caldata
 boot_hook_add preinit_mount_root extract_wifi_caldata

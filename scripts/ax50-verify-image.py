@@ -32,6 +32,7 @@ def verify_kernel(image, version, ram):
     check((os_id, arch, kind) == (5, 5, 2), "expected Linux/MIPS kernel")
     payload = image[64:]
     check(len(payload) == size and zlib.crc32(payload) == payload_crc, "bad payload")
+    check(not ram or comp == 0, "RAM boot requires an uncompressed uImage")
     if comp == 3:
         decoder = lzma.LZMADecompressor(format=lzma.FORMAT_ALONE, memlimit=LIMIT)
         raw = decoder.decompress(payload, max_length=LIMIT)
