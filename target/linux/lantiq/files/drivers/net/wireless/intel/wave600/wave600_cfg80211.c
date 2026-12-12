@@ -1308,6 +1308,13 @@ static int wave600_cfg80211_auth(struct wiphy *wiphy, struct net_device *ndev,
 	return 0;
 }
 
+/* Only advertise the experimental station capability at registration.
+ * Enabling it still requires an explicit nl80211 request on the netdev.
+ */
+static bool sta_4addr;
+module_param(sta_4addr, bool, 0444);
+MODULE_PARM_DESC(sta_4addr, "Enable experimental four-address station support");
+
 static bool sta_he160;
 module_param(sta_he160, bool, 0644);
 MODULE_PARM_DESC(sta_he160, "Allow experimental contiguous HE160 on the next STA association");
@@ -1690,6 +1697,15 @@ static int wave600_cfg80211_change_virt_intf(struct wiphy *wiphy,
 		if (!ndev->ieee80211_ptr)
 			return -ENODEV;
 		old_type = ndev->ieee80211_ptr->iftype;
+		/* The firmware reads client type only when the peer is added.
+		 * Never silently change just the host bridge flag on a live link.
+		 */
+		if (type == NL80211_IFTYPE_STATION && params &&
+		    params->use_4addr != -1 &&
+		    !!params->use_4addr != ndev->ieee80211_ptr->use_4addr &&
+		    (radio->num_stations || radio->auth_pending ||
+		     radio->assoc_bss || radio->sta_bss_ready))
+			return -EBUSY;
 		/* ADD_VAP fixes the firmware operation mode. A live VAP must first
 		 * be removed; changing only wdev->iftype leaves firmware in AP mode.
 		 */
@@ -2350,6 +2366,8 @@ static int wave600_radio_init(struct wave600_dev *wdev, u8 radio_idx)
 
 	wiphy->interface_modes = BIT(NL80211_IFTYPE_AP) | BIT(NL80211_IFTYPE_STATION);
 	wiphy->flags |= WIPHY_FLAG_REPORTS_OBSS;
+	if (sta_4addr)
+		wiphy->flags |= WIPHY_FLAG_4ADDR_STATION;
 	wiphy->features |= NL80211_FEATURE_AP_MODE_CHAN_WIDTH_CHANGE | NL80211_FEATURE_SAE;
 	wiphy->extended_capabilities = wave600_ext_capa_ap;
 	wiphy->extended_capabilities_mask = wave600_ext_capa_ap;
