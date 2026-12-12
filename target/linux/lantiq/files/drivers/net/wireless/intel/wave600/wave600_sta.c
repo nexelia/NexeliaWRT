@@ -263,6 +263,13 @@ int wave600_cfg80211_add_station(struct wiphy *wiphy,
 	memset(&req, 0, sizeof(req));
 	req.sid = sid_cfm.sid;
 	req.vap_id = radio->vap_id;
+	/* Vendor UmiWDS_AES_e: FOUR_ADDRESSES_STATION (1) keeps normal
+	 * association and EAPOL, then uses four addresses for data.
+	 */
+	if (radio->wdev_net &&
+	    radio->wdev_net->iftype == NL80211_IFTYPE_STATION &&
+	    radio->wdev_net->use_4addr)
+		req.wds_client_type = 1;
 	req.aid = cpu_to_le16(params && params->aid ? params->aid : (sid + 1));
 	ether_addr_copy(req.addr, mac);
 	req.rates_len = rates_len;
