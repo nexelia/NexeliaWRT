@@ -125,7 +125,15 @@ static int __init init(void)
  ret = perform(3, &dummy);
  if (ret) goto unmap;
  /* Never take over an already running watchdog silently. */
- if ((initial_config & WD_START) && !takeover) { ret = -EBUSY; goto unmap; }
+ if (initial_config & WD_START) {
+  if (!takeover || initial_config != (WD_SCD | WD_NWAIT | WD_START) ||
+      initial_reload != U32_MAX) {
+   ret = -EBUSY;
+   goto unmap;
+  }
+  /* Tell the watchdog core to maintain the boot countdown until procd opens it. */
+  set_bit(WDOG_HW_RUNNING, &wdt.status);
+ }
  wdt.info = &info; wdt.ops = &ops;
  wdt.min_timeout = 1; wdt.max_timeout = 3600;
  wdt.max_hw_heartbeat_ms = (U32_MAX / rate) * 1000;

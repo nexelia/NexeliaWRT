@@ -17,3 +17,7 @@ endef
 
 # Experimental kernel port; generic patch stack still requires rebasing.
 KERNEL_PATCHVER:=6.18
+
+# Only the RAM image adopts the CPU0 boot guard armed before bootm.
+INITRAMFS_EXTRA_FILES = $(GENERIC_PLATFORM_DIR)/image/initramfs-base-files.txt $(PLATFORM_DIR)/xrx500/initramfs-watchdog.txt
+export AX50_WDT_FILE = $(PLATFORM_DIR)/xrx500/initramfs-watchdog.conf
