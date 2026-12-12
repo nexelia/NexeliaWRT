@@ -1,7 +1,7 @@
-name: NexeliaWRT AX50 firmware
+name: Nexelia AX50 6.18 RAM test
 on:
   push:
-    branches: ['beta/ax50-7.3']
+    branches: ['beta/ax50-6.18']
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,10 +24,10 @@ jobs:
         run: |
           ./scripts/feeds update -a
           ./scripts/feeds install -a
-          cp docs/nexelia/mainline-7.3.config .config
+          cp docs/nexelia/beta-6.18.config .config
           make defconfig
           grep -Fx 'CONFIG_TARGET_lantiq_xrx500_DEVICE_tplink_archer-ax50-v1=y' .config
-          grep -Fx 'CONFIG_LINUX_7_3=y' .config
+          grep -Fx 'CONFIG_LINUX_6_18=y' .config
           grep -F -- '-mtune=interaptiv' .config
           ./scripts/diffconfig.sh > ax50.diffconfig
       - name: Fetch sources
@@ -43,22 +43,22 @@ jobs:
         run: |
           set -eu
           cd bin/targets/lantiq/xrx500
-          set -- *archer-ax50-v1*sysupgrade.bin
+          set -- *archer-ax50-v1*initramfs-kernel.bin
           test "$#" = 1 && test -s "$1" || exit 1
           for package in kmod-wave600-wifi kmod-usb-net-cdc-ether wpad-basic-openssl luci; do
             grep -h "^$package " *.manifest
           done
-          grep -h '^kernel - 7\.3\.7' *.manifest
+          grep -h '^kernel - 6\.18\.67' *.manifest
           sha256sum "$1" *.manifest > SHA256SUMS.ax50
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: NexeliaWRT-AX50-test-${{ github.sha }}
+          name: Nexelia-AX50-6.18-RAM-${{ github.sha }}
           if-no-files-found: error
           retention-days: 7
           path: |
             ax50.diffconfig
-            bin/targets/lantiq/xrx500/*archer-ax50-v1*sysupgrade.bin
+            bin/targets/lantiq/xrx500/*archer-ax50-v1*initramfs-kernel.bin
             bin/targets/lantiq/xrx500/*.manifest
             bin/targets/lantiq/xrx500/SHA256SUMS.ax50
       - name: Show build errors

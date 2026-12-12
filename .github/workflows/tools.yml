@@ -14,6 +14,7 @@ on:
     branches-ignore:
       - master
       - beta/ax50-7.3
+      - beta/ax50-6.18
 
 permissions:
   contents: read
