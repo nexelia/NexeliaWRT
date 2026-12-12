@@ -85,7 +85,7 @@ W pierwszej próbie WPA2 na 7.3.7 testowa konfiguracja DHCP pomijała bramę.
 Po usunięciu tej opcji próba się powiodła. Oba obrazy uruchomiły cztery
 procesory logiczne, watchdog, LAN1 1 Gb/s, stronę logowania LuCI, odczyt
 temperatur i wyzwalacz diody USB. To krótkie testy AP. Pozostają do
-sprawdzenia stabilność długoterminowa, tryb klienta na tych obrazach
+sprawdzenia stabilność długoterminowa, powtarzalność łączenia klienta
 i pełny most 4addr. Dla WPA3 na 5 GHz nadal używamy VHT80.
 
 EN — Each cell records a successful HTTPS request from a Galaxy S25 Ultra
@@ -94,10 +94,30 @@ Channels 6 and 36, required PMF for WPA3. The first 7.3.7 WPA2 run had
 no gateway due to a lab DHCP override. The repeat passed after removing it.
 Both images showed four logical CPUs, a running watchdog, 1 Gbit/s LAN1,
 the LuCI login page, temperature readings and the USB LED trigger.
-These short AP tests leave long-term stability, station mode on these
+These short AP tests leave long-term stability, repeatable station reconnects on these
 builds and end-to-end 4addr unverified. Keep 5 GHz WPA3 at VHT80.
 
 | RAM image | SHA-256 |
 | --- | --- |
 | f8d983e2 | 9b0fbabe30d9071f423661d34799ba09a640a1cd50c79c08c3a038fbe55803b1 |
 | 36c6ec02 | 8b410a68e2496a2150770b905835d04317f9a6e5f16e5300c37db712a69eef3b |
+
+## 2026-12-13 · STA · ASUS
+
+PL — Oba lokalne obrazy uzyskały DHCP i odpowiedzi z Internetu jako
+klient WPA2 oraz WPA3 na 2,4 GHz HT20 i 5 GHz HE160. Na obu telefon
+połączony z AP WPA3 2,4 GHz otworzył stronę przez klienta WPA3 5 GHz.
+Wystąpiły rozłączenia z kodem 15, zwłaszcza w 6.18.67. Tam po przełączeniu
+z SAE na WPA2 na 5 GHz przy aktywnym AP przez ponad 70 s brakowało DHCP.
+Ponowna próba po zatrzymaniu obu radiów bez AP i z automatycznym MAC
+powiodła się. Przyczyna pozostaje do ustalenia.
+
+EN — Both RAM builds obtained DHCP and public ping replies as WPA2 and
+WPA3 stations at 2.4 GHz HT20 and 5 GHz HE160. A phone on a 2.4 GHz WPA3
+AP reached HTTPS via the 5 GHz WPA3 station on both. Reason 15 disconnects
+occurred on both, especially 6.18.67. Switching that build from SAE to WPA2
+on 5 GHz with the AP active gave no lease for over 70 s. A repeat after
+stopping both radios without the AP and with automatic MAC succeeded.
+The cause remains open. Manual radio down/up restored DHCP and ping
+within 22 s on 6.18.67 (5 GHz WPA2) and 19 s on 7.3.7 (2.4 GHz SAE).
+An upstream service interruption was not simulated.
