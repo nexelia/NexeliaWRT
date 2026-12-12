@@ -19,6 +19,7 @@ on:
       - 'toolchain/**'
     branches-ignore:
       - master
+      - beta/ax50-7.3
   workflow_dispatch:
 
 permissions:
