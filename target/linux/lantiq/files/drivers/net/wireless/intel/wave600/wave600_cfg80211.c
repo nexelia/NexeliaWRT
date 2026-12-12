@@ -348,16 +348,59 @@ int wave600_cfg80211_restore_ap(struct wave600_radio *radio)
 	return 0;
 }
 
-static int wave600_cfg80211_stop_ap(struct wiphy *wiphy, struct net_device *ndev,
-				    unsigned int link_id)
+static int wave600_remove_vap(struct wave600_radio *radio, bool stop_traffic)
 {
-	struct wave600_radio *radio = wave600_wiphy_to_radio(wiphy);
 	struct wave600_dev *wdev = radio->wdev;
 	struct {
 		u16 status;
 		u8 vap_id;
 		u8 reserved;
 	} __packed p;
+	int ret, remove_ret;
+
+	if (wdev->state != W600_STATE_RUNNING || atomic_read(&wdev->in_recovery))
+		return -ENETRESET;
+
+	memset(&p, 0, sizeof(p));
+	p.vap_id = radio->vap_id;
+
+	/* The hidden STA master never started BSS traffic. MR3 asserts
+	 * on STOP_VAP_TRAFFIC for that inactive context.
+	 */
+	if (stop_traffic) {
+		ret = wave600_ipc_cmd_radio(wdev, radio->radio_idx,
+					    WAVE600_UM_MAN_STOP_VAP_TRAFFIC_REQ,
+					    WAVE600_MC_MAN_STOP_VAP_TRAFFIC_CFM,
+					    &p, sizeof(p), NULL, 0, 5000,
+					    radio->vap_id);
+		if (ret)
+			dev_err(wdev->dev, "Radio %u remove_vap: STOP_VAP_TRAFFIC failed: %d\n", radio->radio_idx, ret);
+		if (ret == -ENETRESET || atomic_read(&wdev->in_recovery))
+			return -ENETRESET;
+	}
+
+	ret = wave600_ipc_cmd_radio(wdev, radio->radio_idx,
+				    WAVE600_UM_MAN_REMOVE_VAP_REQ,
+				    WAVE600_MC_MAN_REMOVE_VAP_CFM,
+				    &p, sizeof(p), NULL, 0, 5000,
+				    radio->vap_id);
+	if (ret)
+		dev_err(wdev->dev, "Radio %u remove_vap: REMOVE_VAP failed: %d\n", radio->radio_idx, ret);
+	if (ret == -ENETRESET || atomic_read(&wdev->in_recovery))
+		return -ENETRESET;
+
+	remove_ret = ret;
+	ret = wave600_send_vap_db_del(radio);
+	if (ret)
+		dev_warn(wdev->dev, "Radio %u remove_vap: VAP_DB DEL failed: %d\n", radio->radio_idx, ret);
+	return remove_ret ?: ret;
+}
+
+static int wave600_cfg80211_stop_ap(struct wiphy *wiphy, struct net_device *ndev,
+				    unsigned int link_id)
+{
+	struct wave600_radio *radio = wave600_wiphy_to_radio(wiphy);
+	struct wave600_dev *wdev = radio->wdev;
 	int ret;
 
 	wave600_cfg80211_abort_scan(radio);
@@ -387,28 +430,13 @@ static int wave600_cfg80211_stop_ap(struct wiphy *wiphy, struct net_device *ndev
 	/* Ensure all stations are removed from FW before stopping/removing the VAP */
 	wave600_radio_flush_stations(radio);
 
-	memset(&p, 0, sizeof(p));
-	p.vap_id = radio->vap_id;
-
-	ret = wave600_ipc_cmd_radio(wdev, radio->radio_idx,
-				    WAVE600_UM_MAN_STOP_VAP_TRAFFIC_REQ,
-				    WAVE600_MC_MAN_STOP_VAP_TRAFFIC_CFM,
-				    &p, sizeof(p), NULL, 0, 5000,
-				    radio->vap_id);
-	if (ret)
-		dev_err(wdev->dev, "Radio %u stop_ap: STOP_VAP_TRAFFIC failed: %d\n", radio->radio_idx, ret);
-
-	ret = wave600_ipc_cmd_radio(wdev, radio->radio_idx,
-				    WAVE600_UM_MAN_REMOVE_VAP_REQ,
-				    WAVE600_MC_MAN_REMOVE_VAP_CFM,
-				    &p, sizeof(p), NULL, 0, 5000,
-				    radio->vap_id);
-	if (ret)
-		dev_err(wdev->dev, "Radio %u stop_ap: REMOVE_VAP failed: %d\n", radio->radio_idx, ret);
-
-	ret = wave600_send_vap_db_del(radio);
-	if (ret)
-		dev_warn(wdev->dev, "Radio %u stop_ap: VAP_DB DEL failed: %d\n", radio->radio_idx, ret);
+	ret = wave600_remove_vap(radio, true);
+	if (ret == -ENETRESET) {
+		radio->ap_started = false;
+		radio->vap_added = false;
+		radio->radio_enabled = false;
+		return 0;
+	}
 	radio->vap_added = false;
 
 	if (radio->radio_enabled) {
@@ -1668,6 +1696,24 @@ static int wave600_cfg80211_change_virt_intf(struct wiphy *wiphy,
 		if (old_type != type && (radio->vap_added || radio->ap_started ||
 					 radio->scan_in_progress))
 			return -EBUSY;
+		if (old_type != type && type == NL80211_IFTYPE_AP) {
+			/* The STA scan path reserves VAP 0 with a synthetic MAC
+			 * (wave600_vap_mac). A real AP needs its own BSSID.
+			 * Drop the hidden master after VSTA 7 is gone, before
+			 * either the AP scan or start_ap allocates VAP 0.
+			 */
+			radio->vap_id = 0;
+			if (radio->sta_master_added) {
+				int ret = wave600_remove_vap(radio, false);
+
+				if (ret)
+					return ret;
+				radio->sta_master_added = false;
+				dev_info(radio->wdev->dev,
+					 "Radio %u released STA master before AP setup\n",
+					 radio->radio_idx);
+			}
+		}
 		ndev->ieee80211_ptr->iftype = type;
 		return 0;
 	}
