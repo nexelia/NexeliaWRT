@@ -8,7 +8,11 @@
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/hwmon.h>
-#include <linux/io.h>
+#include <lantiq_soc.h>
+
+/* The reset controller already owns and maps the entire RCU window. */
+#define GRX500_TEMP_CTRL 0x80100
+#define GRX500_TEMP_DATA 0x80104
 #include <linux/iopoll.h>
 #include <linux/mutex.h>
 #include <linux/math64.h>
@@ -18,7 +22,7 @@ static bool enable = true;
 module_param(enable, bool, 0644);
 MODULE_PARM_DESC(enable, "Enable sensor conversions after verifying register state");
 
-struct grx500_sensor { void __iomem *base; struct mutex lock; };
+struct grx500_sensor { struct mutex lock; };
 static struct platform_device *sensor_pdev;
 
 static int grx500_temp_read(struct device *dev, enum hwmon_sensor_types type,
@@ -32,13 +36,13 @@ static int grx500_temp_read(struct device *dev, enum hwmon_sensor_types type,
 	if (!READ_ONCE(enable))
 		return -ENODATA;
 	mutex_lock(&s->lock);
-	saved = ioread32be(s->base);
-	iowrite32be((saved & ~(BIT(0) | BIT(3))) | BIT(11), s->base);
+	saved = ltq_rcu_r32(GRX500_TEMP_CTRL);
+	ltq_rcu_w32((saved & ~(BIT(0) | BIT(3))) | BIT(11), GRX500_TEMP_CTRL);
 	usleep_range(20, 50);
-	iowrite32be((saved & ~(GENMASK(10, 8) | BIT(11) | BIT(3))) | BIT(8) | BIT(0), s->base);
-	ret = read_poll_timeout(ioread32be, raw, raw & BIT(31), 10, 20000,
-				false, s->base + 4);
-	iowrite32be(saved, s->base);
+	ltq_rcu_w32((saved & ~(GENMASK(10, 8) | BIT(11) | BIT(3))) | BIT(8) | BIT(0), GRX500_TEMP_CTRL);
+	ret = read_poll_timeout(ltq_rcu_r32, raw, raw & BIT(31), 10, 20000,
+				false, GRX500_TEMP_DATA);
+	ltq_rcu_w32(saved, GRX500_TEMP_CTRL);
 	mutex_unlock(&s->lock);
 	if (ret)
 		return ret;
@@ -69,11 +73,9 @@ static int grx500_probe(struct platform_device *pdev)
 	struct device *hwmon;
 	s = devm_kzalloc(&pdev->dev, sizeof(*s), GFP_KERNEL);
 	if (!s) return -ENOMEM;
-	s->base = devm_platform_ioremap_resource(pdev, 0);
-	if (IS_ERR(s->base)) return PTR_ERR(s->base);
 	mutex_init(&s->lock);
 	dev_info(&pdev->dev, "sensor ctrl=0x%08x data=0x%08x (conversions %s)\n",
-		ioread32be(s->base), ioread32be(s->base + 4), enable ? "enabled" : "disabled");
+		ltq_rcu_r32(GRX500_TEMP_CTRL), ltq_rcu_r32(GRX500_TEMP_DATA), enable ? "enabled" : "disabled");
 	hwmon = devm_hwmon_device_register_with_info(&pdev->dev, "grx500", s,
 						    &grx500_chip, NULL);
 	return PTR_ERR_OR_ZERO(hwmon);
@@ -84,12 +86,11 @@ static struct platform_driver grx500_driver = {
 };
 static int __init grx500_init(void)
 {
-	struct resource res = DEFINE_RES_MEM(0x16080100, 8);
 	int ret;
 	if (!of_machine_is_compatible("tplink,archer-ax50-v1")) return -ENODEV;
 	ret = platform_driver_register(&grx500_driver);
 	if (ret) return ret;
-	sensor_pdev = platform_device_register_simple("ax50-grx500-hwmon", -1, &res, 1);
+	sensor_pdev = platform_device_register_simple("ax50-grx500-hwmon", -1, NULL, 0);
 	if (IS_ERR(sensor_pdev)) {
 		platform_driver_unregister(&grx500_driver);
 		return PTR_ERR(sensor_pdev);
