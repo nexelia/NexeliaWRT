@@ -1,0 +1,39 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Report the HiLink USB link and IPv4 route without contacting the carrier.
+# A default route does not establish Internet reachability or radio technology.
+
+case "$#" in
+0) ;;
+*) echo "Usage: ax50-hilink-status" >&2; exit 2 ;;
+esac
+
+found=0
+for dev in /sys/class/net/*; do
+	usb="$dev/device/.."
+	[ -r "$usb/idVendor" ] && [ -r "$usb/idProduct" ] || continue
+	[ "$(cat "$usb/idVendor")" = 12d1 ] || continue
+	[ "$(cat "$usb/idProduct")" = 14dc ] || continue
+	found=1
+	name=${dev##*/}
+	driver=$(readlink "$dev/device/driver")
+	carrier=$(cat "$dev/carrier" 2>/dev/null) || carrier=unknown
+	speed=$(cat "$usb/speed" 2>/dev/null) || speed=unknown
+	addr=$(ip -4 addr show dev "$name" | awk '$1 == "inet" { print $2; exit }')
+	metric=$(ip -4 route show default | awk -v iface="$name" '
+		$1 == "default" {
+			matchdev = 0
+			metric = 0
+			for (i = 2; i < NF; i++) {
+				if ($i == "dev" && $(i+1) == iface) matchdev = 1
+				if ($i == "metric") metric = $(i+1)
+			}
+			if (matchdev) { print metric; exit }
+		}')
+	printf 'device=%s usb=12d1:14dc driver=%s usb_mbps=%s carrier=%s ipv4=%s default_metric=%s\n' \
+		"$name" "${driver##*/}" "$speed" "$carrier" "${addr:-none}" "${metric:-none}"
+done
+if [ "$found" -eq 0 ]; then
+	echo "No network interface for Huawei 12d1:14dc" >&2
+	exit 1
+fi
