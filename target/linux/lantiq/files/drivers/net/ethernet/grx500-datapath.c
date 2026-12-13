@@ -1540,8 +1540,13 @@ static int grx500_poll(struct napi_struct *napi, int budget)
 						dev_kfree_skb_any(skb);
 					} else {
 						napi_gro_receive(napi, skb);
-						wlan_ndev->stats.rx_packets++;
-						wlan_ndev->stats.rx_bytes += wlan_len;
+						/* DirectConnect bypasses the radio RX path. */
+						if (wlan_ndev->pcpu_stat_type == NETDEV_PCPU_STAT_TSTATS) {
+							dev_sw_netstats_rx_add(wlan_ndev, wlan_len);
+						} else {
+							wlan_ndev->stats.rx_packets++;
+							wlan_ndev->stats.rx_bytes += wlan_len;
+						}
 					}
 				} else {
 					wlan_ndev->stats.rx_dropped++;
