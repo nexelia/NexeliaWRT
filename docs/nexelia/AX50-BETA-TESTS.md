@@ -263,3 +263,88 @@ a fresh boot. The 5 GHz WPA3 row uses the successful transfer after
 reloading the Wave600 module in RAM. This disrupts both radios and is
 never triggered automatically by this test build. The 7.3.7 series passed
 after a 2.4 GHz scan retry. WPA3 HE on 5 GHz remains unresolved. Use VHT80.
+
+## 2026-12-13 · 64-bit counters and sustained forwarding
+
+Local RAM images on one EU v1 unit. No flash upgrade.
+
+| Linux | Local commit | WLAN → LAN1 median Mb/s | LAN1 → WLAN median Mb/s | Max sampled SoC °C | WLAN RX drops during transfers |
+|---|---|---:|---:|---:|---:|
+| 7.3.7 | `2a262cbf` | 107.46 | 220.56 | 58.2 | 53 |
+| 6.18.67 | `e65e553c` | 114.90 | 224.38 | 58.7 | 48 |
+
+PL — Naprawiliśmy zerowanie statystyk po 4 GiB na 32-bitowej platformie.
+Wave600 i ścieżka odbioru GRX500 DirectConnect używają teraz liczników
+64-bitowych dla każdego procesora. Na każdym jądrze wykonaliśmy po 17
+lokalnych transferów TCP po 256 MiB w każdym kierunku. Trasa prowadziła
+między dwiema kartami laptopa przez LAN1, AX50 w trybie klienta WPA3
+HE80 i ASUS-a na kanale 100. Obie karty Wi-Fi współdzieliły czas antenowy.
+Liczniki w obu kierunkach przekroczyły 4 GiB, a iw i /proc/net/dev
+pokazały zgodne wartości. Brak rozłączeń w logu podczas tych transferów
+i brak przyrostu błędów RX/TX LAN1. Wystąpiły odrzucenia RX Wi-Fi.
+Pętla testowa korzystała z DNAT i SNAT.
+
+EN — Fixed counter wrap at 4 GiB on 32-bit systems. Wave600 and the
+GRX500 DirectConnect receive path now use 64-bit per-CPU counters.
+On each kernel we ran 17 local TCP transfers of 256 MiB per direction
+between two laptop adapters through LAN1, the AX50 WPA3 HE80 station
+and ASUS on channel 100. Both Wi-Fi adapters shared airtime. Both
+counters crossed 4 GiB and iw agreed with /proc/net/dev. No logged
+disconnects during these transfers and no new LAN1 RX/TX errors.
+WLAN RX drops occurred. These are double-NAT forwarding measurements.
+
+### Local AP · S25 · first completed pair per profile
+
+HTTP 200 · 32 MiB each way · ↓ LAN1 → S25 · ↑ S25 → LAN1 · Mb/s
+
+| GHz / mode | 7.3.7 ↓ | 7.3.7 ↑ | 6.18.67 ↓ | 6.18.67 ↑ |
+|---|---:|---:|---:|---:|
+| 2.4 HT20 WPA2 | 47.8 | 65.7 | 47.5 | 49.4 |
+| 2.4 HT20 WPA3 | 53.0 | 56.6 | 46.7 | 66.6 |
+| 5 HE80 WPA2 | 228.7 | 99.0 | 233.8 | 189.9 |
+| 5 VHT80 WPA3 | 226.4 | 231.1 | 221.8 | 377.1 |
+
+PL — Na 6.18.67 powtórzyliśmy pięć cykli AP WPA2 HE80 → klient HE80 →
+AP WPA3 VHT80 → klient HE80. Przed kolejnym AP czekaliśmy na połączenie
+klienta i trasę domyślną. Telefon przeszedł 10/10 prób DHCP i transferu.
+Szybkie przełączanie z klientem HE160 pozostaje do sprawdzenia.
+Na poprzednim obrazie 6.18.67 podczas próby zatrzymania radia po zmianach
+trybu router sam się zrestartował. Nie ustaliliśmy przyczyny. Nowy monitor
+pomija historię utrat sygnału po przerwie w pomiarach powyżej 30 sekund.
+
+Na 6.18.67 po wyłączeniu radia klienta zapasowa trasa przez Huawei USB
+przejęła ruch (6/6 ping i DNS). Po ponownym włączeniu radia odnotowano
+kod 15, po czym wróciła trasa przez ASUS-a (3/3 ping). Test nie potwierdza
+technologii sieci komórkowej ani przełączania w razie awarii operatora
+przy zachowanej łączności z punktem dostępowym.
+
+EN — On 6.18.67 we repeated five cycles of WPA2 HE80 AP → HE80 station →
+WPA3 VHT80 AP → HE80 station. We waited for the station to connect and
+obtain a default route before each AP. All ten phone DHCP and data tests
+passed. Rapid switching via HE160 still needs investigation. The previous
+6.18.67 image rebooted during a radio stop test after mode changes. The
+cause is unknown. The new monitor discards carrier history after gaps
+longer than 30 seconds.
+
+On 6.18.67 the Huawei USB backup route took over after disabling the
+station radio (6/6 ping and DNS). Re-enabling the radio produced one
+reason 15 disconnect, then restored the ASUS route (3/3 ping). Cellular
+technology and upstream failure with Wi-Fi still associated remain unverified.
+
+### GitHub Actions
+
+[7.3.7 · 2a262cbf](https://github.com/nexelia/NexeliaWRT/actions/runs/49064073533)
+· [6.18.67 · e65e553c](https://github.com/nexelia/NexeliaWRT/actions/runs/49064079953)
+
+PL — Obie kompilacje zakończone sukcesem. Sprawdzono sumy SHA-256,
+formaty i zawartość initramfs. Moduły Wave600 i GRX500 oraz skrypt
+odzyskiwania połączenia są identyczne z testowanymi lokalnie. Każda
+para obrazów różni się w 12 innych plikach, m.in. metadanych, pakietach
+APK, iperf3 i libcrypto. Na sprzęcie uruchomiono lokalne obrazy RAM.
+Plik sysupgrade 7.3.7 przeszedł kontrolę formatu. Nie wykonano instalacji.
+
+EN — Both builds passed. Verified SHA-256 lists, image formats and
+initramfs contents. Wave600, GRX500 and station recovery matched the
+local builds. Each pair differs in 12 other files including metadata,
+APK data, iperf3 and libcrypto. Only local RAM images ran on hardware.
+The 7.3.7 sysupgrade passed format checks and remains unflashed.
