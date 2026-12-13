@@ -1,12 +1,28 @@
-# NexeliaWRT — TP-Link Archer AX50 v1 EU
+# NexeliaWRT · TP-Link Archer AX50 v1 EU · Linux 7.3.7
 
-**Experimental Linux 7.3.7 migration. No installable image or deployment yet.**
+**Kandydat do testów w RAM / RAM test candidate · c4671843**
 
-PL: Trwa kompilacja i migracja sterowników. Kod tej gałęzi nie jest gotowym
-wydaniem firmware do wgrania. [Stan i wyniki sprawdzeń](docs/nexelia/KERNEL-7.3.md).
+PL — Ta gałąź zawiera pełny port testowy oparty na OpenWrt. Na AX50
+sprawdziliśmy klienta WPA3 HE80, LAN1 i cztery tryby punktu dostępowego
+z Galaxy S25. Dla AP 5 GHz z WPA3 wybierz **VHT80**. Tryb HE z WPA3
+na tym AP może spowodować restart. Pełny most WDS pozostaje niesprawdzony.
+Obraz initramfs służy wyłącznie do startu w RAM. Nie wgrywaj go przez
+panel TP-Link, LuCI ani sysupgrade.
 
-EN: Driver migration and builds are in progress. See the
-[current status and limitations](docs/nexelia/KERNEL-7.3.md).
+EN — This branch contains a downstream OpenWrt test build. We checked
+the WPA3 HE80 uplink, LAN1 and four AP modes with a Galaxy S25. Use
+**VHT80** for a 5 GHz WPA3 AP. HE with WPA3 on that AP can reboot the
+router. End-to-end WDS remains unverified. The initramfs image is for
+RAM boot only. Never install it using TP-Link firmware update, LuCI
+or sysupgrade.
+
+[Wyniki i ograniczenia / Tests and limitations](docs/nexelia/AX50-BETA-TESTS.md)
+· [4addr / WDS](docs/nexelia/AX50-4ADDR-LAB.md)
+· [GitHub Actions](https://github.com/nexelia/NexeliaWRT/actions/runs/49076769593)
+
+[PR #27455](https://github.com/openwrt/openwrt/pull/27455) obejmuje osobny
+port rozruchowy bez Wi-Fi i sieci Ethernet w Linuksie. The upstream PR
+is a separate boot-only series without Linux Wi-Fi or Ethernet support.
 
 ---
 

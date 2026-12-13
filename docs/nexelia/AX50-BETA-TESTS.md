@@ -394,3 +394,112 @@ GRX500 and Wave600 modules verified. No installation or NAND boot test.
 The 6.18 workflow still distributes only the RAM image.
 
 SHA-256 `ef7c554c6eb40138a4d7a849380861d3cfdf0f7f2e76d48d40f969bc2ef70ce4`
+
+## 2026-12-13 · Linux 6.18.67 · GitHub Actions 49064079953
+
+PL — Uruchomiono w RAM plik initramfs z [GitHub Actions](https://github.com/nexelia/NexeliaWRT/actions/runs/49064079953)
+dla e65e553c. Cztery procesory logiczne, watchdog, LAN1 1 Gb/s i klient
+WPA3 na kanale 100 HE80 działały. Następnie ponownie załadowano moduł
+tego obrazu z opcją sta_4addr=1. Na odłączonym wlan0 wykonano test
+wdev_create z oryginalnym common.uc i osobną kopią poprawionego pliku
+w /tmp. Włączenie i wyłączenie WDS w starej wersji pozostawiało 4addr
+aktywne. Po poprawce zwykły klient nie mógł już wejść do mostu. Próba
+wyłączenia 4addr przed odłączeniem portu zwróciła „Object busy”.
+Usunięto most i przywrócono tryb interfejsu. Brama odpowiedziała 3/3.
+
+EN — Booted the e65e553c GitHub Actions initramfs in RAM. Four logical
+CPUs, watchdog, 1 Gb/s LAN1 and a channel 100 HE80 WPA3 uplink worked.
+Reloaded the bundled driver with sta_4addr=1. On disconnected wlan0,
+tested wdev_create with the original common.uc and a separate patched
+copy in /tmp. The original left 4addr enabled after switching WDS off.
+The patched helper restored normal bridge rejection. Disabling 4addr
+while still attached failed with “Object busy” as expected. Removed the
+test bridge and restored interface type. The gateway answered 3/3.
+This tests the control path only. No four-address AP was available.
+
+### S25 ↔ LAN · 32 MiB per direction / w każdym kierunku
+
+| AP | Pobieranie / Download (Mb/s) | Wysyłanie / Upload (Mb/s) |
+| --- | ---: | ---: |
+| 5 GHz WPA3 VHT80 | 214.44 | 363.98 |
+| 5 GHz WPA2 HE80 | 224.16 | 326.07 |
+| 2.4 GHz WPA3 HT20 | 48.46 | 66.96 |
+| 2.4 GHz WPA2 HT20 | 63.45 | 54.60 |
+
+PL — To próby lokalne z perspektywy telefonu, po jednej udanej na tryb.
+Przy pierwszej próbie 2,4 GHz WPA2 telefon nie znalazł sieci. Powtórka
+z wydłużonym skanowaniem przeszła. Próby AP używały fabrycznej dla tego
+obrazu wersji common.uc. Nie uruchomiono tu całego obrazu z poprawką.
+
+EN — Local transfers from the phone's perspective, one successful run per
+mode. Initial 2.4 GHz WPA2 scan missed the AP. A retry with longer scan
+intervals passed. AP tests used the image's original common.uc. This boot
+does not qualify the complete patched image.
+
+## 2026-12-13 · Linux 7.3.7 · NexeliaWRT c4671843
+
+PL — Lokalny obraz RAM z poprawionym common.uc. Domyślne ustawienia
+sterownika odrzuciły 4addr. Po ponownym załadowaniu modułu z parametrem
+sta_4addr=1 próba wyłączenia 4addr na porcie mostu została odrzucona.
+Po odłączeniu portu zwykły klient nie mógł ponownie wejść do mostu.
+Pierwsze 3 pingi po przeładowaniu sterownika nie wróciły. Po zestawieniu
+łącza wykonano pięć cykli z odpowiedzią bramy na 11/11 pingów.
+
+EN — Local RAM image with patched common.uc. Driver defaults rejected
+4addr. With sta_4addr=1, disabling 4addr while bridged failed as expected.
+After detaching the port, disabling WDS restored normal bridge rejection.
+Three gateway pings failed initially after module reload. Once connected,
+five cycles passed with 11/11 replies. These are control tests only.
+
+| AP | Pobieranie / Download (Mb/s) | Wysyłanie / Upload (Mb/s) |
+| --- | ---: | ---: |
+| 5 GHz WPA3 VHT80 | 203.60 | 383.35 |
+| 5 GHz WPA2 HE80 | 192.42 | 369.22 |
+| 2.4 GHz WPA3 HT20 | 58.05 | 51.33 |
+| 2.4 GHz WPA2 HT20 | 65.91 | 48.82 |
+
+S25 ↔ LAN, 32 MiB per direction / w każdym kierunku. HT20 on channel 6,
+VHT80 and HE80 on channel 36. MFP confirmed on both WPA3 tests.
+
+## 2026-12-13 · Linux 6.18.67 · OpenWrt 8bd1cdd7
+
+PL — Pełny lokalny obraz RAM. Przy aktywnej opcji sta_4addr=1 wykonano
+pięć cykli przełączania na odłączonym wlan0. Brama odpowiedziała 11/11
+przez wlan1. Na obu testach WPA3 potwierdzono MFP. Początkowa próba
+wyjścia przez USB dała 1/3 odpowiedzi. Po zatrzymaniu radia Huawei
+przejął ruch (6/6 i DNS). Wi-Fi odzyskało domyślną trasę po około
+22 sekundach. Oba łącza odpowiedziały 3/3 w powtórce.
+
+EN — Full local RAM image. With sta_4addr=1, five control cycles on
+disconnected wlan0 passed while wlan1 received 11/11 gateway replies.
+Both WPA3 tests showed MFP. The first direct USB probe received 1/3.
+Huawei took over on radio shutdown (6/6 and DNS). Wi-Fi regained the
+default route after about 22 seconds. Each link returned 3/3 on repeat.
+The modem did not confirm the radio technology.
+
+| AP | Pobieranie / Download (Mb/s) | Wysyłanie / Upload (Mb/s) |
+| --- | ---: | ---: |
+| 5 GHz WPA3 VHT80 | 217.98 | 333.95 |
+| 5 GHz WPA2 HE80 | 228.65 | 339.39 |
+| 2.4 GHz WPA3 HT20 | 55.67 | 66.78 |
+| 2.4 GHz WPA2 HT20 | 64.24 | 53.96 |
+
+S25 ↔ LAN, 32 MiB per direction / w każdym kierunku. HT20 on channel 6,
+VHT80 and HE80 on channel 36.
+
+### SHA-256 · initramfs
+
+| Linux | Lokalny test RAM / Local RAM boot | GitHub Actions |
+| --- | --- | --- |
+| 6.18.67 | `ccb99d7039f868157f3a795504ca7f9c251ce0e201430d3336bab4ea00065caa` | [8bd1cdd7](https://github.com/nexelia/NexeliaWRT/actions/runs/49076774021) · `c2d04b7ead2a27e9ada8bc05009fd0bdca19669682a02cd1293f894b7724a931` |
+| 7.3.7 | `6d6583e4093b11e180ef715d45737b67bcf4522787116bb7ffa02ec9682e8769` | [c4671843](https://github.com/nexelia/NexeliaWRT/actions/runs/49076769593) · `36c8ee519bc6ed7d0dbeca17a1d9c2a1b95ac1615680a452fcf28e4a469f7aa6` |
+
+PL — Obie kompilacje GitHub Actions przeszły kontrole. W najnowszej
+parze dla każdego jądra różni się 12 plików w initramfs, w tym libcrypto,
+iperf3 i metadane. Moduły oraz common.uc są identyczne. Wyniki sprzętowe
+dla 8bd1cdd7 i c4671843 dotyczą obrazów lokalnych. Bez testu zapisu NAND.
+
+EN — Both GitHub Actions runs passed. Each latest CI image differs from
+its local counterpart in 12 initramfs files, including libcrypto, iperf3
+and metadata. Modules and common.uc match. Hardware results for 8bd1cdd7
+and c4671843 apply to the local images. NAND installation was not tested.
