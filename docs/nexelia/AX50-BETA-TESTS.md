@@ -121,3 +121,20 @@ stopping both radios without the AP and with automatic MAC succeeded.
 The cause remains open. Manual radio down/up restored DHCP and ping
 within 22 s on 6.18.67 (5 GHz WPA2) and 19 s on 7.3.7 (2.4 GHz SAE).
 An upstream service interruption was not simulated.
+
+## 2026-12-13 · 45 min · 7.3.7 36c6ec02
+
+PL — W 181 próbkach co 15 s działały Ethernet, połączenie WPA3 5 GHz
+i brama ASUS-a. Odpowiedzi z Internetu 177/181, a przez Wi-Fi laptopa
+bezpośrednio do ASUS-a 129/132 w krótszym pomiarze. SoC 52,1–56,1°C.
+Test przy niewielkim ruchu. Pod obciążeniem potrzebne są dalsze próby.
+
+EN — All 181 samples taken 15 s apart showed working Ethernet, a connected
+5 GHz WPA3 station and replies from the ASUS gateway. Internet ping returned
+177/181, and a shorter direct laptop Wi-Fi control returned 129/132.
+SoC 52.1–56.1°C. Light traffic only. Sustained load testing is pending.
+
+[6.18.67 CI](https://github.com/nexelia/NexeliaWRT/actions/runs/49035521938)
+and [7.3.7 CI](https://github.com/nexelia/NexeliaWRT/actions/runs/49035514567)
+passed. The CI artifacts differ from local RAM builds. Wave600, GRX500 hwmon,
+watchdog and USB LED module contents matched in each pair.
