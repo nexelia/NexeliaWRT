@@ -503,3 +503,56 @@ EN — Both GitHub Actions runs passed. Each latest CI image differs from
 its local counterpart in 12 initramfs files, including libcrypto, iperf3
 and metadata. Modules and common.uc match. Hardware results for 8bd1cdd7
 and c4671843 apply to the local images. NAND installation was not tested.
+
+## 2026-12-13 · Archer AX50 v1 EU · 4461674e / cce30e93
+
+PL — Testy lokalnych obrazów w RAM po zmianach obsługi resetu, GPIO i ASC1.
+Na obu jądrach działał klient 5 GHz WPA3 SAE z PMF przy HE80, LAN 1 Gb/s,
+cztery procesory logiczne i watchdog. Galaxy S25 przesyłał po 32 MiB w każdą
+stronę przez HTTP do laptopa w LAN. Kierunki podano z perspektywy telefonu.
+Część skanów nie wykryła AP 2,4 GHz. Połączenie po nazwie sieci zadziałało.
+Wyniki są pojedynczymi próbami i nie określają maksymalnej przepustowości.
+
+EN — Local RAM boots after reset, GPIO and ASC1 changes. Both kernels ran a
+5 GHz WPA3 SAE client with PMF at HE80, gigabit LAN, four logical CPUs and a
+watchdog. A Galaxy S25 exchanged 32 MiB each way over HTTP with a wired laptop.
+Directions refer to the phone. Some scans missed the 2.4 GHz AP. Joining by
+SSID worked. These individual measurements do not establish peak throughput.
+
+| AP | 6.18.67 ↓ / ↑ (Mb/s) | 7.3.7 ↓ / ↑ (Mb/s) |
+| --- | ---: | ---: |
+| 2.4 GHz WPA2 HT20 | 30.66 / 12.63 | 34.02 / 14.53 |
+| 2.4 GHz WPA3 HT20 | 15.03 / 23.39 | 28.97 / 14.56 |
+| 5 GHz WPA2 HE80 | 157.93 / 312.78 | 205.42 / 354.22 |
+| 5 GHz WPA3 VHT80 | 66.64 / 74.32 | 223.26 / 371.22 |
+| 5 GHz WPA3 VHT80 · powtórka / repeat | 218.62 / 298.74 | — |
+
+PL — Na 6.18.67 po zatrzymaniu radia ruch przejął Huawei USB (6/6 odpowiedzi
+i DNS). Po ponownym włączeniu radia klient uzyskał dzierżawę 22 s od rozłączenia.
+Pięć cykli 4addr na odłączonym wlan0 przeszło przy 11/11 odpowiedziach bramy
+przez wlan1. Pełny most WDS pozostaje niesprawdzony. Na 7.3.7 Huawei miał
+0/3 odpowiedzi z Internetu w RAM, po instalacji w A uzyskał 3/3. Nie ustalono
+technologii komórkowej. Sprawdzono sumy danych A i niezmieniony fabryczny B.
+Po próbie 6.18.67 router wrócił do 7.3.7 i sam połączył się z Wi-Fi.
+**AP 5 GHz WPA3 pozostaje przy VHT80. HE z PMF może zawiesić radio.**
+
+EN — On 6.18.67 Huawei USB took over on radio shutdown (6/6 replies and DNS).
+After re-enabling the radio, DHCP returned 22 s after disconnection. Five
+4addr control cycles on disconnected wlan0 passed with 11/11 gateway replies
+on wlan1. End-to-end WDS remains unverified. On 7.3.7 Huawei Internet probes
+returned 0/3 in RAM and 3/3 after installation in A. Cellular technology
+remains unconfirmed. Readback verified A and unchanged factory B. After the
+6.18.67 trial the router returned to 7.3.7 and reconnected automatically.
+**Use VHT80 for 5 GHz WPA3 AP. HE with PMF may hang the radio.**
+
+### SHA-256 · initramfs
+
+| Linux | RAM · lokalny / local | GitHub Actions |
+| --- | --- | --- |
+| 6.18.67 | `b7ca761e35aa591064b20338c8eee9fdc04cd0e7df1614ba17a036c8e70952fb` | [4461674e](https://github.com/nexelia/NexeliaWRT/actions/runs/49083678778) · `6cf08d7ba9f8dbbc077403def17afc530eb540d3b554af0936b7e600bb785859` |
+| 7.3.7 | `d80855f950bee6aa98e522b741ec5fc4b7d009fcf1c8f4787b184cec77cb0cfa` | [cce30e93](https://github.com/nexelia/NexeliaWRT/actions/runs/49083673541) · `daa86a2e551b0683d4347e025271bfdc81f3e349514279b918c1cec386015dcf` |
+
+PL — Sprawdzono sumy i format plików z CI. Każda para initramfs różni się
+w 12 plikach, m.in. libcrypto, iperf3 i metadanych. Moduły są identyczne.
+EN — CI checksums and image formats passed. Each initramfs pair differs in
+12 files including libcrypto, iperf3 and metadata. All kernel modules match.
