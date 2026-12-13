@@ -22,7 +22,12 @@ return view.extend({
 		if (data[1].board_name != 'tplink,archer-ax50-v1')
 			return E('p', {}, _('This page requires an Archer AX50 v1.'));
 		var self = this, state = data[0];
+		var pl = /^pl\b/i.test(document.documentElement.lang);
 		var children = [
+			E('a', { href: L.url('admin/network/ax50_ap') }, pl ? 'Ustaw Wi-Fi 2,4 GHz dla klientów LAN' : 'Set up 2.4 GHz Wi-Fi for LAN clients'),
+			E('p', {}, pl ?
+				'Przed włączeniem relayd ustaw hasło roota. Jedna podsieć IPv4 z routerem nadrzędnym (relayd) lub osobna podsieć AX50 (NAT). Nazwa i hasło Wi-Fi pozostają bez zmian. Odnów dzierżawę DHCP po zmianie trybu. Urządzenia ze stałym IP mogą wymagać zmiany adresu.' :
+				'Set a root password before enabling relay. Use one upstream IPv4 subnet (relayd) or a separate AX50 subnet (NAT). Wi-Fi names and passwords stay unchanged. Renew DHCP after switching. Static addresses may need adjustment.'),
 			E('h2', {}, _('Wi-Fi client mode')),
 			E('p', {}, _('Routed mode provides a separate LAN with local DHCP and NAT. IPv4 relay mode obtains client addresses from the upstream router without local NAT.')),
 			E('p', {}, _('IPv4 relay is a pseudo-bridge, not a transparent WDS bridge. IPv6 relay and hardware flow offload are not enabled in this mode. The upstream Wi-Fi network becomes part of the trusted LAN.')),
