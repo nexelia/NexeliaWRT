@@ -171,7 +171,9 @@ static void wave600_recovery_work_fn(struct work_struct *work)
 				prev_sta_cnt[i]++;
 			}
 		}
+		spin_lock_bh(&r->peer_rx_lock);
 		memset(r->stations, 0, sizeof(r->stations));
+		spin_unlock_bh(&r->peer_rx_lock);
 		r->num_stations = 0;
 		if (r->ndev) {
 			netif_carrier_off(r->ndev);

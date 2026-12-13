@@ -74,8 +74,8 @@ static struct wave600_station *wave600_add_sta_entry(struct wave600_radio *radio
 	for (i = 0; i < WAVE600_MAX_STATIONS; i++) {
 		if (!radio->stations[i].valid) {
 			sta = &radio->stations[i];
+			spin_lock_bh(&radio->peer_rx_lock);
 			memset(sta, 0, sizeof(*sta));
-			sta->valid = true;
 			ether_addr_copy(sta->mac, mac);
 			sta->sid = sid;
 			sta->connect_time = ktime_get_seconds();
@@ -85,8 +85,10 @@ static struct wave600_station *wave600_add_sta_entry(struct wave600_radio *radio
 				sta->signal_avg = radio->sta_signal;
 			}
 			sta->is_authorized = false;
-			dev_get_stats(radio->ndev, &sta->netdev_stats_base);
+			sta->valid = true;
 			radio->num_stations++;
+			spin_unlock_bh(&radio->peer_rx_lock);
+			dev_get_stats(radio->ndev, &sta->netdev_stats_base);
 			return sta;
 		}
 	}
@@ -98,7 +100,9 @@ static void wave600_del_sta_entry(struct wave600_radio *radio, const u8 *mac)
 	struct wave600_station *sta = wave600_find_sta(radio, mac);
 
 	if (sta) {
+		spin_lock_bh(&radio->peer_rx_lock);
 		memset(sta, 0, sizeof(*sta));
+		spin_unlock_bh(&radio->peer_rx_lock);
 		if (radio->num_stations > 0)
 			radio->num_stations--;
 	}
@@ -488,7 +492,9 @@ void wave600_sta_disconnect(struct wave600_radio *radio)
 				&req, sizeof(req), &cfm, sizeof(cfm), 2000, radio->vap_id);
 		}
 	} else {
+		spin_lock_bh(&radio->peer_rx_lock);
 		memset(radio->stations, 0, sizeof(radio->stations));
+		spin_unlock_bh(&radio->peer_rx_lock);
 		radio->num_stations = 0;
 	}
 	radio->auth_sid_valid = false;
@@ -575,9 +581,11 @@ int wave600_cfg80211_get_station(struct wiphy *wiphy,
 		sinfo->signal_avg = sta->signal_avg;
 		sinfo->filled |= BIT_ULL(NL80211_STA_INFO_SIGNAL_AVG);
 	}
-	sinfo->rx_bytes = sta->rx_bytes;
+	spin_lock_bh(&radio->peer_rx_lock);
+	sinfo->rx_bytes = sta->rx_bytes + sta->dc_rx_bytes;
+	sinfo->rx_packets = sta->rx_packets + sta->dc_rx_packets;
+	spin_unlock_bh(&radio->peer_rx_lock);
 	sinfo->tx_bytes = sta->tx_bytes;
-	sinfo->rx_packets = sta->rx_packets;
 	sinfo->tx_packets = sta->tx_packets;
 	if (ndev->ieee80211_ptr &&
 	    ndev->ieee80211_ptr->iftype == NL80211_IFTYPE_STATION &&

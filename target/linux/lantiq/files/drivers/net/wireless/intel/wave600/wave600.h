@@ -53,6 +53,8 @@ struct wave600_station {
 	u8 bw;
 
 	/* Per-station counters */
+	u64 dc_rx_bytes;
+	u32 dc_rx_packets;
 	u64 rx_bytes;
 	u64 tx_bytes;
 	u32 rx_packets;
@@ -125,6 +127,7 @@ struct wave600_efuse_afe {
 };
 
 struct wave600_radio {
+	spinlock_t peer_rx_lock;
 	struct wave600_dev *wdev;
 	u8 radio_idx;		/* 0 = 2.4 GHz, 1 = 5 GHz */
 	u8 ep;			/* 1 for Radio 0, 0 for Radio 1 */

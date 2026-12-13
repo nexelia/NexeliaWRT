@@ -459,7 +459,9 @@ static int wave600_cfg80211_stop_ap(struct wiphy *wiphy, struct net_device *ndev
 	radio->ap_started = false;
 	memset(&radio->chandef, 0, sizeof(radio->chandef));
 	radio->is_secure = false;
+	spin_lock_bh(&radio->peer_rx_lock);
 	memset(radio->stations, 0, sizeof(radio->stations));
+	spin_unlock_bh(&radio->peer_rx_lock);
 	radio->num_stations = 0;
 	return 0;
 }
@@ -2439,6 +2441,7 @@ static int wave600_radio_init(struct wave600_dev *wdev, u8 radio_idx)
 	INIT_DELAYED_WORK(&radio->assoc_timeout_work, wave600_assoc_timeout_work);
 	INIT_WORK(&radio->mlme_rx_work, wave600_mlme_rx_work);
 	skb_queue_head_init(&radio->mlme_rx_queue);
+	spin_lock_init(&radio->peer_rx_lock);
 	mutex_init(&radio->scan_lock);
 
 	wiphy = wiphy_new(&wave600_cfg80211_ops, sizeof(struct wave600_radio *));

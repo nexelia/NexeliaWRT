@@ -1830,6 +1830,27 @@ int wave600_dma_data_path_start(struct wave600_dev *wdev)
  * Bind the AP netdevs (created by the cfg80211 layer, which owns their
  * lifecycle) to the DMA layer: NAPI, carrier state and TX queues.
  */
+static bool wave600_dcdp_rx_peer(struct net_device *ndev, const u8 *src,
+				 unsigned int len)
+{
+	struct wave600_radio *radio = wave600_ndev_to_radio(ndev);
+	struct wave600_station *sta;
+
+	if (!radio || !radio->wdev_net ||
+	    radio->wdev_net->iftype != NL80211_IFTYPE_AP)
+		return false;
+
+	spin_lock_bh(&radio->peer_rx_lock);
+	sta = wave600_find_sta(radio, src);
+	if (sta) {
+		sta->dc_rx_bytes += len;
+		sta->dc_rx_packets++;
+		WRITE_ONCE(sta->last_rx, jiffies);
+	}
+	spin_unlock_bh(&radio->peer_rx_lock);
+	return sta != NULL;
+}
+
 static int wave600_dcdp_get_subif(struct net_device *ndev, const u8 *mac,
 				  u16 *subif_id)
 {
@@ -1896,8 +1917,9 @@ void wave600_dma_enable_napi(struct wave600_dev *wdev)
 		if (!radio->ndev || !radio->dcdp_port || !radio->dcdp_port->active)
 			continue;
 
-		ret = grx500_dcdp_bind_netdev(radio->dcdp_port, radio->ndev,
-					     wave600_dcdp_get_subif);
+		ret = grx500_dcdp_bind_peer_ops(radio->dcdp_port, radio->ndev,
+					     wave600_dcdp_get_subif,
+					     wave600_dcdp_rx_peer);
 		if (ret)
 			dev_warn(wdev->dev, "Radio %d DCDP bind failed: %d\n", i, ret);
 	}
