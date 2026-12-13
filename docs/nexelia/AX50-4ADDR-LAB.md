@@ -19,7 +19,9 @@ normal managed mode. After enabling 4addr, iw reported the option as on
 and the bridge accepted wlan0. After removal and disabling 4addr the
 bridge rejected wlan0 again. The test removed the bridge and restored the
 original interface type. The upstream gateway answered three of three
-requests on wlan1. The Linux 6.18.67 check only compiled the driver objects.
+requests on wlan1. The first Linux 6.18.67 check only compiled the driver objects.
+On 2026-12-13 both kernels passed five hardware control cycles. See
+[the RAM test report](AX50-BETA-TESTS.md) for the exact builds.
 
 ## Remaining verification
 
