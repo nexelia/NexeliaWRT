@@ -138,3 +138,33 @@ SoC 52.1–56.1°C. Light traffic only. Sustained load testing is pending.
 and [7.3.7 CI](https://github.com/nexelia/NexeliaWRT/actions/runs/49035514567)
 passed. The CI artifacts differ from local RAM builds. Wave600, GRX500 hwmon,
 watchdog and USB LED module contents matched in each pair.
+
+## 2026-12-13 · station recovery
+
+[6.18.67 · 436d8b84](https://github.com/nexelia/NexeliaWRT/actions/runs/49046009902)
+· [7.3.7 · ce4974df](https://github.com/nexelia/NexeliaWRT/actions/runs/49046004358)
+
+PL — Na obu lokalnych obrazach RAM zasymulowano brak odpowiedzi usługi
+w oddzielnej kopii procesu kontrolnego. Po sześciu próbach nastąpił
+rzeczywisty restart radia. DHCP wróciło po 15 s na obu jądrach.
+Na 6.18.67 zasymulowano także rosnący licznik utrat połączenia podczas
+skanowania. Po 91 s nastąpił restart radia i po kolejnych 16 s wróciło DHCP.
+Przyczyna rozłączeń z kodem 15 nadal wymaga ustalenia.
+
+W osobnej 45-minutowej próbie 6.18.67 przy małym obciążeniu wszystkie
+181 pomiarów co 15 s potwierdziło działanie LAN, klienta WPA3 na 160 MHz,
+bramy i dostępu do Internetu. Pomiar kontrolny przez ASUS-a 181/181.
+Temperatura SoC 53,9–57,8°C. Bez błędów RX i TX na LAN1.
+
+EN — On each local RAM build an isolated copy of the monitor received
+simulated missing supplicant replies. After six polls a real radio restart
+restored DHCP in 15 s on both kernels. On 6.18.67 a simulated rising carrier
+drop counter while scanning triggered a real restart after 91 s and DHCP
+returned 16 s later. The reason 15 disconnect cause remains unresolved.
+Run the host-side regression checks with `sh scripts/ax50-reconnect-test.sh`.
+
+A separate 45-minute light-load run on 6.18.67 passed all 181 samples
+at 15 s intervals across LAN, 160 MHz WPA3 station, gateway and Internet.
+The simultaneous ASUS control passed 181/181. SoC 53.9–57.8°C.
+No LAN1 RX or TX errors. CI checks passed and the recovery script matched
+the hardware-tested local image on each branch. The binaries differ.
