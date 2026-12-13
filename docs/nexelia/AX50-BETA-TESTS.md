@@ -168,3 +168,64 @@ at 15 s intervals across LAN, 160 MHz WPA3 station, gateway and Internet.
 The simultaneous ASUS control passed 181/181. SoC 53.9–57.8°C.
 No LAN1 RX or TX errors. CI checks passed and the recovery script matched
 the hardware-tested local image on each branch. The binaries differ.
+
+## 2026-12-13 · 5 GHz STA · WPA3 SAE + PMF
+
+[7.3.7 · c016cebd](https://github.com/nexelia/NexeliaWRT/commit/c016cebd)
+· [6.18.67 · 6077e6e1](https://github.com/nexelia/NexeliaWRT/commit/6077e6e1)
+
+PL — Dla klienta 5 GHz zalecamy na razie **HE80**. Na obu jądrach
+zmiana szerokości w UCI zadziałała w kolejności 160 → 80 → 160 → 80 MHz.
+Potwierdziliśmy szerokość przez iw po każdym połączeniu. Na HE160 nadal
+występują duże spadki transferu. Przyczyna pozostaje otwarta.
+
+EN — We recommend **HE80** for this 5 GHz station setup. Both kernels
+followed the UCI width changes in order (160 → 80 → 160 → 80 MHz).
+We verified the width with iw after each association. HE160 throughput
+still varies widely. The root cause is open.
+
+Local RAM builds · ASUS channel 100 · laptop and AX50 share airtime.
+iperf3 TCP, 6 s per direction after 1 s warm-up, receiver Mb/s.
+A = laptop, B = AX50. RTX = B → A single-stream TCP retransmissions.
+
+| Linux | MHz | Run | A → B ×1 | B → A ×1 | A → B ×4 | B → A ×4 | RTX |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 7.3.7 | 80 | 1 | 125.2 | 280.7 | 216.9 | 333.1 | 0 |
+| 7.3.7 | 80 | 2 | 86.6 | 281.2 | 197.1 | 317.9 | 0 |
+| 7.3.7 | 160 | 1 | 39.5 | 15.2 | 195.7 | 18.4 | 1191 |
+| 7.3.7 | 160 | 2 | 28.3 | 79.5 | 189.1 | 18.2 | 1806 |
+| 6.18.67 | 80 | 1 | 134.9 | 278.0 | 234.1 | 357.2 | 0 |
+| 6.18.67 | 80 | 2 | 197.5 | 211.8 | 230.2 | 365.4 | 15 |
+| 6.18.67 | 160 | 1 | 27.2 | 87.0 | 149.3 | 10.3 | 379 |
+| 6.18.67 | 160 | 2 | 42.7 | 0.2 | 83.3 | 153.8 | 97 |
+
+### LAN1 ↔ WLAN · routing
+
+PL — Oddzielne pomiary przekazywania ruchu między kartami laptopa
+przez LAN1, AX50 i ASUS-a. Dwa transfery po 64 MiB w każdym kierunku,
+bez przyspieszania przepływów. Liczniki obu interfejsów potwierdziły
+trasę. Ta próba używa jednocześnie DNAT i SNAT, czego PAE nie obsługuje.
+
+EN — Separate forwarding runs between laptop adapters via LAN1, AX50
+and ASUS. Two 64 MiB transfers per direction with flow offload disabled.
+Interface counters confirmed the path. This setup uses simultaneous
+DNAT and SNAT, which PAE does not support.
+
+| Linux HE80 | WLAN → LAN1 Mb/s | LAN1 → WLAN Mb/s |
+|---|---:|---:|
+| 7.3.7 | 113.0 / 137.7 | 221.5 / 222.6 |
+| 6.18.67 | 123.0 / 128.4 | 214.4 / 218.8 |
+
+### 7.3.7 · WPA3 AP 2.4 GHz HT20 → WPA3 STA 5 GHz HE80
+
+PL — S25 pobrał przez zwykły NAT z laptopa w sieci ASUS-a po 32 MiB
+w każdej próbie. Po przeładowaniu zapory z aktywnym AP tabela przepływów
+objęła oba interfejsy. Przy sprzętowej akceleracji były trafienia PAE,
+ale pobieranie trwało 14,44 i 17,68 s. Przy programowej trwało 5,22 i 8,37 s.
+Te krótkie pomiary dotyczą tylko opisanej trasy radiowej.
+
+EN — An S25 downloaded 32 MiB per run through ordinary NAT from the
+laptop on the ASUS network. Reloading the firewall with the AP up
+included both radios in the flowtable. With hardware offload we saw PAE
+hits, yet transfers took 14.44 and 17.68 s. Software flow offload took
+5.22 and 8.37 s. These short tests apply only to this wireless path.
