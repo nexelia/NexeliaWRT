@@ -348,3 +348,49 @@ initramfs contents. Wave600, GRX500 and station recovery matched the
 local builds. Each pair differs in 12 other files including metadata,
 APK data, iperf3 and libcrypto. Only local RAM images ran on hardware.
 The 7.3.7 sysupgrade passed format checks and remains unflashed.
+
+### 2026-12-13 · 5 GHz HE80, WPA3 SAE, PMF required / wymagany
+
+PL — Na 7.3.7 (2a262cbf) podmieniano wyłącznie moduł Wave600 w RAM.
+S25 przesyłał po 32 MiB w obie strony do laptopa po LAN, kanał 36.
+Wyniki w Mb/s z perspektywy telefonu. Każdy wariant to pojedyncza próba.
+Błąd 3050 oznacza awarię firmware radia MR3. Przy oknie 0 nastąpił
+restart routera. Nadal zalecamy VHT80 dla AP WPA3 na 5 GHz.
+
+EN — Only the Wave600 module in RAM was replaced on 7.3.7 (2a262cbf).
+An S25 exchanged 32 MiB each way with a wired laptop on channel 36.
+Rates are Mb/s from the phone's perspective. One attempt per variant.
+3050 denotes an MR3 firmware fault. The router rebooted in the window 0
+test. VHT80 remains recommended for a 5 GHz WPA3 AP.
+
+| Block Ack | A-MSDU | Window | Pobieranie / Download | Wysyłanie / Upload |
+| --- | --- | --- | --- | --- |
+| on | off | 64 | 3050 | — |
+| on | on | 0 (unchanged) | 3050 | — |
+| on after authorization | on | 64 | 3050 (+1.29 s) | — |
+| off | off | 64 | 18.53 | 10.45 |
+| off | on | 64 | 99.47 | 11.86 |
+
+PL — W obu próbach bez Block Ack potwierdzono MFP. Niska prędkość
+wysyłania wyklucza tę zmianę jako rozwiązanie. Eksperymentalnych modułów
+nie dołączono do obrazów. Po wyłączeniu radia klienta na 7.3.7 Huawei USB
+przejął ruch (6/6 ping i DNS). Po powrocie Wi-Fi ponownie działała trasa
+przez ASUS-a (3/3). Technologia radiowa modemu pozostaje nieznana.
+
+EN — MFP was confirmed in both trials without Block Ack. Poor uplink
+rates rule this out as a fix. No experimental modules shipped. On 7.3.7
+Huawei USB took over after station radio shutdown (6/6 ping and DNS).
+Wi-Fi regained priority after reconnection (3/3). The modem's cellular
+radio technology remains unverified.
+
+**6.18.67 e65e553c · lokalny sysupgrade / local sysupgrade**
+
+PL — Sprawdzono format, sumy, identyfikator urządzenia, jądro i odczyt
+SquashFS z modułami GRX500 i Wave600. Bez instalacji i testu rozruchu
+z NAND. W GitHub Actions nadal publikowany jest tylko obraz RAM.
+
+EN — Format, checksums, board ID, kernel and readable SquashFS with
+GRX500 and Wave600 modules verified. No installation or NAND boot test.
+The 6.18 workflow still distributes only the RAM image.
+
+SHA-256 `ef7c554c6eb40138a4d7a849380861d3cfdf0f7f2e76d48d40f969bc2ef70ce4`
