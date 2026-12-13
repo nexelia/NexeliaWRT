@@ -626,3 +626,61 @@ hardware validation with matching Ethernet and Wi-Fi modules.
 Run `python3 scripts/ax50-peer-rx-test.py` on a build host with GCC and
 UBSan. This tests the lookup and accounting functions with simulated
 devices. It does not exercise NAPI scheduling, radio firmware or concurrency.
+
+## 2026-12-13 · AX50 v1 EU · 75fc284c / 5da063cf
+
+PL — Oba lokalne obrazy uruchomiono w RAM na fizycznym AX50 v1 EU.
+Przy każdym starcie działały cztery procesory logiczne, watchdog, LAN1
+1 Gb/s i klient WPA3 z PMF na 5 GHz HE80. Galaxy S25 przesłał po 32 MiB
+w każdym kierunku między AP a laptopem w LAN1. W każdej próbie oba liczniki
+bajtów stacji wzrosły o więcej niż rozmiar danych HTTP. Pierwszą próbę
+5 GHz WPA2 na 7.3.7 przerwał skrypt wybierający dwa interfejsy naraz.
+Poniżej wyniki po wskazaniu aktywnego radia. Pojedyncze pomiary z perspektywy
+telefonu, bez gwarancji stałej przepustowości.
+
+EN — Both local images booted from RAM on an AX50 v1 EU. Each reported
+four logical CPUs, a running watchdog, gigabit LAN1 and a WPA3 PMF client
+on 5 GHz HE80. A Galaxy S25 transferred 32 MiB each way to a laptop on LAN1.
+Each AP peer byte counter increased by more than the HTTP payload. The
+first 7.3.7 5 GHz WPA2 test stopped because the harness selected two
+interfaces. Results below use the active radio. Single measurements from
+the phone's perspective, not sustained rates.
+
+| AP | 6.18.67 ↓ / ↑ (Mb/s) | 7.3.7 ↓ / ↑ (Mb/s) |
+| --- | ---: | ---: |
+| 2.4 GHz HT20 WPA2 | 40.83 / 16.43 | 35.01 / 7.21 |
+| 2.4 GHz HT20 WPA3 PMF | 47.80 / 14.42 | 28.14 / 9.37 |
+| 5 GHz HE80 WPA2 | 212.79 / 346.00 | 208.76 / 270.82 |
+| 5 GHz VHT80 WPA3 PMF | 202.20 / 290.79 | 189.69 / 237.34 |
+
+PL — Na obu wersjach klient odzyskał łączność po 3/3 kontrolowanych resetach
+radia oraz po resecie AP VHT80 i przejściu na klienta. Po tymczasowej
+konfiguracji DHCP dla Huawei USB bezpośrednio odpowiedział 1/3 pakietów
+z Internetu na każdym obrazie. Po wyłączeniu radia działał DNS oraz
+6/6 odpowiedzi przez Huawei na 6.18 i 5/6 na 7.3. Technologia LTE pozostaje
+niepotwierdzona. Na 6.18 sprawdzono 5 cykli 4addr bez połączenia z drugim AP,
+przy 11/11 odpowiedziach bramy na drugim radiu. Pełny WDS, stabilność
+długoterminowa i AP WPA3 HE80 pozostają otwarte. Oba testy zakończono
+powrotem do cce30e93 w banku A. Sumy banku B zgodne z kopią.
+
+EN — Both builds recovered from 3/3 controlled STA resets and from a
+VHT80 AP reset followed by a switch to STA. With temporary USB DHCP
+configuration, direct Internet probes through Huawei received 1/3 replies
+on both. Upon radio shutdown, DNS worked and Huawei returned 6/6 on 6.18
+and 5/6 on 7.3. LTE radio technology was not confirmed. On 6.18 five
+unassociated 4addr cycles passed with 11/11 gateway replies on the other
+radio. Full WDS, long-term stability and WPA3 HE80 AP remain open. Both
+tests returned to cce30e93 on bank A. Bank B hashes matched the backup.
+
+### SHA-256 · local initramfs
+
+- 6.18.67 · 75fc284c · 20264c389d46c4e0441a1aaeb4c0d685235f450f1dfa121dcd8c04e40307aca3
+- 7.3.7 · 5da063cf · 3794e3f09bc3c6d7593bacd5bd8c065a00fb28b1755a4f8183469cdb47d48b76
+
+**PL — Instalacja:** initramfs służy wyłącznie do RAM. Oba lokalne
+sysupgrade przeszły tylko weryfikację `sysupgrade -T` na cce30e93.
+Nie podawaj żadnego z tych plików w panelu TP-Linka. Obrazu factory brak.
+
+**EN — Installation:** initramfs is RAM only. Both local sysupgrade
+archives passed `sysupgrade -T` on cce30e93 without flashing. Neither
+format is for the TP-Link web UI. No factory image is provided.
