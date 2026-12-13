@@ -184,6 +184,30 @@ function wave600_sta_width(phy, config) {
 		log('Unable to apply Wave600 station channel width');
 }
 
+// MR3 fault 3050 can reset the board when a 5 GHz HE AP uses SAE.
+// Limit the runtime PHY mode only. Keep the saved UCI settings and PMF.
+function wave600_ap_mode(phy, config, interfaces) {
+	if (config.band != '5g' || !match(config.htmode ?? '', /^HE(20|40|80|160)$/))
+		return;
+
+	let driver = fs.readlink(`/sys/class/ieee80211/${phy}/device/driver`) ?? '';
+	if (!match(driver, /\/wave600_wifi$/))
+		return;
+
+	for (let _, vif in interfaces) {
+		let ap = vif.config;
+		if (ap?.mode != 'ap' || ap.disabled == 1 ||
+		    !match(ap.encryption ?? '', /^(sae|psk3)([-+]|$)/))
+			continue;
+
+		let requested = config.htmode;
+		config.htmode = requested == 'HE20' ? 'HT20' :
+			requested == 'HE40' ? 'VHT40' : 'VHT80';
+		log(`Wave600 5 GHz SAE AP: using ${config.htmode} instead of ${requested} to avoid MR3 fault 3050`);
+		return;
+	}
+}
+
 function setup() {
 	let data = json(ARGV[3]);
 
@@ -225,6 +249,7 @@ function setup() {
 	delete config.hwmode;
 
 	validate('device', config);
+	wave600_ap_mode(data.phy, config, data.interfaces);
 	setup_phy(data.phy, data.config, data.data);
 
 	let supplicant_mesh;
