@@ -1,4 +1,156 @@
-# Archer AX50 v1 EU · beta lab · 2026-12-12
+# Archer AX50 v1 EU · OpenWrt / NexeliaWRT · RAM beta
+
+## 2026-12-13 · AX50 v1 EU · Test fizyczny / Hardware test
+
+| Obraz lokalny / Local image | SHA-256 initramfs | GitHub Actions |
+| --- | --- | --- |
+| OpenWrt 6.18.67 · 73355d4e | `a9ed1892c857df2a29d21c41bc5dabb2731b4ef41324d6a0291d7b6bc662617d` | [49113553400](https://github.com/nexelia/NexeliaWRT/actions/runs/49113553400) |
+| NexeliaWRT 7.3.7 · 3c9b0116 | `2f6ee490d33ae5b0310e47290fad162da38aa5813b6a0659633c62b526229898` | [49113548185](https://github.com/nexelia/NexeliaWRT/actions/runs/49113548185) |
+
+PL — Oba obrazy lokalne uruchomiono w RAM na pojedynczym routerze.
+Działały cztery rdzenie, watchdog, LAN1 1 Gb/s i procd. Na obu jądrach
+zamontowano cgroup2, przypisano jeden proces do tymczasowej grupy,
+potwierdzono zdarzenia populated 1 i 0 oraz dodatni czas CPU. Grupa
+została usunięta. Test nie obejmował wymuszania limitów pamięci ani CPU.
+
+EN — Both local images ran in RAM on one router. Four CPUs were online,
+the watchdog was running, LAN1 negotiated gigabit and procd ran as PID 1.
+Both kernels mounted cgroup2. A temporary group tracked a child process,
+reported populated 1 then 0, accounted CPU time and was removed. CPU and
+memory limit enforcement were outside this test.
+
+### AP · Galaxy S25 series · LAN1
+
+| Pasmo / Band | Tryb / Mode | PMF | 6.18.67 ↓ / ↑ Mb/s | 7.3.7 ↓ / ↑ Mb/s |
+| --- | --- | --- | ---: | ---: |
+| 2.4 GHz | WPA2 HT20 | off | 68.3 / 49.1 | 56.8 / 25.0 |
+| 2.4 GHz | WPA3 HT20 | on | 45.8 / 48.4 | 53.6 / 26.0 |
+| 5 GHz | WPA2 HE80 | off | 207.4 / 92.1 | 199.1 / 211.4 |
+| 5 GHz | WPA3 VHT80 | required | 236.9 / 377.2 | 201.6 / 297.3 |
+
+PL — Pojedyncze lokalne transfery HTTP po 32 MiB w każdym kierunku,
+mierzone na laptopie. ↓ do telefonu, ↑ z telefonu. Potwierdzono wzrost
+liczników RX i TX każdej stacji. To orientacyjne wartości dla krótkich
+transferów, bez pomiaru maksymalnej ani trwałej przepustowości.
+Na kanale 36 dla AP WPA3 wymuszono w konfiguracji HE80. Skrypt
+netifd wybrał VHT80 podczas uruchamiania, zachowując wpis HE80 w UCI.
+Hostapd potwierdził SAE i wymagane PMF, a sterownik MFP na stacji.
+Natywny HE80 z SAE w AP nadal ma problem MR3. Nie sprawdzono tu
+automatycznego wyboru dla HE20, HE40, HE160 i trybu mieszanego na sprzęcie.
+
+EN — Single local HTTP transfers of 32 MiB in each direction timed on
+the laptop. ↓ to phone, ↑ from phone. Per-station RX and TX counters
+increased in every case. These short samples do not establish peak
+or sustained throughput. On channel 36 the WPA3 AP requested HE80.
+Netifd selected VHT80 at runtime, leaving HE80 in UCI. Hostapd had SAE
+and required PMF. The driver reported MFP for the phone. Native HE80
+with SAE in AP mode still has the MR3 issue. Automatic fallback for
+HE20, HE40, HE160 and mixed authentication still needs hardware tests.
+
+### STA · WPA2 / WPA3
+
+| STA | MHz | 6.18.67 | 7.3.7 |
+| --- | --- | ---: | ---: |
+| WPA3 SAE HT20 | 2437 | 6.4 s | 12.6 s |
+| WPA2 PSK HT20 | 2437 | 12.6 s | 18.8 s |
+| WPA2 PSK HE80 | 5620 | 9.5 s | 9.5 s |
+| WPA3 SAE HE80 | 5620 | 15.7 s | 6.4 s |
+
+PL — Pierwsze wykrycie trasy po powrocie polecenia włączającego radio,
+jeden pomiar na kombinację. W każdej próbie po połączeniu uzyskano
+5/5 odpowiedzi bramy oraz 3/3 z Internetu. SAE negocjowało PMF. Brak
+błędów RX i TX na LAN1 po cyklu. Innych portów w tej serii nie sprawdzano.
+
+EN — Time to first observed route after the radio start command returned,
+one sample per combination. Each connected client got 5/5 gateway and
+3/3 Internet replies. SAE negotiated PMF. LAN1 RX and TX error counts
+were zero after the cycle. Other ports were outside this run.
+
+### USB · Huawei E3372 HiLink · LTE
+
+PL — Na obu jądrach urządzenie 12d1:14dc korzystało z cdc_ether
+i uzyskało adres przez tymczasowy profil DHCP na eth1. Na 7.3.7 modem
+potwierdził LTE i dwukrotnie uzyskano 5/5 odpowiedzi z Internetu.
+Przy pierwszym uruchomieniu 6.18.67 modem zgłaszał rozłączenie
+(kod 902) pomimo dostępności panelu. Kolejne uruchomienie tego samego
+pliku dało połączenie LTE (901, 19/101) oraz 5/5 odpowiedzi przez eth1.
+Nie ustalono przyczyny wcześniejszego rozłączenia.
+
+Po wyłączeniu radia na 6.18.67 jedyną domyślną trasą było eth1
+i uzyskano 5/5 odpowiedzi. Po ponownym włączeniu radia wystąpiły trzy
+rozłączenia z kodem 15. Klient sam odzyskał DHCP i pierwszeństwo trasy
+przez wlan1 około 49 s po rozłączeniu. Internet odpowiedział 5/5.
+Nie sprawdzano zachowania istniejących sesji ani awarii Internetu
+przy zachowanej łączności z AP.
+
+EN — Both kernels used cdc_ether for 12d1:14dc with temporary DHCP on
+eth1. On 7.3.7 the modem reported LTE and both Internet samples returned
+5/5. On the first 6.18.67 boot its panel was reachable, but reported
+disconnected (902). The same image on the next boot reported connected
+LTE (901, 19/101) and 5/5 Internet replies via eth1. The earlier failure
+remains unexplained.
+
+With the 6.18.67 radio down, eth1 was the sole default route and delivered
+5/5 replies. After enabling Wi-Fi three disconnects with reason 15 occurred.
+DHCP and the preferred wlan1 route recovered automatically about 49 seconds
+after disconnection. Internet probes then returned 5/5. Session continuity
+and upstream outages with an associated AP were not tested.
+
+### CI · SHA-256
+
+- 6.18.67 · `129f97d9e683f8b206a3723c6a8c08cd303d5b6c5270a99ba487c87ecc9e4cd7`
+- 7.3.7 · `adb88e264c0286bd72681ea5215d45e67d1bdae58dfa59c847e260012ed2fdb3`
+
+PL — Sprawdzono pobrane archiwa CI. Z lokalnymi obrazami zgadzają się
+wszystkie moduły (83 i 82) oraz skrypty Wi-Fi. W każdej parze różni się
+12 wpisów initramfs, w tym klucz publiczny pakietów, metadane wersji,
+iperf3 i libcrypto. Na sprzęcie uruchomiono pliki lokalne.
+
+EN — Both CI downloads passed verification. All modules (83 and 82)
+and the checked Wi-Fi scripts matched the local images. Each pair differs
+in 12 initramfs entries including the package public key, version metadata,
+iperf3 and libcrypto. The hardware runs used local builds.
+
+### Stabilność / Stability
+
+PL — Przez pięć minut po powrocie na Wi-Fi na 6.18.67 uzyskano 300/300
+odpowiedzi po LAN, 300/300 do bramy przez wlan1 i 286/300 do Internetu.
+Licznik utraty nośnej wlan1 nie wzrósł. Błędy RX i TX LAN1 pozostały
+zerowe. Osobny pomiar na zainstalowanym cce30e93 dał 300/300 na LAN
+i do bramy oraz 290/300 do Internetu przez AX50 i 285/300 bezpośrednio
+z laptopa przez Wi-Fi. Nie ustalono miejsca strat pakietów.
+
+EN — Five minutes after Wi-Fi recovery on 6.18.67 yielded 300/300 LAN,
+300/300 wireless gateway and 286/300 Internet replies. The wlan1 carrier
+drop count did not increase and LAN1 RX and TX error counts stayed at zero.
+A separate sample on installed cce30e93 gave 300/300 for LAN and gateway,
+290/300 for Internet through AX50 and 285/300 directly over laptop Wi-Fi.
+The location of packet loss remains unknown.
+
+PL — Wcześniejszy obraz 5da063cf wymagał fizycznego przywrócenia
+zasilania po jednej z prób. Przyczyny nie ustalono. Przy nowych próbach
+w RAM zatrzymano Wi-Fi i tymczasowy interfejs LTE przed zwykłym reboot.
+Wszystkie trzy powroty do banku A (dwa z 73355d4e i jeden z 3c9b0116)
+odbyły się bez ręcznego restartu. Potwierdzono SSH, zapisany cce30e93,
+WPA3 i Internet. Sumy SHA-256 kernelB i rootfsB zgadzają się z kopią.
+Nie wgrywano nowych obrazów do NAND. To beta do testów w RAM.
+Pełny most WDS z drugim AP, natywny HE z SAE w AP, instalacja z panelu
+fabrycznego oraz długotrwała stabilność pozostają poza potwierdzonym
+zakresem. Opcja 4addr jest eksperymentalna i domyślnie wyłączona.
+
+EN — One earlier 5da063cf run required physical recovery. Root cause
+unknown. For the new runs we stopped Wi-Fi and the temporary LTE
+interface before a normal reboot from RAM. All three returns to bank A
+(two from 73355d4e and one from 3c9b0116) succeeded without manual reset.
+SSH, installed cce30e93, WPA3 and Internet access were verified.
+SHA-256 hashes of kernelB and rootfsB matched the backup. No new firmware
+was flashed. This is a RAM test beta. End-to-end WDS with a second AP,
+native HE with SAE in AP mode, OEM web installation and long-term
+stability remain unverified. Experimental 4addr is disabled by default.
+
+---
+
+## Wcześniejsze próby / Earlier tests
 
 ## Polski
 
