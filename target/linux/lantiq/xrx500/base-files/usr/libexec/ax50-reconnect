@@ -32,7 +32,7 @@ cycle_station() {
 check_station() {
 	local section="$1" mode disabled radio ifname networks network gateway dev
 	local status state now fails=0 last=0 previous=unknown reason= result
-	local since=0 base=0 drops=0 prior=0 lastcycle=0
+	local since=0 base=0 drops=0 prior=0 lastcycle=0 sampled_at=0
 	config_get mode "$section" mode
 	[ "$mode" = sta ] || return 0
 	config_get_bool disabled "$section" disabled 0
@@ -57,10 +57,17 @@ check_station() {
 	now="$(cut -d. -f1 /proc/uptime)"
 	[ "$now" -ge 60 ] || return 0
 	state="/var/run/ax50-reconnect.$ifname"
-	[ ! -r "$state" ] || read -r fails last previous since base prior lastcycle < "$state"
+	[ ! -r "$state" ] || read -r fails last previous since base prior lastcycle sampled_at < "$state"
 	case "$fails:$last:$since:$base:$prior:$lastcycle" in
 		*[!0-9:]*|:*|*::*|*:) fails=0; last=0; since=0; base=0; prior=0; lastcycle=0 ;;
 	esac
+	# A station may have been disabled while the same PHY served an AP.
+	# Discard interrupted observation windows, but keep both cooldowns.
+	case "$sampled_at" in ''|*[!0-9]*) sampled_at=0 ;; esac
+	if [ "$sampled_at" -eq 0 ] || [ "$now" -lt "$sampled_at" ] ||
+	   [ "$((now - sampled_at))" -gt 30 ]; then
+		fails=0; previous=unknown; since=0; base=0; prior=0
+	fi
 	read -r drops < "/sys/class/net/$ifname/carrier_down_count" 2>/dev/null || drops=0
 	case "$drops" in ''|*[!0-9]*) drops=0 ;; esac
 	status="$(supplicant_control "$ifname" STATUS)" || status=
@@ -69,7 +76,7 @@ check_station() {
 			if ping -q -c 1 -W 2 -I "$dev" "$gateway" >/dev/null 2>&1 ||
 			   ip neigh show dev "$dev" | awk -v gw="$gateway" '$1 == gw && $NF == "REACHABLE" {found=1} END {exit !found}'; then
 				[ "$previous" = healthy ] || logger -t ax50-reconnect "$ifname: gateway reachable"
-				printf '0 %s healthy 0 %s %s %s\n' "$last" "$drops" "$drops" "$lastcycle" > "$state"
+				printf '0 %s healthy 0 %s %s %s %s\n' "$last" "$drops" "$drops" "$lastcycle" "$now" > "$state"
 				return 0
 			fi
 			reason=gateway-unreachable
@@ -94,7 +101,7 @@ check_station() {
 	   [ "$drops" -gt "$prior" ]; then
 		reason=carrier-flapping
 	fi
-	printf '%s %s %s %s %s %s %s\n' "$fails" "$last" "$reason" "$since" "$base" "$drops" "$lastcycle" > "$state"
+	printf '%s %s %s %s %s %s %s %s\n' "$fails" "$last" "$reason" "$since" "$base" "$drops" "$lastcycle" "$now" > "$state"
 	[ "$((now - last))" -ge 90 ] || return 0
 	case "$reason" in
 	scanning) return 0 ;;
@@ -103,7 +110,7 @@ check_station() {
 		result="$(supplicant_control "$ifname" REASSOCIATE)" || result=
 		if [ "$result" = OK ]; then
 			logger -t ax50-reconnect "$ifname: reassociation requested after gateway failure"
-			printf '0 %s reassociating 0 0 0 %s\n' "$now" "$lastcycle" > "$state"
+			printf '0 %s reassociating 0 0 0 %s %s\n' "$now" "$lastcycle" "$now" > "$state"
 			return 0
 		fi
 		;;
@@ -111,14 +118,14 @@ check_station() {
 		[ "$fails" -ge 6 ] || return 0
 		logger -t ax50-reconnect "$ifname: retrying DHCP on $network"
 		ifup "$network" >/dev/null 2>&1
-		printf '0 %s dhcp-retry %s %s %s %s\n' "$now" "$since" "$base" "$drops" "$lastcycle" > "$state"
+		printf '0 %s dhcp-retry %s %s %s %s %s\n' "$now" "$since" "$base" "$drops" "$lastcycle" "$now" > "$state"
 		return 0
 		;;
 	supplicant-unavailable) [ "$fails" -ge 6 ] || return 0 ;;
 	esac
 	[ "$lastcycle" -eq 0 ] || [ "$((now - lastcycle))" -ge 300 ] || return 0
 	cycle_station "$radio" "$ifname" "$reason" || return 0
-	printf '0 %s restarting 0 0 0 %s\n' "$now" "$now" > "$state"
+	printf '0 %s restarting 0 0 0 %s %s\n' "$now" "$now" "$now" > "$state"
 }
 
 check_all() {
