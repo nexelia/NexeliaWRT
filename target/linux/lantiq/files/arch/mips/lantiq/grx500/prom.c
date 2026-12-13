@@ -2,7 +2,7 @@
 /*
  * Copyright (C) 2010 John Crispin <blogic@openwrt.org>
  * Copyright (C) 2014-2015 Lei Chuanhua <Chuanhua.lei@lantiq.com>
- * Copyright (C) 2026 OpenWrt hybrid port
+ * GRX500 port based on work by Mateusz Przybylski.
  */
 
 #include <linux/kernel.h>
@@ -41,14 +41,14 @@ void grx500_kernel_phys_range(phys_addr_t *start, phys_addr_t *end)
 }
 EXPORT_SYMBOL_GPL(grx500_kernel_phys_range);
 
-/* Vendor mailbox ABI, checked against the waiting statuses in 165119.log.
- * The cps-vmb core1 handoff patches (057/058) declare these extern.
+/* VMB uses four slots, each with an 8-byte reply and a 168-byte command.
+ * The CPS handoff publishes the launch command only for a waiting CPU.
  */
 bool grx500_vmb_ready(unsigned int cpu);
 int grx500_vmb_launch(unsigned int cpu, unsigned long pc,
 		      unsigned long sp, unsigned long gp);
 
-/* Vendor mailbox ABI. */ bool grx500_vmb_ready(unsigned int cpu)
+bool grx500_vmb_ready(unsigned int cpu)
 {
 	return cpu < 4 && __raw_readl((void __iomem *)(0xa0000000UL + cpu * 176)) == 8;
 }
@@ -113,12 +113,6 @@ static const char * const grx500_cm_causes[32] = {
 	"INTVN_RD_ERR", "0x19", "0x1a", "0x1b",
 	"0x1c", "0x1d", "0x1e", "0x1f"
 };
-
-/* Vendor ltq_vmb.h: FW reply (8 bytes), command (168 bytes), four slots.
- * Read uncached native-endian words; this is shared RAM, not LE MMIO.
- * Hypothesis: IBL_IN_WAIT (8) survives Linux startup when its page and
- * firmware IPI configuration are preserved. Never write mailbox commands.
- */
 
 static int grx500_be_handler(struct pt_regs *regs, int is_fixup)
 {

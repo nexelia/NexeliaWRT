@@ -179,6 +179,6 @@ static void __exit grx500_dwc3_exit(void)
 }
 module_exit(grx500_dwc3_exit);
 
-MODULE_AUTHOR("Antigravity / OpenWrt");
+MODULE_AUTHOR("Mateusz Przybylski");
 MODULE_DESCRIPTION("Lantiq GRX500 USB3 DWC3 Glue Driver");
 MODULE_LICENSE("GPL");

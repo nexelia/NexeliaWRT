@@ -32,7 +32,7 @@
 struct grx500_cgu_clk {
 	struct clk clk;
 	atomic_t refcount;
-	bool always_on;
+	bool gated;
 };
 
 
@@ -128,7 +128,7 @@ static int cgu_enable(struct clk *clk)
 	struct grx500_cgu_clk *cclk = container_of(clk, struct grx500_cgu_clk, clk);
 	int retry = 1000000;
 
-	if (!cclk->always_on) {
+	if (!cclk->gated) {
 		pr_debug("%s module %d position 0x%08x always on\n",
 			__func__, clk->module, clk->bits);
 		return 0;
@@ -158,7 +158,7 @@ static void cgu_disable(struct clk *clk)
 	struct grx500_cgu_clk *cclk = container_of(clk, struct grx500_cgu_clk, clk);
 	int retry = 1000000;
 
-	if (!cclk->always_on) {
+	if (!cclk->gated) {
 		pr_debug("%s module %d position 0x%08x always on\n",
 			__func__, clk->module, clk->bits);
 		return;
@@ -185,7 +185,7 @@ static void cgu_disable(struct clk *clk)
 
 /* manage the clock gates via CGU */
 static void clkdev_add_pmu(const char *dev, const char *con,
-		bool used, unsigned int module, unsigned int bits)
+		bool gated, unsigned int module, unsigned int bits)
 {
 	struct grx500_cgu_clk *cclk = kzalloc(sizeof(*cclk), GFP_KERNEL);
 	struct clk *clk;
@@ -196,7 +196,7 @@ static void clkdev_add_pmu(const char *dev, const char *con,
 	clk->cl.dev_id = dev;
 	clk->cl.con_id = con;
 	clk->cl.clk = clk;
-	cclk->always_on = used;
+	cclk->gated = gated;
 	clk->enable = cgu_enable;
 	clk->disable = cgu_disable;
 	clk->module = module;
@@ -319,7 +319,7 @@ void __init ltq_soc_init(void)
 
 	clkdev_add_pmu("16d00000.sso", NULL, CGU_ON, CGU_REG_MODULE_0,
 		CGU_LEDC);
-	/* Add dummy I2C clock */	
+	/* Add dummy I2C clock */
 	clkdev_add_pmu("16a00000.i2c", NULL, CGU_ON, CGU_REG_MODULE_0,
 		CGU_I2C);
 	clkdev_add_pmu("16b00000.gptu", NULL, CGU_ON, CGU_REG_MODULE_0,
@@ -330,8 +330,8 @@ void __init ltq_soc_init(void)
 		CGU_GPTC2);
 	clkdev_add_pmu("16600000.serial", NULL, CGU_ON, CGU_REG_MODULE_0,
 		CGU_ASC0);
-	clkdev_add_pmu("16700000.serial", NULL, CGU_ON, CGU_REG_MODULE_0,
-		CGU_ASC0);
+	/* ASC1 is already on and has no independent ASC0 gate. */
+	clkdev_add_pmu("16700000.serial", NULL, false, CGU_REG_MODULE_0, 0);
 	clkdev_add_pmu("1e100000.eip97", NULL, CGU_ON, CGU_REG_MODULE_0,
 		CGU_EIP97);
 	clkdev_add_pmu("1e000000.eip123", NULL, 0, CGU_REG_MODULE_0,

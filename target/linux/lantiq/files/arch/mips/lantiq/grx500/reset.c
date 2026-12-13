@@ -20,8 +20,6 @@
 #include <asm/reboot.h>
 #include <lantiq_soc.h>
 
-#include "prom.h"
-
 /* reset request register */
 #define RCU_RST_REQ		0x0010
 /* reset status register */
@@ -31,7 +29,6 @@
 #define RCU_RST_REQ2		0x0048
 
 #define RCU_AHB_ENDIAN		0x8004C
-#define RCU_IFMUX_CFG		0x80120
 
 #define RCU_USB0_CFG		0x80018
 #define RCU_USB1_CFG		0x80034
@@ -108,7 +105,7 @@ void ltq_hw_reset(unsigned int module)
 {
 	int timeout = 100000; /* 100ms max wait */
 
-	ltq_rcu_w32(module, RCU_RST_REQ);
+	ltq_rcu_w32_mask(0, module, RCU_RST_REQ);
 	while (!(ltq_rcu_r32(RCU_RST_STAT) & module)) {
 		if (--timeout <= 0) {
 			pr_err_ratelimited("ltq_hw_reset: timeout waiting for module 0x%08x (RCU_RST_STAT=0x%08x)\n",
@@ -191,13 +188,10 @@ EXPORT_SYMBOL_GPL(ltq_usb1_port_endian_set);
 static int ltq_assert_device(struct reset_controller_dev *rcdev,
 				unsigned long id)
 {
-	u32 val;
 	int regidx = id >> 5;
 	int regbit = id & 0x1F;
 
-	val = ltq_rcu_r32(RCU_REQ_REG(regidx));
-	val |= BIT(regbit);
-	ltq_rcu_w32(val, RCU_REQ_REG(regidx));
+	ltq_rcu_w32_mask(0, BIT(regbit), RCU_REQ_REG(regidx));
 
 	return 0;
 }
@@ -205,13 +199,10 @@ static int ltq_assert_device(struct reset_controller_dev *rcdev,
 static int ltq_deassert_device(struct reset_controller_dev *rcdev,
 				  unsigned long id)
 {
-	u32 val;
 	int regidx = id >> 5;
 	int regbit = id & 0x1F;
 
-	val = ltq_rcu_r32(RCU_REQ_REG(regidx));
-	val &= ~BIT(regbit);
-	ltq_rcu_w32(val, RCU_REQ_REG(regidx));
+	ltq_rcu_w32_mask(BIT(regbit), 0, RCU_REQ_REG(regidx));
 
 	return 0;
 }
@@ -223,7 +214,7 @@ static int ltq_reset_device(struct reset_controller_dev *rcdev,
 	int regbit = id & 0x1F;
 	int timeout = 100000; /* 100ms max wait */
 
-	ltq_rcu_w32(BIT(regbit), RCU_REQ_REG(regidx));
+	ltq_rcu_w32_mask(0, BIT(regbit), RCU_REQ_REG(regidx));
 	while (!(ltq_rcu_r32(RCU_STAT_REG(regidx)) & (BIT(regbit)))) {
 		if (--timeout <= 0) {
 			pr_err_ratelimited("ltq_reset_device: timeout waiting for reset id %lu (reg %d bit %d RCU_STAT=0x%08x)\n",
@@ -248,8 +239,7 @@ static struct reset_controller_dev reset_dev = {
 	.of_reset_n_cells	= 1,
 };
 
-#if 1
-/* NB, put it into reset state until GPHY take it out of reset 
+/* NB, put it into reset state until GPHY take it out of reset
  * it tries to fix half-way packet issues
  */
 static void gphy_rst_assert(void)
@@ -268,21 +258,8 @@ static void gphy_rst_assert(void)
 #define ETHSW_SWRES			0x000
 #define FDMA_PCTRL			0xA80
 #define SDMA_PCTRL			0xBC0
-#if 1
 #define ltq_sw_r32(base, off)		ltq_r32((u32 __iomem *)((base)|((off)*4)))
 #define ltq_sw_w32(val, base, off)	ltq_w32((val), (u32 __iomem *)((base)|((off)*4)))
-#else
-static u32 ltq_sw_r32(u32 base, u32 off)
-{
-	printk("read addr: 0x%08x\n", (base)|((off)*4));
-	return ltq_r32((u32 __iomem *)((base)|((off)*4)));
-}
-static void ltq_sw_w32(u32 val, u32 base, u32 off)
-{
-	printk("write addr: 0x%08x, val: 0x%08x\n", (base)|((off)*4), val);
-	ltq_w32((val), (u32 __iomem *)((base)|((off)*4)));
-}
-#endif
 
 /*
  * Reset switch and stop transmission on port of Switch-L/R.
@@ -341,7 +318,6 @@ static void switch_reset_and_disable(void)
 		ltq_sw_w32(reg, gswr_base, off);
 	}
 }
-#endif
 
 void ltq_rst_init(void)
 {

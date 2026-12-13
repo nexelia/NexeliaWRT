@@ -57,6 +57,8 @@ static inline int ltq_is_grx500(void)
 extern __iomem void *ltq_cgu_membase;
 
 /* helpers used to access the rcu */
+#define RCU_IFMUX_CFG		0x80120
+
 void ltq_rcu_w32(uint32_t val, uint32_t reg_off);
 uint32_t ltq_rcu_r32(uint32_t reg_off);
 void ltq_rcu_w32_mask(uint32_t clr, uint32_t set, uint32_t reg_off);

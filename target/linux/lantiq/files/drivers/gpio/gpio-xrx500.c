@@ -319,14 +319,9 @@ static int xrx500_gpio_probe(struct platform_device *pdev)
 	 */
 	ltq_w32(0xffffffff, p->port + GPIO_IRNENCLR);
 	ltq_w32(0xffffffff, p->port + GPIO_IRNCR);
-	if (bank == 1) {
-		void __iomem *ifmux = (void __iomem *)0xb6080120;
-		u32 old_ifmux = ltq_r32(ifmux);
-
-		ltq_w32_mask(BIT(18), 0, ifmux);
-		dev_info(dev, "disabled BBSPI at top-mux (0x16080120: 0x%08x->0x%08x)\n",
-			 old_ifmux, ltq_r32(ifmux));
-	}
+	/* Route bank 1 to GPIO instead of the boot SPI controller. */
+	if (bank == 1)
+		ltq_rcu_w32_mask(BIT(18), 0, RCU_IFMUX_CFG);
 	wmb();
 
 	irq = platform_get_irq_optional(pdev, 0);
