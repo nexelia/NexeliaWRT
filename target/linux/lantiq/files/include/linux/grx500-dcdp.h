@@ -20,6 +20,10 @@ struct sk_buff;
 typedef int (*grx500_dcdp_get_subif_fn)(struct net_device *dev, const u8 *mac,
 					u16 *subif_id);
 
+/* Return true only for an exact AP peer. Count at ingress, before GRO. */
+typedef bool (*grx500_dcdp_rx_peer_fn)(struct net_device *dev,
+				      const u8 *src, unsigned int len);
+
 struct grx500_dcdp_ring {
 	void *virt;
 	dma_addr_t dma;
@@ -31,6 +35,7 @@ struct grx500_dcdp_ring {
 struct grx500_dcdp_netdev {
 	struct net_device *ndev;
 	grx500_dcdp_get_subif_fn get_subif;
+	grx500_dcdp_rx_peer_fn rx_peer;
 };
 
 struct grx500_dcdp_port {
@@ -56,9 +61,10 @@ int grx500_dcdp_register_radio(u32 ep_id, struct net_device *dev,
 			       u32 umt_dst_phys, u32 rx_ring_entries,
 			       struct grx500_dcdp_port **out_port);
 void grx500_dcdp_unregister_radio(struct grx500_dcdp_port *port);
-int grx500_dcdp_bind_netdev(struct grx500_dcdp_port *port,
+int grx500_dcdp_bind_peer_ops(struct grx500_dcdp_port *port,
 			    struct net_device *ndev,
-			    grx500_dcdp_get_subif_fn get_subif);
+			    grx500_dcdp_get_subif_fn get_subif,
+			    grx500_dcdp_rx_peer_fn rx_peer);
 void grx500_dcdp_unbind_netdev(struct net_device *ndev);
 int grx500_dcdp_setup_tc(enum tc_setup_type type, void *type_data);
 int grx500_dcdp_xmit(struct grx500_dcdp_port *port, u16 subif_id,

@@ -1410,6 +1410,37 @@ static irqreturn_t grx500_irq(int irq, void *data)
 	return IRQ_HANDLED;
 }
 
+/* NAPI runs under RCU. Unbind waits for this lookup and delivery.
+ * Only an exact source match identifies a peer on an AP. The TX path
+ * can map arbitrary destinations to a single upstream station.
+ */
+static struct net_device *grx500_dcdp_rx_peer(struct grx500_datapath *dp,
+					     const u8 *src, unsigned int len)
+{
+	int i, j;
+
+	for (i = 0; i < GRX500_DCDP_MAX_RADIOS; i++) {
+		struct grx500_dcdp_port *port = &dp->dcdp_ports[i];
+
+		if (!READ_ONCE(port->active))
+			continue;
+		for (j = 0; j < GRX500_DCDP_MAX_NETDEVS; j++) {
+			struct grx500_dcdp_netdev *entry = &port->netdevs[j];
+			struct net_device *nd;
+			grx500_dcdp_rx_peer_fn rx;
+
+			/* Pairs with release publication in bind_peer_ops. */
+			nd = smp_load_acquire(&entry->ndev);
+			if (!nd)
+				continue;
+			rx = READ_ONCE(entry->rx_peer);
+			if (rx && rx(nd, src, len))
+				return nd;
+		}
+	}
+	return NULL;
+}
+
 static int grx500_poll(struct napi_struct *napi, int budget)
 {
 	struct grx500_datapath *dp = container_of(napi, struct grx500_datapath, napi);
@@ -1462,24 +1493,8 @@ static int grx500_poll(struct napi_struct *napi, int budget)
 					(const struct ethhdr *)(data + GRX500_PMAC_SIZE);
 				int i, j;
 
-				for (i = 0; i < GRX500_DCDP_MAX_RADIOS && !wlan_ndev; i++) {
-					struct grx500_dcdp_port *p = &dp->dcdp_ports[i];
-
-					if (!p->active)
-						continue;
-					for (j = 0; j < GRX500_DCDP_MAX_NETDEVS; j++) {
-						u16 sid = 0;
-
-						if (p->netdevs[j].ndev &&
-						    p->netdevs[j].get_subif &&
-						    p->netdevs[j].get_subif(p->netdevs[j].ndev,
-									    eh->h_source,
-									    &sid) == 0) {
-							wlan_ndev = p->netdevs[j].ndev;
-							break;
-						}
-					}
-				}
+				wlan_ndev = grx500_dcdp_rx_peer(dp, eh->h_source,
+							       len - GRX500_PMAC_SIZE);
 				/* In STA mode the Ethernet source can be any host behind
 				 * the AP, so the AP peer table cannot identify that RX
 				 * interface. The shared DC ring's sppid is not a reliable
@@ -3175,9 +3190,10 @@ int grx500_dcdp_xmit(struct grx500_dcdp_port *port, u16 subif_id,
 }
 EXPORT_SYMBOL_GPL(grx500_dcdp_xmit);
 
-int grx500_dcdp_bind_netdev(struct grx500_dcdp_port *port,
+int grx500_dcdp_bind_peer_ops(struct grx500_dcdp_port *port,
 			    struct net_device *ndev,
-			    grx500_dcdp_get_subif_fn get_subif)
+			    grx500_dcdp_get_subif_fn get_subif,
+			    grx500_dcdp_rx_peer_fn rx_peer)
 {
 	struct grx500_datapath *dp = READ_ONCE(g_grx500_dp);
 	int i, free_slot = -1;
@@ -3189,6 +3205,7 @@ int grx500_dcdp_bind_netdev(struct grx500_dcdp_port *port,
 	for (i = 0; i < GRX500_DCDP_MAX_NETDEVS; i++) {
 		if (port->netdevs[i].ndev == ndev) {
 			port->netdevs[i].get_subif = get_subif;
+			WRITE_ONCE(port->netdevs[i].rx_peer, rx_peer);
 			mutex_unlock(&dp->dcdp_lock);
 			return 0;
 		}
@@ -3199,14 +3216,16 @@ int grx500_dcdp_bind_netdev(struct grx500_dcdp_port *port,
 		mutex_unlock(&dp->dcdp_lock);
 		return -ENOSPC;
 	}
-	port->netdevs[free_slot].ndev = ndev;
 	port->netdevs[free_slot].get_subif = get_subif;
+	port->netdevs[free_slot].rx_peer = rx_peer;
+	/* Publish both callbacks before NAPI can observe the device. */
+	smp_store_release(&port->netdevs[free_slot].ndev, ndev);
 	if (!port->dev)
 		port->dev = ndev;
 	mutex_unlock(&dp->dcdp_lock);
 	return 0;
 }
-EXPORT_SYMBOL_GPL(grx500_dcdp_bind_netdev);
+EXPORT_SYMBOL_GPL(grx500_dcdp_bind_peer_ops);
 
 void grx500_dcdp_unbind_netdev(struct net_device *ndev)
 {
@@ -3222,7 +3241,8 @@ void grx500_dcdp_unbind_netdev(struct net_device *ndev)
 
 		for (j = 0; j < GRX500_DCDP_MAX_NETDEVS; j++) {
 			if (p->netdevs[j].ndev == ndev) {
-				p->netdevs[j].ndev = NULL;
+				WRITE_ONCE(p->netdevs[j].ndev, NULL);
+				WRITE_ONCE(p->netdevs[j].rx_peer, NULL);
 				p->netdevs[j].get_subif = NULL;
 			}
 		}
@@ -3230,6 +3250,7 @@ void grx500_dcdp_unbind_netdev(struct net_device *ndev)
 			p->dev = NULL;
 	}
 	mutex_unlock(&dp->dcdp_lock);
+	synchronize_net();
 }
 EXPORT_SYMBOL_GPL(grx500_dcdp_unbind_netdev);
 

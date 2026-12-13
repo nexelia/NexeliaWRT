@@ -591,3 +591,38 @@ trial the gateway responded 5/5 while Internet replies progressed from
 (reason 15). Checks covered SAE, PMF, 80 MHz width, gateway and Internet.
 This exercised the driver’s controlled reset. The WPA3 HE80 AP fault
 3050 remains open.
+
+## 2026-12-13 · S25 / Wave600 AP
+
+PL — System 7.3.7 cce30e93 z modułem Wave600 z obrazu 1d15416f
+załadowanym z RAM. Przesłano lokalnie 32 MiB w każdą stronę między
+S25 i laptopem na LAN1. Wyniki w Mb/s z perspektywy telefonu.
+
+EN — 7.3.7 cce30e93 with the Wave600 module from 1d15416f loaded from RAM.
+Local 32 MiB HTTP transfers in each direction between an S25 and a laptop
+on LAN1. Rates in Mbit/s from the phone's perspective.
+
+| AP | Download ↓ | Upload ↑ |
+| --- | ---: | ---: |
+| 2.4 GHz HT20 WPA2 | 40.76 | 42.21 |
+| 2.4 GHz HT20 WPA3 PMF | 39.25 | 22.96 |
+| 5 GHz HE80 WPA2 | 228.16 | 240.72 |
+| 5 GHz VHT80 WPA3 PMF | 219.24 | 369.82 |
+
+PL — Pierwsza próba WPA2 na 2,4 GHz zakończyła się po 40 s i 16,25 MiB.
+Tabela zawiera powtórkę. Każdy pomiar to jeden ukończony transfer w danym
+kierunku. Tryb AP WPA3 HE80 pozostaje niesprawny. Po testach przywrócono
+poprzedni moduł i sprawdzono sumy konfiguracji. W czasie wysyłania z S25
+licznik odbioru stacji AP utknął na 248 bajtach. Zmiana DirectConnect
+wymaga testu na sprzęcie z nową parą modułów Ethernet i Wi-Fi.
+
+EN — The first WPA2 download on 2.4 GHz timed out after 40 s and 16.25 MiB.
+The table reports the retry. Each value represents one completed transfer.
+WPA3 HE80 AP remains unresolved. The original module was restored and
+configuration checksums verified. During upload the AP peer RX counter
+stayed at 248 bytes. The subsequent DirectConnect change still needs
+hardware validation with matching Ethernet and Wi-Fi modules.
+
+Run `python3 scripts/ax50-peer-rx-test.py` on a build host with GCC and
+UBSan. This tests the lookup and accounting functions with simulated
+devices. It does not exercise NAPI scheduling, radio firmware or concurrency.
