@@ -70,16 +70,14 @@ expect ''
 tick 150 15
 expect 'wifi up radio1'
 tick 160 16
-tick 260 27
+for t in 180 200 220 240 260;do tick "$t" "$((t / 10))";done
 expect 'wifi up radio1'
-tick 380 28
-tick 480 38
+for t in 380 400 420 440 460 480;do tick "$t" "$((t / 10))";done
 expect 'wifi up radio1
 wifi up radio1'
 reset_case
 shared=yes
-tick 60 1
-tick 160 11
+for t in 60 80 100 120 140 160;do tick "$t" "$((t / 10))";done
 expect ''
 reset_case
 configured=''
@@ -127,4 +125,19 @@ link=COMPLETED;lease=yes;reachable=yes
 tick 130 7
 link=SCANNING;tick 160 10
 expect ''
+# Intentional role changes cause missed polls and large carrier jumps.
+reset_case
+tick 60 1
+tick 115 5
+tick 165 9
+expect ''
+reset_case
+link=empty
+for t in 60 70 80 90 100 150;do tick "$t" 0;done
+expect ''
+for t in 160 170 180 190 200;do tick "$t" 0;done
+expect 'wifi up radio1'
+# A sampling gap must not defeat the 300-second radio restart cooldown.
+for t in 300 310 320 330 340 350;do tick "$t" 0;done
+expect 'wifi up radio1'
 echo 'AX50 reconnect scenarios passed'
