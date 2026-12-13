@@ -43,6 +43,8 @@ jobs:
             tail -n 100 build.log
             exit 1
           }
+      - name: Test Wave600 station width settings
+        run: sh scripts/ax50-width-test.sh
       - name: Verify image and manifest
         run: |
           set -eu

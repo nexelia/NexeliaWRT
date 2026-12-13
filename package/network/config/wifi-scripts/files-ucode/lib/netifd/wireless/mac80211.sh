@@ -167,6 +167,23 @@ function config_add_mesh_params(config, data) {
 		config_add(config, param, data[param]);
 }
 
+// Wave600 builds its own station association request. Set the contiguous
+// HE160 opt-in before supplicant starts, exclusively for the 5 GHz STA.
+function wave600_sta_width(phy, config) {
+	if (config.band != '5g' || !config.htmode)
+		return;
+
+	let driver = fs.readlink(`/sys/class/ieee80211/${phy}/device/driver`) ?? '';
+	if (!match(driver, /\/wave600_wifi$/))
+		return;
+
+	let path = '/sys/module/wave600_wifi/parameters/sta_he160';
+	let desired = config.htmode == 'HE160' ? 'Y' : 'N';
+	if (trim(fs.readfile(path) ?? '') != desired &&
+	    !fs.writefile(path, desired))
+		log('Unable to apply Wave600 station channel width');
+}
+
 function setup() {
 	let data = json(ARGV[3]);
 
@@ -257,6 +274,8 @@ function setup() {
 				break;
 			// fallthrough
 		case 'sta':
+			if (mode == 'sta')
+				wave600_sta_width(data.phy, data.config);
 			data.ap_start_disabled = true;
 			data.channel_follow = true;
 			let config = supplicant.generate(supplicant_data, data, v);
