@@ -2524,6 +2524,7 @@ static int wave600_radio_init(struct wave600_dev *wdev, u8 radio_idx)
 	}
 	ether_addr_copy(wiphy->perm_addr, radio->ndev->dev_addr);
 	radio->ndev->netdev_ops = &wave600_netdev_ops;
+	radio->ndev->pcpu_stat_type = NETDEV_PCPU_STAT_TSTATS;
 
 	ret = wiphy_register(wiphy);
 	if (ret)

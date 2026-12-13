@@ -362,8 +362,7 @@ static int wave600_dma_rx(struct wave600_dma *dma, int budget)
 
 		napi_gro_receive(&dma->napi, skb);
 		dma->rx_packets++;
-		ndev->stats.rx_packets++;
-		ndev->stats.rx_bytes += len;
+		dev_sw_netstats_rx_add(ndev, len);
 		if (!is_multicast_ether_addr(src_mac)) {
 			struct wave600_station *sta = wave600_find_sta(radio, src_mac);
 
@@ -583,8 +582,7 @@ static int wave600_dma_mgmt_rx(struct wave600_dma *dma, int budget)
 					rskb->protocol = eth_type_trans(rskb, radio->ndev);
 					rskb->ip_summed = CHECKSUM_NONE;
 					napi_gro_receive(&dma->napi, rskb);
-					radio->ndev->stats.rx_packets++;
-					radio->ndev->stats.rx_bytes += len;
+					dev_sw_netstats_rx_add(radio->ndev, len);
 					if (!is_multicast_ether_addr(eth->h_source)) {
 						struct wave600_station *sta = wave600_find_sta(radio, eth->h_source);
 						if (sta) {
@@ -1096,8 +1094,7 @@ netdev_tx_t wave600_dma_start_xmit(struct sk_buff *skb, struct net_device *ndev)
 				sta->tx_bytes += skb->len;
 			}
 			dma->tx_packets++;
-			ndev->stats.tx_packets++;
-			ndev->stats.tx_bytes += skb->len;
+			dev_sw_netstats_tx_add(ndev, 1, skb->len);
 		} else {
 			dma->tx_dropped++;
 			ndev->stats.tx_dropped++;
@@ -1141,8 +1138,7 @@ netdev_tx_t wave600_dma_start_xmit(struct sk_buff *skb, struct net_device *ndev)
 		ret = grx500_dcdp_xmit(radio->dcdp_port, subif_id, skb);
 		if (ret == 0) {
 			dma->tx_packets++;
-			ndev->stats.tx_packets++;
-			ndev->stats.tx_bytes += skb_len;
+			dev_sw_netstats_tx_add(ndev, 1, skb_len);
 			return NETDEV_TX_OK;
 		}
 		if (ret == -EBUSY)
@@ -1222,8 +1218,7 @@ netdev_tx_t wave600_dma_start_xmit(struct sk_buff *skb, struct net_device *ndev)
 		}
 	}
 	dma->tx_packets++;
-	ndev->stats.tx_packets++;
-	ndev->stats.tx_bytes += skb->len;
+	dev_sw_netstats_tx_add(ndev, 1, skb->len);
 
 	return NETDEV_TX_OK;
 
@@ -1359,6 +1354,7 @@ static int wave600_ndo_setup_tc(struct net_device *ndev, enum tc_setup_type type
 
 const struct net_device_ops wave600_netdev_ops = {
 	.ndo_open = wave600_netdev_open,
+	.ndo_get_stats64 = dev_get_tstats64,
 	.ndo_stop = wave600_netdev_stop,
 	.ndo_start_xmit = wave600_dma_start_xmit,
 	.ndo_setup_tc = wave600_ndo_setup_tc,
@@ -1590,13 +1586,16 @@ static ssize_t dc_diag_show(struct device *dev, struct device_attribute *attr,
 		struct wave600_radio *r = &wdev->radios[i];
 		struct net_device *nd = r->ndev;
 
-		if (nd)
+		if (nd && nd->tstats) {
+			struct rtnl_link_stats64 stats = {};
+
+			dev_get_tstats64(nd, &stats);
 			len += sysfs_emit_at(buf, len,
-				"radio%d=%s vap=%u up=%u carrier=%u qstop=%u rx=%lu tx=%lu drop=%lu\n",
+				"radio%d=%s vap=%u up=%u carrier=%u qstop=%u rx=%llu tx=%llu drop=%llu\n",
 				i, nd->name, r->vap_id, !!netif_running(nd),
 				!!netif_carrier_ok(nd), !!netif_queue_stopped(nd),
-				nd->stats.rx_packets, nd->stats.tx_packets,
-				nd->stats.tx_dropped);
+				stats.rx_packets, stats.tx_packets, stats.tx_dropped);
+		}
 	}
 
 	if (dma->rd_pool_off && dma->rd_size) {
