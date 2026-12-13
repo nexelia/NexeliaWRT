@@ -1,0 +1,47 @@
+blueprint:
+  name: Nexelia AX50 – UPS APC
+  description: Wybierz surowy czujnik „Status data” integracji NUT (OL, OB, LB). Powiadomienia zostają w Home Assistant.
+  domain: automation
+  input:
+    status:
+      name: Status data
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              integration: nut
+mode: queued
+triggers:
+  - trigger: state
+    entity_id: !input status
+    to: null
+actions:
+  - variables:
+      event: >-
+        {%- set old = trigger.from_state.state.split() if trigger.from_state else [] -%}
+        {%- set new = trigger.to_state.state.split() if trigger.to_state else [] -%}
+        {%- if not new or new[0] in ['unknown','unavailable'] -%}
+          lost
+        {%- elif 'LB' in new and 'LB' not in old -%}
+          low
+        {%- elif 'OB' in new and 'OB' not in old -%}
+          battery
+        {%- elif 'OL' in new and 'OB' in old -%}
+          mains
+        {%- elif 'OL' in new and old and old[0] in ['unknown','unavailable'] -%}
+          connected
+        {%- else -%}
+          skip
+        {%- endif -%}
+  - condition: template
+    value_template: "{{ event != 'skip' }}"
+  - action: persistent_notification.create
+    data:
+      notification_id: nexelia_ax50_ups
+      title: UPS APC – Nexelia
+      message: >-
+        {{ {'lost':'Brak danych z UPS-a. Sprawdź łączność z AX50.',
+            'low':'Niski poziom baterii UPS-a.',
+            'battery':'UPS pracuje na baterii.',
+            'mains':'UPS wrócił na zasilanie sieciowe.',
+            'connected':'Przywrócono odczyt UPS-a. Zasilanie sieciowe działa.'}[event] }}
