@@ -312,59 +312,35 @@ int wave600_cfg80211_add_station(struct wiphy *wiphy,
 		req.flags |= W600_STA_FLAG_VHT;
 	}
 
-	/* If client has HE capabilities, copy HE parameters and set STA_ADD_FLAGS_EXT_IS_HE (0x02) */
-	if (params && params->link_sta_params.he_capa && params->link_sta_params.he_capa_len) {
-		const u8 *he_raw = (const u8 *)params->link_sta_params.he_capa;
-		u8 he_len = params->link_sta_params.he_capa_len;
-		bool has_160, has_ppe;
-		size_t ppe_offset;
+	/* Wave600 UMI stores an extension ID and two contiguous MCS maps. */
+	if (params && params->link_sta_params.he_capa &&
+	    ieee80211_he_capa_size_ok((const u8 *)params->link_sta_params.he_capa,
+				      params->link_sta_params.he_capa_len)) {
+		const struct ieee80211_he_cap_elem *he = params->link_sta_params.he_capa;
+		const u8 *mcs = (const u8 *)(he + 1);
+		const u8 *ppe = mcs + ieee80211_he_mcs_nss_size(he);
+		size_t ppe_len;
 
-		/*
-		 * In WAV654 ARC firmware UMI_STA_ADD (mhi_umi.h / wave_80211ax.h):
-		 * u8HE_Mac_Phy_Cap_Info[18] layout:
-		 * - [0]:      Extension Element ID (35 / WLAN_EID_EXT_HE_CAPABILITIES)
-		 * - [1..6]:   6 bytes of client HE MAC Cap Info
-		 * - [7..17]:  11 bytes of client HE PHY Cap Info
+		req.he_mac_phy_cap_info[0] = WLAN_EID_EXT_HE_CAPABILITY;
+		memcpy(req.he_mac_phy_cap_info + 1, he, sizeof(*he));
+
+		/* Skip the optional 80+80 map on the wire. The firmware only
+		 * has slots for <=80 and contiguous 160 MHz.
 		 */
-		req.he_mac_phy_cap_info[0] = 35;
-		if (he_len >= 6)
-			memcpy(&req.he_mac_phy_cap_info[1], he_raw, 6);
-		if (he_len > 6) {
-			size_t phy_len = min_t(size_t, 11, (size_t)(he_len - 6));
-			memcpy(&req.he_mac_phy_cap_info[7], he_raw + 6, phy_len);
-		}
-
-		/*
-		 * In 802.11ax, the Supported HE-MCS and NSS Set field contains:
-		 * - <= 80 MHz MCS map (4 bytes): always present.
-		 * - 160 MHz MCS map (4 bytes): present only if channel width set in PHY cap
-		 *   indicates 160 MHz support (he_raw[6] & IEEE80211_HE_PHY_CAP0_CHANNEL_WIDTH_SET_160MHZ_IN_5G).
-		 * - PPE Thresholds (variable length): present only if PPE_THRESHOLD_PRESENT
-		 *   (he_raw[12] & IEEE80211_HE_PHY_CAP6_PPE_THRESHOLD_PRESENT) is set.
-		 */
-		has_160 = (he_len > 6) && !!(he_raw[6] & IEEE80211_HE_PHY_CAP0_CHANNEL_WIDTH_SET_160MHZ_IN_5G);
-		has_ppe = (he_len > 12) && !!(he_raw[12] & IEEE80211_HE_PHY_CAP6_PPE_THRESHOLD_PRESENT);
-
+		req.he_mac_phy_cap_info[7] &=
+			~IEEE80211_HE_PHY_CAP0_CHANNEL_WIDTH_SET_80PLUS80_MHZ_IN_5G;
 		memset(req.he_mcs_nss, 0xff, sizeof(req.he_mcs_nss));
-		if (he_len > 17)
-			memcpy(&req.he_mcs_nss[0], he_raw + 17, min_t(size_t, 4, (size_t)(he_len - 17)));
+		memcpy(req.he_mcs_nss, mcs, 4);
+		if (he->phy_cap_info[0] & IEEE80211_HE_PHY_CAP0_CHANNEL_WIDTH_SET_160MHZ_IN_5G)
+			memcpy(req.he_mcs_nss + 4, mcs + 4, 4);
 
-		if (has_160 && he_len > 21) {
-			memcpy(&req.he_mcs_nss[4], he_raw + 21, min_t(size_t, 4, (size_t)(he_len - 21)));
-			ppe_offset = 25;
-		} else {
-			ppe_offset = 21;
-		}
-
-		memset(req.he_ppe_th, 0, sizeof(req.he_ppe_th));
-		if (has_ppe) {
-			req.he_mac_phy_cap_info[13] |= 0x80;
-			if (he_len > ppe_offset) {
-				size_t ppe_len = min_t(size_t, sizeof(req.he_ppe_th), (size_t)(he_len - ppe_offset));
-				memcpy(req.he_ppe_th, he_raw + ppe_offset, ppe_len);
-			}
-		} else {
-			req.he_mac_phy_cap_info[13] &= ~0x80;
+		if (he->phy_cap_info[6] & IEEE80211_HE_PHY_CAP6_PPE_THRESHOLD_PRESENT) {
+			ppe_len = ieee80211_he_ppe_size(*ppe, he->phy_cap_info);
+			if (ppe_len <= sizeof(req.he_ppe_th))
+				memcpy(req.he_ppe_th, ppe, ppe_len);
+			else
+				req.he_mac_phy_cap_info[13] &=
+					~IEEE80211_HE_PHY_CAP6_PPE_THRESHOLD_PRESENT;
 		}
 
 		req.flags_ext |= W600_STA_FLAG_EXT_HE;
