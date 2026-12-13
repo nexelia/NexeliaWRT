@@ -684,3 +684,71 @@ Nie podawaj żadnego z tych plików w panelu TP-Linka. Obrazu factory brak.
 **EN — Installation:** initramfs is RAM only. Both local sysupgrade
 archives passed `sysupgrade -T` on cce30e93 without flashing. Neither
 format is for the TP-Link web UI. No factory image is provided.
+
+## 2026-12-13 · Drugi rozruch w RAM / Second RAM boot
+
+PL — Ten sam AX50 v1 EU i te same obrazy lokalne. Czasy w tabeli
+oznaczają pierwsze wykrycie trasy po powrocie polecenia włączającego
+radio. To pojedyncze pomiary. W każdym z ośmiu testów klienta uzyskano
+5/5 odpowiedzi bramy oraz 3/3 z Internetu. SAE działało z PMF.
+
+EN — Same physical AX50 v1 EU and local images. Each time is a single
+observation from the return of the radio start command until the route
+was first detected. Each of the eight STA cases received 5/5 gateway
+and 3/3 Internet replies. SAE negotiated PMF.
+
+| STA | MHz | 6.18.67 | 7.3.7 |
+| --- | --- | ---: | ---: |
+| WPA3 SAE HT20 | 2437 | 18.8 s | 6.4 s |
+| WPA2 PSK HT20 | 2437 | 12.6 s | 25.0 s |
+| WPA2 PSK HE80 | 5620 | 6.4 s | 6.4 s |
+| WPA3 SAE HE80 | 5620 | 9.5 s | 9.5 s |
+
+PL — W tej próbie potwierdzono LTE na obu jądrach. Huawei E3372
+HiLink (12d1:14dc, cdc_ether) zgłaszał połączenie i typ sieci LTE
+(901, 19/101). Po tymczasowej konfiguracji DHCP przez eth1 wróciło
+po 5/5 odpowiedzi z 1.1.1.1. Na 7.3.7 powtórzono 5/5 cykli 4addr bez
+skojarzenia, przy 11/11 odpowiedziach bramy przez drugie radio.
+Przekazywanie ruchu przez pełny most WDS nadal wymaga testu z drugim AP.
+
+EN — LTE confirmed on both kernels in this run. The Huawei E3372
+HiLink (12d1:14dc, cdc_ether) reported connected LTE (901, 19/101).
+With temporary DHCP on eth1, probes bound to eth1 received 5/5 replies
+from 1.1.1.1 per build. On 7.3.7 all five unassociated 4addr cycles
+passed with 11/11 gateway replies on the other radio. End-to-end WDS
+forwarding still needs a compatible peer.
+
+PL — Na 7.3.7 przez 10 minut na 2,4 GHz WPA2 brama odpowiedziała
+600/600 razy (średnio 5,867 ms), Internet 567/600. Bez utraty nośnej
+i bez błędów RX/TX LAN. Nie ustalono miejsca strat pakietów.
+Po przełączeniu na 5 GHz WPA3 ponowienia z kodem 15 wydłużyły powrót
+do około minuty. Potem uzyskano 5/5 odpowiedzi bramy.
+
+EN — On 7.3.7 a ten-minute 2.4 GHz WPA2 sample yielded 600/600 gateway
+replies (mean 5.867 ms) and 567/600 Internet replies. No carrier drops
+or LAN RX/TX errors. The location of packet loss remains unknown.
+Switching back to 5 GHz WPA3 took about a minute with reason 15 retries,
+then the gateway answered 5/5 probes.
+
+### CI · SHA-256
+
+- [6.18.67 · 75fc284c](https://github.com/nexelia/NexeliaWRT/actions/runs/49101395482) · `f7ca7f505c7ebccce4f811564785cafe752b6c910422fb4e6a91b66407ce20e9`
+- [7.3.7 · 5da063cf](https://github.com/nexelia/NexeliaWRT/actions/runs/49101388582) · `da251af7ab25dc6a84f860c44953bb71604aee2fdfb61f7e990033ebbd90ebe2`
+
+PL — Obie kompilacje CI przeszły kontrole. Obrazy CI różnią się od
+lokalnych. Powyższe wyniki sprzętowe dotyczą lokalnych plików.
+
+EN — Both CI runs passed. CI images differ from the locally built files.
+The hardware results above apply to the local images only.
+
+### Powrót do NAND / Return to NAND
+
+PL — Po drugiej sesji 7.3.7 w RAM nie udało się od razu potwierdzić
+powrotu systemu z NAND. Mimo linku 1 Gb/s brakowało odpowiedzi DHCP.
+Po odłączeniu i przywróceniu zasilania odczytano początek logu ROM.
+Nie ustalono przyczyny. Podczas testów nie wgrywano obrazu do NAND.
+
+EN — After the second 7.3.7 RAM session we could not immediately verify
+the return to NAND. Ethernet negotiated 1 Gbps but DHCP did not respond.
+After a power cycle the start of the ROM log was visible. Root cause
+unknown. No firmware was flashed during these tests.
