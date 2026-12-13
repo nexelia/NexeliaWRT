@@ -29,3 +29,19 @@ unicast, multicast, multiple downstream MAC addresses, reconnect and
 preservation of the original source MAC addresses. A successful bridge join
 alone does not demonstrate any of these. Do not select this mode for a
 production uplink until those checks pass. IPv4 relayd remains separate.
+
+## Zmiana trybu klienta / Station mode changes
+
+PL — Przy przejściu z WDS na zwykłego klienta na tym samym interfejsie
+Wave600 wysyłamy jawne wyłączenie 4addr, gdy eksperymentalny parametr
+sterownika jest aktywny. Jeśli poprzedni most nadal używa interfejsu,
+jądro może odrzucić zmianę. Test ucode sprawdza treść żądania i obsługę
+odmowy. Nie potwierdza przesyłania ramek WDS.
+
+EN — When reusing a Wave600 station with the experimental module option
+enabled, an explicit disabled WDS setting now clears 4addr. Omitting the
+attribute can retain the previous state. A bridge still holding the port
+can prevent the change. The ucode regression test checks the request and
+error propagation using mocks. It does not test WDS data transfer.
+
+Run `sh scripts/ax50-4addr-test.sh` after building host ucode.

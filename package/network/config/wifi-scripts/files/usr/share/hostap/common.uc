@@ -130,6 +130,12 @@ function wdev_create(phy, name, data)
 	     rtnl.request(rtnl.const.RTM_SETLINK, 0, { dev: reuse_ifname, ifname: name}) != false)) {
 		req.dev = req.ifname;
 		delete req.ifname;
+		// A reused Wave600 STA retains 4addr when SET_INTERFACE omits it.
+		// Let the kernel reject a reset if the old bridge is still attached.
+		if (data.mode == "sta" && data["4addr"] === false &&
+		    basename(readlink(`/sys/class/net/${name}/device/driver`) ?? "") == "wave600_wifi" &&
+		    trim(readfile("/sys/module/wave600_wifi/parameters/sta_4addr") ?? "") == "Y")
+			req["4addr"] = 0;
 		nl80211.request(nl80211.const.NL80211_CMD_SET_INTERFACE, 0, req);
 		reused = true;
 	} else {
