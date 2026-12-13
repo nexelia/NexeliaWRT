@@ -7,6 +7,7 @@ struct wave600_radio;
 
 int wave600_cfg80211_init(struct wave600_dev *wdev);
 void wave600_cfg80211_cleanup(struct wave600_dev *wdev);
+void wave600_cfg80211_recover_sta(struct wave600_radio *radio);
 void wave600_cfg80211_stop_sta(struct wave600_radio *radio);
 
 #endif /* __WAVE600_CFG80211_H__ */

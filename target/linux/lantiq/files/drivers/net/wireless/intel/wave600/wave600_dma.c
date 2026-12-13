@@ -1680,6 +1680,53 @@ static ssize_t dc_diag_show(struct device *dev, struct device_attribute *attr,
 }
 static DEVICE_ATTR_RO(dc_diag);
 
+static void wave600_dma_register_ports(struct wave600_dev *wdev)
+{
+	if (!wdev->aux && wdev->bar0_phys && wdev->chi.basic.tx_ring.in_counter_addr) {
+		u32 umt_dst = (u32)(wdev->bar0_phys +
+				    wdev->chi.basic.tx_ring.in_counter_addr);
+		int i;
+
+		for (i = 0; i < 2; i++) {
+			u32 ep = (i == 0) ? GRX500_DCDP_EP_WLAN0 : GRX500_DCDP_EP_WLAN1;
+			int dc_ret = grx500_dcdp_register_radio(ep, NULL, umt_dst,
+								  WAVE600_DC_RING_SIZE,
+								  &wdev->radios[i].dcdp_port);
+			if (dc_ret) {
+				dev_warn(wdev->dev,
+					 "DirectConnect DC_MODE_0 radio%d unavailable (%d), using DC_NONE\n",
+					 i, dc_ret);
+				wdev->radios[i].dcdp_port = NULL;
+			}
+		}
+		/* Primary port for shared rx_out ring and UMI config */
+		wdev->dcdp_port = wdev->radios[0].dcdp_port;
+	}
+}
+
+/* The firmware restarts its descriptor cursor at zero. Recreate the
+ * shared DMA channel and both DQM mappings with the CPUs held in reset.
+ */
+int wave600_dma_reset_ports(struct wave600_dev *wdev)
+{
+	int i;
+
+	if (!wdev->dcdp_port)
+		return 0;
+
+	wdev->dma.data_path_ready = false;
+	for (i = ARRAY_SIZE(wdev->radios) - 1; i >= 0; i--) {
+		grx500_dcdp_unregister_radio(wdev->radios[i].dcdp_port);
+		wdev->radios[i].dcdp_port = NULL;
+	}
+	wdev->dcdp_port = NULL;
+	wave600_dma_register_ports(wdev);
+	if (!wdev->dcdp_port || !wdev->radios[1].dcdp_port)
+		return -EIO;
+
+	return 0;
+}
+
 int wave600_dma_init(struct wave600_dev *wdev)
 {
 	struct wave600_dma *dma = &wdev->dma;
@@ -1740,26 +1787,7 @@ int wave600_dma_init(struct wave600_dev *wdev)
 		goto err_pool;
 	}
 
-	if (!wdev->aux && wdev->bar0_phys && wdev->chi.basic.tx_ring.in_counter_addr) {
-		u32 umt_dst = (u32)(wdev->bar0_phys +
-				    wdev->chi.basic.tx_ring.in_counter_addr);
-		int i;
-
-		for (i = 0; i < 2; i++) {
-			u32 ep = (i == 0) ? GRX500_DCDP_EP_WLAN0 : GRX500_DCDP_EP_WLAN1;
-			int dc_ret = grx500_dcdp_register_radio(ep, NULL, umt_dst,
-								  WAVE600_DC_RING_SIZE,
-								  &wdev->radios[i].dcdp_port);
-			if (dc_ret) {
-				dev_warn(wdev->dev,
-					 "DirectConnect DC_MODE_0 radio%d unavailable (%d), using DC_NONE\n",
-					 i, dc_ret);
-				wdev->radios[i].dcdp_port = NULL;
-			}
-		}
-		/* Primary port for shared rx_out ring and UMI config */
-		wdev->dcdp_port = wdev->radios[0].dcdp_port;
-	}
+	wave600_dma_register_ports(wdev);
 
 	if (!wdev->aux)
 		device_create_file(wdev->dev, &dev_attr_dc_diag);
@@ -1834,9 +1862,6 @@ void wave600_dma_attach(struct wave600_dev *wdev)
 		struct net_device *ndev = wdev->radios[i].ndev;
 
 		if (ndev) {
-			if (wdev->radios[i].dcdp_port && wdev->radios[i].dcdp_port->active)
-				grx500_dcdp_bind_netdev(wdev->radios[i].dcdp_port, ndev,
-							wave600_dcdp_get_subif);
 			netif_carrier_off(ndev);
 			netif_tx_stop_all_queues(ndev);
 			netif_start_queue(ndev);
@@ -1859,6 +1884,23 @@ static irqreturn_t wave600_dcdp_dma_irq(int irq, void *dev_id)
 void wave600_dma_enable_napi(struct wave600_dev *wdev)
 {
 	struct wave600_dma *dma = &wdev->dma;
+	int i;
+
+	/* stop_netdev() drops both port mappings. Restore them before
+	 * enabling RX on initial attach and after a firmware reset.
+	 */
+	for (i = 0; i < ARRAY_SIZE(wdev->radios); i++) {
+		struct wave600_radio *radio = &wdev->radios[i];
+		int ret;
+
+		if (!radio->ndev || !radio->dcdp_port || !radio->dcdp_port->active)
+			continue;
+
+		ret = grx500_dcdp_bind_netdev(radio->dcdp_port, radio->ndev,
+					     wave600_dcdp_get_subif);
+		if (ret)
+			dev_warn(wdev->dev, "Radio %d DCDP bind failed: %d\n", i, ret);
+	}
 
 	dma->dc_rx_read = 0;
 	netif_napi_add(dma->napi_dev, &dma->napi, wave600_dma_poll);

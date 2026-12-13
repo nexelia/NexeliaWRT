@@ -1610,7 +1610,7 @@ static int wave600_cfg80211_assoc(struct wiphy *wiphy, struct net_device *ndev,
 }
 
 static int wave600_sta_leave(struct wiphy *wiphy, struct net_device *ndev,
-		const u8 *peer, u16 reason, bool disassoc, bool local,
+		const u8 *peer, u16 reason, bool disassoc, bool local, bool reconnect,
 		const u8 *ie, size_t ie_len)
 {
 	struct wave600_radio *radio = wave600_wiphy_to_radio(wiphy);
@@ -1648,7 +1648,7 @@ static int wave600_sta_leave(struct wiphy *wiphy, struct net_device *ndev,
 		cfg80211_assoc_failure(ndev, &failure);
 	}
 	wave600_sta_disconnect(radio);
-	cfg80211_tx_mlme_mgmt(ndev, (const u8 *)frame, len, false);
+	cfg80211_tx_mlme_mgmt(ndev, (const u8 *)frame, len, reconnect);
 	kfree(frame);
 	return 0;
 }
@@ -1657,14 +1657,37 @@ static int wave600_cfg80211_deauth(struct wiphy *wiphy, struct net_device *ndev,
 				  struct cfg80211_deauth_request *req)
 {
 	return wave600_sta_leave(wiphy, ndev, req->bssid, req->reason_code,
-		false, req->local_state_change, req->ie, req->ie_len);
+		false, req->local_state_change, false, req->ie, req->ie_len);
 }
 
 static int wave600_cfg80211_disassoc(struct wiphy *wiphy, struct net_device *ndev,
 				     struct cfg80211_disassoc_request *req)
 {
 	return wave600_sta_leave(wiphy, ndev, req->ap_addr, req->reason_code,
-		true, req->local_state_change, req->ie, req->ie_len);
+		true, req->local_state_change, false, req->ie, req->ie_len);
+}
+
+/* Userspace SME needs a local MLME notification to start a new scan.
+ * The old association vanished with the firmware. Do not send anything
+ * over the air or touch stations that have already reconnected.
+ */
+void wave600_cfg80211_recover_sta(struct wave600_radio *radio)
+{
+	struct wireless_dev *wdev = radio->wdev_net;
+
+	if (!radio->wiphy || !radio->ndev || !wdev)
+		return;
+
+	wiphy_lock(radio->wiphy);
+	if (wdev->iftype == NL80211_IFTYPE_STATION && netif_running(radio->ndev)) {
+		netif_tx_wake_all_queues(radio->ndev);
+		if (wdev->connected && !radio->sta_bss_ready)
+			wave600_sta_leave(radio->wiphy, radio->ndev,
+					  wdev->u.client.connected_addr,
+					  WLAN_REASON_UNSPECIFIED, false, true, true,
+					  NULL, 0);
+	}
+	wiphy_unlock(radio->wiphy);
 }
 
 static int wave600_cfg80211_connect(struct wiphy *wiphy, struct net_device *ndev,

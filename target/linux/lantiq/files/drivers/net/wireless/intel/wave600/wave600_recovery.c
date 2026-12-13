@@ -218,6 +218,12 @@ static void wave600_recovery_work_fn(struct work_struct *work)
 	wave600_write32(wdev, WAVE600_MAC_GEN_PHI_IRQ_CLEAR, 0x1);
 	mmiowb();
 
+	ret = wave600_dma_reset_ports(wdev);
+	if (ret) {
+		dev_err(wdev->dev, "recovery: DirectConnect restart failed: %d\n", ret);
+		goto err_out;
+	}
+
 	ret = wave600_hw_init(wdev);
 	if (ret) {
 		dev_err(wdev->dev, "recovery: hardware re-init failed: %d\n", ret);
@@ -311,6 +317,9 @@ static void wave600_recovery_work_fn(struct work_struct *work)
 
 	wdev->state = W600_STATE_RUNNING;
 	atomic_set(&wdev->in_recovery, 0);
+
+	for (i = 0; i < ARRAY_SIZE(wdev->radios); i++)
+		wave600_cfg80211_recover_sta(&wdev->radios[i]);
 
 	/*
 	 * Notify both hostapd (via synthetic RX Deauth) and over-the-air

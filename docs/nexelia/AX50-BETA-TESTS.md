@@ -556,3 +556,38 @@ PL — Sprawdzono sumy i format plików z CI. Każda para initramfs różni się
 w 12 plikach, m.in. libcrypto, iperf3 i metadanych. Moduły są identyczne.
 EN — CI checksums and image formats passed. Each initramfs pair differs in
 12 files including libcrypto, iperf3 and metadata. All kernel modules match.
+
+## 2026-12-13 · Wave600 DirectConnect recovery
+
+PL — Po resecie radia sterownik odtwarza współdzielony kanał DMA i ponownie
+wiąże oba interfejsy z DirectConnect. Klient dostaje lokalne powiadomienie
+o utracie połączenia. W próbie kontrolnej bez poprawki po resecie AP VHT80
+i przełączeniu na klienta nie było adresu DHCP przez 96 s mimo ukończenia SAE.
+
+EN — Radio recovery now recreates the shared DMA channel and binds both
+interfaces to DirectConnect again. The station receives a local notification
+of link loss. In a control run without the fix, switching from a recovered
+VHT80 AP to station mode left DHCP without a lease for 96 s despite SAE.
+
+| Test | 6.18.67 | 7.3.7 |
+| --- | --- | --- |
+| System / base | 4461674e RAM | cce30e93 NAND |
+| Reset STA WPA3 HE80 | 3/3 | 3/3 |
+| Reset AP WPA3 VHT80 → STA HE80 | 1/1 | 1/1 |
+
+PL — Testowano tymczasowe moduły z RAM. Przy aktywnym kliencie na 6.18.67
+dzierżawa wracała 12 s po lokalnym rozłączeniu w każdej próbie. W trzeciej
+próbie brama odpowiadała 5/5, Internet kolejno 0/3, 2/3 i 3/3. Na 7.3.7
+test potwierdził trasę po około 21, 29 i 29 s od wywołania resetu, w dwóch
+próbach odnotowano ponowienie uwierzytelnienia (kod 15). Sprawdzono SAE, PMF,
+szerokość 80 MHz, bramę i Internet. To test kontrolowanego resetu sterownika.
+Problem 3050 w trybie AP WPA3 HE80 pozostaje otwarty.
+
+EN — Temporary modules loaded from RAM. With an active station on 6.18.67
+DHCP returned 12 s after local disconnect in all trials. In the third
+trial the gateway responded 5/5 while Internet replies progressed from
+0/3 to 2/3 and 3/3. On 7.3.7 the test detected the route about 21, 29 and
+29 s from the reset request. Two trials required an authentication retry
+(reason 15). Checks covered SAE, PMF, 80 MHz width, gateway and Internet.
+This exercised the driver’s controlled reset. The WPA3 HE80 AP fault
+3050 remains open.
