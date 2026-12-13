@@ -229,3 +229,37 @@ laptop on the ASUS network. Reloading the firewall with the AP up
 included both radios in the flowtable. With hardware offload we saw PAE
 hits, yet transfers took 14.44 and 17.68 s. Software flow offload took
 5.22 and 8.37 s. These short tests apply only to this wireless path.
+
+## 2026-12-13 · S25 ↔ AX50 AP ↔ LAN1
+
+Local RAM · 7.3.7 `b8dd20bf` · 6.18.67 `ba2a7bad` · Mb/s.
+↓ LAN1 → S25 · ↑ S25 → LAN1. HTTP 200, 32 MiB per direction, phone timings.
+Channel 6 or 36. One completed pair per profile. No WAN in the data path.
+
+| GHz / mode | 7.3.7 ↓ | 7.3.7 ↑ | 6.18.67 ↓ | 6.18.67 ↑ |
+|---|---:|---:|---:|---:|
+| 2.4 HT20 WPA2 | 33.1 | 56.3 | 55.3 | 65.4 |
+| 2.4 HT20 WPA3 | 57.2 | 54.1 | 41.1 | 52.1 |
+| 5 HE80 WPA2 | 213.0 | 323.3 | 218.4 | 371.3 |
+| 5 VHT80 WPA3 | 205.9 | 364.4 | 210.0 | 333.7 |
+
+PL — **6.18.67 ma problem przy przełączaniu profili.** W dwóch startach
+po przejściu z AP 5 GHz WPA2 HE80 przez tryb klienta do WPA3 VHT80
+telefon zakończył uwierzytelnienie, ale nie dostał adresu. W drugiej próbie
+port mostu był w stanie przekazywania, licznik RX interfejsu AP stał.
+Na pierwszym uruchomieniu zawiodło też późniejsze WPA3 na 2,4 GHz.
+Po świeżym starcie oba profile WPA3 działały. Wynik WPA3 5 GHz w tabeli
+pochodzi z próby po przeładowaniu modułu Wave600 w RAM. Taki zabieg
+przerywa pracę obu modułów radiowych. Nie jest wykonywany automatycznie.
+Na 7.3.7 seria się udała po powtórzeniu skanu 2,4 GHz.
+Nie potwierdzono poprawy WPA3 z HE na 5 GHz. Dla WPA3 pozostań przy VHT80.
+
+EN — **6.18.67 has a profile-switching issue.** On two boots, switching
+from a 5 GHz WPA2 HE80 AP via station mode to WPA3 VHT80 completed
+authentication but yielded no DHCP lease. On the second boot the bridge
+port was forwarding and the AP RX counter stalled. A subsequent 2.4 GHz
+WPA3 attempt on the first boot also failed. Both WPA3 profiles worked on
+a fresh boot. The 5 GHz WPA3 row uses the successful transfer after
+reloading the Wave600 module in RAM. This disrupts both radios and is
+never triggered automatically by this test build. The 7.3.7 series passed
+after a 2.4 GHz scan retry. WPA3 HE on 5 GHz remains unresolved. Use VHT80.
