@@ -19,7 +19,7 @@ wariantem rozwojowym. Nasze poprawki przekazujemy również do portu źródłowe
 Uruchamiaj te obrazy wyłącznie przez UART i TFTP. **Nie zapisuj ich do pamięci flash.**
 W [opisie wydania](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215) znajdziesz instrukcje i wyniki testów na AX50 v1 EU.
 
-[Repozytorium NexeliaWRT](https://github.com/nexelia/NexeliaWRT)
+[Kod w Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT) · [GitHub](https://github.com/nexelia/NexeliaWRT)
 · [Wydania Alpha i Beta](docs/nexelia/RELEASES.md)
 · [Tryby klienta i WAN/LAN](docs/nexelia/CLIENT-MODES.md)
 · [HT40/VHT80/HE](docs/nexelia/STA-WIDE-CHANNELS.md)

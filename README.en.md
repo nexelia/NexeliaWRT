@@ -20,7 +20,7 @@ upstream. It is not an official OpenWrt or TP-Link release.
 Boot these images via UART and TFTP only. **Do not flash them.**
 See the [release notes](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215) for instructions and AX50 v1 EU test results.
 
-[NexeliaWRT repository](https://github.com/nexelia/NexeliaWRT)
+[Source on Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT) · [GitHub](https://github.com/nexelia/NexeliaWRT)
 · [Alpha and Beta releases](docs/nexelia/RELEASES.md)
 · [Client modes and WAN/LAN](docs/nexelia/CLIENT-MODES.md)
 · [HT40/VHT80/HE](docs/nexelia/STA-WIDE-CHANNELS.md)
