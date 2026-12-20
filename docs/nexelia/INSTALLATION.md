@@ -1,8 +1,10 @@
 # Instalacja NexeliaWRT
 
+**Instrukcja archiwalna dla zgodnego aktualizatora banku A.** Nie stosuj jej do RC5 ani do obrazów RAM.
+
 Polski · [English](INSTALLATION.en.md)
 
-Aktualne obrazy są w [wydaniach projektu](https://github.com/nexelia/NexeliaWRT/releases).
+[Pliki starszych wydań](DOWNLOADS.md) · [Stan Intel-MIPS RC5](RTM.md)
 Obsługiwany i testowany sprzęt: **TP-Link Archer AX50 v1 EU**. Nie zakładamy
 zgodności z innymi rewizjami ani podobnie nazwanymi modelami.
 
@@ -40,7 +42,7 @@ Nie używaj wymuszenia `sysupgrade -F` do ominięcia walidacji modelu/formatu.
 6. Po restarcie sprawdź konfigurację, logi, dostęp do administracji i ruch
    klienta Wi-Fi → Ethernet. Sam ekran logowania nie dowodzi działania Internetu.
 
-Aktualne wydanie wymaga **26 PEB kernelA i 119 PEB rootfsA**. Handler sprawdza
+Opisany tu obraz PAE wymaga **26 PEB kernelA i 119 PEB rootfsA**. Handler sprawdza
 układ UBI i wolne miejsce, powiększa wolumeny A w razie potrzeby, weryfikuje
 zapis oraz niezmienność B. Świeży overlay otrzymuje zachowaną konfigurację,
 aby stare moduły nie nadpisywały nowych. Nie instaluj kmodów z innym ABI.

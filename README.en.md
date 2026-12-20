@@ -16,20 +16,30 @@ and the work of the [OpenWrt community](https://openwrt.org/). NexeliaWRT is
 an independent development fork. Hardware and driver fixes are also submitted
 upstream. It is not an official OpenWrt or TP-Link release.
 
-**[Beta 2 for RAM testing](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215)** includes Linux 7.3.7 and 6.18.67.
+## Intel-MIPS 7.3.7 · RC5 accepted as local RTM
+
+On 20 December we accepted **`2026.12.19-rc5`** for daily use on our AX50 v1 EU
+in bank A. We collected 425 samples in two runs. Public release of the image
+awaits a complete source package and confirmation of redistribution rights.
+
+**[RC5 results and limitations](docs/nexelia/RTM.md) · [Download earlier builds and verify checksums](docs/nexelia/DOWNLOADS.md)**
+
+## Public test images
+
+**[Lantiq Beta 2 for RAM testing](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215)** includes Linux 7.3.7 and 6.18.67.
 Boot these images via UART and TFTP only. **Do not flash them.**
 See the [release notes](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215) for instructions and AX50 v1 EU test results.
 
 [Source on Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT) · [GitHub](https://github.com/nexelia/NexeliaWRT)
-· [Alpha and Beta releases](docs/nexelia/RELEASES.md)
+· [Release history](docs/nexelia/RELEASES.md)
 · [Client modes and WAN/LAN](docs/nexelia/CLIENT-MODES.md)
 · [HT40/VHT80/HE](docs/nexelia/STA-WIDE-CHANNELS.md)
 · [Installation](docs/nexelia/INSTALLATION.en.md)
-· [Current status and remaining work](docs/nexelia/STATUS.en.md)
+· [Earlier hardware tests](docs/nexelia/STATUS.en.md)
 · [PAE hardware validation](docs/ax50/pae-offload.md)
 · [Bank-A updater design](docs/ax50/bank-a-sysupgrade.md)
 
-## Verified functionality
+## Features verified in earlier builds
 
 | Area | Verified scope |
 | --- | --- |
@@ -44,7 +54,7 @@ See the [release notes](https://github.com/nexelia/NexeliaWRT/releases/tag/nexel
 | System support | LEDs, a signed local APK feed and Polish LuCI dictionaries; native English UI remains available |
 | Updates | Custom bank-A updater with image checks, payload readback and bank-B preservation |
 
-The current image uses **Linux 6.12.112**. Test results apply to the combined
+The Beta 1 image uses **Linux 6.12.112**. Test results apply to the combined
 firmware; the split upstream PR branches have not independently been flashed.
 The client-relay release provides the tested sysupgrade image, checksums,
 manifest and Polish/English instructions. It requires the compatible bank-A

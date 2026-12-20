@@ -1,5 +1,7 @@
 # Installing NexeliaWRT on Archer AX50 v1 EU
 
+**Archived guide for a compatible bank-A updater.** Do not use for RC5 or RAM images. [Downloads](DOWNLOADS.md) · [RC5 status](RTM.md)
+
 [Polski](INSTALLATION.md) · English
 
 Download from [NexeliaWRT releases](https://github.com/nexelia/NexeliaWRT/releases).
@@ -117,7 +119,7 @@ uci commit firewall
 Test actual connectivity afterward. Use packages from the included signed
 feed; do not install kmods from another kernel ABI. Known issues, including
 unfinished HT40/VHT/HE support and an earlier 2.4 GHz timeout, are described in
-[the current status](STATUS.en.md).
+[the earlier test report](STATUS.en.md).
 
 ## First installation from stock
 

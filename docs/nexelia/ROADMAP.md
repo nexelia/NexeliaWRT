@@ -1,5 +1,7 @@
 # Plan prac Nexelia
 
+[Aktualny stan Intel-MIPS RC5](RTM.md) · [Publiczne pliki](DOWNLOADS.md)
+
 Cel rozszerzony: **oficjalne wsparcie Archer AX50 v1 EU w OpenWrt**.
 Audyt głównego drzewa, etapy Beta → RC → upstream i kryteria ukończenia:
 [plan oficjalnego wsparcia](OFFICIAL-SUPPORT.md).
@@ -42,5 +44,5 @@ Pomiary i stan akceleracji: [audyt wydajności](PERFORMANCE.md).
 - [ ] Dalsze usprawnienia telemetrii i obsługi systemu.
 - [ ] Rozbudowa interfejsu po ustabilizowaniu funkcji sieciowych.
 
-Nie rezygnujemy obecnie z fabrycznego banku B. Funkcje planowane nie są
+Zachowujemy bank B ze zmodyfikowanym oprogramowaniem TP-Link. Funkcje planowane nie są
 obietnicą ich dostępności w aktualnym obrazie.

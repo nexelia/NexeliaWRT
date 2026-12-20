@@ -1,5 +1,10 @@
 # Pierwsza instalacja / First installation — AX50 v1 EU
 
+**Archiwum / Archive · Alpha 3** · [Status RC5 / RC5 status](RTM.md)
+
+Nie wgrywaj plików z tej strony przez panel TP-Link.
+Do not upload these files through the TP-Link web interface.
+
 ## Polski
 
 Plik `nexelia-ax50-20261204-ht20-fullimage.img` zawiera ten sam kernel i rootfs,
@@ -26,8 +31,11 @@ sumę SHA256 i tożsamość hosta SSH; nie omijaj kontroli znanego klucza hosta.
 Udostępniony przez autora instalator ma wyłączoną kontrolę host key — wymaga
 przeglądu i włączenia jej przed użyciem; nie publikujemy go tu jako gotowego,
 zweryfikowanego instalatora Nexelia. Ta droga instalacji z nowym obrazem
-**nie była testowana na niezmodyfikowanym stocku**. Naszego zachowanego banku B
-nie uruchamiano ani nie nadpisywano dla tego testu.
+**nie była testowana na niezmodyfikowanym stocku**. Nasz bank B zawiera
+zmodyfikowane oprogramowanie TP-Link. Podczas oceny RC5 porównaliśmy kopię
+B z oryginalnym wydaniem EU 1.1.2. Jądro i program aktualizujący są zgodne,
+strona aktualizacji i dane wersji różnią się. Nie uruchamialiśmy aktualizacji
+z B. Nie potwierdziliśmy, że zachowałaby zawartość A.
 
 Aktualizacja istniejącej NexeliaWRT korzysta z `ax50-a-sysupgrade.bin`, według
 [osobnej instrukcji](INSTALLATION.md), a nie z tego instalatora.
@@ -54,8 +62,11 @@ stock configuration. The author's distributed installer disables SSH host-key
 checking; review and enable it before use. Verify the host identity and image
 SHA256 rather than bypassing a known-host mismatch. We do not redistribute
 that script as a validated Nexelia installer. **First installation from
-unmodified stock with this build is not hardware-tested.** Our factory bank B
-was preserved and was not used for a migration test.
+unmodified stock with this build is not hardware-tested.** Our bank B
+contains modified TP-Link firmware. During RC5 review we compared a backup
+with stock EU 1.1.2. The kernel and updater match, while the upgrade page
+and version metadata differ. We did not run an update from B or verify
+that doing so would preserve A.
 
 For an existing NexeliaWRT bank-A installation use `ax50-a-sysupgrade.bin`
 and the [upgrade guide](INSTALLATION.en.md).

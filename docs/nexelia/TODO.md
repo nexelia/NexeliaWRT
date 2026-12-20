@@ -1,5 +1,7 @@
 # NexeliaWRT — co pozostało do zrobienia
 
+[Aktualny stan Intel-MIPS RC5](RTM.md) · [Publiczne pliki](DOWNLOADS.md)
+
 Stan po testach 04.12.2026. **Naprawa** oznacza stwierdzony problem;
 **weryfikacja** oznacza, że nie mamy jeszcze odpowiedniego testu.
 
@@ -17,7 +19,7 @@ Stan po testach 04.12.2026. **Naprawa** oznacza stwierdzony problem;
 | 2 | IPv6 | Weryfikacja na upstreamie z IPv6/PD: przydział prefiksu, RA/DHCPv6, DNS, ruch LAN i firewall. Obecny upstream nie dostarczył prefiksu. |
 | 2 | USB i LTE | HiLink z aktywną SIM: HTTPS 8 MiB w dół / 4 MiB w górę, 16,42/26,94 Mb/s; trasę eth1 potwierdzają NAT i liczniki. Pozostają failover, nośniki oraz faktyczne NCM/QMI. |
 | 2 | NUT / UPS | Implementacja i test z podłączonym UPS: wykrycie, odczyty, zdarzenia i zachowanie przy utracie zasilania. |
-| 2 | Odzyskiwanie systemu | Serial SysRq wymaga obsługi w sterowniku UART. Sprawdzić przyciski/reset, pełny restore i ręczny start fabrycznego B; jego integralność nie potwierdza bootowania. |
+| 2 | Odzyskiwanie systemu | Serial SysRq wymaga obsługi w sterowniku UART. Sprawdzić przyciski/reset, pełny restore i ręczny start zmodyfikowanego B; jego integralność nie potwierdza bootowania. |
 | 2 | Pakiety i aktualizacje | Lokalny podpisany feed działa; przygotować proces dodawania/odtwarzania pakietów i publikowania kolejnych zgodnych ABI. Szersze repo nie jest jeszcze gotową usługą aktualizacji. |
 | 2 | Szersze testy zabezpieczeń | Wstępnie porty administracyjne od WAN odrzucone. Dalsza weryfikacja IPv6, VLAN/gości, rekonfiguracji reguł i zgodności z offloadem. |
 | 3 | Pozostałe offloady Ethernet | SG/HW_CSUM/TSO są jawnie wyłączone. Sprawdzić deskryptory, poprawność i realną korzyść przed aktywacją. |
@@ -29,13 +31,13 @@ Nie trzeba oznaczać ich ponownie jako niewdrożonych.
 
 Szczegóły: [audyt wydajności](PERFORMANCE.md),
 [raport obrazu testowego](../ax50/next-functions-validation.md),
-[plan rozwoju](ROADMAP.md). Fabryczny bank B jest zachowany. Obraz w wydaniu
+[plan rozwoju](ROADMAP.md). Zachowaliśmy zmodyfikowany bank B. Obraz w wydaniu
 `next-functions-20261203` nie zawiera poprawek PAE. Historyczny obraz trial-v3
-z nimi udostępnia wydanie `nexelia-ax50-20261203-pae`; aktualny obraz opisano
+z nimi udostępnia wydanie `nexelia-ax50-20261203-pae`; obraz z 4 grudnia opisano
 poniżej. Szczegóły i ograniczenia pomiarów są w audycie.
-Angielskie podsumowanie: [Current status](STATUS.en.md).
+Angielskie podsumowanie: [Hardware test archive](STATUS.en.md).
 
-## Aktualny obraz sprzętowy (04.12.2026)
+## Wyniki na sprzęcie (04.12.2026)
 
 Bank A uruchomił źródła `70e2309` z HT40/VHT80/HE, relayd bez NAT i wyborem
 piątego LAN, z poprawnym odczytem

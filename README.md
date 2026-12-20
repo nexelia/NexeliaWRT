@@ -15,12 +15,22 @@ Projekt bazuje na [porcie Mateusza „mordesku” Przybylskiego](https://github.
 i pracy społeczności [OpenWrt](https://openwrt.org/). NexeliaWRT jest niezależnym
 wariantem rozwojowym. Nasze poprawki przekazujemy również do portu źródłowego.
 
-**[Beta 2 do testów w RAM](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215)** obejmuje Linux 7.3.7 i 6.18.67.
+## Intel-MIPS 7.3.7 · RC5 przyjęte jako lokalne RTM
+
+20 grudnia przyjęliśmy **`2026.12.19-rc5`** do codziennej pracy na naszym
+AX50 v1 EU w banku A. Zebraliśmy 425 pomiarów w dwóch seriach.
+Publiczny plik RC5 czeka na skompletowanie źródeł i potwierdzenie praw do dystrybucji.
+
+**[Wyniki RC5 i ograniczenia](docs/nexelia/RTM.md) · [Pobierz wcześniejsze obrazy i sprawdź sumy](docs/nexelia/DOWNLOADS.md)**
+
+## Publiczne obrazy do testów
+
+**[Lantiq Beta 2 do testów w RAM](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215)** obejmuje Linux 7.3.7 i 6.18.67.
 Uruchamiaj te obrazy wyłącznie przez UART i TFTP. **Nie zapisuj ich do pamięci flash.**
 W [opisie wydania](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215) znajdziesz instrukcje i wyniki testów na AX50 v1 EU.
 
 [Kod w Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT) · [GitHub](https://github.com/nexelia/NexeliaWRT)
-· [Wydania Alpha i Beta](docs/nexelia/RELEASES.md)
+· [Historia wydań](docs/nexelia/RELEASES.md)
 · [Tryby klienta i WAN/LAN](docs/nexelia/CLIENT-MODES.md)
 · [HT40/VHT80/HE](docs/nexelia/STA-WIDE-CHANNELS.md)
 · [Testy HT20](docs/nexelia/HT20-VALIDATION.md)
@@ -30,7 +40,7 @@ W [opisie wydania](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax
 · [Pełna lista zadań](docs/nexelia/TODO.md)
 · [Wydajność i akceleracja](docs/nexelia/PERFORMANCE.md)
 
-## Co już działa
+## Co sprawdziliśmy we wcześniejszych wydaniach
 
 | Obszar | Potwierdzony zakres |
 | --- | --- |
@@ -51,7 +61,7 @@ To aktualizacja dla zgodnego portu OpenWrt działającego w banku A;
 nie jest plikiem do panelu fabrycznego TP-Link. Świeża instalacja nie zawiera
 naszych ustawień Wi-Fi ani haseł — klienta i opcje offloadu konfiguruje użytkownik.
 
-Aktualny obraz korzysta z **Linux 6.12.112**. Testy dotyczą łącznego obrazu;
+Obraz Beta 1 korzysta z **Linux 6.12.112**. Testy dotyczą łącznego obrazu;
 poszczególne gałęzie PR nie były osobno wgrywane. Szczegóły i granice testów
 opisuje [raport sprzętowy](docs/ax50/next-functions-validation.md).
 

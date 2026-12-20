@@ -1,10 +1,12 @@
-# Current hardware status — 4 December 2026
+# Hardware test archive — 4 December 2026
+
+[Intel-MIPS RC5 · local RTM](RTM.md) · [Public images](DOWNLOADS.md)
 
 Bank A was updated to source `70e2309` with HT40/VHT80/HE, no-NAT relayd client
 mode and a WAN/fifth-LAN selector. Kernel
 and rootfs readback matched; bank B remained unchanged. Both client bands
 passed actual data transfers and PAE hit/cleanup tests. The public HT20
-release below is an earlier Alpha artifact. The current [Beta 1 for stability testing](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay)
+release below is an earlier Alpha artifact. The [Beta 1 for stability testing](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay)
 is installed and hardware-readback verified.
 See [wide-channel validation](STA-WIDE-CHANNELS.md) for measurements and limits.
 

@@ -1,6 +1,15 @@
-# NexeliaWRT — Alpha / Beta
+# NexeliaWRT — Wydania / Releases
 
-TP-Link Archer AX50 v1 EU.
+TP-Link Archer AX50 v1 EU · [Pliki i sumy / Files and checksums](DOWNLOADS.md)
+
+**[Intel-MIPS 7.3.7 RC5 · lokalne RTM / local RTM](RTM.md)** · 20.12.2026
+
+Bank A na jednym egzemplarzu. Publikacja pliku wstrzymana do zakończenia
+weryfikacji źródeł i praw do dystrybucji.
+
+Bank A on one unit. Public distribution is pending source and licensing checks.
+
+## Publiczne wydania testowe / Public test releases
 
 | Etap / Stage | Wydanie / Release | Rola / Purpose |
 | --- | --- | --- |
@@ -8,7 +17,8 @@ TP-Link Archer AX50 v1 EU.
 | Alpha 2 | [PAE, 03.12.2026](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261203-pae) | Drugi etap, akceleracja / Second stage, offload |
 | Alpha 3 | [HT20 + PAE, 04.12.2026](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-ht20) | Trzeci etap, klient HT20 / Third stage, HT20 client |
 | **Beta 1** | [Wydanie archiwalne / Previous release](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay) | **Testy stabilności / Stability testing** |
-| **Beta 2** | [Tylko RAM / RAM only](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215) | Linux 7.3.7 i 6.18.67 · UART + TFTP |
+| PMF1 | [7.3.7 · sysupgrade](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-v1-7.3.7-pmf1) | Zgodny bank A / Compatible bank A |
+| **Lantiq Beta 2** | [Tylko RAM / RAM only](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215) | Linux 7.3.7 i 6.18.67 · UART + TFTP |
 
 ## Polski
 
