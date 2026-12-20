@@ -1,0 +1,20 @@
+{
+	"admin/network/ax50_ap": {
+		"title": "AX50 AP",
+		"order": 19,
+		"action": {
+			"type": "view",
+			"path": "network/ax50_ap"
+		},
+		"depends": {
+			"acl": [
+				"luci-mod-network-config"
+			],
+			"uci": {
+				"wireless": {
+					"@wifi-device": true
+				}
+			}
+		}
+	}
+}

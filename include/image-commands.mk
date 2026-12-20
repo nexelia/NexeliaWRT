@@ -93,13 +93,13 @@ metadata_json = \
 
 define Build/append-metadata
 	$(if $(SUPPORTED_DEVICES),-echo $(call metadata_json) | fwtool -I - $@)
+	test "$(CONFIG_SIGN_FIRMWARE)" = y && test -s "$(BUILD_KEY)" && test -s "$(BUILD_KEY).ucert"
+	cp "$(BUILD_KEY).ucert" "$@.ucert" && \
+		usign -S -m "$@" -s "$(BUILD_KEY)" -x "$@.sig" && \
+		{ ucert -A -c "$@.ucert" -x "$@.sig" || test $$? = 1; } && \
+		ucert -V -m "$@" -c "$@.ucert" -p "$(BUILD_KEY).pub" && \
+		fwtool -S "$@.ucert" "$@"
 	sha256sum "$@" | cut -d" " -f1 > "$@.sha256sum"
-	$(if $(CONFIG_SIGN_FIRMWARE),[ ! -s "$(BUILD_KEY)" -o ! -s "$(BUILD_KEY).ucert" -o ! -s "$@" ] || { \
-		cp "$(BUILD_KEY).ucert" "$@.ucert" ;\
-		usign -S -m "$@" -s "$(BUILD_KEY)" -x "$@.sig" ;\
-		ucert -A -c "$@.ucert" -x "$@.sig" ;\
-		fwtool -S "$@.ucert" "$@" ;\
-	})
 endef
 
 metadata_gl_json = \

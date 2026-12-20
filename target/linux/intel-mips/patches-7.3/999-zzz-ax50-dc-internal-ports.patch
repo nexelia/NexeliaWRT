@@ -1,0 +1,37 @@
+--- a/drivers/net/dsa/lantiq/lantiq_gswip_common.c
++++ b/drivers/net/dsa/lantiq/lantiq_gswip_common.c
+@@ -2004,13 +2004,33 @@
+ 	.mac_select_pcs		= gswip_phylink_mac_select_pcs,
+ };
+ 
++/* DSA disables every port without a front panel node after setup.
++ * The two internal AX50 radio endpoints still feed the PMAC. */
++static void gswip_dsa_port_disable(struct dsa_switch *ds, int port)
++{
++	struct gswip_priv *priv = ds->priv;
++
++	if ((port == 8 || port == 9) && dsa_is_unused_port(ds, port) &&
++	    of_device_is_compatible(priv->dev->of_node, "lantiq,xrx500-gswip-r") &&
++	    of_machine_is_compatible("tplink,archer-ax50-v1")) {
++		regmap_set_bits(priv->gswip, GSWIP_PCE_PCTRL_3p(port),
++				GSWIP_PCE_PCTRL_3_LNDIS);
++		regmap_set_bits(priv->gswip, GSWIP_FDMA_PCTRLp(port),
++				GSWIP_FDMA_PCTRL_EN);
++		gswip_port_stp_state_set(ds, port, BR_STATE_FORWARDING);
++		dev_info(priv->dev, "AX50 DC internal port %d retained\n", port);
++		return;
++	}
++	gswip_port_disable(ds, port);
++}
++
+ static const struct dsa_switch_ops gswip_switch_ops = {
+ 	.get_tag_protocol	= gswip_get_tag_protocol,
+ 	.setup			= gswip_setup,
+ 	.teardown		= gswip_teardown,
+ 	.port_setup		= gswip_port_setup,
+ 	.port_enable		= gswip_port_enable,
+-	.port_disable		= gswip_port_disable,
++	.port_disable		= gswip_dsa_port_disable,
+ 	.port_pre_bridge_flags	= gswip_port_pre_bridge_flags,
+ 	.port_bridge_flags	= gswip_port_bridge_flags,
+ 	.port_bridge_join	= gswip_port_bridge_join,

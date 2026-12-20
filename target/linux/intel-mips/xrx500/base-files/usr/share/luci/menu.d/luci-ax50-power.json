@@ -1,0 +1,20 @@
+{
+	"admin/network/ax50_power": {
+		"title": "Maximum transmit power",
+		"order": 18,
+		"action": {
+			"type": "view",
+			"path": "network/ax50_power"
+		},
+		"depends": {
+			"acl": [
+				"luci-mod-network-config"
+			],
+			"uci": {
+				"wireless": {
+					"@wifi-device": true
+				}
+			}
+		}
+	}
+}

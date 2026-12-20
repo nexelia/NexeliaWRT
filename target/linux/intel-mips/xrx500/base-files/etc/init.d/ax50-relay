@@ -1,0 +1,50 @@
+#!/bin/sh /etc/rc.common
+START=81
+USE_PROCD=1
+
+clear_renewal() {
+	/usr/libexec/ax50-renew remove || logger -t ax50-relay 'Cannot remove DHCP renewal rule'
+}
+
+stop_service() {
+	clear_renewal
+	/usr/libexec/ax50-lan-route remove
+}
+
+start_service() {
+	# A reload can return before procd has an active station.
+	clear_renewal
+	/usr/libexec/ax50-lan-route sync || logger -t ax50-relay 'Cannot update management return route'
+	[ "$(uci -q get nexelia.client.mode)" = relay ] || return 0
+	# A reboot must not make an unconfirmed trial permanent.
+	if [ "$(uci -q get nexelia.client.confirmed)" != 1 ] && [ ! -f /tmp/ax50-client-mode.pending ]; then
+		/usr/libexec/ax50-client-mode routed
+		return 0
+	fi
+	local state device address server
+	state=$(ubus call network.interface.wwan status 2>/dev/null) || return 0
+	[ "$(printf '%s' "$state" | jsonfilter -e '@.up')" = true ] || return 0
+	device=$(printf '%s' "$state" | jsonfilter -e '@.l3_device')
+	address=$(printf '%s' "$state" | jsonfilter -e '@["ipv4-address"][0].address')
+	case "$device" in wlan0|wlan1) ;; *) return 1;; esac
+	[ -n "$address" ] || return 0
+
+	if [ "$(uci -q get nexelia.client.renew_broadcast)" != 0 ]; then
+		server=$(printf '%s' "$state" | jsonfilter -e '@.data.dhcpserver')
+		if [ -n "$server" ]; then
+			/usr/libexec/ax50-renew apply "$device" "$server" ||
+				logger -t ax50-relay 'Cannot request broadcast replies to DHCP renewals'
+		fi
+	fi
+	procd_open_instance
+	procd_set_param command /usr/sbin/relayd -I br-lan -I "$device" -L "$address" -B -D
+	procd_set_param respawn
+	procd_set_param netdev br-lan "$device"
+	procd_set_param stderr 1
+	procd_close_instance
+}
+
+service_triggers() {
+	procd_add_reload_trigger nexelia network
+	procd_add_raw_trigger 'interface.*' 2000 /etc/init.d/ax50-relay reload
+}

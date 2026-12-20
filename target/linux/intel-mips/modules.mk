@@ -64,3 +64,22 @@ define KernelPackage/dsa-lantiq-gswip-xrx500/description
 endef
 
 $(eval $(call KernelPackage,dsa-lantiq-gswip-xrx500))
+define KernelPackage/wave600-wifi
+  SUBMENU:=$(WIRELESS_MENU)
+  TITLE:=Intel/MaxLinear Wave600 (WAV654) Wi-Fi 6 driver
+  DEPENDS:=@TARGET_intel_mips_xrx500 +kmod-hwmon-core +@DRIVER_11AC_SUPPORT +@DRIVER_11AX_SUPPORT
+  KCONFIG:= \
+    CONFIG_WAVE600_WIFI \
+    CONFIG_CFG80211
+  FILES:= \
+    $(LINUX_DIR)/net/wireless/cfg80211.ko \
+    $(LINUX_DIR)/drivers/net/wireless/intel/wave600/wave600_wifi.ko
+  AUTOLOAD:=$(call AutoLoad,60,cfg80211 wave600_wifi)
+  MODPARAMS.wave600_wifi:=sta_he160=1 directconnect=1
+endef
+
+define KernelPackage/wave600-wifi/description
+  Clean modern driver for Intel/MaxLinear WAV654 802.11ax PCIe radios
+endef
+
+$(eval $(call KernelPackage,wave600-wifi))

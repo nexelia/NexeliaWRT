@@ -1,0 +1,24 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Local read-only inventory. No scans, connections or traffic generation.
+uname -r
+echo "Online CPUs: $(cat /sys/devices/system/cpu/online)"
+for d in /sys/bus/pci/devices/*; do
+ [ -r "$d/vendor" ] || continue
+ echo "PCI $(basename "$d") $(cat "$d/vendor"):$(cat "$d/device") $(basename "$(readlink "$d/driver")")"
+done
+for d in /sys/class/ieee80211/*; do
+ [ -e "$d" ] || continue
+ echo "Radio $(basename "$d")"
+ iw phy "$(basename "$d")" info | grep -E 'Band [0-9]|\* (managed|AP)$'
+done
+iw reg get | grep '^country'
+for d in /sys/bus/usb/devices/*; do
+ [ -r "$d/idVendor" ] || continue
+ echo "USB $(basename "$d") $(cat "$d/idVendor"):$(cat "$d/idProduct") $(cat "$d/speed") Mb/s"
+done
+for d in /sys/class/net/*; do
+ echo "$(basename "$d") $(cat "$d/operstate") rx=$(cat "$d/statistics/rx_bytes") tx=$(cat "$d/statistics/tx_bytes")"
+done
+for stats in /sys/module/*/parameters/dc_stats; do [ ! -r "$stats" ] || cat "$stats"; done
+ax50-hilink-status

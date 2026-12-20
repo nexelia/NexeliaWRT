@@ -1,0 +1,378 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Ethernet and buffer pools derived from seale_avm{,_grx550}.dtsi.
+// Copyright (C) 2026 Grische <github@grische.xyz>
+// Board pins and memory from the AX50 v1 OpenWrt RAM port.
+/dts-v1/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/leds/common.h>
+
+#include "xrx500.dtsi"
+
+/ {
+	model = "TP-Link Archer AX50 v1";
+	compatible = "tplink,archer-ax50-v1", "intel,xrx500";
+
+	aliases {
+		serial0 = &asc0;
+		led-boot = &led_power;
+		led-failsafe = &led_power;
+		led-running = &led_power;
+		led-upgrade = &led_power;
+	};
+
+	chosen {
+		stdout-path = "serial0:115200n8";
+	};
+
+	memory@20000000 {
+		device_type = "memory";
+		reg = <0x20000000 0x0e000000>; /* Vendor DDR base; retain conservative 224 MiB test size. */
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led_power: led-power {
+			label = "green:power";
+			function = LED_FUNCTION_POWER;
+			color = <LED_COLOR_ID_GREEN>;
+			gpios = <&gpio0 21 GPIO_ACTIVE_HIGH>;
+			default-state = "on";
+		};
+
+		led_wlan2g: led-wlan2g {
+			label = "green:wlan2g";
+			function = LED_FUNCTION_WLAN;
+			color = <LED_COLOR_ID_GREEN>;
+			gpios = <&gpio0 1 GPIO_ACTIVE_HIGH>;
+		};
+
+		led_wlan5g: led-wlan5g {
+			label = "green:wlan5g";
+			function = LED_FUNCTION_WLAN_5GHZ;
+			color = <LED_COLOR_ID_GREEN>;
+			gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
+		};
+
+		led_wan_amber: led-wan-amber {
+			label = "amber:wan";
+			function = LED_FUNCTION_WAN;
+			color = <LED_COLOR_ID_AMBER>;
+			gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
+		};
+
+		led_wan_blue: led-wan-blue {
+			label = "blue:wan";
+			function = LED_FUNCTION_WAN;
+			color = <LED_COLOR_ID_BLUE>;
+			gpios = <&gpio0 7 GPIO_ACTIVE_HIGH>;
+		};
+
+		led_lan: led-lan {
+			label = "green:lan";
+			function = LED_FUNCTION_LAN;
+			color = <LED_COLOR_ID_GREEN>;
+			gpios = <&gpio0 9 GPIO_ACTIVE_HIGH>;
+		};
+
+		led_usb: led-usb {
+			label = "green:usb";
+			function = LED_FUNCTION_USB;
+			color = <LED_COLOR_ID_GREEN>;
+			gpios = <&gpio0 11 GPIO_ACTIVE_HIGH>;
+		};
+	};
+
+	keys {
+		compatible = "gpio-keys-polled";
+		poll-interval = <100>;
+
+		button-reset {
+			label = "reset";
+			linux,code = <KEY_RESTART>;
+			gpios = <&gpio0 19 GPIO_ACTIVE_LOW>;
+		};
+
+		button-wps {
+			label = "wps";
+			linux,code = <KEY_WPS_BUTTON>;
+			gpios = <&gpio0 8 GPIO_ACTIVE_LOW>;
+		};
+
+		button-lights {
+			label = "lights_toggle";
+			linux,code = <KEY_LIGHTS_TOGGLE>;
+			gpios = <&gpio0 3 GPIO_ACTIVE_LOW>;
+		};
+	};
+
+	reserved-memory {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		/* Preserve the VMB slots and boot loader below the kernel. */
+		firmware@20000000 {
+			reg = <0x20000000 0x00020000>;
+			no-map;
+		};
+
+		cbm_std_pool: cbm-std-pool@23800000 {
+			reg = <0x23800000 0x1200000>;
+			no-map;
+		};
+
+		cbm_jbo_pool: cbm-jbo-pool@24a00000 {
+			reg = <0x24a00000 0x800000>;
+			no-map;
+		};
+	};
+};
+
+&gswl {
+	status = "okay";
+	gphy_fw: gphy-fw {
+		compatible = "lantiq,xrx500-gphy-fw";
+		firmware-name = "lantiq/xrx500-phy-fw.bin";
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		gphy@f8a {
+			reg = <0xf8a>;
+			resets = <&rcu_reset0 29 28>;
+			reset-names = "gphy";
+		};
+
+		gphy@f8e {
+			reg = <0xf8e>;
+			resets = <&rcu_reset0 28 23>;
+			reset-names = "gphy";
+		};
+
+		gphy@f92 {
+			reg = <0xf92>;
+			resets = <&rcu_reset0 26 22>;
+			reset-names = "gphy";
+		};
+
+		gphy@f96 {
+			reg = <0xf96>;
+			resets = <&rcu_reset0 25 25>;
+			reset-names = "gphy";
+		};
+	};
+	mdio {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		gphy_lan1: ethernet-phy@5 {
+			compatible = "ethernet-phy-idd565.a409",
+				     "ethernet-phy-ieee802.3-c22";
+			reg = <0x05>;
+		};
+
+		gphy_lan2: ethernet-phy@4 {
+			compatible = "ethernet-phy-idd565.a409",
+				     "ethernet-phy-ieee802.3-c22";
+			reg = <0x04>;
+		};
+
+		gphy_lan3: ethernet-phy@3 {
+			compatible = "ethernet-phy-idd565.a409",
+				     "ethernet-phy-ieee802.3-c22";
+			reg = <0x03>;
+		};
+
+		gphy_lan4: ethernet-phy@2 {
+			compatible = "ethernet-phy-idd565.a409",
+				     "ethernet-phy-ieee802.3-c22";
+			reg = <0x02>;
+		};
+	};
+	ports {
+		port@2 {
+			reg = <2>;
+			label = "lan4";
+			phy-mode = "internal";
+			phy-handle = <&gphy_lan4>;
+		};
+
+		port@3 {
+			reg = <3>;
+			label = "lan3";
+			phy-mode = "internal";
+			phy-handle = <&gphy_lan3>;
+		};
+
+		port@4 {
+			reg = <4>;
+			label = "lan2";
+			phy-mode = "internal";
+			phy-handle = <&gphy_lan2>;
+		};
+
+		port@5 {
+			reg = <5>;
+			label = "lan1";
+			phy-mode = "internal";
+			phy-handle = <&gphy_lan1>;
+		};
+	};
+};
+
+&gswr {
+	status = "okay";
+	mdio {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		gphy_wan: ethernet-phy@1 {
+			compatible = "ethernet-phy-idd565.a409",
+				     "ethernet-phy-ieee802.3-c22";
+			reg = <0x01>;
+		};
+	};
+
+	ports {
+		port@f {
+			reg = <15>;
+			label = "wan";
+			phy-mode = "internal";
+			phy-handle = <&gphy_wan>;
+		};
+	};
+};
+
+&gphy_fw {
+	gphy@f9a {
+		reg = <0xf9a>;
+		resets = <&rcu_reset0 31 30>;
+		reset-names = "gphy";
+	};
+};
+
+&cbm {
+	memory-region = <&cbm_std_pool>, <&cbm_jbo_pool>;
+	memory-region-names = "std-pool", "jumbo-pool";
+	status = "okay";
+};
+
+&conduit_wan {
+	status = "okay";
+};
+
+&asc0 {
+	status = "okay";
+};
+
+/* AX50 v1 EU NAND geometry and partition layout from NexeliaWRT Lantiq. */
+&ebu_nand {
+	status = "okay";
+	lantiq,cs = <1>;
+	nand@0 {
+		reg = <0>;
+		nand-bus-width = <8>;
+		nand-ecc-mode = "soft";
+		nand-ecc-algo = "bch";
+		nand-ecc-strength = <4>;
+		nand-ecc-step-size = <512>;
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			partition@0 {
+				label = "uboot";
+				reg = <0x00000000 0x00100000>;
+				read-only;
+			};
+
+			partition@100000 {
+				label = "ubootconfigA";
+				read-only;
+				reg = <0x00100000 0x00040000>;
+			};
+
+			partition@140000 {
+				label = "ubootconfigB";
+				read-only;
+				reg = <0x00140000 0x00040000>;
+			};
+
+			partition@180000 {
+				label = "gphyfirmware";
+				reg = <0x00180000 0x00040000>;
+				read-only;
+			};
+
+			partition@1c0000 {
+				label = "calibration";
+				reg = <0x001c0000 0x00100000>;
+				read-only;
+			};
+
+			partition@2c0000 {
+				label = "system_sw";
+				reg = <0x002c0000 0x07c00000>;
+			};
+
+			partition@7ec0000 {
+				label = "res";
+				reg = <0x07ec0000 0x00140000>;
+				read-only;
+			};
+		};
+	};
+};
+
+&gic {
+	#address-cells = <0>;
+};
+
+/ {
+	usb_ax50_vbus: regulator-usb-vbus {
+		compatible = "regulator-fixed";
+		regulator-name = "ax50-usb-vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&gpio0 2 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+	};
+};
+
+&usb1_phy {
+	vbus-supply = <&usb_ax50_vbus>;
+	status = "okay";
+};
+
+&usb1 {
+	status = "okay";
+};
+
+&pcie_phy0 {
+	status = "okay";
+	intel,ssc-enable = <1>;
+};
+
+&pcie_phy1 {
+	status = "okay";
+	intel,ssc-enable = <1>;
+};
+
+&pcie0 {
+	status = "okay";
+	intel,inbound-swap = <1>;
+	intel,outbound-swap = <0>;
+	reset-assert-ms = <200>;
+	reset-gpios = <&gpio1 11 GPIO_ACTIVE_LOW>;
+};
+
+&pcie1 {
+	status = "okay";
+	intel,inbound-swap = <1>;
+	intel,outbound-swap = <0>;
+	reset-assert-ms = <200>;
+	reset-gpios = <&gpio1 29 GPIO_ACTIVE_LOW>;
+};

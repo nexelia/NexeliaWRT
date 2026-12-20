@@ -1,0 +1,82 @@
+// SPDX-License-Identifier: GPL-2.0-only
+'use strict';
+import { readfile, glob } from 'fs';
+
+// Only read kernel counters and the reconnect worker's bounded status fields.
+// Do not forward arbitrary contents of sysfs, boot arguments or UCI to LuCI.
+function read(path) {
+	return trim(readfile(path, 4096) ?? '');
+}
+
+function counter(value) {
+	return match(value, /^[0-9]+$/) ? value : null;
+}
+
+function status() {
+	if (read('/tmp/sysinfo/board_name') != 'tplink,archer-ax50-v1')
+		return {};
+
+	let bank = match(read('/proc/cmdline'), /(^| )active_bank=([AB])( |$)/);
+	let release = read('/etc/ax50-release');
+	let result = {
+		release: match(release, /^[0-9]{4}\.[0-9]{2}\.[0-9]{2}-rc[0-9]+$/) ? release : null,
+		bank: bank ? bank[2] : null,
+		ram: read('/proc/sys/kernel/hostname') == 'AX50-PROBE' && !bank,
+		ecc: counter(read('/sys/class/mtd/mtd5/ecc_failures')),
+		corrected: counter(read('/sys/class/mtd/mtd5/corrected_bits')),
+		bad_pebs: counter(read('/sys/class/ubi/ubi0/bad_peb_count')),
+		clients: [],
+		ports: []
+	};
+
+	for (let file in glob('/sys/module/*/parameters/dc_stats')) {
+		let line = read(file);
+		let dc = {};
+		for (let word in split(line, ' ')) {
+			let pair = match(word, /^(ep8|ep9|live|tx_queued|rx_delivered|dropped)=([0-9]+)$/);
+			if (pair) dc[pair[1]] = pair[2];
+		}
+		if (match(line, /(^| )conduit=cbm1( |$)/)) {
+			result.dc = dc;
+			break;
+		}
+	}
+
+	// Ignore the parked AUX endpoint. Only the main Wave600 supplies this attribute.
+	for (let file in glob('/sys/bus/pci/drivers/wave600_wifi/*/recovery_stats')) {
+		let line = read(file);
+		let fields = match(line, /^state=(idle|running|fault|recovering|partial) attempts=([0-9]+) failures=([0-9]+) partial=([0-9]+) duration_ms=([0-9]+) last_error=(-?[0-9]+)$/);
+		if (fields) {
+			result.recovery = {
+				state: fields[1], attempts: fields[2], failures: fields[3],
+				partial: fields[4], duration_ms: fields[5], last_error: fields[6]
+			};
+			break;
+		}
+	}
+
+	let now = int(split(read('/proc/uptime'), '.')[0]);
+	for (let name in ['wlan0', 'wlan1']) {
+		let state = split(read('/var/run/ax50-reconnect.' + name), ' ');
+		if (length(state) != 8 || !counter(state[7])) continue;
+		let age = now - int(state[7]);
+		if (age < 0 || age > 30) continue;
+		if (!match(state[2], /^(healthy|scanning|dhcp-pending|dhcp-retry|reassociating|restarting|gateway-unreachable|supplicant-unavailable|carrier-flapping)$/))
+			continue;
+		push(result.clients, {
+			name, state: state[2],
+			losses: counter(read('/sys/class/net/' + name + '/carrier_down_count'))
+		});
+	}
+
+	for (let name in ['lan1', 'lan2', 'lan3', 'lan4', 'wan']) {
+		let path = '/sys/class/net/' + name + '/';
+		let carrier = read(path + 'carrier');
+		if (carrier != '1') continue;
+		push(result.ports, { name, speed: counter(read(path + 'speed')) });
+	}
+
+	return result;
+}
+
+return { 'ax50.health': { getStatus: { call: status } } };

@@ -1,0 +1,64 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# relayd installs an iif lo rule at priority 2. A DHCP default in its table
+# can send replies to LAN management clients out via the upstream gateway.
+# Match local replies only, never packets forwarded through the bridge.
+. /lib/functions/network.sh
+state=/var/run/ax50-lan-route
+
+network_of() {
+	ipcalc.sh "$1" 2>/dev/null | sed -n 's/^NETWORK=//p'
+}
+
+desired() {
+	local dev lan up src dst bits prefix other
+	[ "$(uci -q get nexelia.client.mode)" = relay ] || return 1
+	network_get_device dev lan && [ "$dev" = br-lan ] || return 1
+	network_get_subnet lan lan && network_get_subnet up wwan || return 1
+	src=${lan%/*}
+	bits=${lan#*/}
+	other=${up#*/}
+	case "$bits:$other" in *[!0-9:]*|:*|*:) return 1;; esac
+	[ "$bits" -gt 0 ] && [ "$bits" -lt 32 ] &&
+		[ "$other" -gt 0 ] && [ "$other" -le 32 ] || return 1
+	prefix=$bits
+	[ "$other" -ge "$bits" ] || prefix=$other
+	dst=$(network_of "$lan")
+	[ -n "$dst" ] && [ -n "$(network_of "$up")" ] || return 1
+	[ "$(network_of "$src/$prefix")" != "$(network_of "${up%/*}/$prefix")" ] || return 1
+	printf '%s %s/%s\n' "$src" "$dst" "$bits"
+}
+
+present() {
+	ip -4 rule list | awk -v src="$1" -v dst="$2" '
+		$1=="1:" && $2=="from" && ($3==src || $3==src"/32") &&
+		$4=="to" && $5==dst && $6=="iif" && $7=="lo" &&
+		$8=="lookup" && ($9=="main" || $9=="254") && NF==9 { found=1 }
+		END { exit !found }'
+}
+
+rule() {
+	ip -4 rule "$1" priority 1 iif lo from "$2/32" to "$3" lookup main
+}
+
+update() {
+	local wanted= src dst
+	[ "$1" = remove ] || wanted=$(desired) || wanted=
+	if [ -r "$state" ] && read -r src dst < "$state"; then
+		case "$src:$dst" in *[!0-9./:]*|:*|*:) return 1;; esac
+		if present "$src" "$dst"; then
+			[ "$wanted" != "$src $dst" ] || return 0
+			rule del "$src" "$dst" || return 1
+		fi
+		rm -f "$state"
+	fi
+	[ -n "$wanted" ] || return 0
+	src=${wanted% *}
+	dst=${wanted#* }
+	# Leave existing administrator rules alone.
+	present "$src" "$dst" && return 0
+	rule add "$src" "$dst" || return 1
+	printf '%s\n' "$wanted" > "$state" || { rule del "$src" "$dst"; return 1; }
+}
+
+case "$1" in sync|remove) update "$1";; *) exit 2;; esac

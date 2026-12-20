@@ -1,0 +1,92 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Ask for a broadcast ACK only on a direct renewal crossing a station relay.
+# The associated radio and the DHCP client's Ethernet address are distinct.
+table=ax50_relay_renew
+owner=nexelia-ax50-renew-v2
+
+ipv4() {
+	local IFS=. part
+	case "$1" in ''|*[!0-9.]*|.*|*.|*..*) return 1;; esac
+	set -- $1
+	[ "$#" = 4 ] || return 1
+	for part in "$@"; do
+		case "$part" in 0[0-9]*|????*) return 1;; esac
+		[ "$part" -le 255 ] || return 1
+	done
+	[ "$1" -gt 0 ] && [ "$1" -lt 224 ] && [ "$1" != 127 ]
+}
+
+# Never replace an unrelated table with the same name.
+existing=
+for family in ip netdev; do
+	if found=$(nft -nn list table "$family" "$table" 2>/dev/null); then
+		case "$found" in
+			*"comment \"$owner\""*) existing="$existing
+delete table $family $table";;
+			*) exit 1;;
+		esac
+	fi
+done
+
+remove() {
+	[ -z "$existing" ] || printf '%s\n' "$existing" | nft -f -
+}
+
+case "$1" in
+	remove) remove; exit $?;;
+	apply) [ "$#" = 3 ] || exit 2;;
+	*) exit 2;;
+esac
+case "$2" in wlan0|wlan1) ;; *) remove; exit 1;; esac
+[ -n "$3" ] || { remove; exit $?; }
+ipv4 "$3" || { remove; exit 1; }
+
+# Only BOOTREQUEST / Ethernet, no hops, flags clear, ciaddr present,
+# no giaddr, DHCP cookie and DHCPREQUEST as the first option.
+# @ih is relative to the UDP payload and maintains the L4 checksum.
+# A broadcast ACK can reach the wire without extending a connected
+# client's lease. Remember the original IP, transaction and Ethernet
+# sender for 3s. Match yiaddr, xid and chaddr on return. A map miss
+# ends the rule before any changes. The typed IPv4 destination write
+# updates both the IP checksum and the UDP pseudo-header.
+nft -f - <<EOF
+$existing
+create table ip $table {
+	comment "$owner"
+	chain outbound {
+		type filter hook forward priority mangle; policy accept;
+		iifname "br-lan" oifname "$2" ip saddr != 0.0.0.0 ip daddr $3 ip frag-off & 0x3fff == 0 \
+			udp sport 68 udp dport 67 udp length >= 252 \
+			@ih,0,32 0x01010600 @ih,80,16 0 @ih,96,32 != 0 @ih,128,64 0 @ih,192,32 0 \
+			@ih,1888,32 0x63825363 @ih,1920,24 0x350103 \
+			counter @ih,80,16 set 0x8000
+	}
+}
+create table netdev $table {
+	comment "$owner"
+	map recent {
+		typeof @nh,96,32 . @ih,32,32 . @ll,48,48 : ip saddr
+		flags dynamic,timeout
+		timeout 3s
+		size 128
+	}
+	chain from_client {
+		type filter hook ingress device "br-lan" priority -150; policy accept;
+		meta protocol ip ip saddr != 0.0.0.0 ip daddr $3 ip frag-off & 0x3fff == 0 \
+			udp sport 68 udp dport 67 udp length >= 252 \
+			@ih,0,32 0x01010600 @ih,80,16 0 @ih,96,32 != 0 @ih,128,64 0 @ih,192,32 0 \
+			@ih,1888,32 0x63825363 @ih,1920,24 0x350103 \
+			counter update @recent { @nh,96,32 . @ih,32,32 . @ll,48,48 : ip saddr }
+	}
+	chain to_client {
+		type filter hook egress device "br-lan" priority -150; policy accept;
+		meta protocol ip ether daddr ff:ff:ff:ff:ff:ff ip saddr $3 ip daddr 255.255.255.255 \
+			ip frag-off & 0x3fff == 0 udp sport 67 udp dport 68 udp length >= 252 \
+			@ih,0,32 0x02010600 @ih,80,16 0x8000 @ih,192,32 0 \
+			@ih,1888,32 0x63825363 @ih,1920,24 0x350105 \
+			ip daddr set @ih,128,32 . @ih,32,32 . @ih,224,48 map @recent \
+			counter @ih,80,16 set 0 @ll,0,48 set @ih,224,48
+	}
+}
+EOF

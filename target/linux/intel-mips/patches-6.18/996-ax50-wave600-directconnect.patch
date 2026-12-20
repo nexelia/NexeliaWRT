@@ -1,0 +1,106 @@
+--- a/drivers/net/ethernet/lantiq/xrx500-cbm.c
++++ b/drivers/net/ethernet/lantiq/xrx500-cbm.c
+@@ -646,6 +646,7 @@
+  * @node:        entry on the list of bound conduits.
+  */
+ struct xrx500_cbm {
++	phys_addr_t dc_dqm_pa;
+ 	struct device *dev;
+ 	struct net_device *ndev;
+ 
+@@ -1854,6 +1855,8 @@
+ 	return (ctl & CBM_RXD_CTL_SOP) && (ctl & CBM_RXD_CTL_EOP);
+ }
+ 
++#include "ax50-dc.h"
++
+ /**
+  * xrx500_cbm_rx_one() - deliver the frame in one completed descriptor.
+  * @priv: driver state.
+@@ -1902,6 +1905,12 @@
+ 
+ 	sppid = frame[2] >> 4;
+ 	rx->sppid[sppid]++;
++	if (_DMA_CONTROLLER(priv->rx_chan) == DMA1RX &&
++	    (sppid == 8 || sppid == 9)) {
++		dc_receive(&rx->napi, frame + PMAC_RX_HDR_LEN,
++			   len - PMAC_RX_HDR_LEN);
++		return;
++	}
+ 
+ 	skb = napi_alloc_skb(&rx->napi, len);
+ 	if (!skb) {
+@@ -2656,7 +2665,7 @@
+ 	 */
+ 	priv->cbm = xrx500_cbm_map(priv, mgr, "cbm", NULL);
+ 	priv->eqm = xrx500_cbm_map(priv, mgr, "eqm", NULL);
+-	priv->dqm = xrx500_cbm_map(priv, mgr, "dqm", NULL);
++	priv->dqm = xrx500_cbm_map(priv, mgr, "dqm", &priv->dc_dqm_pa);
+ 	priv->desc = xrx500_cbm_map(priv, mgr, "dma-desc", &priv->dma_desc_pa);
+ 	priv->qidt = xrx500_cbm_map(priv, mgr, "qidt", NULL);
+ 	priv->tmu = xrx500_cbm_map(priv, mgr, "tmu", NULL);
+@@ -2870,6 +2879,7 @@
+ 	.remove = xrx500_cbm_remove,
+ 	.driver = {
+ 		.name = XRX500_CBM_DRV_NAME,
++		.suppress_bind_attrs = true,
+ 		.of_match_table = xrx500_cbm_of_match,
+ 	},
+ };
+--- a/drivers/net/ethernet/lantiq/dma/hdma.c
++++ b/drivers/net/ethernet/lantiq/dma/hdma.c
+@@ -1679,7 +1679,7 @@
+ 		return -EINVAL;
+ 	pctrl = dma_chan_get_controller(pch);
+ 
+-	if (!pch->desc_base)
++	if (!pch->desc_base && chan != DMA1TX_EXT_WLAN_PCIE_CLASS7)
+ 		return 0;
+ 
+ 	/*
+--- a/drivers/net/dsa/lantiq/lantiq_gswip_xrx500.c
++++ b/drivers/net/dsa/lantiq/lantiq_gswip_xrx500.c
+@@ -777,6 +777,13 @@
+ 			 GSWIP_XRX500_PMAC_IG_CLASS_DEFAULT |
+ 			 GSWIP_XRX500_PMAC_IG_ERR_DISCARD;
+ 
++		/* Shared WAV654 DMA channel. The PMAC supplies its source
++		 * port and sends exceptions to the DMA1RX CPU conduit. */
++		if (chan == 7 && gswip_xrx500_model(priv)->enable_all_ports) {
++			val[1] = (9 << 12) | 0x80;
++			val[3] = 0xffff;
++			val[4] = BIT(1) | BIT(4) | BIT(6) | BIT(7);
++		}
+ 		err = gswip_xrx500_pmac_write(priv,
+ 					      GSWIP_XRX500_PMAC_TABLE_INGRESS,
+ 					      chan, val);
+@@ -806,7 +813,9 @@
+ 				u16 val[5] = {};
+ 				u16 addr = port | tc << 4 | flow << 8;
+ 
+-				val[2] = GSWIP_XRX500_PMAC_EG_PMAC_ENA;
++				/* EP8/9 consume untagged Ethernet via CBM DQM4. */
++				if (port != 8 && port != 9)
++					val[2] = GSWIP_XRX500_PMAC_EG_PMAC_ENA;
+ 
+ 				err = gswip_xrx500_pmac_write(priv,
+ 							      GSWIP_XRX500_PMAC_TABLE_EGRESS,
+@@ -935,6 +944,18 @@
+ 	if (err)
+ 		return err;
+ 
++	if (model->enable_all_ports) {
++		unsigned int ep;
++
++		for (ep = 8; ep <= 9; ep++) {
++			err = regmap_set_bits(priv->gswip, GSWIP_PCE_PCTRL_3p(ep), BIT(14));
++			if (err)
++				return err;
++			err = regmap_set_bits(priv->gswip, 0x544 + 16 * ep, 0xffff);
++			if (err)
++				return err;
++		}
++	}
+ 	return gswip_xrx500_pmac_egress(priv);
+ }
+ 

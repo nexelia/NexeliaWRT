@@ -7,6 +7,11 @@
 #
 
 include $(TOPDIR)/rules.mk
+
+# AX50 profile excludes services and accelerators outside its security review.
+ifneq ($(filter y m,$(CONFIG_PACKAGE_ead) $(CONFIG_PACKAGE_unetmsg) $(CONFIG_PACKAGE_kmod-ltq-deu-vr9) $(CONFIG_PACKAGE_kmod-ltq-deu-ar9) $(CONFIG_PACKAGE_kmod-ltq-deu-danube)),)
+  $(error Unsupported package in AX50 profile)
+endif
 include $(INCLUDE_DIR)/kernel.mk
 include $(INCLUDE_DIR)/version.mk
 include $(INCLUDE_DIR)/feeds.mk
@@ -171,6 +176,9 @@ endif
 define Package/base-files/install
 	$(CP) ./files/* $(1)/
 	$(Package/base-files/install-key)
+	test -s "$(BUILD_KEY).pub" && test -s "$(BUILD_KEY).ucert"
+	mkdir -p $(1)/etc/ax50/keys
+	$(CP) $(BUILD_KEY).pub $(1)/etc/ax50/keys/`$(STAGING_DIR_HOST)/bin/usign -F -p $(BUILD_KEY).pub`
 	$(Package/base-files/nand-support)
 	$(Package/base-files/legacy-sdcard-support)
 	$(Package/base-files/emmc-support)

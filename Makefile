@@ -148,7 +148,7 @@ prepare: .config $(tools/stamp-compile) $(toolchain/stamp-compile)
 	$(_SINGLE)$(SUBMAKE) -r buildinfo
 
 world: prepare $(target/stamp-compile) $(package/stamp-compile) $(package/stamp-install) $(target/stamp-install) FORCE
-	$(_SINGLE)$(SUBMAKE) -r package/index json_overview_image_info checksum
+	$(_SINGLE)$(SUBMAKE) -r $(if $(CONFIG_USE_APK),BUILD_KEY_APK_SEC="$(BUILD_KEY_APK_SEC)") package/index json_overview_image_info checksum
 ifneq ($(CONFIG_CCACHE),)
 	$(STAGING_DIR_HOST)/bin/ccache -s
 endif

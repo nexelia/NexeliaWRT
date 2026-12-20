@@ -6,6 +6,9 @@
 
 include /lib/upgrade
 
+umask 077
+verify_dir=$(mktemp -d /tmp/ax50-verify.XXXXXXXX) || exit 1
+trap 'rm -rf "$verify_dir"' EXIT
 VALID=1
 FORCEABLE=1
 ALLOW_BACKUP=1
@@ -41,11 +44,11 @@ err_to_bool() {
 
 fwtool_check_signature "$1" >&2
 FWTOOL_SIGNATURE=$?
-[ "$FWTOOL_SIGNATURE" -ne 0 ] && notify_firmware_invalid
+[ "$FWTOOL_SIGNATURE" -ne 0 ] && notify_firmware_broken
 
 fwtool_check_image "$1" >&2
 FWTOOL_DEVICE_MATCH=$?
-[ "$FWTOOL_DEVICE_MATCH" -ne 0 ] && notify_firmware_invalid
+[ "$FWTOOL_DEVICE_MATCH" -ne 0 ] && notify_firmware_broken
 
 json_set_namespace validate_firmware_image old_ns
 json_init

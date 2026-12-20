@@ -1,0 +1,79 @@
+--- a/drivers/pci/controller/dwc/pcie-intel-gw.c
++++ b/drivers/pci/controller/dwc/pcie-intel-gw.c
+@@ -11,6 +11,7 @@
+ #include <linux/iopoll.h>
+ #include <linux/mfd/syscon.h>
+ #include <linux/regmap.h>
++#include <linux/of.h>
+ #include <linux/pci_regs.h>
+ #include <linux/phy/phy.h>
+ #include <linux/platform_device.h>
+@@ -177,7 +178,20 @@
+ 	writel((readl(addr) & ~mask) | ((val << shift) & mask), addr);
+ }
+ 
++/* AX50 Wave600 uses the GRX500 application PHY and data link status. */
++static bool ax50_link_up(struct dw_pcie *pci)
++{
++	struct intel_pcie *pcie = container_of(pci, struct intel_pcie, pci);
++	u32 phy = readl(pcie->app_base + 0x18);
++	u32 dll = readl(pcie->app_base + 0x14);
++
++	return (phy & BIT(0)) && (dll & BIT(0));
++}
++
++static int intel_pcie_start_link(struct dw_pcie *pci);
++
+ static const struct dw_pcie_ops intel_pcie_xrx500_ops = {
++	.start_link	= intel_pcie_start_link,
+ 	.read_dbi	= intel_pcie_xrx500_read_dbi,
+ 	.write_dbi	= intel_pcie_xrx500_write_dbi,
+ };
+@@ -330,8 +344,11 @@
+ 		return ret;
+ 	}
+ 
+-	/* Make initial reset last for 100us */
+-	usleep_range(100, 200);
++	/* Allow the AX50 Wave600 to settle before asserting PERST#. */
++	if (of_machine_is_compatible("tplink,archer-ax50-v1"))
++		msleep(100);
++	else
++		usleep_range(100, 200);
+ 
+ 	return 0;
+ }
+@@ -509,6 +526,16 @@
+ 
+ 	intel_pcie_device_rst_deassert(pcie);
+ 	intel_pcie_ltssm_enable(pcie);
++	if (pci->ops && pci->ops->link_up == ax50_link_up) {
++		bool up;
++
++		read_poll_timeout(ax50_link_up, up, up, 2000, 2000000,
++				  false, pci);
++		dev_info(pci->dev, "AX50 link=%d CCR=%#x PHY=%#x DLL=%#x PERST_raw=%d\n",
++			 up, readl(pcie->app_base + 0x10),
++			 readl(pcie->app_base + 0x18), readl(pcie->app_base + 0x14),
++			 gpiod_get_raw_value_cansleep(pcie->reset_gpio));
++	}
+ 
+ 	return 0;
+ }
+@@ -702,6 +729,16 @@
+ 		return ret;
+ 
+ 	pci->ops = pcie->soc->dw_pcie_ops;
++	if (pci->ops == &intel_pcie_xrx500_ops &&
++	    of_machine_is_compatible("tplink,archer-ax50-v1")) {
++		struct dw_pcie_ops *ops;
++
++		ops = devm_kmemdup(pci->dev, pci->ops, sizeof(*ops), GFP_KERNEL);
++		if (!ops)
++			return -ENOMEM;
++		ops->link_up = ax50_link_up;
++		pci->ops = ops;
++	}
+ 	pp->ops = pcie->soc->host_ops;
+ 	pp->native_ecam = pcie->soc->native_ecam;
+ 

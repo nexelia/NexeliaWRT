@@ -1,0 +1,29 @@
+#!/bin/sh
+# A RAM probe must not bring up services on the household LAN.
+ax50_ram_guard() {
+	[ "$(board_name)" = tplink,archer-ax50-v1 ] || return 0
+	mkdir -p /etc/uci-defaults
+	cat >/etc/uci-defaults/99-probe <<'EOS'
+uci -q batch <<'EOT'
+set network.lan.ipaddr='192.168.78.1/24'
+delete network.lan.netmask
+delete network.lan.ip6assign
+delete network.@device[0].ports
+add_list network.@device[0].ports='lan2'
+set network.wan.auto='0'
+set network.wan6.auto='0'
+set dhcp.lan.ignore='1'
+set dhcp.lan.ra='disabled'
+set dhcp.lan.dhcpv6='disabled'
+set dhcp.lan.ndp='disabled'
+set system.@system[0].hostname='AX50-PROBE'
+commit
+EOT
+exit 0
+EOS
+	for f in /etc/rc.d/S*dropbear /etc/rc.d/S*uhttpd /etc/rc.d/S*ubihealthd; do
+		[ ! -L "$f" ] || rm "$f"
+	done
+	(sleep 300; /sbin/reboot -f) </dev/null >/dev/null 2>&1 &
+}
+boot_hook_add initramfs ax50_ram_guard

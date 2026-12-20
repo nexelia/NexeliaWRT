@@ -186,5 +186,6 @@ endef
 # covers both and there is nothing per-board to select at this level.
 DEFAULT_SOC := xrx500
 include seale.mk
+include ax50.mk
 
 $(eval $(call BuildImage))

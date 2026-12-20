@@ -1,0 +1,22 @@
+--- a/arch/mips/intel-mips/Platform
++++ b/arch/mips/intel-mips/Platform
+@@ -14,7 +14,7 @@
+ #	ifdef CONFIG_EVA_LEGACY
+ #		load-$(CONFIG_LANTIQ)		= 0xffffffff80500000
+ #	endif
+-	load-$(CONFIG_INTEL_MIPS)		= 0xffffffff80500000
++	load-$(CONFIG_INTEL_MIPS)		= 0xffffffff80020000
+ else
+ 	load-$(CONFIG_INTEL_MIPS)		= 0xffffffff80020000
+ endif
+--- a/arch/mips/intel-mips/prom.c
++++ b/arch/mips/intel-mips/prom.c
+@@ -126,7 +126,7 @@
+ 
+ 	set_io_port_base((unsigned long)KSEG1);
+ 
+-	strscpy(arcs_cmdline, boot_command_line, COMMAND_LINE_SIZE);
++	/* Preserve U-Boot arguments parsed by prom_init_cmdline(). */
+ 
+ 	plat_early_init_devtree();
+ 	plat_setup_iocoherency();

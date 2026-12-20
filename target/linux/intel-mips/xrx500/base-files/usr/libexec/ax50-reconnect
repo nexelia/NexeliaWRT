@@ -1,0 +1,141 @@
+#!/bin/sh
+# Recover a wedged Wave600 station without probing the Internet.
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+[ "$(cat /tmp/sysinfo/board_name 2>/dev/null)" = tplink,archer-ax50-v1 ] || exit 0
+. /lib/functions.sh
+. /lib/functions/network.sh
+
+supplicant_control() {
+	local reply
+	reply="$(ubus -t 3 call "wpa_supplicant.$1" control "{\"command\":\"$2\"}" 2>/dev/null)" || return 1
+	[ -n "$reply" ] || return 1
+	printf '%s\n' "$reply" | jsonfilter -e '@.result' 2>/dev/null
+}
+
+radio_query() {
+	local reply
+	reply="$(ubus -t 3 call network.wireless status 2>/dev/null)" || return 1
+	[ -n "$reply" ] || return 1
+	printf '%s\n' "$reply" | jsonfilter -e "@.$1.interfaces[*].$2" 2>/dev/null
+}
+
+# On this OpenWrt version wifi reload only reloads network configuration.
+# Never cycle a shared radio or a radio whose runtime state is unknown.
+cycle_station() {
+	local radio="$1" ifname="$2"
+	[ "$(radio_query "$radio" ifname)" = "$ifname" ] || return 1
+	[ "$(radio_query "$radio" config.mode)" = sta ] || return 1
+	logger -t ax50-reconnect "$ifname: restarting station radio $radio after $3"
+	wifi up "$radio" >/dev/null 2>&1 || logger -t ax50-reconnect "$ifname: radio restart failed"
+}
+
+check_station() {
+	local section="$1" mode disabled radio ifname networks network gateway dev
+	local status state now fails=0 last=0 previous=unknown reason= result
+	local since=0 base=0 drops=0 prior=0 lastcycle=0 sampled_at=0
+	config_get mode "$section" mode
+	[ "$mode" = sta ] || return 0
+	config_get_bool disabled "$section" disabled 0
+	[ "$disabled" = 0 ] || return 0
+	config_get radio "$section" device
+	[ -n "$radio" ] || return 0
+	config_get_bool disabled "$radio" disabled 0
+	[ "$disabled" = 0 ] || return 0
+	config_get ifname "$section" ifname
+	config_get networks "$section" network
+	network="${networks%% *}"
+	[ -n "$network" ] || return 0
+	case "$radio" in *[!A-Za-z0-9_]*) return 0 ;; esac
+	if [ -z "$ifname" ]; then
+		[ "$(radio_query "$radio" section)" = "$section" ] || return 0
+		ifname="$(radio_query "$radio" ifname)"
+	fi
+	[ -n "$ifname" ] || return 0
+	case "$ifname:$network" in *[!A-Za-z0-9_.:@-]*) return 0 ;; esac
+	[ -d "/sys/class/net/$ifname" ] || return 0
+	case "$(readlink "/sys/class/net/$ifname/device/driver")" in *wave600*) ;; *) return 0 ;; esac
+	now="$(cut -d. -f1 /proc/uptime)"
+	[ "$now" -ge 60 ] || return 0
+	state="/var/run/ax50-reconnect.$ifname"
+	[ ! -r "$state" ] || read -r fails last previous since base prior lastcycle sampled_at < "$state"
+	case "$fails:$last:$since:$base:$prior:$lastcycle" in
+		*[!0-9:]*|:*|*::*|*:) fails=0; last=0; since=0; base=0; prior=0; lastcycle=0 ;;
+	esac
+	# A station may have been disabled while the same PHY served an AP.
+	# Discard interrupted observation windows, but keep both cooldowns.
+	case "$sampled_at" in ''|*[!0-9]*) sampled_at=0 ;; esac
+	if [ "$sampled_at" -eq 0 ] || [ "$now" -lt "$sampled_at" ] ||
+	   [ "$((now - sampled_at))" -gt 30 ]; then
+		fails=0; previous=unknown; since=0; base=0; prior=0
+	fi
+	read -r drops < "/sys/class/net/$ifname/carrier_down_count" 2>/dev/null || drops=0
+	case "$drops" in ''|*[!0-9]*) drops=0 ;; esac
+	status="$(supplicant_control "$ifname" STATUS)" || status=
+	if printf '%s\n' "$status" | grep -q '^wpa_state=COMPLETED$'; then
+		if network_get_device dev "$network" && network_get_gateway gateway "$network"; then
+			if ping -q -c 1 -W 2 -I "$dev" "$gateway" >/dev/null 2>&1 ||
+			   ip neigh show dev "$dev" | awk -v gw="$gateway" '$1 == gw && $NF == "REACHABLE" {found=1} END {exit !found}'; then
+				[ "$previous" = healthy ] || logger -t ax50-reconnect "$ifname: gateway reachable"
+				printf '0 %s healthy 0 %s %s %s %s\n' "$last" "$drops" "$drops" "$lastcycle" "$now" > "$state"
+				return 0
+			fi
+			reason=gateway-unreachable
+		else
+			reason=dhcp-pending
+		fi
+	elif [ -n "$status" ]; then
+		reason=scanning
+	else
+		reason=supplicant-unavailable
+	fi
+
+	# A missing AP gives continuous scans. Repeated short associations
+	# increase carrier_down_count even if polling misses the connected state.
+	if [ "$since" -eq 0 ] || [ "$drops" -lt "$prior" ] || [ "$((now - since))" -gt 150 ]; then
+		since=$now
+		base=$drops
+	fi
+	[ "$previous" = "$reason" ] || fails=0
+	fails=$((fails + 1))
+	if [ "$((now - since))" -ge 90 ] && [ "$((drops - base))" -ge 5 ] &&
+	   [ "$drops" -gt "$prior" ]; then
+		reason=carrier-flapping
+	fi
+	printf '%s %s %s %s %s %s %s %s\n' "$fails" "$last" "$reason" "$since" "$base" "$drops" "$lastcycle" "$now" > "$state"
+	[ "$((now - last))" -ge 90 ] || return 0
+	case "$reason" in
+	scanning) return 0 ;;
+	gateway-unreachable)
+		[ "$fails" -ge 3 ] || return 0
+		result="$(supplicant_control "$ifname" REASSOCIATE)" || result=
+		if [ "$result" = OK ]; then
+			logger -t ax50-reconnect "$ifname: reassociation requested after gateway failure"
+			printf '0 %s reassociating 0 0 0 %s %s\n' "$now" "$lastcycle" "$now" > "$state"
+			return 0
+		fi
+		;;
+	dhcp-pending)
+		[ "$fails" -ge 6 ] || return 0
+		logger -t ax50-reconnect "$ifname: retrying DHCP on $network"
+		ifup "$network" >/dev/null 2>&1
+		printf '0 %s dhcp-retry %s %s %s %s %s\n' "$now" "$since" "$base" "$drops" "$lastcycle" "$now" > "$state"
+		return 0
+		;;
+	supplicant-unavailable) [ "$fails" -ge 6 ] || return 0 ;;
+	esac
+	[ "$lastcycle" -eq 0 ] || [ "$((now - lastcycle))" -ge 300 ] || return 0
+	cycle_station "$radio" "$ifname" "$reason" || return 0
+	printf '0 %s restarting 0 0 0 %s %s\n' "$now" "$now" "$now" > "$state"
+}
+
+check_all() {
+	network_flush_cache
+	config_load wireless
+	config_foreach check_station wifi-iface
+}
+
+case "$1" in
+check) check_all ;;
+run) while :; do check_all; sleep 10; done ;;
+*) echo 'Usage: ax50-reconnect check|run' >&2; exit 1 ;;
+esac

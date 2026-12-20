@@ -19,6 +19,11 @@
 board_config_update
 
 case "$(board_name)" in
+tplink,archer-ax50-v1)
+	ucidef_set_interfaces_lan_wan "lan1 lan2 lan3 lan4" "wan"
+	ucidef_set_interface_macaddr "lan" "02:50:61:80:01:01"
+	ucidef_set_interface_macaddr "wan" "02:50:61:80:01:02"
+	;;
 avm,fritz7560)
 	#
 	# All four front-panel jacks ship as LAN. This board has no WAN

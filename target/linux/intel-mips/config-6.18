@@ -118,7 +118,7 @@ CONFIG_CMDLINE_BOOL=y
 # Byte-identical on both boards, which is why it sits here: same UART at the
 # same address, and no nosmp any more now that the secondaries come up through
 # the firmware mailbox.
-CONFIG_CMDLINE="earlycon=lantiq,0x16600000 console=ttyLTQ0,115200n8r"
+CONFIG_CMDLINE="earlycon=lantiq,0x16600000 console=ttyLTQ0,115200n8"
 CONFIG_MIPS_CMDLINE_BUILTIN_EXTEND=y
 # CONFIG_CMDLINE_OVERRIDE is not set
 # Explicitly unset every other option in the MIPS_CMDLINE choice block

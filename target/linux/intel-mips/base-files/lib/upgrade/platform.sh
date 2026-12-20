@@ -68,6 +68,7 @@ platform_ubi_is_foreign() {
 }
 
 platform_check_image() {
+	[ "$(board_name)" != "tplink,archer-ax50-v1" ] || return 1
 	nand_do_platform_check "$(board_name)" "$1"
 }
 
@@ -106,6 +107,7 @@ platform_write_kernel_slot() {
 }
 
 platform_do_upgrade() {
+	[ "$(board_name)" != "tplink,archer-ax50-v1" ] || return 1
 	local ubidev board_dir slot klen kwant tool
 	local cmd kernel=/tmp/kernel.eva
 

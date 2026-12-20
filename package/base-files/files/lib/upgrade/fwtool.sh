@@ -1,27 +1,10 @@
 fwtool_check_signature() {
 	[ $# -gt 1 ] && return 1
 
-	[ ! -x /usr/bin/ucert ] && {
-		if [ "$REQUIRE_IMAGE_SIGNATURE" = 1 ]; then
-			return 1
-		else
-			return 0
-		fi
-	}
-
-	if ! fwtool -q -s /tmp/sysupgrade.ucert "$1"; then
-		v "Image signature not present"
-		[ "$REQUIRE_IMAGE_SIGNATURE" = 1 -a "$FORCE" != 1 ] && {
-			v "Use sysupgrade -F to override this check when downgrading or flashing to vendor firmware"
-		}
-		[ "$REQUIRE_IMAGE_SIGNATURE" = 1 ] && return 1
-		return 0
-	fi
-
-	fwtool -q -T -s /dev/null "$1" | \
-		ucert -V -m - -c "/tmp/sysupgrade.ucert" -P /etc/opkg/keys
-
-	return $?
+    [ -n "$verify_dir" ] && [ -x /usr/bin/ucert ] || return 1
+    fwtool -q -s "$verify_dir/signature" "$1" || return 1
+    fwtool -q -T -s /dev/null "$1" |
+        /usr/bin/ucert -V -m - -c "$verify_dir/signature" -P /etc/ax50/keys
 }
 
 fwtool_check_image() {
@@ -29,16 +12,10 @@ fwtool_check_image() {
 
 	. /usr/share/libubox/jshn.sh
 
-	if ! fwtool -q -i /tmp/sysupgrade.meta "$1"; then
-		v "Image metadata not present"
-		[ "$REQUIRE_IMAGE_METADATA" = 1 -a "$FORCE" != 1 ] && {
-			v "Use sysupgrade -F to override this check when downgrading or flashing to vendor firmware"
-		}
-		[ "$REQUIRE_IMAGE_METADATA" = 1 ] && return 1
-		return 0
-	fi
+	[ -n "$verify_dir" ] || return 1
+	fwtool -q -i "$verify_dir/meta" "$1" || return 1
 
-	json_load "$(cat /tmp/sysupgrade.meta)" || {
+	json_load "$(cat "$verify_dir/meta")" || {
 		v "Invalid image metadata"
 		return 1
 	}

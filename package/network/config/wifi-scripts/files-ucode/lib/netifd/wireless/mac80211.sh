@@ -85,14 +85,17 @@ function setup_phy(phy, config, data) {
 
 	let antenna_changed = (config.txantenna != data?.txantenna || config.rxantenna != data?.rxantenna);
 
-	if (antenna_changed)
+	/* Wave600 must disconnect before changing transmit power. */
+	let wave600 = match(fs.readlink(`/sys/class/ieee80211/${phy}/device/driver`) ?? '', /wave600/);
+	if (antenna_changed || (wave600 && config.txpower != data?.txpower))
 		reset_config(phy, config.radio);
 
 	netifd.set_data({
 		phy,
 		radio: config.radio,
 		txantenna: config.txantenna,
-		rxantenna: config.rxantenna
+		rxantenna: config.rxantenna,
+		txpower: config.txpower
 	});
 
 	if (config.txpower != null)
@@ -164,6 +167,47 @@ function config_add_mesh_params(config, data) {
 		config_add(config, param, data[param]);
 }
 
+// Wave600 builds its own station association request. Set the contiguous
+// HE160 opt-in before supplicant starts, exclusively for the 5 GHz STA.
+function wave600_sta_width(phy, config) {
+	if (config.band != '5g' || !config.htmode)
+		return;
+
+	let driver = fs.readlink(`/sys/class/ieee80211/${phy}/device/driver`) ?? '';
+	if (!match(driver, /\/wave600_wifi$/))
+		return;
+
+	let path = '/sys/module/wave600_wifi/parameters/sta_he160';
+	let desired = config.htmode == 'HE160' ? 'Y' : 'N';
+	if (trim(fs.readfile(path) ?? '') != desired &&
+	    !fs.writefile(path, desired))
+		log('Unable to apply Wave600 station channel width');
+}
+
+// MR3 fault 3050 can reset the board when a 5 GHz HE AP uses SAE.
+// Limit the runtime PHY mode only. Keep the saved UCI settings and PMF.
+function wave600_ap_mode(phy, config, interfaces) {
+	if (config.band != '5g' || !match(config.htmode ?? '', /^HE(20|40|80|160)$/))
+		return;
+
+	let driver = fs.readlink(`/sys/class/ieee80211/${phy}/device/driver`) ?? '';
+	if (!match(driver, /\/wave600_wifi$/))
+		return;
+
+	for (let _, vif in interfaces) {
+		let ap = vif.config;
+		if (ap?.mode != 'ap' || ap.disabled == 1 ||
+		    !match(ap.encryption ?? '', /^(sae|psk3)([-+]|$)/))
+			continue;
+
+		let requested = config.htmode;
+		config.htmode = requested == 'HE20' ? 'HT20' :
+			requested == 'HE40' ? 'VHT40' : 'VHT80';
+		log(`Wave600 5 GHz SAE AP: using ${config.htmode} instead of ${requested} to avoid MR3 fault 3050`);
+		return;
+	}
+}
+
 function setup() {
 	let data = json(ARGV[3]);
 
@@ -205,6 +249,7 @@ function setup() {
 	delete config.hwmode;
 
 	validate('device', config);
+	wave600_ap_mode(data.phy, config, data.interfaces);
 	setup_phy(data.phy, data.config, data.data);
 
 	let supplicant_mesh;
@@ -254,6 +299,8 @@ function setup() {
 				break;
 			// fallthrough
 		case 'sta':
+			if (mode == 'sta')
+				wave600_sta_width(data.phy, data.config);
 			data.ap_start_disabled = true;
 			data.channel_follow = true;
 			let config = supplicant.generate(supplicant_data, data, v);

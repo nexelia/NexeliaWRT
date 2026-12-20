@@ -1,0 +1,15 @@
+--- a/drivers/pinctrl/pinctrl-equilibrium.c
++++ b/drivers/pinctrl/pinctrl-equilibrium.c
+@@ -324,6 +324,12 @@
+ 
+ 	raw_spin_lock_irqsave(&pctl->lock, flags);
+ 	writel(pmx, mem + (offset * 4));
++	/* AX50 PERST# on GPIO1.11 and GPIO1.29 needs push-pull drive.
++	 * The firmware can leave the pins in open-drain mode.
++	 */
++	if (pmx == EQBR_GPIO_MODE && (pin == 43 || pin == 61) &&
++	    of_machine_is_compatible("tplink,archer-ax50-v1"))
++		writel(readl(mem + REG_OD) & ~BIT(offset), mem + REG_OD);
+ 	raw_spin_unlock_irqrestore(&pctl->lock, flags);
+ 	return 0;
+ }

@@ -5,7 +5,10 @@
 . /usr/share/libubox/jshn.sh
 
 # File-local constants
-CONF_TAR=/tmp/sysupgrade.tgz
+umask 077
+upgrade_dir=$(mktemp -d /tmp/ax50.XXXXXXXX) || exit 1
+trap 'rm -rf "$upgrade_dir"' EXIT
+CONF_TAR="$upgrade_dir/sysupgrade.tgz"
 ETCBACKUP_DIR=/etc/backup
 INSTALLED_PACKAGES=${ETCBACKUP_DIR}/installed_packages.txt
 COMMAND=/lib/upgrade/do_stage2
@@ -34,7 +37,7 @@ export VERBOSE=1
 export SAVE_CONFIG=1
 export IGNORE_MINOR_COMPAT=0
 export FORCE=0
-export CONFFILES=/tmp/sysupgrade.conffiles
+export CONFFILES="$upgrade_dir/conffiles"
 
 # parse options
 while [ -n "$1" ]; do
@@ -363,15 +366,15 @@ if [ -n "$CONF_RESTORE" ]; then
 
 	[ "$VERBOSE" -gt 1 ] && TAR_V="v" || TAR_V=""
 	v "Restoring config files..."
-	cp /etc/profile /tmp/profile.new
+	cp /etc/profile "$upgrade_dir/profile.new"
 	if [ "$(type -t platform_restore_backup)" == 'platform_restore_backup' ]; then
 		platform_restore_backup "$TAR_V"
 	else
 		tar -C / -x${TAR_V}zf "$CONF_RESTORE"
 	fi
 	ret=$?
-	profile_migrate /tmp/profile.new
-	rm -f /tmp/profile.new
+	profile_migrate "$upgrade_dir/profile.new"
+	rm -f "$upgrade_dir/profile.new"
 	exit $ret
 fi
 
@@ -381,27 +384,11 @@ type platform_check_image >/dev/null 2>/dev/null || {
 }
 
 case "$IMAGE" in
-	http://*|\
-	https://*)
-		wget -O/tmp/sysupgrade.img "$IMAGE" || exit 1
-		IMAGE=/tmp/sysupgrade.img
-		;;
+    https://*) wget -O "$upgrade_dir/image" "$IMAGE" || exit 1 ;;
+    http://*) exit 1 ;;
+    *) [ -f "$IMAGE" ] && cat < "$IMAGE" > "$upgrade_dir/image" || exit 1 ;;
 esac
-
-IMAGE="$(readlink -f "$IMAGE")"
-
-case "$IMAGE" in
-	'')
-		echo "Image file not found." >&2
-		exit 1
-		;;
-	/tmp/*)	;;
-	*)
-		v "Image not in /tmp, copying..."
-		cp -f "$IMAGE" /tmp/sysupgrade.img
-		IMAGE=/tmp/sysupgrade.img
-		;;
-esac
+IMAGE="$upgrade_dir/image"
 
 json_load "$(/usr/libexec/validate_firmware_image "$IMAGE")" || {
 	echo "Failed to check image"
@@ -427,7 +414,7 @@ if [ -n "$CONF_IMAGE" ]; then
 			exit 1
 		;;
 	esac
-	get_image "$CONF_IMAGE" "cat" > "$CONF_TAR"
+	get_image "$CONF_IMAGE" "cat" > "$CONF_TAR" || exit 1
 	export SAVE_CONFIG=1
 elif ask_bool $SAVE_CONFIG "Keep config files over reflash"; then
 	[ $TEST -eq 1 ] || create_backup_archive "$CONF_TAR" || exit
@@ -441,6 +428,8 @@ if [ $TEST -eq 1 ]; then
 	exit 0
 fi
 
+mkdir -m 700 "$RAM_ROOT" || exit 1
+trap - EXIT  # stage2 owns image and backup until reboot
 install_bin /sbin/upgraded
 v "Commencing upgrade. Closing all shell sessions."
 

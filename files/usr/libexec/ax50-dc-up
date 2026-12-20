@@ -1,0 +1,22 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Only start the internal AX50 radio conduit selected by DirectConnect.
+[ "$(cat /tmp/sysinfo/board_name 2>/dev/null)" = tplink,archer-ax50-v1 ] || exit 0
+attempt=0
+while [ "$attempt" -lt 30 ]; do
+ attempt=$((attempt+1))
+ set -- /sys/module/*/parameters/dc_stats
+ if [ "$#" -eq 1 ] && [ -r "$1" ]; then
+  read -r ep8 ep9 dev live rest < "$1" || exit 1
+  case "$ep8 $ep9 $dev $live" in
+   "ep8=1 ep9=1 conduit=cbm1 live=1") exit 0;;
+   "ep8=1 ep9=1 conduit=cbm1 live=0")
+    if [ -e /sys/class/net/cbm1/flags ] && [ "$(($(cat /sys/class/net/cbm1/flags) & 1))" = 0 ]; then
+     ip link set dev cbm1 up || exit 1
+    fi;;
+  esac
+ fi
+ sleep 1
+done
+logger -t ax50-dc 'No live cbm1 with both AX50 radio endpoints after 30 seconds'
+exit 1

@@ -1,0 +1,38 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Read-only. Collect before starting traffic across the AX50 radio.
+seconds=$1
+[ -n "$seconds" ] || seconds=30
+case "$seconds" in *[!0-9]*) exit 2;; esac
+[ "$seconds" -ge 1 ] && [ "$seconds" -le 600 ] || exit 2
+set -- /sys/module/*/parameters/dc_stats
+[ "$#" -eq 1 ] && [ -r "$1" ] || { echo "No unique DC statistics endpoint" >&2; exit 3; }
+before=$(cat "$1") || exit 3
+echo "start $before"
+sleep "$seconds" || exit 3
+after=$(cat "$1") || exit 3
+echo "end   $after"
+printf '%s\n%s\n' "$before" "$after" | awk '
+{
+ for (i=1;i<=NF;i++) {
+   split($i,f,"=")
+   v[NR,f[1]]=f[2]
+ }
+ if (v[NR,"ep8"]!=1 || v[NR,"ep9"]!=1 || v[NR,"live"]!=1) bad=1
+}
+END {
+ if (bad || NR!=2 || v[1,"conduit"]!=v[2,"conduit"]) { print "DC inactive or conduit changed"; exit 4 }
+ n=split("tx_queued rx_delivered dropped notified irq",key," ")
+ for (i=1;i<=n;i++) {
+   k=key[i]
+   if (v[1,k]!~/^[0-9]+$/ || v[2,k]!~/^[0-9]+$/) exit 5
+   d[k]=v[2,k]-v[1,k]
+   if (d[k]<0) {print "Counter reset"; exit 5}
+   printf "%s_delta=%.0f\n",k,d[k]
+ }
+ if (!d["rx_delivered"] || !d["tx_queued"] || !d["notified"]) {
+   print "No bidirectional DC activity confirmed"; exit 6
+ }
+ print "DC counters advanced in both directions"
+ if (d["dropped"]) { print "Drops observed"; exit 7 }
+}'

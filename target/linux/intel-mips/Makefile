@@ -56,7 +56,7 @@ FEATURES:=squashfs nand pci usb
 # GRX550.
 SUBTARGETS:=xrx500
 
-KERNEL_PATCHVER:=6.18
+KERNEL_PATCHVER:=7.3
 
 define Target/Description
 	Build firmware images for Intel/Lantiq xRX500 (GRX350/GRX550) SoCs.

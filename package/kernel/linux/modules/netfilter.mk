@@ -1153,7 +1153,8 @@ define KernelPackage/nfnetlink
   SUBMENU:=$(NF_MENU)
   TITLE:=Netlink-based userspace interface
   FILES:=$(foreach mod,$(NFNETLINK-m),$(LINUX_DIR)/net/$(mod).ko)
-  KCONFIG:=$(KCONFIG_NFNETLINK)
+  # Linux7.3 uses a built-in netlink core; modules.builtin handles packaging.
+  KCONFIG:=$(KCONFIG_NFNETLINK) CONFIG_NETFILTER_NETLINK=y@ge7.3
   AUTOLOAD:=$(call AutoProbe,$(notdir $(NFNETLINK-m)))
 endef
 
