@@ -94,6 +94,10 @@ not automatically reproduce the custom packaging or signed package feed.
 
 ## Supporting the project
 
+New builds from this branch include project links under **LuCI → Status → NexeliaWRT**.
+The page works offline and opens external sites only when you follow a link.
+Previously released images are unchanged.
+
 Have an AX50? [Share your test results](https://github.com/nexelia/NexeliaWRT/issues)
 with the hardware revision and image version. Remove passwords and other private details first.
 

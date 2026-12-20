@@ -84,6 +84,10 @@ opublikowanych plików firmware.
 
 ## Jak wesprzeć projekt
 
+W nowych kompilacjach z tej gałęzi odnośniki do kodu i wsparcia znajdziesz
+w **LuCI → Status → NexeliaWRT**. Strona działa lokalnie i otwiera zewnętrzne
+serwisy dopiero po kliknięciu. Wydane wcześniej obrazy pozostają bez zmian.
+
 Masz AX50? [Opisz wynik testu](https://github.com/nexelia/NexeliaWRT/issues)
 i podaj wersję sprzętu oraz użyty obraz. Usuń z opisu hasła i inne prywatne dane.
 
