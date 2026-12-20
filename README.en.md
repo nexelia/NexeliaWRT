@@ -13,13 +13,14 @@ and room for further development.
 
 It builds on [Mateusz “mordesku” Przybylski's AX50 port](https://github.com/mordesku/openwrt-tp-link-ax50)
 and the work of the [OpenWrt community](https://openwrt.org/). NexeliaWRT is
-an independent development fork; hardware and driver fixes are also submitted
+an independent development fork. Hardware and driver fixes are also submitted
 upstream. It is not an official OpenWrt or TP-Link release.
 
-**Status: Beta 1 — stability testing.** Functional hardware checks have passed, but complete
-router functionality and long-term stability have not been established.
+**[Beta 2 for RAM testing](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215)** includes Linux 7.3.7 and 6.18.67.
+Boot these images via UART and TFTP only. **Do not flash them.**
+See the [release notes](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215) for instructions and AX50 v1 EU test results.
 
-**[Download Beta 1 for stability testing](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay)**
+[NexeliaWRT repository](https://github.com/nexelia/NexeliaWRT)
 · [Alpha and Beta releases](docs/nexelia/RELEASES.md)
 · [Client modes and WAN/LAN](docs/nexelia/CLIENT-MODES.md)
 · [HT40/VHT80/HE](docs/nexelia/STA-WIDE-CHANNELS.md)
@@ -90,6 +91,14 @@ not automatically reproduce the custom packaging or signed package feed.
 - [Original OpenWrt README](docs/ax50/OPENWRT_README.md)
 - [Upstream pull requests](docs/nexelia/UPSTREAM.md)
 - [Detailed Polish development notes](docs/nexelia/DEVELOPMENT.md)
+
+## Supporting the project
+
+Have an AX50? [Share your test results](https://github.com/nexelia/NexeliaWRT/issues)
+with the hardware revision and image version. Remove passwords and other private details first.
+
+If NexeliaWRT helps you, you can [buy Nexelia a coffee](https://buycoffee.to/nexelia)
+or [support OpenWrt](https://openwrt.org/donate).
 
 ## Credits and licensing
 

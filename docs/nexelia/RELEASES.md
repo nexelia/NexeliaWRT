@@ -7,16 +7,15 @@ TP-Link Archer AX50 v1 EU.
 | Alpha 1 | [Pierwsze wydanie / First release](https://github.com/nexelia/NexeliaWRT/releases/tag/next-functions-20261203) | Pierwsza baza rozwoju / Initial development baseline |
 | Alpha 2 | [PAE, 03.12.2026](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261203-pae) | Drugi etap, akceleracja / Second stage, offload |
 | Alpha 3 | [HT20 + PAE, 04.12.2026](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-ht20) | Trzeci etap, klient HT20 / Third stage, HT20 client |
-| **Beta 1** | [Aktualny obraz / Current image](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay) | **Testy stabilności / Stability testing** |
+| **Beta 1** | [Wydanie archiwalne / Previous release](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay) | **Testy stabilności / Stability testing** |
+| **Beta 2** | [Tylko RAM / RAM only](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215) | Linux 7.3.7 i 6.18.67 · UART + TFTP |
 
 ## Polski
 
-Aktualna linia rozwoju to **Beta**. Wydania Alpha 1–3 są jej historią rozwoju.
-
-Beta 1 to obecny, wgrany i sprawdzony obraz z klientem HT40/VHT80/HE,
-opcjonalnym relayd IPv4 bez NAT i możliwością użycia WAN jako piątego LAN.
-Krótkie testy funkcjonalne i scenariusze restartu przeszły. Teraz zbieramy
-wyniki stabilności podczas codziennego i dłuższego użytkowania.
+**Beta 2** służy wyłącznie do uruchamiania w RAM przez UART i TFTP.
+Nie instaluj plików Beta 2 przez LuCI, sysupgrade, recovery ani panel producenta.
+Wybierz [instrukcję dla Beta 2](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215).
+Poniższy opis obrazu zapisywanego w banku A dotyczy starszej **Beta 1**.
 
 Beta 1 pozostaje wydaniem testowym: długotrwała stabilność nie jest jeszcze
 potwierdzona. AP 5 GHz nadal może zawiesić router po dołączeniu klienta,
@@ -25,14 +24,12 @@ a relayd jest pseudomostem IPv4. Pełny zakres i ograniczenia są w
 
 ## English
 
-The current development line is **Beta**. Alpha 1–3 are historical stages.
+**Beta 2** is for UART and TFTP RAM boot only. Never install Beta 2 files
+through LuCI, sysupgrade, recovery or the manufacturer's web interface.
+Use the [Beta 2 instructions](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215).
+The bank A image described below belongs to **Beta 1**.
 
-Beta 1 is the currently installed and hardware-checked image with HT40/VHT80/HE
-client support, optional no-NAT IPv4 relayd and WAN-as-fifth-LAN selection.
-Short functional and reboot checks passed. It is now the target for everyday
-use and longer stability testing.
-
-It remains a prerelease; long-term stability is not established. AP5 still
+Beta 1 remains a prerelease. Long-term stability is not established. AP5 still
 has a known hang after client association, and relayd is an IPv4 pseudo-bridge.
 See [client modes](CLIENT-MODES.md) and [current status](STATUS.en.md) for scope.
 

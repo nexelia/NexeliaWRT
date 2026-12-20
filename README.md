@@ -13,12 +13,13 @@ dostępem root i możliwością dalszej rozbudowy.
 
 Projekt bazuje na [porcie Mateusza „mordesku” Przybylskiego](https://github.com/mordesku/openwrt-tp-link-ax50)
 i pracy społeczności [OpenWrt](https://openwrt.org/). NexeliaWRT jest niezależnym
-wariantem rozwojowym; nasze poprawki przekazujemy również do portu źródłowego.
+wariantem rozwojowym. Nasze poprawki przekazujemy również do portu źródłowego.
 
-**Status: Beta 1 — testy stabilności.** Podstawowe testy na AX50 przeszły, ale pełna
-sprawność wszystkich funkcji i długotrwała stabilność nie są jeszcze potwierdzone.
+**[Beta 2 do testów w RAM](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215)** obejmuje Linux 7.3.7 i 6.18.67.
+Uruchamiaj te obrazy wyłącznie przez UART i TFTP. **Nie zapisuj ich do pamięci flash.**
+W [opisie wydania](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215) znajdziesz instrukcje i wyniki testów na AX50 v1 EU.
 
-**[Pobierz Beta 1 do testów stabilności](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-20261204-client-relay)**
+[Repozytorium NexeliaWRT](https://github.com/nexelia/NexeliaWRT)
 · [Wydania Alpha i Beta](docs/nexelia/RELEASES.md)
 · [Tryby klienta i WAN/LAN](docs/nexelia/CLIENT-MODES.md)
 · [HT40/VHT80/HE](docs/nexelia/STA-WIDE-CHANNELS.md)
@@ -80,6 +81,14 @@ opublikowanych plików firmware.
 - [Rozwój i przygotowanie kompilacji](docs/nexelia/DEVELOPMENT.md)
 - [Zmiany przekazywane do portu źródłowego](docs/nexelia/UPSTREAM.md)
 - [Oryginalny README OpenWrt](docs/ax50/OPENWRT_README.md)
+
+## Jak wesprzeć projekt
+
+Masz AX50? [Opisz wynik testu](https://github.com/nexelia/NexeliaWRT/issues)
+i podaj wersję sprzętu oraz użyty obraz. Usuń z opisu hasła i inne prywatne dane.
+
+Jeśli NexeliaWRT Ci się przydaje, możesz [postawić kawę Nexelii](https://buycoffee.to/nexelia)
+lub [wesprzeć projekt OpenWrt](https://openwrt.org/donate).
 
 ## Autorzy i licencja
 
