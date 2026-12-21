@@ -101,6 +101,41 @@ Przeglądarka korzystała z oryginalnego panelu w odizolowanej sieci. NAND
   sterowania nimi i usługa `done` zwróciły kod 1. Te dwa cykle montowania
   nie obejmowały rzeczywistego restartu urządzenia.
 
+### Kiedy instalator już działa w RAM
+
+**Próba w emulatorze.** Nie ustaliliśmy, jak uruchomić instalator z panelu
+TP-Link bez UART. W tej serii QEMU uruchomiło bezpośrednio środowisko
+RAM. Odtworzyliśmy w nim sytuację po aktualizacji producenta, z dwiema
+kopiami jądra i systemu plików 1.1.2 EU oraz fikcyjnymi danymi. Wirtualna
+maszyna miała 224 MiB RAM. Przyjęliśmy sześć wolumenów i start z A.
+Rozmiary na poszczególnych routerach mogą się różnić.
+
+- Jądro RC5 ma 3 502 976 B. W tym układzie `kernelA` miał 25 bloków
+  (3 174 400 B). Aktualizator rozszerzył go do 28 bloków, zapisał A
+  i wyczyścił ustawienia. Z nowego systemu plików uruchomiliśmy powłokę.
+  Pełne odczyty sześciu wolumenów były zgodne dla trzech metod zapisu.
+  Sprawdziliśmy bezpośredni zapis, LuCI i polski kreator w QEMU.
+  Jądro i system plików TP-Link w B oraz dane w `data_vol` pozostały bez zmian.
+- W kreatorze plik producenta zatrzymał się przed wysłaniem. Plik
+  testowy o rozmiarze RC5 miał inną sumę, więc zapis pozostał niedostępny.
+  Anulowanie po poprawnej kontroli usunęło plik tymczasowy. Następnie
+  powtórzyliśmy wybór i zatwierdziliśmy zapis w emulatorze.
+  Kreator jest częścią laboratorium. Strona do sprawdzania plików
+  udostępniona wyżej działa wyłącznie offline.
+- Mając trzy wolne bloki, aktualizator ukończył zapis. Przy dwóch lub
+  zerze odmówił przed pierwszą zmianą. Instalator testowy zatrzymał się
+  też po anulowaniu, przy nieznanej nazwie wolumenu i po wykryciu
+  danych innych niż przygotowany wzorzec.
+- Przy oznaczeniu B lub braku ścieżki do aktywnego systemu aktualizator
+  RC5 odmówił. W dwóch niezależnych kontrolach `sysupgrade -T` przy
+  oznaczeniu A zwrócił 0, przy B zwrócił 1. Podpis i model przeszły
+  kontrolę w obu przypadkach. RC5 obsługuje aktualizację wyłącznie w A.
+  Nie uruchamialiśmy RC5 z B.
+
+Nie zmieniaj rozmiarów wolumenów ani parametrów startowych na routerze
+na podstawie tej symulacji. Obrazy RAM 6.18 oraz sonda diagnostyczna
+pozostają poza procedurą zapisu.
+
 Emulacja używa jądra Malta i testowej tożsamości sprzętu. Pakiet EU wybrał
 domyślny profil 5553 (US). Jedno żądanie statusu panelu na sesję zakończyło
 się HTTP 500. Nie emulowaliśmy kompletnego GRX500, rozruchu nowego jądra,
@@ -189,6 +224,37 @@ the router unbootable. Do not rely on failover to B.
   consumed and UBIFS was ready. Malta has no AX50 LEDs. The final LED
   function and the `done` service both returned 1. The two mount cycles
   did not include rebooting a physical device.
+
+### Once an installer is already running in RAM
+
+**Emulator test only.** We have no verified way to start an installer
+from stock TP-Link without UART. QEMU launched the RAM environment directly.
+We populated both virtual banks with the 1.1.2 EU kernel and filesystem
+and used synthetic data volumes. This model assumes 224 MiB of RAM,
+six volumes and an A boot context. Actual router layouts can differ.
+
+- The RC5 kernel is 3,502,976 bytes. The emulated `kernelA` initially had
+  25 blocks (3,174,400 bytes). The updater grew it to 28 blocks, wrote A
+  and cleared the settings. A shell ran from the newly written filesystem.
+  The direct update, LuCI and a Polish wizard in QEMU produced matching
+  readback hashes for all six volumes. Both TP-Link volumes in B and
+  `data_vol` remained unchanged.
+- The wizard rejected the vendor image before upload and stopped a test
+  file of the correct length with a different digest. Cancelling removed
+  the staged file. We repeated file selection and confirmed the virtual
+  write. The wizard is part of the lab. The public file checker above
+  runs offline and has no write function.
+- The write succeeded with exactly three free blocks. With two or zero,
+  the updater stopped before writing. Our test installer also stopped on
+  cancellation, an unknown volume name and unexpected settings data.
+- RC5 declined the image in a B context and with an unspecified root.
+  In two separate preflight runs `sysupgrade -T` returned 0 for A and
+  1 for B. Signature and board checks passed in both. The RC5 updater
+  only supports A. We did not boot RC5 from B.
+
+Do not resize volumes or change boot settings on a router based on this
+simulation. The 6.18 RAM builds and the read-only diagnostic probe remain
+outside the write tests.
 
 This lab used a Malta kernel and synthetic hardware identity. With no private
 factory configuration the EU package used profile 5553 (US). One status
