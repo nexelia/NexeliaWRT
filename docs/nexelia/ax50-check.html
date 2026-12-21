@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O5eOVYWgnpwuWri1aJJrXcF2FDZBXJIvWFkAnlDMkGI='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ig6WLquhk1R0cOEDsHdkAcJ0oQsJRBRCJFvcki9GtKU='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>NexeliaWRT · Archer AX50 v1 EU</title>
 <style>
@@ -168,7 +168,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
             busy: ['caution', 'Obliczam sumę SHA-256…', 'Zaczekaj na wynik sprawdzenia całego pliku.', ''],
             rc5: ['check', 'Plik odpowiada wydaniu RC5',
                 'Potwierdź AX50 v1 EU, aktywny bank A i obsługę ax50-a-v1. W emulatorze sprawdziliśmy przejście z RC3 na RC5 ze świeżymi ustawieniami.',
-                'Zrób kopię ustawień i połącz się kablem LAN. W LuCI przejdź do kopii zapasowej i aktualizacji. Sprawdź podpis oraz model. Przy ostrzeżeniu przerwij. Nigdy nie wymuszaj zapisu.'],
+                'Zrób kopię ustawień i połącz się kablem LAN. Sprawdź podpis i model. Porównaj sumę obrazu w LuCI. Po ostrzeżeniu kliknij „Anuluj”, nawet gdy „Kontynuuj” jest aktywne. Testowany wariant usuwa ustawienia.'],
             ram: ['stop', 'Tylko do uruchomienia w RAM',
                 'To testowy obraz uruchamiany w pamięci operacyjnej. Zapis do pamięci flash grozi unieruchomieniem routera.',
                 'Nie wgrywaj tego pliku przez panel TP-Link, LuCI ani sysupgrade.'],
@@ -209,7 +209,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
             busy: ['caution', 'Computing SHA-256…', 'Please wait until the entire file has been checked.', ''],
             rc5: ['check', 'The file matches the RC5 release',
                 'Confirm AX50 v1 EU, active bank A and ax50-a-v1 support. We tested RC3 to RC5 with fresh settings in emulation.',
-                'Back up your settings and connect over Ethernet. Use Backup / Flash Firmware in LuCI. Check the signature and device. Stop at any warning. Never force a flash.'],
+                'Back up your settings and connect over Ethernet. Use Backup / Flash Firmware in LuCI. Check the signature, device and checksum. Cancel on any warning, even if Continue is available. The tested path erases settings.'],
             ram: ['stop', 'For RAM boot only',
                 'This test image runs in memory. Flashing it can make the router unbootable.',
                 'Do not upload this file in TP-Link, LuCI or sysupgrade.'],

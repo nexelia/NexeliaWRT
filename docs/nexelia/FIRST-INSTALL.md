@@ -31,6 +31,21 @@ bank należy sprawdzić osobno. Samo dopasowanie pliku nie upoważnia do zapisu.
 | Beta 2 6.18.67 lub 7.3.7, profil [OpenWrt #27455](https://github.com/openwrt/openwrt/pull/27455) | Wyłącznie start w RAM. Tych obrazów nie wolno wgrywać do flash. |
 | Plik TP-Link ZIP lub BIN | To wydanie producenta. Nie instaluje NexeliaWRT ani OpenWrt. |
 
+### Aktualizacja sprawdzona z RC3 przez LuCI
+
+**Tylko dla zgodnego NexeliaWRT w A.** Najpierw zapisz kopię ustawień poza
+routerem. W LuCI przejdź do **System → Kopia zapasowa / Firmware**.
+W angielskim interfejsie jest to **System → Backup / Flash Firmware**.
+Wybierz **Wgraj obraz...** i porównaj wyświetloną sumę SHA-256 z
+[podpisaną listą](DOWNLOADS.md). Jeśli pojawi się błąd lub ostrzeżenie,
+wybierz **Anuluj**, nawet gdy przycisk **Kontynuuj** jest dostępny.
+
+Sprawdziliśmy w emulatorze przejście z `2026.12.18-rc3` do `2026.12.19-rc5`
+z odznaczoną opcją **Zachowaj ustawienia i bieżącą konfigurację**. Ten wariant usuwa konfigurację.
+Po aktualizacji trzeba skonfigurować router od nowa. Nie potwierdziliśmy
+w tej próbie przenoszenia ustawień. Utrata zasilania w trakcie zapisu może
+unieruchomić router. Nie zakładaj automatycznego powrotu do B.
+
 ### Co sprawdziliśmy 21 grudnia
 
 Uruchomiliśmy oprogramowanie użytkowe MIPS z [paczki TP-Link EU 1.1.2
@@ -51,6 +66,12 @@ Przeglądarka korzystała z oryginalnego panelu w odizolowanej sieci. NAND
   zapisał nowe A i wyczyścił `rootfs_data`. Z nowego SquashFS uruchomiliśmy
   powłokę RC5. Odczyt B i `data_vol` pozostał zgodny z danymi początkowymi.
   Ten test obejmował świeże ustawienia.
+- Osobno wykonaliśmy pełną aktualizację przez LuCI. RC3 uruchomiło się
+  z wirtualnego rootfsA, a po zatwierdzeniu obrazu rzeczywiste `procd`
+  i `sysupgrade` przeszły do pamięci RAM. Po zapisie odczyt 6 wolumenów
+  był zgodny z próbą bezpośrednią. Plik TP-Link odrzucono i anulowano.
+  Sprawdziliśmy też eksperymentalną zmianę formularza, która blokuje
+  kontynuację po takiej odmowie. Zmiana nie jest częścią wydanego RC5.
 
 Emulacja używa jądra Malta i testowej tożsamości sprzętu. Pakiet EU wybrał
 domyślny profil 5553 (US). Jedno żądanie statusu panelu na sesję zakończyło
@@ -82,6 +103,17 @@ Stop on any warning. Never force a flash. Beta 2 images and the
 [OpenWrt #27455](https://github.com/openwrt/openwrt/pull/27455) profile are
 for RAM boot only. TP-Link ZIP and BIN files cannot install NexeliaWRT.
 
+### Updating from compatible RC3 in LuCI
+
+Back up settings off-device. Under **System → Backup / Flash Firmware**,
+choose the image and compare the displayed SHA-256 with the
+[signed list](DOWNLOADS.md). On any warning or error choose **Cancel**
+even if the Continue button is available. The tested path from
+`2026.12.18-rc3` to `2026.12.19-rc5` had **Keep settings unchecked**.
+This erases your configuration. You will need to set up the router
+again. Retention of settings was outside this test. Power loss during
+the write can leave the router unbootable. Do not rely on failover to B.
+
 ### Test scope on 21 December
 
 - We ran the original MIPS userspace and web panel from [TP-Link EU 1.1.2
@@ -97,6 +129,11 @@ for RAM boot only. TP-Link ZIP and BIN files cannot install NexeliaWRT.
   firmware. Native signature and board checks passed. The RC3 updater
   wrote A and cleared `rootfs_data`. A shell ran from the newly mounted RC5
   filesystem. B and `data_vol` were unchanged. This used fresh settings.
+- A separate end-to-end LuCI run used RC3 on virtual rootfsA. The original
+  `procd` and `sysupgrade` switched to RAM. All six volumes matched the
+  direct test after writing. TP-Link firmware was rejected and cancelled.
+  We also tested an experimental form that disables Continue on rejection.
+  This change is separate from the published RC5.
 
 This lab used a Malta kernel and synthetic hardware identity. With no private
 factory configuration the EU package used profile 5553 (US). One status
