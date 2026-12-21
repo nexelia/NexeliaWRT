@@ -26,7 +26,7 @@ Signed-off-by: Thomas Nixon <tom@tomn.co.uk>
  
  #include <lantiq_soc.h>
  
-@@ -137,6 +138,7 @@
+@@ -137,6 +138,7 @@ static void xway_select_chip(struct nand
  static void xway_cmd_ctrl(struct nand_chip *chip, int cmd, unsigned int ctrl)
  {
  	struct mtd_info *mtd = nand_to_mtd(chip);
@@ -34,7 +34,7 @@ Signed-off-by: Thomas Nixon <tom@tomn.co.uk>
  
  	if (req_mask) {
  		if (cmd != NAND_CMD_STATUS)
-@@ -151,8 +153,15 @@
+@@ -151,8 +153,15 @@ static void xway_cmd_ctrl(struct nand_ch
  	else if (ctrl & NAND_ALE)
  		xway_writeb(mtd, NAND_WRITE_ADDR, cmd);
  
@@ -52,7 +52,7 @@ Signed-off-by: Thomas Nixon <tom@tomn.co.uk>
  
  	if (req_mask) {
  	       /*
-@@ -168,14 +177,36 @@
+@@ -168,14 +177,36 @@ static void xway_cmd_ctrl(struct nand_ch
  		}
  
  		/* wait until command is processed */

@@ -1,8 +1,6 @@
 --- a/drivers/irqchip/irq-mips-gic.c
 +++ b/drivers/irqchip/irq-mips-gic.c
-@@ -187,8 +187,24 @@
- static void gic_unmask_irq(struct irq_data *d)
- {
+@@ -189,6 +189,22 @@ static void gic_unmask_irq(struct irq_da
  	unsigned int intr = GIC_HWIRQ_TO_SHARED(d->hwirq);
  	unsigned int cpu;
  
@@ -25,7 +23,8 @@
  	write_gic_smask(intr);
  
  	gic_clear_pcpu_masks(intr);
-@@ -818,5 +834,12 @@
+@@ -817,6 +833,13 @@ static int __init gic_of_init(struct dev
+ 
  	/* Setup defaults */
  	for (i = 0; i < gic_shared_intrs; i++) {
 +		/* GRX500 vendor irq-gic.c leaves these IBL/VMB channels intact.
