@@ -1,0 +1,78 @@
+diff --git a/modules/luci-base/htdocs/luci-static/resources/network.js b/modules/luci-base/htdocs/luci-static/resources/network.js
+index 9680fda7a9cc04e357eb96474608d365e1631269..c13a04987f6e5abf03baa78559e1ebf5fb2225e9 100644
+--- a/modules/luci-base/htdocs/luci-static/resources/network.js
++++ b/modules/luci-base/htdocs/luci-static/resources/network.js
+@@ -117,6 +117,11 @@ function getProtocolHandlers() {
+ 		Object.assign(_protospecs, protos);
+ 
+ 		return Promise.all(Object.keys(protos).map(function(p) {
++			/* netifd may have a handler without a LuCI form. Preserve
++			 * its metadata above and skip only the absent script. */
++			if (Array.isArray(L.env.protocol_modules) && !L.env.protocol_modules.includes(p))
++				return;
++
+ 			return Promise.resolve(L.require('protocol.%s'.format(p))).catch(function(err) {
+ 				if (L.isObject(err) && err.name != 'NetworkError')
+ 					L.error(err);
+diff --git a/modules/luci-base/ucode/template/header.ut b/modules/luci-base/ucode/template/header.ut
+index f23e5e45c88211d3d500193407f9277f1912c784..a9c54c2d099b4053ab8162b9513caa3ae9ec3f06 100644
+--- a/modules/luci-base/ucode/template/header.ut
++++ b/modules/luci-base/ucode/template/header.ut
+@@ -5,6 +5,18 @@
+ 
+ {%
+ 	include(`themes/${theme}/header`);
++
++	/* Re-evaluate on every page load so that installing a protocol
++	 * package does not require logging out. Keep the original loader
++	 * for custom resource URLs and partial directory listings. */
++	let protocolModules = null;
++	if (resource == '/luci-static/resources' && http.getenv('DOCUMENT_ROOT') == '/www') {
++		let files = require('fs').lsdir('/www/luci-static/resources/protocol');
++		if (type(files) == 'array' && index(files, 'static.js') >= 0 &&
++		    index(files, 'dhcp.js') >= 0 && index(files, 'none.js') >= 0)
++			protocolModules = map(filter(files, f => match(f, /^[A-Za-z0-9_-]+\.js(\.gz)?$/)),
++			                      f => split(f, '.')[0]);
++	}
+ -%}
+ 
+ <script src="{{ resource }}/luci.js?v={# PKG_VERSION #}-{{ pkgs_update_time }}"></script>
+@@ -12,6 +24,7 @@
+ 	L = new LuCI({{ replace(`${ {
+ 		media          : media,
+ 		resource       : resource,
++		protocol_modules: protocolModules,
+ 		scriptname     : http.getenv("SCRIPT_NAME"),
+ 		pathinfo       : http.getenv("PATH_INFO"),
+ 		documentroot   : http.getenv("DOCUMENT_ROOT"),
+diff --git a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js
+index 9490990634e492e5d980e035266675919227f34b..076fdea2dafb20b7db02055d130997972d538a8d 100644
+--- a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js
++++ b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js
+@@ -466,7 +466,7 @@ return baseclass.extend({
+ 			return L.naturalCompare(a.device, b.device);
+ 		});
+ 
+-		return E('div', { 'style': 'display:grid;grid-template-columns:repeat(auto-fit, minmax(70px, 1fr));margin-bottom:1em' }, known_ports.map(function(port) {
++		return E('div', { 'style': 'display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 112px), 1fr));margin-bottom:1em' }, known_ports.map(function(port) {
+ 			const speed = port.netdev.getSpeed();
+ 			const duplex = port.netdev.getDuplex();
+ 			const carrier = port.netdev.getCarrier();
+diff --git a/themes/luci-theme-bootstrap/htdocs/luci-static/bootstrap/cascade.css b/themes/luci-theme-bootstrap/htdocs/luci-static/bootstrap/cascade.css
+index e9e31667f1ddfaf73f0339131e10a651e58c96c7..ea0ba9a073b2aa0296416c2523f6068e33a1de49 100644
+--- a/themes/luci-theme-bootstrap/htdocs/luci-static/bootstrap/cascade.css
++++ b/themes/luci-theme-bootstrap/htdocs/luci-static/bootstrap/cascade.css
+@@ -2271,6 +2271,13 @@ th[data-sort-direction="desc"]::after { content: "\a0\25bc"; }
+ 	flex-wrap: wrap;
+ }
+ 
++@media screen and (max-width: 480px) {
++	[data-page="admin-status-overview"] .network-status-table .ifacebox-body {
++		white-space: normal;
++		overflow-wrap: anywhere;
++	}
++}
++
+ #dsl_status_table .ifacebox-body span > strong {
+ 	display: inline-block;
+ 	min-width: 35%;

@@ -1,3 +1,27 @@
+<p align="center">
+  <img src="release/ax50-rc5/banner.png" alt="NexeliaWRT · TP-Link Archer AX50 v1 EU" width="100%">
+</p>
+
+# NexeliaWRT 7.3.7 · Intel-MIPS RC5
+
+**TP-Link Archer AX50 v1 EU.** Wydanie `2026.12.19-rc5` przyjęte jako
+lokalne RTM na jednym egzemplarzu. Ten tag wskazuje źródła wersji Intel-MIPS.
+Przed pobraniem sprawdź [warunki dotyczące licencji](release/ax50-rc5/NOTICE.md).
+Trwa wyjaśnianie praw do dystrybucji firmware Wave600 i Ethernet PHY.
+
+**Tylko zgodny system w banku A. Nie używaj panelu fabrycznego TP-Link.**
+This is an independent build for a compatible bank-A installation only.
+Do not upload it through a stock TP-Link UI. Permission to redistribute the
+bundled Wave600 and Ethernet PHY binaries remains unconfirmed.
+
+[Budowanie i kontrola / Build and verify](release/ax50-rc5/BUILD.md) ·
+[Pakiety / Packages](release/ax50-rc5/packages.tsv) ·
+[GitHub](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5) ·
+[Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5) ·
+[Wesprzyj rozwój / Support](https://buycoffee.to/nexelia)
+
+## OpenWrt upstream README
+
 ![OpenWrt logo](include/logo.png)
 
 OpenWrt Project is a Linux operating system targeting embedded devices. Instead

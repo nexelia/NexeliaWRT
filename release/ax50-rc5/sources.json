@@ -1,0 +1,16 @@
+{
+  "luci": {
+    "base": "13c437d7501db0f35bd659294271a72b0b2d630f",
+    "files": 5806,
+    "patch_bytes": 4115,
+    "paths": 4,
+    "tree_without_radio": "276d2181f926ba97ecb31a143edaee82f6e5ab29"
+  },
+  "openwrt": {
+    "base": "dc1c470282f76e7a9b49d971c8b89b2c80ccf591",
+    "files": 11723,
+    "patch_bytes": 4020121,
+    "paths": 469,
+    "tree_without_radio": "4b06f6ffd05a4b4657f10d910b70400ec9990bcd"
+  }
+}

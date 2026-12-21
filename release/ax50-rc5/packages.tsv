@@ -1,0 +1,173 @@
+name	version	license	origin	makefile	source	sha256
+apk-mbedtls	3.0.5-r4	GPL-2.0-only	feeds/base/system/apk	package/system/apk/Makefile	apk-3.0.5.tar.zst	54d6d392ee85e39baf314e5eff9841f73701750b7a9de59d5117ed3954fff38b
+base-files	2~dc1c470282f7	GPL-2.0	feeds/base/base-files	package/base-files/Makefile		4c433e2611e7bb6155335525c15394329d7e08992f16f557c4f9d154d629e8f4
+busybox	1.38.0-r6	GPL-2.0	feeds/base/utils/busybox	package/utils/busybox/Makefile	busybox-1.38.0.tar.bz2	cbbc566aebfb0a9fe97980b79196fa677028c26e8d72120840b58bcb496f51ed
+ca-bundle	20260816-r2	GPL-2.0-or-later MPL-2.0	feeds/base/system/ca-certificates	package/system/ca-certificates/Makefile	ca-certificates_20260816.tar.xz	2d092ec68fedfdfead86de917fcfca35fb2061a59660c24a0a3c037fa78b5ae5
+cgi-io	2026.07.21~31cb3c89-r1	GPL-2.0-or-later	feeds/base/feeds/packages/cgi-io	package/feeds/packages/cgi-io/Makefile	cgi-io-2026.07.21~31cb3c89.tar.zst	d74e39145bfe98b6927fb4878184b597b095113b1d0af888baf5280189262374
+chat	2.5.5-r2	BSD-4-Clause	feeds/base/network/services/ppp	package/network/services/ppp/Makefile	ppp-2.5.5.tar.gz	0e1e3818772df0238d5ebe119a71b60fb194091a03bb1bd196adb17753e32812
+comgt	0.32-r38	GPL-2.0+	feeds/base/network/utils/comgt	package/network/utils/comgt/Makefile	comgt.0.32.tgz	ee53aea2385b194d3a68e4205bb2d6e7dde4c2ad17b52be8e979a5675ad9b0cb
+comgt-ncm	0.32-r38	GPL-2.0+	feeds/base/network/utils/comgt	package/network/utils/comgt/Makefile	comgt.0.32.tgz	5aebfa2123bab20db097d819273122f10c014b93f10fddbaee33b11b57944609
+dnsmasq	2.93-r16	GPL-2.0	feeds/base/network/services/dnsmasq	package/network/services/dnsmasq/Makefile	dnsmasq-2.93.tar.xz	def64c8b235246d238f870793d12392f10a97c32636487ec523afc04b98cbec5
+dropbear	2026.94-r3	MIT	feeds/base/network/services/dropbear	package/network/services/dropbear/Makefile	dropbear-2026.94.tar.bz2	92648920e4fe087365d769ecefb15ea53b92ca259582239a1144bf2d63ea0e06
+ethtool	7.2-r1	GPL-2.0	feeds/base/network/utils/ethtool	package/network/utils/ethtool/Makefile	ethtool-7.2.tar.xz	7cdcc9c596c20a74033f3475229cbb0208d61de3ce41ea72e1afb9e67e9630a7
+firewall4	2026.11.08~3722eadc-r1	ISC	feeds/base/network/config/firewall4	package/network/config/firewall4/Makefile	firewall4-2026.11.08~3722eadc.tar.zst	25b615679182caa54fcbd35d2b7c1ba6be8e3603672cd2378c28acfc0354c25d
+fstools	2026.11.28~b5f65a44-r1	GPL-2.0	feeds/base/system/fstools	package/system/fstools/Makefile	fstools-2026.11.28~b5f65a44.tar.zst	65b002d0cb572d7e83d6301cc9072a5623cb534c1502eef498f40f055966cedd
+fwtool	2025.10.03~04cd252e-r1	GPL-2.0	feeds/base/system/fwtool	package/system/fwtool/Makefile	fwtool-2025.10.03~04cd252e.tar.zst	5dde1a8d33d70e0514004e69e87c0aafaca309ebdba592bd6cb62528220d490d
+getrandom	2026.11.15~b0635f42-r1	GPL-2.0	feeds/base/system/ubox	package/system/ubox/Makefile	ubox-2026.11.15~b0635f42.tar.zst	b189c88109cc578c87d6a53629f68e50ba2b0dfbbcea2862e2c4d52378f8db5b
+hostapd-common	2026.08.07~831364bf-r10	BSD-3-Clause	feeds/base/network/services/hostapd	package/network/services/hostapd/Makefile	hostapd-2026.08.07~831364bf.tar.zst	d418bebca5287043ff78b07c5f9133ebd906eed25c84c773f3d13cd33f35a022
+hostapd-utils	2026.08.07~831364bf-r10	BSD-3-Clause	feeds/base/network/services/hostapd	package/network/services/hostapd/Makefile	hostapd-2026.08.07~831364bf.tar.zst	9c3381a67d924d77f391d596c4f62a406c525df5c273a6494a3e1c228d1ce6ea
+iperf3	3.22.1-r2	BSD-3-Clause	feeds/base/iperf3	package/iperf3/Makefile	iperf-3.22.1.tar.gz	85250864aa5f7e0b5f0fbb492d81773665c01488d2878881653cdd884518de2f
+iw	6.17-r1	GPL-2.0	feeds/base/network/utils/iw	package/network/utils/iw/Makefile	iw-6.17.tar.xz	101c3beec372b0e655a2b23f2dde1eb035b679742044c5771e56d26243342594
+iwinfo	2026.11.28~c67b30a5-r1	GPL-2.0	feeds/base/network/utils/iwinfo	package/network/utils/iwinfo/Makefile	libiwinfo-2026.11.28~c67b30a5.tar.zst	c0fba42f179f0f992b6731b25dd0b67662513abd9a644796eb1ad5761a555d89
+jansson4	2.15.1-r1	MIT	feeds/base/libs/jansson	package/libs/jansson/Makefile	jansson-2.15.1.tar.gz	4ccc3ebc607e3e92fea028807fc9605bae8fa96b1475753af835dfe08723fb3c
+jshn	2026.11.27~18441876-r1	ISC	feeds/base/libs/libubox	package/libs/libubox/Makefile	libubox-2026.11.27~18441876.tar.zst	a9a7dba4a735a802dcbf679ba20d296fe90b71951ef1fedde6e548954625209d
+jsonfilter	2026.03.16~b9034210-r1	ISC	feeds/base/utils/jsonfilter	package/utils/jsonfilter/Makefile	jsonfilter-2026.03.16~b9034210.tar.zst	e050845d2366e731c7c0b3bff3c327dcf6248fcf914ca6216ad7da3b878622ba
+kernel	7.3.7~e43c26cdff84f4fa84e2e14b51b582b4-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	fd32118739fba2d4570204b3710e596ec02e71db544dfcd346f4952f1eaa5ca3
+kmod-crypto-crc32c	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	01b970b56e217c0bfb01e170356daeff6798fa440624db42561174c4b0b8a807
+kmod-crypto-hash	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	952e72b89d4c348eb5a92a8dec32b122f63c8c5f1556a12d19dfc89db4c2eb81
+kmod-crypto-sha256	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	034a86dbc3cada04f02bf4c9cc29a399962d64dad1922c7784dce573f1475972
+kmod-dsa-lantiq-gswip-xrx500	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	3c86fceb949b26bf1520da1577df9511b2e0dac037a589ef43d487edcf09f775
+kmod-fs-ext4	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	81f6a476d8557eb10c9dda4d0e7ab3edc86f494104d0216add1242e369797cac
+kmod-fs-vfat	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	0079ec654902c9e9df192cb392a5c69ab28a9b5490b7ee71cf1ad7bc68c1c7d9
+kmod-gpio-button-hotplug	7.3.7-r7	GPL-2.0	feeds/base/kernel/gpio-button-hotplug	package/kernel/gpio-button-hotplug/Makefile		625de6bd01392a63d52dde6e8c1cafa8d6bc218c4fd1822884ba926ec06e6005
+kmod-hwmon-core	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	b7094b76db53b2f1f0bb752b0df3a35e7d223e6b142fc32dea222275f4137de9
+kmod-i2c-core	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	65bb1a370efcb250a03e55502f7e2afd43e928e215a5256c3e4a51b54e7b0b08
+kmod-leds-gpio	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	e1087b3aa677d75f8fc5d6f4d0eb81cd9b6883adf3c5c10c7260b2690c2a9ff6
+kmod-lib-crc-ccitt	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	b058dd9614e3878c781eb55c96676a2d230a276df5e64ebc21888b90ddedd9b5
+kmod-lib-crc16	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	a13a6680ab412f383330d899c7972104ba8bacc2d74dc3c7f88350da257144f4
+kmod-mii	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	e40b30fd78c9bf4bcf4f18a35b0f5b866a4a319ff66c74e52c15433225babffb
+kmod-nf-conntrack	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	93984bc70382072001337d3f5143f686eb1d1829e6656b2ae68d1676254c7754
+kmod-nf-flow	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	ec2bc18cd5e7b990a9518d023c71360099ca32b3c780feb66b5098511ada98f6
+kmod-nf-log	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	504e6e0ee54653ca554933e2eb941541b8c1b749668bb2e367172cd4f21844c2
+kmod-nf-nat	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	93198abf1c481fddeb5bc9e6be7f24fbff3ed3b05b770303f4d8ee7c33491c60
+kmod-nf-reject	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	40506f7c99c8640809594b18388efb553461b26a44908a3ba05210b391a1cdd6
+kmod-nf-reject6	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	b98217782b5a96f3b62f2a0e68ca3841e80e571bab85900ef0ec22ffa9e7ddc3
+kmod-nfnetlink	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	7c4f5b46a9e307f71357c136481f549d441835d0ac85a4cb2e6b157834c140b1
+kmod-nft-core	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	f78964510ea450314a6375e16e2249bae2b5166fa0e4bbeb2664ba98e61ce9a6
+kmod-nft-fib	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	b671285c0fa9baa58adcb899f66b2eaebe9e7d58cacb6532596a11d913b428ed
+kmod-nft-nat	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	d6010a4fbe42ae643e2fd0f2b21c36e6cfe34278c80e0748cdc1609bc0285d42
+kmod-nft-netdev	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	f962fae9297e9474326f1a991e7c97d38c571b012ddc5dcd8a74d954bc1b1d18
+kmod-nft-offload	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	41339e4d7ef9954745de00afdbfc195eb40e395e39a02952dc60732e1f2492b8
+kmod-nls-base	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	5b028f82c34620e97766b78f6272242fd0dbce1295f3cce3aed35eab72a17b08
+kmod-nls-cp437	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	1c1e5251e78408585ddf89708222b894687a75dbbed57dfabcf12b3ac5ae4d4a
+kmod-nls-iso8859-1	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	6c596aa31c5185131f42a7e2db35ec7c4bef14bbf4aba047e0e429bd6a37fef5
+kmod-nls-utf8	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	ae02cf0b844f05da6fbe5da305b6a3ee3d945d3cc7d44efa8ffde37c68098034
+kmod-ppp	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	99ea36ae50bdc741ac8d08f197c1f8af92adbfc4cd3a03ed7737ce7dad6ed88e
+kmod-pppoe	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	88baecf37c3ec9c25ae6874bf7aa2097dc5ba1daaa707164f07a92dd5cecc11b
+kmod-pppox	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	2ab11f6e106bde75bd95f0898e69b951985c21fb23e5b235afca150706833b0f
+kmod-scsi-core	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	09fcba1d69b4bf9e8702e8fa4b741c4948ec76337eed6deca81c70a1ae08edc4
+kmod-slhc	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	cd54547e24d71302371e7c8f8959da0eca45ddcd20109dc0e2a50ed9851832a6
+kmod-usb-common	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	b27d1e3578ff22c8cae5f46b27fa7f2b6790cd28d0b2665236aa85a12bfa05b6
+kmod-usb-core	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	5e95452a3e29d96fd4cb58f5ebe1cf8fe65de2f0a38a865c599829329f7cc1c6
+kmod-usb-ledtrig-usbport	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	9b7bcc029ed73a1fd879ad24a071768427451d47c46ae5f8ad474c43585abd7e
+kmod-usb-net	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	403d3e05ea109ee61ca2fe763f9b59a8c6b7d993e7a4a3c250a69b55ab536133
+kmod-usb-net-cdc-ether	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	9b0f106768d0719e94061211f2f24b5a5c87112d2ecdf7eaece04dbc2847c85b
+kmod-usb-net-cdc-ncm	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	61ef84f1a79eeca6bd22f64878898a23ff9163787544511e89d17a96dc43907e
+kmod-usb-net-huawei-cdc-ncm	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	31c6498a2994ca28653f1ce7ad69c27da3341a31afccf6a53eef9dbc3ae73d7a
+kmod-usb-net-qmi-wwan	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	c18c3abe39b74b9e081146cd0e268916b0b10ad76560309e612d1fa26052337e
+kmod-usb-serial	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	c7caef8385111838c9a7236372ddea74263781a832c1fa12b5ee081e23fd998a
+kmod-usb-serial-option	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	8595334dd15f990d5a9655d3fd2456483ad6a4bd12f1317a5705822300e5751f
+kmod-usb-serial-wwan	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	38706ee323bdc6ca7f7dd5334422af09e3b67b60a2ff05dd45e0b82d6741b462
+kmod-usb-storage	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	6648ffd60cfaeb202c9fe8483c1a7a3925f9127524748e09237fee30304c7359
+kmod-usb-wdm	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	06a9ac53724fdb2c52ecfebfea7b8925c676345aa69aadd74315b2b55e87a32f
+kmod-wave600-wifi	7.3.7-r1	GPL-2.0-only	feeds/base/kernel/linux	package/kernel/linux/Makefile	linux-7.3.7.tar.xz	084adfe75173e51d19a14eeb4fe939deca2bccd8ff3668451c4d4122e84a3f9e
+libatomic1	15.3.0-r5	GPL-3.0-with-GCC-exception	feeds/base/libs/toolchain	package/libs/toolchain/Makefile	gcc-15.3.0.tar.xz	da5e505865ae80a4cf80cf4f613e8d0caad98de4cdab4e6b973d3baeaea98a14
+libblobmsg-json20261127	2026.11.27~18441876-r1	ISC	feeds/base/libs/libubox	package/libs/libubox/Makefile	libubox-2026.11.27~18441876.tar.zst	5323ffbe941f6808fe7e5f12da7bacde7c10d0b3b3f5c1a1715abbbd32dcf467
+libc	1.2.6-r5	GPL-3.0-with-GCC-exception	feeds/base/libs/toolchain	package/libs/toolchain/Makefile	musl-1.2.6.tar.gz	334c6bbffe641ac52ff70a62b2a8a2aae8cbed8ca0c77ddef11fd11dc3ed08cc
+libgcc1	15.3.0-r5	GPL-3.0-with-GCC-exception	feeds/base/libs/toolchain	package/libs/toolchain/Makefile	gcc-15.3.0.tar.xz	86660a5379ee2086d8370219f654f0a4ee75c886ea59c14afd988c268aaa9bf9
+libiperf3	3.22.1-r2	BSD-3-Clause	feeds/base/iperf3	package/iperf3/Makefile	iperf-3.22.1.tar.gz	a85a06cc9ce013bb033821cd7de7ccb406c58ed835a5a43fa7b073c9e91f3c72
+libiwinfo-data	2026.11.28~c67b30a5-r1	GPL-2.0	feeds/base/network/utils/iwinfo	package/network/utils/iwinfo/Makefile	libiwinfo-2026.11.28~c67b30a5.tar.zst	5a51ccbadd28c44e260c4bca36d7339b6079695a354a5af4e08c6f4b09c01444
+libiwinfo20230701	2026.11.28~c67b30a5-r1	GPL-2.0	feeds/base/network/utils/iwinfo	package/network/utils/iwinfo/Makefile	libiwinfo-2026.11.28~c67b30a5.tar.zst	7543aa3a3dc6398572a474f980ddfc0748430c776af960b95777578c09bbd8eb
+libjson-c5	0.19-r3	MIT	feeds/base/libs/libjson-c	package/libs/libjson-c/Makefile	json-c-0.19-nodoc.tar.gz	e9ba05e8e0547c6eb35af01eefff71549847052cdc51a6c270710705d7f195a9
+libjson-script20261127	2026.11.27~18441876-r1	ISC	feeds/base/libs/libubox	package/libs/libubox/Makefile	libubox-2026.11.27~18441876.tar.zst	53b52749da1956e4303c019a134982b7e97f2fd8a16b2b12645ab77b2a52a457
+liblucihttp-ucode	2023.03.15~9b5b683f-r1	ISC	feeds/luci/feeds/luci/contrib/package/lucihttp	package/feeds/luci/lucihttp/Makefile	lucihttp-2023.03.15~9b5b683f.tar.zst	2a34af4e3818d043a10794c16fe57e5a63eb085a1f8ab81812d758b0b54c06c0
+liblucihttp0	2023.03.15~9b5b683f-r1	ISC	feeds/luci/feeds/luci/contrib/package/lucihttp	package/feeds/luci/lucihttp/Makefile	lucihttp-2023.03.15~9b5b683f.tar.zst	a202138873372c1024a933490f82b3f6a49dfc322b8f326886c532300727836f
+libmbedtls21	3.6.8-r2	GPL-2.0-or-later	feeds/base/libs/mbedtls	package/libs/mbedtls/Makefile	mbedtls-3.6.8.tar.bz2	d06788ac0ee74bf385dc6d7964d2e957f213e00cd98d71ec7aa5b655c60a3290
+libmnl0	1.0.5-r2	LGPL-2.1+	feeds/base/libs/libmnl	package/libs/libmnl/Makefile	libmnl-1.0.5.tar.bz2	7487d18436230e65f82e80bea8cec81381e7e981cf91ab3cdd01bc6e1f84e112
+libnftnl11	1.3.2-r1	GPL-2.0-or-later	feeds/base/libs/libnftnl	package/libs/libnftnl/Makefile	libnftnl-1.3.2.tar.xz	dc8c7d46de0bc57d86469dc77968caf75463a7bfbc71358c0737cda8d3e23c80
+libnl-tiny1	2025.12.02~40493a65-r1	LGPL-2.1	feeds/base/libs/libnl-tiny	package/libs/libnl-tiny/Makefile	libnl-tiny-2025.12.02~40493a65.tar.zst	877ec4ed7fb24d80c4a909e575c26fe40e994f28c51c49bfbb509632ea0275d7
+libopenssl-conf	3.5.9-r2	Apache-2.0	feeds/base/libs/openssl	package/libs/openssl/Makefile	openssl-3.5.9.tar.gz	8b8f34d93c3d920c067ee2b47557fde56e6614e3c8b9144d685de8d0b26a720f
+libopenssl-legacy	3.5.9-r2	Apache-2.0	feeds/base/libs/openssl	package/libs/openssl/Makefile	openssl-3.5.9.tar.gz	308f88bed8fa530990a7a10c175d2e7ed8b777657762996dd619f8b7a030a3bb
+libopenssl3	3.5.9-r2	Apache-2.0	feeds/base/libs/openssl	package/libs/openssl/Makefile	openssl-3.5.9.tar.gz	5b52cf18284d454d44ea4326a25ff76e4356b9168e9754c36000955e5e86beae
+libpthread	1.2.6-r5	GPL-3.0-with-GCC-exception	feeds/base/libs/toolchain	package/libs/toolchain/Makefile	gcc-15.3.0.tar.xz	cbc4c526c433c58f277d1ef445f41b47be1d1a77eaaa8650d6c30288c7436b67
+librt	1.2.6-r5	GPL-3.0-with-GCC-exception	feeds/base/libs/toolchain	package/libs/toolchain/Makefile	gcc-15.3.0.tar.xz	1c5d7612d57af82f8af426611af5962b710931eac9a0120a25f3d29730e7fc2e
+libubox20261127	2026.11.27~18441876-r1	ISC	feeds/base/libs/libubox	package/libs/libubox/Makefile	libubox-2026.11.27~18441876.tar.zst	4865efe6746f40549b0b715225cfe2dea631839f248ea36250f670435adea5f2
+libubus20261028	2026.10.28~db20eff5-r1	LGPL-2.1	feeds/base/system/ubus	package/system/ubus/Makefile	ubus-2026.10.28~db20eff5.tar.zst	7e6015ab2aebd634fdb09ceda4e9fc18e4e3a46fc867662ed519b12aa107be9d
+libuci20250120	2025.12.02~66127cd7-r1	LGPL-2.1	feeds/base/system/uci	package/system/uci/Makefile	uci-2025.12.02~66127cd7.tar.zst	3f24439b37dcac7bf40df4e206ecb786522e8c2b85b5f68aca6a8a5d2b305908
+libuclient20201210	2026.11.27~bdfafcd6-r1	ISC	feeds/base/libs/uclient	package/libs/uclient/Makefile	uclient-2026.11.27~bdfafcd6.tar.zst	67b6fe0de2ee553f28d3b61c4a2ad904d04f403203a143d89241ec6515c96cfd
+libucode20261009	2026.10.28~dfc64d41-r1	ISC	feeds/base/utils/ucode	package/utils/ucode/Makefile	ucode-2026.10.28~dfc64d41.tar.zst	5f3cfd9437669e3c3dad8a278033c8c28b19852a7f3a02472da059b584987a5f
+libudebug	2026.09.25~6726e98a	GPL-2.0	feeds/base/libs/udebug	package/libs/udebug/Makefile	udebug-2026.09.25~6726e98a.tar.zst	54ea6b3277d19eb5745264378df88802cd8b2a28dc3825af0e868bf7e727901d
+libusb-1.0-0	1.0.29-r2	LGPL-2.1-or-later	feeds/base/libs/libusb	package/libs/libusb/Makefile	libusb-1.0.29.tar.bz2	1077dcd933a32ae025774b5e7457911769abd317b3576bfc429e756869978b6f
+libustream-mbedtls20201210	2026.03.01~99f1c0db-r1	ISC	feeds/base/libs/ustream-ssl	package/libs/ustream-ssl/Makefile	ustream-ssl-2026.03.01~99f1c0db.tar.zst	6fb413020eb019e4f56c3269c4a80f404f345cef43ae29c494491d15405eb2fd
+logd	2026.11.15~b0635f42-r1	GPL-2.0	feeds/base/system/ubox	package/system/ubox/Makefile	ubox-2026.11.15~b0635f42.tar.zst	70ace281a67ae2c502700fe047471aeaf20d56377bcc2ce27f5b073a10bdc061
+luci	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/collections/luci	package/feeds/luci/luci/Makefile		9375ddb0b0c7bed345d111f5ade792e08b6123e194159762bf194dbbc23e8453
+luci-app-firewall	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/applications/luci-app-firewall	package/feeds/luci/luci-app-firewall/Makefile		217a4d08613da67afd0163f56b5f22f0526583c737bd2ad33cdf504cfaa05741
+luci-app-package-manager	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/applications/luci-app-package-manager	package/feeds/luci/luci-app-package-manager/Makefile		dada842013b205ff54849a6756e65f7b0a40b79ea27d97d487122b48ec23ddfb
+luci-base	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/modules/luci-base	package/feeds/luci/luci-base/Makefile		24c7ee808f3e6042eebf86b327e230d5547c1494ddd60b5a06dd39be433c616f
+luci-i18n-base-pl	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/modules/luci-base	package/feeds/luci/luci-base/Makefile		252c6f7dad01a4bcc1099dfd00c92edacbf9a97b59ebb8da9bf78ca1c2dd0966
+luci-i18n-firewall-pl	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/applications/luci-app-firewall	package/feeds/luci/luci-app-firewall/Makefile		db1ca5604409fc79ab24458db86a9b8aeb09cac147856db122c52d664fcfb8b9
+luci-i18n-package-manager-pl	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/applications/luci-app-package-manager	package/feeds/luci/luci-app-package-manager/Makefile		64b2aabe48bb23546d08331274eeeefb807552d0a9f9b93a5799927e08cb59e3
+luci-lib-uqr	26.338.61509~13c437d	MIT	feeds/luci/feeds/luci/libs/luci-lib-uqr	package/feeds/luci/luci-lib-uqr/Makefile		3fc3da621c49cf186bb9efcd6818c791592649265af7a95ec767052c9f8c1aba
+luci-light	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/collections/luci-light	package/feeds/luci/luci-light/Makefile		acae5f226e7e1cfaa76610339f343263f4c387696588cec13a3779e01f877f66
+luci-mod-admin-full	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/modules/luci-mod-admin-full	package/feeds/luci/luci-mod-admin-full/Makefile		3c4b376b1a4dbe8dcc3018f2575a2e85a44e89177a2c4be8549398bca309cb16
+luci-mod-network	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/modules/luci-mod-network	package/feeds/luci/luci-mod-network/Makefile		0c5ee1460c1be0701b72deaa205473c9571079ba70740cc612835e42dfccc5fc
+luci-mod-status	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/modules/luci-mod-status	package/feeds/luci/luci-mod-status/Makefile		7e6a635db13ead5664ee638c29fb945c4384c0a7c21c7a96487c25f7929ea9a0
+luci-mod-system	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/modules/luci-mod-system	package/feeds/luci/luci-mod-system/Makefile		ba3bb6141699a5e951c6065987406bc76ea91a6ed3a19d104f7949f1fcf318cc
+luci-proto-ipv6	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/protocols/luci-proto-ipv6	package/feeds/luci/luci-proto-ipv6/Makefile		47b39a72556f2b70676b2211bad763c3826f39fe03b8eb0b288d2a450f296758
+luci-proto-ncm	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/protocols/luci-proto-ncm	package/feeds/luci/luci-proto-ncm/Makefile		e30512ce3433a0c92b78c7849fe3b7c1db944cafa806879087f0bc6458a336ef
+luci-proto-ppp	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/protocols/luci-proto-ppp	package/feeds/luci/luci-proto-ppp/Makefile		6d2f2bfd831faf149421a6c8665b3971a82c57b1d51e691d6e0eae740d8371f3
+luci-proto-qmi	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/protocols/luci-proto-qmi	package/feeds/luci/luci-proto-qmi/Makefile		65f8c0d12a501348992684b004112ef6a40cf428ad38bd66c4965fe7a9f6eb4d
+luci-proto-relay	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/protocols/luci-proto-relay	package/feeds/luci/luci-proto-relay/Makefile		ca849c89fad2ab7a3171c1285ae0c9e9d0cd69c591e7f7fe6c5274e3edfea22e
+luci-theme-bootstrap	26.338.61509~13c437d	Apache-2.0	feeds/luci/feeds/luci/themes/luci-theme-bootstrap	package/feeds/luci/luci-theme-bootstrap/Makefile		6005159068974bcfc397fed1175a9150e66d44d8b100f0dc154360fd8bddb83c
+mtd	29	GPL-2.0+	feeds/base/system/mtd	package/system/mtd/Makefile		7fc8127766f0d881d42f6b6a2a66a74ffa86209920da412d0fcb03601adba627
+netifd	2026.10.28~a1e39a45-r1	GPL-2.0	feeds/base/network/config/netifd	package/network/config/netifd/Makefile	netifd-2026.10.28~a1e39a45.tar.zst	5dc1b73c4a5a89c99ac21fb65730cc1f2d89a8c2145e458f89255214fb552db9
+nftables-json	1.1.7-r1	GPL-2.0	feeds/base/network/utils/nftables	package/network/utils/nftables/Makefile	nftables-1.1.7.tar.xz	cf0f63bf981f77ecca0825a4abfb4f871f7791f29e443fe477644c90ddae4260
+odhcp6c	2026.06.27~10a52220-r5	GPL-2.0	feeds/base/network/ipv6/odhcp6c	package/network/ipv6/odhcp6c/Makefile	odhcp6c-2026.06.27~10a52220.tar.zst	c9bac02129711b272e92cfeef062e98543d0c539e96ed0a2ccbab0ebae4a0127
+odhcpd-ipv6only	2026.11.28~bbba3f7c-r1	GPL-2.0	feeds/base/network/services/odhcpd	package/network/services/odhcpd/Makefile	odhcpd-2026.11.28~bbba3f7c.tar.zst	ae3aa562f1016be02804e3db39f996031932aab4eba45dc95391b5c7c60ba04a
+openwrt-keyring	2025.12.10~f0670054-r1	GPL-2.0	feeds/base/system/openwrt-keyring	package/system/openwrt-keyring/Makefile	openwrt-keyring-2025.12.10~f0670054.tar.zst	713c19d3a8fdccc21b0c6c49e1e19a636e0016f8a089a073079fb1833bdfc61e
+ppp	2.5.5-r2	BSD-4-Clause	feeds/base/network/services/ppp	package/network/services/ppp/Makefile	ppp-2.5.5.tar.gz	4cc96a5232ae6aa2ac0ab7b5e14ef4caad45483d04acf5fb14fdbbaca2014d24
+ppp-mod-pppoe	2.5.5-r2	BSD-4-Clause	feeds/base/network/services/ppp	package/network/services/ppp/Makefile	ppp-2.5.5.tar.gz	5410db3f87c94c84937ff03734cba7a5e6522cc2300ba4d4843b92cb36083052
+procd	2026.11.03~fb611687-r3	GPL-2.0	feeds/base/system/procd	package/system/procd/Makefile	procd-2026.11.03~fb611687.tar.zst	0d70d88779fade03e48826892e56856225b30429d0324f47dbf70934adf78a71
+procd-seccomp	2026.11.03~fb611687-r3	GPL-2.0	feeds/base/system/procd	package/system/procd/Makefile	procd-2026.11.03~fb611687.tar.zst	b860daa8970f3ca084eafc49798ac9f3e881ac3a8dc6050ff3bdcdd84983deff
+procd-ujail	2026.11.03~fb611687-r3	GPL-2.0	feeds/base/system/procd	package/system/procd/Makefile	procd-2026.11.03~fb611687.tar.zst	d7912de3b504a9fb8b116f72f3873f4bc232e2bb31732d765ba9141dab1eea12
+px5g-mbedtls	14	LGPL-2.1	feeds/base/utils/px5g-mbedtls	package/utils/px5g-mbedtls/Makefile		2550630964d941e94eb23e4d26448664843c030d24ed059a4a805211e2b0a347
+relayd	2025.10.04~708a76fa-r2	GPL-2.0	feeds/base/network/services/relayd	package/network/services/relayd/Makefile	relayd-2025.10.04~708a76fa.tar.zst	823b8b824ad5575ab86bdbd2a8476db538680df609246d1de85bdee9fb9b5560
+rpcd	2026.10.28~469d7852-r1	ISC	feeds/base/system/rpcd	package/system/rpcd/Makefile	rpcd-2026.10.28~469d7852.tar.zst	6a0050fa0a684114f3c1ffe2a73d2f07d51c3d0e468bad2ead26efbfe9728402
+rpcd-mod-file	2026.10.28~469d7852-r1	ISC	feeds/base/system/rpcd	package/system/rpcd/Makefile	rpcd-2026.10.28~469d7852.tar.zst	ee4aa0b237293d321c359261858f1ff7c48f25c5a13a8807fa0660337bcbe94b
+rpcd-mod-iwinfo	2026.10.28~469d7852-r1	ISC	feeds/base/system/rpcd	package/system/rpcd/Makefile	rpcd-2026.10.28~469d7852.tar.zst	1aaaa586b0d3166d00aca2fe28f0ea9d92ca578cf48fbb0a7f4e50cef45b7bda
+rpcd-mod-luci	20261130-r1	Apache-2.0	feeds/luci/feeds/luci/libs/rpcd-mod-luci	package/feeds/luci/rpcd-mod-luci/Makefile		42bdeac5c1eedb95f5d595201fe07cd7145809c01bda3c95c68f15b8a10f207b
+rpcd-mod-rrdns	20170710	Apache-2.0	feeds/luci/feeds/luci/libs/rpcd-mod-rrdns	package/feeds/luci/rpcd-mod-rrdns/Makefile		44077e93e6b9dfd74efe6df292bdd88376978791750c2aae25836920eca741c6
+rpcd-mod-ucode	2026.10.28~469d7852-r1	ISC	feeds/base/system/rpcd	package/system/rpcd/Makefile	rpcd-2026.10.28~469d7852.tar.zst	40b5850d041f48e09b885158fb9f077601553cd8645f9a35afeb8e50458dd6ad
+ubi-utils	2.3.1-r1	GPLv2	feeds/base/utils/mtd-utils	package/utils/mtd-utils/Makefile	mtd-utils-2.3.1.tar.bz2	eea68fcb296321b2917d5e2bc83bbea84ec6b1de9082eeb71cdace3c4d642d5e
+ubox	2026.11.15~b0635f42-r1	GPL-2.0	feeds/base/system/ubox	package/system/ubox/Makefile	ubox-2026.11.15~b0635f42.tar.zst	3c2f66ab856033fb2ff9500fcac381963c0c842970db35342182a9264c0b092d
+ubus	2026.10.28~db20eff5-r1	LGPL-2.1	feeds/base/system/ubus	package/system/ubus/Makefile	ubus-2026.10.28~db20eff5.tar.zst	667b986a69650023c81b5d291d892e31f6336fedb90d5a8fecda73fdf256b826
+ubusd	2026.10.28~db20eff5-r1	LGPL-2.1	feeds/base/system/ubus	package/system/ubus/Makefile	ubus-2026.10.28~db20eff5.tar.zst	101899e0e95944619c43754efeccae2c066250cbc0188ad3d8d85c62f9c66cd0
+ucert	2025.10.03~57270b24-r1	GPL-3.0+	feeds/base/system/ucert	package/system/ucert/Makefile	ucert-2025.10.03~57270b24.tar.zst	2d73db21380d9eab53a9cf8101c7805ac30d81f264e234463fe1983e946b119d
+uci	2025.12.02~66127cd7-r1	LGPL-2.1	feeds/base/system/uci	package/system/uci/Makefile	uci-2025.12.02~66127cd7.tar.zst	7c2436b8e5b04347825de95735de90361bd9b6940f4d1b716a521d66a5433552
+uclient-fetch	2026.11.27~bdfafcd6-r1	ISC	feeds/base/libs/uclient	package/libs/uclient/Makefile	uclient-2026.11.27~bdfafcd6.tar.zst	31ec98761762fa56ed321cdc88ac1ced50f9b0429545a0a25754bf60badab5cb
+ucode	2026.10.28~dfc64d41-r1	ISC	feeds/base/utils/ucode	package/utils/ucode/Makefile	ucode-2026.10.28~dfc64d41.tar.zst	0392750d2b1d5844b3f2b60cd172d5d23fab5bdc1eade3ecd0566c437a82005e
+ucode-mod-digest	2026.10.28~dfc64d41-r1	ISC	feeds/base/utils/ucode	package/utils/ucode/Makefile	ucode-2026.10.28~dfc64d41.tar.zst	6db3d9ccfe67ce4bfc3a35bd9e8eef0c515419c0edd4637c4f3859cd9410ec5b
+ucode-mod-fs	2026.10.28~dfc64d41-r1	ISC	feeds/base/utils/ucode	package/utils/ucode/Makefile	ucode-2026.10.28~dfc64d41.tar.zst	04f36d0ae7b551c67c83dd888884346c54d1ca255e432b7c52fb8c0ba8ecfe17
+ucode-mod-html	1	ISC	feeds/luci/feeds/luci/contrib/package/ucode-mod-html	package/feeds/luci/ucode-mod-html/Makefile		488b66f39c68b3d84650acf97d5f8a973e98521becf30906fe629dfcd0282002
+ucode-mod-log	2026.10.28~dfc64d41-r1	ISC	feeds/base/utils/ucode	package/utils/ucode/Makefile	ucode-2026.10.28~dfc64d41.tar.zst	b8e51287dbc7575faa1e3107055397741360600ee1fd2d402af89b5fa74c340c
+ucode-mod-math	2026.10.28~dfc64d41-r1	ISC	feeds/base/utils/ucode	package/utils/ucode/Makefile	ucode-2026.10.28~dfc64d41.tar.zst	d098fde5dd5ed74e18ee309b36d255653f870ea767914667e9ef42685425ace9
+ucode-mod-nl80211	2026.10.28~dfc64d41-r1	ISC	feeds/base/utils/ucode	package/utils/ucode/Makefile	ucode-2026.10.28~dfc64d41.tar.zst	cf5d1e73818c586b17c14f3ff90499f3441682ab3c7af2a0f778219e7af708b7
+ucode-mod-rtnl	2026.10.28~dfc64d41-r1	ISC	feeds/base/utils/ucode	package/utils/ucode/Makefile	ucode-2026.10.28~dfc64d41.tar.zst	015895c9b41a3f172bccf7757071a8f90948a3ebcfaadcc2d0fb5216a8405008
+ucode-mod-ubus	2026.10.28~dfc64d41-r1	ISC	feeds/base/utils/ucode	package/utils/ucode/Makefile	ucode-2026.10.28~dfc64d41.tar.zst	1392edd350ca8b40da69fd9ed19bbaaaf25bb6a76048dc2a63114b81821ad095
+ucode-mod-uci	2026.10.28~dfc64d41-r1	ISC	feeds/base/utils/ucode	package/utils/ucode/Makefile	ucode-2026.10.28~dfc64d41.tar.zst	b1772ec3e7e5952f94a7272d5c69d9af41809d4f8fecdc7615600334dc9d2984
+ucode-mod-uloop	2026.10.28~dfc64d41-r1	ISC	feeds/base/utils/ucode	package/utils/ucode/Makefile	ucode-2026.10.28~dfc64d41.tar.zst	7e18ef8fb295e109bed73bd7fd10141103f2470b5da648a8c4afdfdfb6bedefe
+uhttpd	2026.11.05~93b05e0b-r1	ISC	feeds/base/network/services/uhttpd	package/network/services/uhttpd/Makefile	uhttpd-2026.11.05~93b05e0b.tar.zst	81c5e3f71df766036505e81817ecc35e00d764004b88ff0ad993da9e01a36ea6
+uhttpd-mod-ubus	2026.11.05~93b05e0b-r1	ISC	feeds/base/network/services/uhttpd	package/network/services/uhttpd/Makefile	uhttpd-2026.11.05~93b05e0b.tar.zst	60f255c8eb14a70f9e7b3b8be5bd1c54f1c542ad4805b6177f74e74b97c3e4d0
+uqmi	2025.07.30~7914da43-r2	GPL-2.0	feeds/base/network/utils/uqmi	package/network/utils/uqmi/Makefile	uqmi-2025.07.30~7914da43.tar.zst	a57d4ddcd69f207031b3b8eab470deb3f32c648dcb89a3441fdd4302bee39e5e
+urandom-seed	3	GPL-2.0-only	feeds/base/system/urandom-seed	package/system/urandom-seed/Makefile		185b378aab2138a68409f0704c14adedb8ffce7e967b12535d8f8aaa1a0b7eec
+urngd	2025.10.03~f17e33d9-r1	GPL-2.0 BSD-3-Clause	feeds/base/system/urngd	package/system/urngd/Makefile	urngd-2025.10.03~f17e33d9.tar.zst	afb493381dbfbeeda4d6b565e418021b8a090709d9c2b4cbf2bf3e0ff0fcf999
+usb-modeswitch	2025.10.04~9b4d0a6e-r1	GPL-2.0	feeds/base/utils/usbmode	package/utils/usbmode/Makefile	usbmode-2025.10.04~9b4d0a6e.tar.zst	9462f5e4dee52b57f2d390e6ee6b1a7e8dfa4ed26d6821e291787d1dfc1decb7
+usign	2025.10.03~c4c72b1b-r1	ISC	feeds/base/system/usign	package/system/usign/Makefile	usign-2025.10.03~c4c72b1b.tar.zst	4b8e904e9d85be5b80f3b5a67d8687ef546479db7600241c75b74f6778f7858d
+ustp	2026.10.28~1be05eb1-r1	GPL-2.0	feeds/base/network/services/ustp	package/network/services/ustp/Makefile	ustp-2026.10.28~1be05eb1.tar.zst	affb7b492fa52b2ec082809f71251e7654db4572118c5ac4b9cc1f0b27f10b15
+wifi-scripts	1.0-r9	GPL-2.0	feeds/base/network/config/wifi-scripts	package/network/config/wifi-scripts/Makefile		40bddc3cb7cdc5feef67dab08ad808e9bb72b61af6108bca729a8adb8f8910d4
+wireless-regdb	2026.09.03-r1	ISC	feeds/base/firmware/wireless-regdb	package/firmware/wireless-regdb/Makefile	wireless-regdb-2026.09.03.tar.xz	d3f164fcb8fb998d6818008f9448c78c81d3c1c46371bb12faa49c76b33e7a79
+wpa-cli	2026.08.07~831364bf-r10	BSD-3-Clause	feeds/base/network/services/hostapd	package/network/services/hostapd/Makefile	hostapd-2026.08.07~831364bf.tar.zst	15f4bd77a1e40e6503da01e25b622b73803b17d2192d0b6c0782abc21492a733
+wpad-basic-openssl	2026.08.07~831364bf-r10	BSD-3-Clause	feeds/base/network/services/hostapd	package/network/services/hostapd/Makefile	hostapd-2026.08.07~831364bf.tar.zst	809f45f0e97e596674b7d846965d09180bae1f976939300b17ae76e8c508bfff
+wwan	2019.04.29-r7	GPL-2.0	feeds/base/network/utils/wwan	package/network/utils/wwan/Makefile		a5a5cc9b8c4c948fae61cbfc033db9506f628c121859ddd25a933c899d95358e
+xrx500-phy11g-firmware	8.5.2.10-r1	Lantiq-Software-License-Agreement	feeds/base/firmware/lantiq/ltq_fw_phy_ip	package/firmware/lantiq/ltq_fw_phy_ip/Makefile	ltq_fw_phy_ip-8.5.2.10.tar.zst	13364fc1e77ba81ceb8d881bb75a262273575f47804e0708b063a19bbb3c26fd
+zlib	2.3.3-r2	Zlib	feeds/base/libs/zlib	package/libs/zlib/Makefile	zlib-2.3.3.tar.zst	9c46690bdaf0354c9379ca2e5f20b8780a33031a79185d5b2d0a73bad6fc0568

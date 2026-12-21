@@ -1,0 +1,23 @@
+{
+  "package/feeds/luci/csstidy": "../../../feeds/luci/contrib/package/csstidy",
+  "package/feeds/luci/luci": "../../../feeds/luci/collections/luci",
+  "package/feeds/luci/luci-app-firewall": "../../../feeds/luci/applications/luci-app-firewall",
+  "package/feeds/luci/luci-app-package-manager": "../../../feeds/luci/applications/luci-app-package-manager",
+  "package/feeds/luci/luci-base": "../../../feeds/luci/modules/luci-base",
+  "package/feeds/luci/luci-lib-uqr": "../../../feeds/luci/libs/luci-lib-uqr",
+  "package/feeds/luci/luci-light": "../../../feeds/luci/collections/luci-light",
+  "package/feeds/luci/luci-mod-admin-full": "../../../feeds/luci/modules/luci-mod-admin-full",
+  "package/feeds/luci/luci-mod-network": "../../../feeds/luci/modules/luci-mod-network",
+  "package/feeds/luci/luci-mod-status": "../../../feeds/luci/modules/luci-mod-status",
+  "package/feeds/luci/luci-mod-system": "../../../feeds/luci/modules/luci-mod-system",
+  "package/feeds/luci/luci-proto-ipv6": "../../../feeds/luci/protocols/luci-proto-ipv6",
+  "package/feeds/luci/luci-proto-ncm": "../../../feeds/luci/protocols/luci-proto-ncm",
+  "package/feeds/luci/luci-proto-ppp": "../../../feeds/luci/protocols/luci-proto-ppp",
+  "package/feeds/luci/luci-proto-qmi": "../../../feeds/luci/protocols/luci-proto-qmi",
+  "package/feeds/luci/luci-proto-relay": "../../../feeds/luci/protocols/luci-proto-relay",
+  "package/feeds/luci/luci-theme-bootstrap": "../../../feeds/luci/themes/luci-theme-bootstrap",
+  "package/feeds/luci/lucihttp": "../../../feeds/luci/contrib/package/lucihttp",
+  "package/feeds/luci/rpcd-mod-luci": "../../../feeds/luci/libs/rpcd-mod-luci",
+  "package/feeds/luci/rpcd-mod-rrdns": "../../../feeds/luci/libs/rpcd-mod-rrdns",
+  "package/feeds/luci/ucode-mod-html": "../../../feeds/luci/contrib/package/ucode-mod-html"
+}
