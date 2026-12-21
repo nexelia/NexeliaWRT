@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ig6WLquhk1R0cOEDsHdkAcJ0oQsJRBRCJFvcki9GtKU='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aaDei8r0ggF45EKD1Thdu6UMv+PVYnGy5PAM0Wejiyg='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>NexeliaWRT · Archer AX50 v1 EU</title>
 <style>
@@ -167,10 +167,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
                 'Wybór pliku nie uruchamia instalacji.'],
             busy: ['caution', 'Obliczam sumę SHA-256…', 'Zaczekaj na wynik sprawdzenia całego pliku.', ''],
             rc5: ['check', 'Plik odpowiada wydaniu RC5',
-                'Potwierdź AX50 v1 EU, aktywny bank A i obsługę ax50-a-v1. W emulatorze sprawdziliśmy przejście z RC3 na RC5 ze świeżymi ustawieniami.',
-                'Zrób kopię ustawień i połącz się kablem LAN. Sprawdź podpis i model. Porównaj sumę obrazu w LuCI. Po ostrzeżeniu kliknij „Anuluj”, nawet gdy „Kontynuuj” jest aktywne. Testowany wariant usuwa ustawienia.'],
+                'Potwierdź AX50 v1 EU, aktywny bank A i obsługę ax50-a-v1. W emulatorze sprawdziliśmy aktualizację z RC3 do RC5. Odznaczenie „Zachowaj ustawienia” usuwa konfigurację.',
+                'Zapisz kopię ustawień poza routerem i połącz się kablem LAN. Sprawdź podpis i model. Porównaj sumę obrazu w LuCI. Po ostrzeżeniu kliknij „Anuluj”, nawet gdy „Kontynuuj” jest aktywne.'],
             ram: ['stop', 'Tylko do uruchomienia w RAM',
-                'To testowy obraz uruchamiany w pamięci operacyjnej. Zapis do pamięci flash grozi unieruchomieniem routera.',
+                'W emulatorze oba sprawdzone systemy TP-Link odrzuciły ten obraz RAM. Zapis do pamięci flash grozi unieruchomieniem routera.',
                 'Nie wgrywaj tego pliku przez panel TP-Link, LuCI ani sysupgrade.'],
             vendor: ['stop', 'To oprogramowanie TP-Link',
                 'Ten plik nie instaluje NexeliaWRT ani OpenWrt. W emulatorze oryginalny aktualizator po starcie z B zapisał przyjęty obraz producenta do A.',
@@ -208,10 +208,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
                 'Choosing a file does not start installation.'],
             busy: ['caution', 'Computing SHA-256…', 'Please wait until the entire file has been checked.', ''],
             rc5: ['check', 'The file matches the RC5 release',
-                'Confirm AX50 v1 EU, active bank A and ax50-a-v1 support. We tested RC3 to RC5 with fresh settings in emulation.',
-                'Back up your settings and connect over Ethernet. Use Backup / Flash Firmware in LuCI. Check the signature, device and checksum. Cancel on any warning, even if Continue is available. The tested path erases settings.'],
+                'Confirm AX50 v1 EU, active bank A and ax50-a-v1 support. We tested the RC3 to RC5 upgrade in emulation. Clearing “Keep settings” erases your configuration.',
+                'Save a backup off the router and connect over Ethernet. Use Backup / Flash Firmware in LuCI. Check the signature, device and checksum. Cancel on any warning, even if Continue is available.'],
             ram: ['stop', 'For RAM boot only',
-                'This test image runs in memory. Flashing it can make the router unbootable.',
+                'In emulation, both tested TP-Link versions rejected this RAM image. Flashing it can make the router unbootable.',
                 'Do not upload this file in TP-Link, LuCI or sysupgrade.'],
             vendor: ['stop', 'This is TP-Link firmware',
                 'This file cannot install NexeliaWRT or OpenWrt. In emulation, the original updater running from B wrote an accepted vendor image to A.',

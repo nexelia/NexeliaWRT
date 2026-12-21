@@ -40,11 +40,13 @@ Wybierz **Wgraj obraz...** i porównaj wyświetloną sumę SHA-256 z
 [podpisaną listą](DOWNLOADS.md). Jeśli pojawi się błąd lub ostrzeżenie,
 wybierz **Anuluj**, nawet gdy przycisk **Kontynuuj** jest dostępny.
 
-Sprawdziliśmy w emulatorze przejście z `2026.12.18-rc3` do `2026.12.19-rc5`
-z odznaczoną opcją **Zachowaj ustawienia i bieżącą konfigurację**. Ten wariant usuwa konfigurację.
-Po aktualizacji trzeba skonfigurować router od nowa. Nie potwierdziliśmy
-w tej próbie przenoszenia ustawień. Utrata zasilania w trakcie zapisu może
-unieruchomić router. Nie zakładaj automatycznego powrotu do B.
+W emulatorze przeszliśmy z `2026.12.18-rc3` do `2026.12.19-rc5` w obu
+wariantach. Domyślna opcja **Zachowaj ustawienia i bieżącą konfigurację**
+przygotowuje kopię. **Odznaczenie jej usuwa konfigurację.** Po takim
+zapisie trzeba skonfigurować router od nowa. Próba z testowym wpisem
+nie gwarantuje przeniesienia wszystkich ustawień, pakietów lub usług.
+Utrata zasilania podczas zapisu może unieruchomić router. Nie zakładaj
+automatycznego powrotu do B.
 
 ### Co sprawdziliśmy 21 grudnia
 
@@ -61,6 +63,10 @@ Przeglądarka korzystała z oryginalnego panelu w odizolowanej sieci. NAND
   do A, a z A do B. Sprawdziliśmy odczyt wszystkich sześciu wolumenów.
   Kopia zmodyfikowanego B 1.1.4 przeszła osobne próby kontrolera pliku
   i wyboru banku. Pełny test WWW dotyczył wydania 1.1.2.
+- Oba kontrolery pliku odrzuciły też obrazy RAM Beta 2 6.18.67 i 7.3.7.
+  W czterech próbach nie zmienił się żaden z sześciu wolumenów. Obrazy
+  podano wyłącznie do kontroli pliku. To osobne wydania od profilu
+  z [OpenWrt #27455](https://github.com/openwrt/openwrt/pull/27455).
 - Na zgodnym RC3 w A polecenie `sysupgrade -T` przyjęło RC5 i odrzuciło
   obraz TP-Link. Kontrole podpisu i modelu przeszły. Aktualizator RC3
   zapisał nowe A i wyczyścił `rootfs_data`. Z nowego SquashFS uruchomiliśmy
@@ -72,6 +78,18 @@ Przeglądarka korzystała z oryginalnego panelu w odizolowanej sieci. NAND
   był zgodny z próbą bezpośrednią. Plik TP-Link odrzucono i anulowano.
   Sprawdziliśmy też eksperymentalną zmianę formularza, która blokuje
   kontynuację po takiej odmowie. Zmiana nie jest częścią wydanego RC5.
+- Przy domyślnej opcji LuCI sprawdziliśmy obecność archiwum na UBIFS
+  i nagłówek gzip. W osobnej próbie `sysupgrade -b` z RC3 wykonał kopię.
+  Po aktualizacji sprawdziliśmy zgodność archiwum bajt po bajcie, a
+  `sysupgrade -r` z RC5 odtworzył fikcyjny wpis UCI. Plik spoza listy
+  kopii się nie przeniósł. Odczyty pięciu wolumenów poza `rootfs_data`
+  były takie same w wariantach z zachowaniem ustawień i bez niego.
+- W kolejnym teście skrypt startowy RC5 `80_mount_root` automatycznie
+  odtworzył ten wpis. Po zmianie wartości i ponownym zamontowaniu
+  systemu z pustym `/tmp` pozostała nowa wartość. Sprawdziliśmy usunięcie
+  archiwum i gotowość UBIFS. Malta nie ma diod AX50. Końcowa funkcja
+  sterowania nimi i usługa `done` zwróciły kod 1. Te dwa cykle montowania
+  nie obejmowały rzeczywistego restartu urządzenia.
 
 Emulacja używa jądra Malta i testowej tożsamości sprzętu. Pakiet EU wybrał
 domyślny profil 5553 (US). Jedno żądanie statusu panelu na sesję zakończyło
@@ -108,11 +126,13 @@ for RAM boot only. TP-Link ZIP and BIN files cannot install NexeliaWRT.
 Back up settings off-device. Under **System → Backup / Flash Firmware**,
 choose the image and compare the displayed SHA-256 with the
 [signed list](DOWNLOADS.md). On any warning or error choose **Cancel**
-even if the Continue button is available. The tested path from
-`2026.12.18-rc3` to `2026.12.19-rc5` had **Keep settings unchecked**.
-This erases your configuration. You will need to set up the router
-again. Retention of settings was outside this test. Power loss during
-the write can leave the router unbootable. Do not rely on failover to B.
+even if the Continue button is available. In emulation we tested both
+options from `2026.12.18-rc3` to `2026.12.19-rc5`. The **Keep settings**
+checkbox is selected by default and requests a backup. **Clearing it
+erases your configuration.** You will need to set up the router again
+in that case. A test setting cannot establish compatibility for all
+settings, packages and services. Power loss during a write can leave
+the router unbootable. Do not rely on failover to B.
 
 ### Test scope on 21 December
 
@@ -125,6 +145,10 @@ the write can leave the router unbootable. Do not rely on failover to B.
   the kernel and root filesystem to A. Starting from A it wrote to B.
   All six volumes were read back. Separate file and bank selection tests
   used a modified 1.1.4 bank-B copy. The web tests used 1.1.2.
+- Both file checkers rejected the Beta 2 6.18.67 and 7.3.7 RAM images.
+  All six volumes stayed unchanged in all four checks. We only ran the
+  file check. The Beta 2 releases are separate from the profile in
+  [OpenWrt #27455](https://github.com/openwrt/openwrt/pull/27455).
 - On compatible RC3 in A, `sysupgrade -T` accepted RC5 and rejected TP-Link
   firmware. Native signature and board checks passed. The RC3 updater
   wrote A and cleared `rootfs_data`. A shell ran from the newly mounted RC5
@@ -134,6 +158,18 @@ the write can leave the router unbootable. Do not rely on failover to B.
   direct test after writing. TP-Link firmware was rejected and cancelled.
   We also tested an experimental form that disables Continue on rejection.
   This change is separate from the published RC5.
+- With LuCI defaults, the kernel confirmed a staged file with a gzip
+  header on UBIFS. In a separate test RC3 made a `sysupgrade -b` backup.
+  After the update we checked the archive byte for byte and used RC5
+  `sysupgrade -r` to restore a synthetic UCI entry. A file outside the
+  backup list was absent. All five volumes other than `rootfs_data`
+  were identical with and without the backup.
+- In another test the RC5 `80_mount_root` startup hook restored the test
+  entry automatically. After changing the value and remounting with an
+  empty `/tmp`, the new value persisted. We confirmed the archive was
+  consumed and UBIFS was ready. Malta has no AX50 LEDs. The final LED
+  function and the `done` service both returned 1. The two mount cycles
+  did not include rebooting a physical device.
 
 This lab used a Malta kernel and synthetic hardware identity. With no private
 factory configuration the EU package used profile 5553 (US). One status

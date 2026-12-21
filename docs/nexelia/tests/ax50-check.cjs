@@ -113,9 +113,13 @@ async function run(browser) {
         assert.equal(await loc('hash').textContent(), createHash('sha256').update(fs.readFileSync(candidate)).digest('hex'));
         await layout();
         if (key === 'RC5') {
+            assert.match(await loc('reason').innerText(), /Odznaczenie.*usuwa konfigurację/);
+            assert.match(await loc('next').innerText(), /poza routerem/);
             await shot('compatible');
             await loc('lang').selectOption('en');
             await status('check', /matches the RC5/);
+            assert.match(await loc('reason').innerText(), /Clearing.*erases your configuration/);
+            assert.match(await loc('next').innerText(), /off the router/);
             await panel('unknown');
             await status('stop', /Confirm router/);
             await panel('factory');
@@ -132,6 +136,13 @@ async function run(browser) {
             await status('check', /odpowiada wydaniu RC5/);
             await panel('factory');
         } else {
+            if (key.startsWith('RAM_')) {
+                assert.match(await loc('reason').innerText(), /odrzuciły ten obraz RAM/);
+                await loc('lang').selectOption('en');
+                await status('stop', /RAM boot only/);
+                assert.match(await loc('reason').innerText(), /rejected this RAM image/);
+                await loc('lang').selectOption('pl');
+            }
             for (const version of ['unknown', 'factory']) {
                 await panel(version);
                 await status('stop', title);
