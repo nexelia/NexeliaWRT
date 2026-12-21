@@ -1,72 +1,122 @@
-# Pierwsza instalacja / First installation — AX50 v1 EU
+# Archer AX50 v1 EU · pierwsza instalacja / first installation
 
-**Archiwum / Archive · Alpha 3** · [Status RC5 / RC5 status](RTM.md)
-
-Nie wgrywaj plików z tej strony przez panel TP-Link.
-Do not upload these files through the TP-Link web interface.
+[Polski](#polski) · [English](#english) · [RC5](RTM.md) · [Pliki / Downloads](DOWNLOADS.md)
 
 ## Polski
 
-Plik `nexelia-ax50-20261204-ht20-fullimage.img` zawiera ten sam kernel i rootfs,
-które wgrano i odczytano na naszym AX50 w banku A. Kontener ma poprawne CRC
-oraz przechodzi parser autora. Nie zawiera U-Boota, GPHY ani kalibracji.
-**Nie jest obrazem factory do przycisku Aktualizuj w panelu TP-Link.**
+**Masz panel TP-Link? Nie wgrywaj pliku RC5.** Do pierwszej instalacji
+bez UART potrzebny jest jeszcze sprawdzony sposób uruchomienia instalatora.
+Na 21 grudnia 2026 nie mamy takiej ścieżki z fabrycznego AX50 v1 EU.
+Jeśli zależy Ci na zawartości banku A, nie próbuj aktualizacji z B.
 
-Autor opisuje przejście ze stocka przez `flash-fullimage.py`:
-[procedura i model](https://tplinkforum.pl/t/openwrt-25-12-6-dla-tp-link-archer-ax50-v1-alpha-1/12615),
-[instalator autora w alpha-1](https://github.com/mordesku/openwrt-tp-link-ax50/releases/tag/alpha-1).
-Należy użyć tego fullimage zamiast starego obrazu autora. Wymagany Linux/WSL,
-Python 3, OpenSSH i OpenSSL. Hasło panelu podaje się na żądanie, nie w czacie.
+### Sprawdź plik bez podłączania routera
 
-Instalator może odblokować SSH przez modyfikację/odtworzenie konfiguracji
-TP-Link i restart. Domyślnie wybiera przeciwny bank, zapisuje kernel/rootfs,
-aktualizuje środowisko startowe i restartuje router. Wymaga wolnego miejsca:
-26 bloków po 126976 B na kernel oraz 119 na rootfs, poza pozostałymi wolumenami.
-Nie należy usuwać działającego banku, danych ani kalibracji, by wymusić miejsce.
-`--dry-run` nie zapisuje obrazu, ale odblokowanie dostępu może już zmieniać
-konfigurację stocka. `--skip-config-unlock` zakłada gotowy dostęp.
+1. Na etykiecie urządzenia znajdź oznaczenia **Archer AX50**, **v1** i **EU**.
+   Dla innego modelu, wersji lub regionu przerwij.
+2. Pobierz [ax50-check.html](ax50-check.html) przyciskiem pobierania
+   surowego pliku i otwórz zapisaną stronę w przeglądarce. Działa offline.
+3. Wskaż rodzaj panelu i wybierz **jeden** plik. Jeśli widzisz LuCI,
+   ale nie masz potwierdzenia banku A i obsługi `ax50-a-v1`, wybierz
+   **Inny panel lub nie wiem**.
 
-Zachowaj kopię konfiguracji i środowiska startowego poza routerem. Zweryfikuj
-sumę SHA256 i tożsamość hosta SSH; nie omijaj kontroli znanego klucza hosta.
-Udostępniony przez autora instalator ma wyłączoną kontrolę host key — wymaga
-przeglądu i włączenia jej przed użyciem; nie publikujemy go tu jako gotowego,
-zweryfikowanego instalatora Nexelia. Ta droga instalacji z nowym obrazem
-**nie była testowana na niezmodyfikowanym stocku**. Nasz bank B zawiera
-zmodyfikowane oprogramowanie TP-Link. Podczas oceny RC5 porównaliśmy kopię
-B z oryginalnym wydaniem EU 1.1.2. Jądro i program aktualizujący są zgodne,
-strona aktualizacji i dane wersji różnią się. Nie uruchamialiśmy aktualizacji
-z B. Nie potwierdziliśmy, że zachowałaby zawartość A.
+Strona porównuje rozmiary i SHA-256 pięciu znanych plików. Nie wysyła
+danych ani nie łączy się z routerem. Podpis, zgodność sprzętu i aktywny
+bank należy sprawdzić osobno. Samo dopasowanie pliku nie upoważnia do zapisu.
 
-Aktualizacja istniejącej NexeliaWRT korzysta z `ax50-a-sysupgrade.bin`, według
-[osobnej instrukcji](INSTALLATION.md), a nie z tego instalatora.
+| Co masz | Co można zrobić |
+| --- | --- |
+| Fabryczny TP-Link lub zmodyfikowany B | Zostaw działający system. W emulatorze kontrola odrzuciła RC5. |
+| Zgodny NexeliaWRT w A | Zrób kopię ustawień poza routerem. Użyj kabla LAN i kontroli aktualizacji w LuCI. Sprawdź podpis i model. Przerwij przy każdym ostrzeżeniu. Nie wymuszaj zapisu. |
+| Dowolne inne OpenWrt | Najpierw potwierdź zgodność z aktualizatorem dla tego modelu. Nazwa systemu i wygląd LuCI nie wystarczą. |
+| Beta 2 6.18.67 lub 7.3.7, profil [OpenWrt #27455](https://github.com/openwrt/openwrt/pull/27455) | Wyłącznie start w RAM. Tych obrazów nie wolno wgrywać do flash. |
+| Plik TP-Link ZIP lub BIN | To wydanie producenta. Nie instaluje NexeliaWRT ani OpenWrt. |
+
+### Co sprawdziliśmy 21 grudnia
+
+Uruchomiliśmy oprogramowanie użytkowe MIPS z [paczki TP-Link EU 1.1.2
+Build 20251022](https://www.tp-link.com/pl/support/download/archer-ax50/)
+w [QEMU Malta](https://www.qemu.org/docs/master/system/target-mips.html).
+Przeglądarka korzystała z oryginalnego panelu w odizolowanej sieci. NAND
+128 MiB działała w pamięci, z sześcioma odtworzonymi wolumenami UBI.
+
+- Panel po starcie z A i po starcie z B odrzucił RC5 (10 005 314 B)
+  przy sprawdzaniu długości. Przed przyjęciem pliku producenta nie odnotowano
+  operacji zapisu UBI. Wynik nie rozstrzyga, jak przebiegłyby dalsze kontrole.
+- Ten sam panel przyjął oryginalny obraz. Z B zapisał jądro i system plików
+  do A, a z A do B. Sprawdziliśmy odczyt wszystkich sześciu wolumenów.
+  Kopia zmodyfikowanego B 1.1.4 przeszła osobne próby kontrolera pliku
+  i wyboru banku. Pełny test WWW dotyczył wydania 1.1.2.
+- Na zgodnym RC3 w A polecenie `sysupgrade -T` przyjęło RC5 i odrzuciło
+  obraz TP-Link. Kontrole podpisu i modelu przeszły. Aktualizator RC3
+  zapisał nowe A i wyczyścił `rootfs_data`. Z nowego SquashFS uruchomiliśmy
+  powłokę RC5. Odczyt B i `data_vol` pozostał zgodny z danymi początkowymi.
+  Ten test obejmował świeże ustawienia.
+
+Emulacja używa jądra Malta i testowej tożsamości sprzętu. Pakiet EU wybrał
+domyślny profil 5553 (US). Jedno żądanie statusu panelu na sesję zakończyło
+się HTTP 500. Nie emulowaliśmy kompletnego GRX500, rozruchu nowego jądra,
+automatycznego powrotu do B ani zaniku zasilania. Fizyczny AX50 pozostał
+bez zmian. [Odzyskiwanie TP-Link](https://www.tp-link.com/pl/support/faq/1482/)
+opisuje użycie wydania producenta. Nie potwierdza instalacji RC5.
+Archiwalny kontener Alpha 3 oparty na [porcie Mateusza Przybylskiego](https://github.com/mordesku/openwrt-tp-link-ax50)
+również nie jest plikiem do fabrycznego panelu.
 
 ## English
 
-`nexelia-ax50-20261204-ht20-fullimage.img` contains the exact kernel/rootfs
-installed and read back in our bank A. Outer/subimage CRCs and the author's
-parser pass. It contains no bootloader, GPHY or calibration payload.
-**It is not a stock TP-Link web-upgrade image.**
+**Using the TP-Link interface? Do not upload RC5.** As of 21 December 2026,
+we have no verified first installation without UART from stock AX50 v1 EU.
+If A must be preserved, do not start an update from B.
 
-The [port author's procedure](https://tplinkforum.pl/t/openwrt-25-12-6-dla-tp-link-archer-ax50-v1-alpha-1/12615)
-uses the network `flash-fullimage.py` installer from
-[alpha-1](https://github.com/mordesku/openwrt-tp-link-ax50/releases/tag/alpha-1).
-Replace the old fullimage with ours. Linux/WSL, Python 3, OpenSSH and OpenSSL
-are required. The installer may unlock SSH by changing/restoring TP-Link
-configuration and rebooting, then writes the inactive bank and updates the
-boot environment. It needs 26 kernel and 119 rootfs blocks of 126976 bytes,
-in addition to all retained volumes. Do not remove working banks/calibration
-or data to force capacity. Keep off-device configuration/bootenv backups.
+1. Check **Archer AX50**, **v1** and **EU** on the label. Stop if any differ.
+2. Download the raw [ax50-check.html](ax50-check.html) file. Open your saved
+   copy in a browser and select English. The page works offline.
+3. Select the current interface and choose one file. If you have LuCI but
+   cannot confirm active bank A and `ax50-a-v1` support, select **Other
+   interface or unsure**.
 
-Its dry-run avoids firmware writes, but access unlocking can still change
-stock configuration. The author's distributed installer disables SSH host-key
-checking; review and enable it before use. Verify the host identity and image
-SHA256 rather than bypassing a known-host mismatch. We do not redistribute
-that script as a validated Nexelia installer. **First installation from
-unmodified stock with this build is not hardware-tested.** Our bank B
-contains modified TP-Link firmware. During RC5 review we compared a backup
-with stock EU 1.1.2. The kernel and updater match, while the upgrade page
-and version metadata differ. We did not run an update from B or verify
-that doing so would preserve A.
+The page compares size and SHA-256 against five known files. It sends nothing,
+never contacts the router and cannot install an image. Verify signatures,
+hardware and the active bank separately. On a compatible bank-A installation
+back up settings off-device, use Ethernet and check the upgrade in LuCI.
+Stop on any warning. Never force a flash. Beta 2 images and the
+[OpenWrt #27455](https://github.com/openwrt/openwrt/pull/27455) profile are
+for RAM boot only. TP-Link ZIP and BIN files cannot install NexeliaWRT.
 
-For an existing NexeliaWRT bank-A installation use `ax50-a-sysupgrade.bin`
-and the [upgrade guide](INSTALLATION.en.md).
+### Test scope on 21 December
+
+- We ran the original MIPS userspace and web panel from [TP-Link EU 1.1.2
+  Build 20251022](https://www.tp-link.com/pl/support/download/archer-ax50/)
+  in isolated QEMU Malta guests with 128 MiB of simulated NAND and six UBI
+  volumes. RC5 failed the length check from either bank before any UBI write.
+  This result does not establish how later checks would behave.
+- The panel accepted the original vendor image. Starting from B it wrote
+  the kernel and root filesystem to A. Starting from A it wrote to B.
+  All six volumes were read back. Separate file and bank selection tests
+  used a modified 1.1.4 bank-B copy. The web tests used 1.1.2.
+- On compatible RC3 in A, `sysupgrade -T` accepted RC5 and rejected TP-Link
+  firmware. Native signature and board checks passed. The RC3 updater
+  wrote A and cleared `rootfs_data`. A shell ran from the newly mounted RC5
+  filesystem. B and `data_vol` were unchanged. This used fresh settings.
+
+This lab used a Malta kernel and synthetic hardware identity. With no private
+factory configuration the EU package used profile 5553 (US). One status
+request per web session returned HTTP 500. Full GRX500 emulation, booting
+the written kernel, failover and power loss were outside this test.
+No physical router was changed. [TP-Link recovery](https://www.tp-link.com/pl/support/faq/1482/)
+describes vendor firmware. The archived Alpha 3 container based on
+[Mateusz Przybylski's port](https://github.com/mordesku/openwrt-tp-link-ax50)
+is also unsuitable for a stock web upload.
+
+## Testy strony / Page tests
+
+From the repository root with Node.js, Playwright and Chromium available,
+run `node docs/nexelia/tests/ax50-check.cjs`. Optionally set `CHROMIUM` to
+the browser executable. The tests work offline. Provide any of these
+environment variables as absolute paths for more cases.
+
+| Variable | Local file |
+| --- | --- |
+| `RC5` | Intel-MIPS 7.3.7 RC5 sysupgrade, also checked renamed and with a one-byte change |
+| `VENDOR_ZIP`, `VENDOR_BIN` | EU 1.1.2 Build 20251022 original ZIP and extracted BIN |
+| `RAM_618`, `RAM_737` | [Beta 2](DOWNLOADS.md) 6.18.67 and 7.3.7 RAM images |
+| `UNLISTED` | A different file, for example RC3 |
