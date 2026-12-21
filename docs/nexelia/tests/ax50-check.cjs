@@ -128,6 +128,7 @@ async function run(browser) {
     for (const [key, title] of [
         ['VENDOR_ZIP', /oprogramowanie TP-Link/], ['VENDOR_BIN', /oprogramowanie TP-Link/],
         ['RAM_618', /Tylko do uruchomienia/], ['RAM_737', /Tylko do uruchomienia/],
+        ['RAM_PR', /Tylko do uruchomienia/],
         ['UNLISTED', /Nie rozpoznaję/], ['RC5', /odpowiada wydaniu RC5/]
     ]) {
         const candidate = process.env[key];
@@ -215,7 +216,19 @@ async function run(browser) {
                 await loc('lang').selectOption('en');
                 await status('stop', /RAM boot only/);
                 assert.match(await loc('reason').innerText(), /rejected this RAM image/);
+                if (key === 'RAM_PR') {
+                    assert.match(await loc('fileResult').innerText(), /OpenWrt PR #27455 .*722af18/);
+                    assert.match(await loc('reason').innerText(), /local build/);
+                    assert.match(await loc('next').innerText(), /either bank/);
+                    await choose({...fake, name: 'sysupgrade.bin', buffer: fs.readFileSync(candidate)});
+                    await status('stop', /RAM boot only/);
+                    await shot('openwrt-ram');
+                }
                 await loc('lang').selectOption('pl');
+            }
+            if (key === 'RAM_PR') {
+                assert.match(await loc('reason').innerText(), /lokalna kompilacja/);
+                assert.match(await loc('next').innerText(), /żadnym banku/);
             }
             for (const version of ['unknown', 'factory']) {
                 await panel(version);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lX3hzmgHar0xotLlEjzwxacopHc1WKiMkzqs4k7TKkU='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RDNcM6uGLyJ3SXn3UKuxR8lm/qw+mAjGo1u8xvpEmJ4='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>NexeliaWRT · Archer AX50 v1 EU</title>
 <style>
@@ -150,6 +150,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
         ['rc5', 10005314, '27f479c52c7afe6130eeea475f341d044f95d8611a199fc1cc643c03b53a916c', 'NexeliaWRT 7.3.7 RC5 · sysupgrade'],
         ['vendor', 30662825, 'cf887d15c65108ed6bfcd9bd26d5dcde93dc2a6544cf6795260ff57d60f07119', 'TP-Link EU 1.1.2 · 20251022 · BIN'],
         ['vendor', 30855958, '755156fc9897092189f551107fd05adff92439cd8039837b559d0002e8cf918f', 'TP-Link EU 1.1.2 · 20251022 · ZIP'],
+        ['prRam', 13996325, 'f1138bb8d9349f0e646314815113f0c44893ea63a4b0b71d61ed3d57165aa79e', 'OpenWrt PR #27455 · 722af18 · 6.18.67 · RAM'],
         ['ram', 34427019, '83037d5b0cf808a0b90afae49dbf72e81cf07fcb13bfea5a4c55a8b085c44f9c', 'NexeliaWRT Beta 2 · 6.18.67 · RAM'],
         ['ram', 34825419, '9b11c6451812fe936997993bad82c99c2640187a0ed345963427e5243dbc700a', 'NexeliaWRT Beta 2 · 7.3.7 · RAM']
     ];
@@ -206,7 +207,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
             },
             privacy: 'Plik zostaje na komputerze. Strona niczego nie wysyła i nie łączy się z routerem.',
             clear: 'Usuń wybór', help: 'Co sprawdza ta strona?',
-            scope: 'Porównujemy rozmiar i sumę SHA-256 z pięcioma znanymi plikami dla AX50 v1 EU. Dla RC5 sprawdzamy też podpis listy SHA256SUMS i zgodność sumy pliku z tą listą. Klucz publiczny i listę zawiera pobrana strona. Użyj kopii z zaufanego źródła. Podpis wewnątrz obrazu, model i bank trzeba potwierdzić osobno przy aktualizacji. Strona niczego nie instaluje.',
+            scope: 'Sprawdzamy rozmiar i sumę SHA-256 na podstawie listy sześciu plików dla AX50 v1 EU. Dla RC5 sprawdzamy też podpis listy SHA256SUMS i zgodność sumy pliku z tą listą. Klucz publiczny i listę zawiera pobrana strona. Użyj kopii z zaufanego źródła. Podpis wewnątrz obrazu, model i bank trzeba potwierdzić osobno przy aktualizacji. Strona niczego nie instaluje.',
             banks: 'Banki A i B to dwa miejsca na system. W emulatorze oryginalny aktualizator TP-Link uruchomiony z B zapisywał przyjęty obraz producenta do A. Jeżeli chcesz zachować A, nie próbuj aktualizacji z B.',
             offline: 'Działa bez internetu', stop: 'Wstrzymaj instalację', check: 'Zgodny plik · sprawdź router',
             caution: 'Sprawdzanie pliku', unmatched: 'Nieznany plik', reading: 'Obliczam sumę SHA-256…',
@@ -230,6 +231,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
             rc5: ['check', 'Plik odpowiada wydaniu RC5',
                 'Potwierdź AX50 v1 EU, aktywny bank A i obsługę ax50-a-v1. W emulatorze sprawdziliśmy aktualizację z RC3 do RC5. Odznaczenie „Zachowaj ustawienia” usuwa konfigurację.',
                 'Zapisz kopię ustawień poza routerem i połącz się kablem LAN. Sprawdź podpis i model. Porównaj sumę obrazu w LuCI. Po ostrzeżeniu kliknij „Anuluj”, nawet gdy „Kontynuuj” jest aktywne.'],
+            prRam: ['stop', 'Tylko do uruchomienia w RAM',
+                'To lokalna kompilacja z propozycji zmian w OpenWrt. W emulatorze obie sprawdzone wersje TP-Link odrzuciły ten obraz RAM.',
+                'Nie wgrywaj go przez TP-Link, LuCI ani sysupgrade. Nie zapisuj go w żadnym banku.'],
             ram: ['stop', 'Tylko do uruchomienia w RAM',
                 'W emulatorze oba sprawdzone systemy TP-Link odrzuciły ten obraz RAM. Zapis do pamięci flash grozi unieruchomieniem routera.',
                 'Nie wgrywaj tego pliku przez panel TP-Link, LuCI ani sysupgrade.'],
@@ -237,9 +241,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
                 'Ten plik nie instaluje NexeliaWRT ani OpenWrt. W emulatorze oryginalny aktualizator po starcie z B zapisał przyjęty obraz producenta do A.',
                 'Jeżeli chcesz zachować A, nie uruchamiaj aktualizacji z B.'],
             missing: ['stop', 'Nie rozpoznaję tej wersji',
-                'Rozmiar lub suma SHA-256 nie zgadza się z żadnym z pięciu znanych plików.',
+                'Rozmiar lub suma SHA-256 nie zgadza się z żadnym z sześciu znanych plików.',
                 'Sprawdź źródło pliku i podpis wydania. Nie instaluj nierozpoznanego obrazu.'],
-            large: ['stop', 'Plik przekracza 64 MiB', 'Żaden z pięciu obsługiwanych plików nie jest tak duży.', 'Wybierz pojedynczy plik wydania.'],
+            large: ['stop', 'Plik przekracza 64 MiB', 'Żaden z sześciu obsługiwanych plików nie jest tak duży.', 'Wybierz pojedynczy plik wydania.'],
             many: ['stop', 'Wybierz dokładnie jeden plik', 'Nie sprawdzono zawartości.', 'Przeciągnij pojedynczy plik.'],
             error: ['stop', 'Nie udało się sprawdzić pliku', 'Potrzebny jest odczyt pliku i obsługa SHA-256 w przeglądarce.', 'Zapisz stronę na komputerze i otwórz ją w aktualnej przeglądarce.']
         },
@@ -262,7 +266,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
             },
             privacy: 'Your file stays on this computer. This page sends nothing and never connects to your router.',
             clear: 'Clear selection', help: 'What does this page check?',
-            scope: 'We compare file size and SHA-256 against five known AX50 v1 EU files. For RC5 we also verify the signature on SHA256SUMS and match the file against the signed list. The public key and list come with this page. Use a copy from a trusted source. The updater still needs to check the embedded image signature, hardware and active bank. This page installs nothing.',
+            scope: 'We compare file size and SHA-256 against six known AX50 v1 EU files. For RC5 we also verify the signature on SHA256SUMS and match the file against the signed list. The public key and list come with this page. Use a copy from a trusted source. The updater still needs to check the embedded image signature, hardware and active bank. This page installs nothing.',
             banks: 'Banks A and B hold two systems. In emulation, the TP-Link updater running from B wrote an accepted vendor image to A. To preserve A, do not update from B.',
             offline: 'Works offline', stop: 'Do not install', check: 'File matches · check router',
             caution: 'Checking file', unmatched: 'Unknown file', reading: 'Computing SHA-256…',
@@ -286,6 +290,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
             rc5: ['check', 'The file matches the RC5 release',
                 'Confirm AX50 v1 EU, active bank A and ax50-a-v1 support. We tested the RC3 to RC5 upgrade in emulation. Clearing “Keep settings” erases your configuration.',
                 'Save a backup off the router and connect over Ethernet. Use Backup / Flash Firmware in LuCI. Check the signature, device and checksum. Cancel on any warning, even if Continue is available.'],
+            prRam: ['stop', 'For RAM boot only',
+                'This is a local build from an OpenWrt pull request. In emulation, both tested TP-Link versions rejected this RAM image.',
+                'Do not upload it to TP-Link, LuCI or sysupgrade. Do not write it to either bank.'],
             ram: ['stop', 'For RAM boot only',
                 'In emulation, both tested TP-Link versions rejected this RAM image. Flashing it can make the router unbootable.',
                 'Do not upload this file in TP-Link, LuCI or sysupgrade.'],
@@ -293,9 +300,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
                 'This file cannot install NexeliaWRT or OpenWrt. In emulation, the original updater running from B wrote an accepted vendor image to A.',
                 'To preserve A, do not start an update from B.'],
             missing: ['stop', 'Unrecognized release',
-                'The size or SHA-256 does not match any of the five known files.',
+                'The size or SHA-256 does not match any of the six known files.',
                 'Check the file source and release signature. Do not install an unrecognized image.'],
-            large: ['stop', 'File exceeds 64 MiB', 'None of the five supported files is this large.', 'Choose a single release file.'],
+            large: ['stop', 'File exceeds 64 MiB', 'None of the six supported files is this large.', 'Choose a single release file.'],
             many: ['stop', 'Choose exactly one file', 'No contents were checked.', 'Drop one file.'],
             error: ['stop', 'Could not verify the file', 'File access and browser support for SHA-256 are required.', 'Save this page to your computer and open it in a current browser.']
         }

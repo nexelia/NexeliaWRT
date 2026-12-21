@@ -19,7 +19,7 @@ Jeśli zależy Ci na zawartości banku A, nie próbuj aktualizacji z B.
    ale nie masz potwierdzenia banku A i obsługi `ax50-a-v1`, wybierz
    **Inny panel lub nie wiem**.
 
-Strona porównuje rozmiar i SHA-256 z pięcioma znanymi plikami. Dla RC5
+Strona sprawdza rozmiar i SHA-256 na podstawie listy sześciu plików. Dla RC5
 przeglądarka dodatkowo [sprawdza podpis Ed25519](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/verify)
 dołączonej listy `SHA256SUMS` i porównuje sumę obrazu z właściwym wpisem.
 Klucz publiczny usign `cccb68627c66a05a`, podpis i lista pochodzą z
@@ -77,6 +77,18 @@ Przeglądarka korzystała z oryginalnego panelu w odizolowanej sieci. NAND
   W czterech próbach nie zmienił się żaden z sześciu wolumenów. Obrazy
   podano wyłącznie do kontroli pliku. To osobne wydania od profilu
   z [OpenWrt #27455](https://github.com/openwrt/openwrt/pull/27455).
+- Powtórzyliśmy próbę z pełnym RC5 w wirtualnym A i TP-Link 1.1.2 w B.
+  Przed próbą porównaliśmy wszystkie bajty czterech wolumenów systemowych.
+  Panel B odrzucił RC5, po czym aktualizacja plikiem producenta zastąpiła
+  RC5 w A. Wszystkie cztery pozostałe wolumeny zachowały zawartość.
+- W dziewięciu próbach kontroli pliku sprawdziliśmy 1.1.2 z A i B oraz
+  kopię 1.1.4 z B. Każdy z tych wariantów odrzucił RC5 i lokalny obraz
+  OpenWrt z PR #27455
+  (`722af18`, 13 996 325 B). Oryginał TP-Link przeszedł kontrolę.
+  Żaden z tych dziewięciu testów nie zmienił wolumenów. Strona rozpoznaje
+  tylko tę konkretną kompilację z PR. Inne kompilacje mogą mieć inną sumę.
+  W QEMU uruchomiliśmy programy z tego obrazu RAM na osobnym jądrze
+  Malta 6.18.67. Nie sprawdziliśmy tu rozruchu jądra AX50 ani sieci na sprzęcie.
 - Na zgodnym RC3 w A polecenie `sysupgrade -T` przyjęło RC5 i odrzuciło
   obraz TP-Link. Kontrole podpisu i modelu przeszły. Aktualizator RC3
   zapisał nowe A i wyczyścił `rootfs_data`. Z nowego SquashFS uruchomiliśmy
@@ -158,7 +170,7 @@ If A must be preserved, do not start an update from B.
    cannot confirm active bank A and `ax50-a-v1` support, select **Other
    interface or unsure**.
 
-The page compares size and SHA-256 against five known files. For RC5
+The page compares size and SHA-256 against six known files. For RC5
 it also [verifies the Ed25519 signature](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/verify)
 on the bundled `SHA256SUMS` and checks the relevant file entry. The usign
 public key `cccb68627c66a05a`, list and signature come from the
@@ -203,6 +215,16 @@ the router unbootable. Do not rely on failover to B.
   All six volumes stayed unchanged in all four checks. We only ran the
   file check. The Beta 2 releases are separate from the profile in
   [OpenWrt #27455](https://github.com/openwrt/openwrt/pull/27455).
+- We repeated the web test with a full RC5 in virtual A and TP-Link 1.1.2
+  in B. We compared every byte of the four firmware volumes before the test.
+  The panel running from B rejected RC5. A subsequent vendor update replaced
+  RC5 in A. The other four volumes retained their contents.
+- In nine separate file checks, 1.1.2 on either bank and the 1.1.4 copy
+  on B rejected RC5 and a local OpenWrt PR #27455 build (`722af18`,
+  13,996,325 bytes). Each accepted the vendor file. No volumes changed.
+  The checker recognizes that exact local build. Other builds may differ.
+  The RAM image’s original init and user space ran in QEMU with a separate
+  Malta 6.18.67 kernel. The AX50 kernel and physical network remain untested here.
 - On compatible RC3 in A, `sysupgrade -T` accepted RC5 and rejected TP-Link
   firmware. Native signature and board checks passed. The RC3 updater
   wrote A and cleared `rootfs_data`. A shell ran from the newly mounted RC5
@@ -279,4 +301,5 @@ Provide any of these environment variables as absolute paths for more cases.
 | `RC5` | Intel-MIPS 7.3.7 RC5 sysupgrade, also checked renamed and with a one-byte change |
 | `VENDOR_ZIP`, `VENDOR_BIN` | EU 1.1.2 Build 20251022 original ZIP and extracted BIN |
 | `RAM_618`, `RAM_737` | [Beta 2](DOWNLOADS.md) 6.18.67 and 7.3.7 RAM images |
+| `RAM_PR` | Exact local OpenWrt #27455 build above, only for RAM, also checked with a misleading filename |
 | `UNLISTED` | A different file, for example RC3 |
