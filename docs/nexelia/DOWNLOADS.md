@@ -33,6 +33,31 @@ image signature and the signed checksum list using the trusted usign key
 `cccb68627c66a05a`. Both servers provide the same 13 files, including
 the source archives, package list, public key and license notices.
 
+## Automatyczne obrazy RAM / Automated RAM builds
+
+**[Historia i pobieranie / Build history and downloads](https://git.nexelia.pl/nexelia/NexeliaWRT/builds/)** · [JSON](https://git.nexelia.pl/nexelia/NexeliaWRT/builds/status.json)
+
+Po każdym pushu serwer kolejkuje nowy commit na końcu gałęzi. Ten sam
+commit na kilku gałęziach korzysta ze wspólnego wyniku. Przycisk na górze
+strony pobiera ostatni poprawny obraz z `nexelia-wrt`. W historii wybierz
+gałąź lub commit i rozwiń **Pliki i źródła**, aby pobrać `SHA256SUMS`,
+konfigurację, listę pakietów i źródła z tej samej kompilacji.
+
+**Tylko do testów w RAM na AX50 v1 EU.** Kontrola plików nie potwierdza
+rozruchu na sprzęcie. Brak firmware Wave600 i Ethernet PHY może uniemożliwić
+pracę Wi-Fi i Ethernetu. Nie używaj panelu TP-Link ani `sysupgrade`.
+
+After each push, the server queues the new branch tip. Multiple branches
+pointing to the same commit share one result. The main download button
+serves the last successful `nexelia-wrt` build. Filter the history by branch
+or commit and expand **Pliki i źródła** for the matching `SHA256SUMS`,
+build configuration, package manifest and sources.
+
+**For RAM testing on the AX50 v1 EU only.** File checks do not confirm a
+successful boot on hardware. Wi-Fi and Ethernet may be unavailable because
+Wave600 and Ethernet PHY firmware are omitted. Never use the TP-Link web UI
+or `sysupgrade` for these images.
+
 ## Sześć wcześniejszych wydań / Six earlier releases
 
 Otwórz wydanie w pierwszej kolumnie i wybierz podaną nazwę w sekcji **Assets**.

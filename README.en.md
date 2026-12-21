@@ -32,6 +32,11 @@ the [licensing notice](https://git.nexelia.pl/nexelia/NexeliaWRT/src/tag/ax50-v1
 
 ## Public test images
 
+**[Automatic RAM builds on Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT/builds/)** are available without signing in.
+Choose a branch or commit, download its image and verify the SHA-256 checksum.
+These builds omit Wave600 and Ethernet PHY firmware, so Wi-Fi and Ethernet
+ports may be unavailable. **Never flash a RAM image.**
+
 **[Lantiq Beta 2 for RAM testing](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215)** includes Linux 7.3.7 and 6.18.67.
 Boot these images via UART and TFTP only. **Do not flash them.**
 See the [release notes](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215) for instructions and AX50 v1 EU test results.
