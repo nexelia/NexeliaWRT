@@ -1,6 +1,7 @@
 --- a/arch/mips/kernel/smp-cps.c
 +++ b/arch/mips/kernel/smp-cps.c
-@@ -217,12 +217,25 @@
+@@ -217,11 +217,24 @@ static void __init cps_prepare_cpus(unsi
+ 
  	mips_mt_set_cpuoptions();
  
 -	if (!core_entry_reg) {
@@ -25,9 +26,7 @@
  	/* Detect whether the CCA is unsuited to multi-core SMP */
  	cca = read_c0_config() & CONF_CM_CMASK;
  	switch (cca) {
- 	case 0x4: /* CWBE */
- 	case 0x5: /* CWB */
-@@ -253,7 +266,8 @@
+@@ -253,7 +266,8 @@ static void __init cps_prepare_cpus(unsi
  			(cca_unsuitable && cpu_has_dc_aliases) ? " & " : "",
  			cpu_has_dc_aliases ? "dcache aliasing" : "");
  
@@ -37,7 +36,8 @@
  
  	/* Allocate core boot configuration structs */
  	ncores = mips_cps_numcores(0);
-@@ -386,11 +400,28 @@
+@@ -386,11 +400,28 @@ static int cps_boot_secondary(int cpu, s
+ {
  	unsigned core = cpu_core(&cpu_data[cpu]);
  	unsigned vpe_id = cpu_vpe_id(&cpu_data[cpu]);
 -	struct core_boot_config *core_cfg = &mips_cps_core_bootcfg[core];
@@ -67,4 +67,3 @@
  	/* We don't yet support booting CPUs in other clusters */
  	if (cpu_cluster(&cpu_data[cpu]) != cpu_cluster(&raw_current_cpu_data))
  		return -ENOSYS;
- 

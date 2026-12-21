@@ -15,7 +15,7 @@
 +	  Intel GRX500 SoCs.
 --- a/arch/mips/pci/Makefile
 +++ b/arch/mips/pci/Makefile
-@@ -43,6 +43,7 @@ obj-$(CONFIG_SOC_MT7620)	+= pci-mt7620.o
+@@ -43,6 +43,7 @@ obj-$(CONFIG_SOC_RT288X)	+= pci-rt2880.o
  obj-$(CONFIG_SOC_RT3883)	+= pci-rt3883.o
  obj-$(CONFIG_PCIE_LANTIQ)	+= ifxmips_pcie.o fixup-lantiq-pcie.o
  obj-$(CONFIG_PCIE_LANTIQ_MSI)	+= pcie-lantiq-msi.o
