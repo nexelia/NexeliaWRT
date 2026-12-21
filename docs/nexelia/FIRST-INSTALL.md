@@ -89,6 +89,13 @@ Przeglądarka korzystała z oryginalnego panelu w odizolowanej sieci. NAND
   tylko tę konkretną kompilację z PR. Inne kompilacje mogą mieć inną sumę.
   W QEMU uruchomiliśmy programy z tego obrazu RAM na osobnym jądrze
   Malta 6.18.67. Nie sprawdziliśmy tu rozruchu jądra AX50 ani sieci na sprzęcie.
+- W dwóch dodatkowych sesjach z panelem TP-Link 1.1.2, z A i z B,
+  wybraliśmy kolejno RC5, obraz RAM z PR #27455 i oryginał. Dwa razy
+  na sesję pojawiło się „Unable to upgrade”. Dziennik potwierdził obie
+  odmowy. Pierwszy zapis nastąpił dopiero po przyjęciu oryginału.
+  Osobno wydobyliśmy archiwum startowe z gotowego pliku z PR i powtórzyliśmy
+  10 kontroli jego programów w QEMU. Wyniki były identyczne z testem
+  wykonanym bezpośrednio z drzewa kompilacji.
 - Na zgodnym RC3 w A polecenie `sysupgrade -T` przyjęło RC5 i odrzuciło
   obraz TP-Link. Kontrole podpisu i modelu przeszły. Aktualizator RC3
   zapisał nowe A i wyczyścił `rootfs_data`. Z nowego SquashFS uruchomiliśmy
@@ -143,6 +150,27 @@ Rozmiary na poszczególnych routerach mogą się różnić.
   oznaczeniu A zwrócił 0, przy B zwrócił 1. Podpis i model przeszły
   kontrolę w obu przypadkach. RC5 obsługuje aktualizację wyłącznie w A.
   Nie uruchamialiśmy RC5 z B.
+
+### Co uruchomiło się po instalacji w emulatorze
+
+QEMU usuwa symulowaną pamięć NAND po wyłączeniu. W trzech nowych
+maszynach odtworzyliśmy sześć wolumenów z plików wejściowych. Ich
+rozmiary i sumy SHA-256 zgadzały się z odczytami po instalacji przez
+kreator, przez LuCI i bezpośrednio z RAM. Oryginalny `/sbin/init`
+uruchomił się z wirtualnego A na jądrze Malta 7.3.7.
+
+- Bez kart sieciowych uruchomiły się usługi RC5. System utworzył
+  zapisywalną warstwę UBIFS na `rootfs_data`. Pięć pozostałych
+  wolumenów, w tym oba wolumeny B, zachowało swoje sumy.
+- W osobnej próbie przeglądarka zalogowała się do LuCI i otworzyła
+  widoki stanu oraz aktualizacji. Potwierdziliśmy sumy skryptów obu
+  widoków. Na tej stronie nie przesyłaliśmy kolejnego obrazu.
+- W odizolowanej sieci drugi gość MIPS otrzymał adres przez DHCP
+  i trasę domyślną. Potwierdziliśmy dzierżawę na serwerze, odpowiedzi
+  na ping oraz formularz logowania LuCI na kliencie.
+
+Wyniki powtórzyły się na drugiej kompilacji jądra Malta. Pozostaje
+do sprawdzenia rzeczywisty start jądra GRX500 z NAND po instalacji.
 
 Nie zmieniaj rozmiarów wolumenów ani parametrów startowych na routerze
 na podstawie tej symulacji. Obrazy RAM 6.18 oraz sonda diagnostyczna
@@ -225,6 +253,13 @@ the router unbootable. Do not rely on failover to B.
   The checker recognizes that exact local build. Other builds may differ.
   The RAM image’s original init and user space ran in QEMU with a separate
   Malta 6.18.67 kernel. The AX50 kernel and physical network remain untested here.
+- In two additional TP-Link 1.1.2 web sessions, starting from A and B,
+  we selected RC5, the PR #27455 RAM image and the original vendor file
+  in that order. Each session showed “Unable to upgrade” twice. The log
+  confirmed both rejections. UBI writes began only after acceptance of
+  the original. We also extracted the initial filesystem from the built
+  PR image and repeated the ten QEMU checks of its programs. The results
+  matched those from the build tree.
 - On compatible RC3 in A, `sysupgrade -T` accepted RC5 and rejected TP-Link
   firmware. Native signature and board checks passed. The RC3 updater
   wrote A and cleared `rootfs_data`. A shell ran from the newly mounted RC5
@@ -273,6 +308,27 @@ six volumes and an A boot context. Actual router layouts can differ.
   In two separate preflight runs `sysupgrade -T` returned 0 for A and
   1 for B. Signature and board checks passed in both. The RC5 updater
   only supports A. We did not boot RC5 from B.
+
+### Starting RC5 after the simulated installation
+
+The simulated NAND disappears when QEMU exits. In three fresh guests
+we reconstructed six volumes from the inputs. Sizes and SHA-256 hashes
+matched the readbacks from the wizard, LuCI and the direct RAM installer.
+The original `/sbin/init` ran from virtual bank A on a Malta 7.3.7 kernel.
+
+- RC5 services started without any network cards. The first boot created
+  a writable UBIFS overlay on `rootfs_data`. The other five hashes,
+  including both B volumes, stayed unchanged.
+- In a separate test the browser logged in to LuCI and opened the status
+  and firmware pages. Both view scripts matched the expected hashes.
+  No further image was submitted in this session.
+- A second MIPS guest on an isolated network obtained a DHCP lease and a
+  default route. We confirmed the lease on the server and received ping
+  replies and the LuCI login form on the client.
+
+We repeated these results with a second build of the Malta kernel.
+Booting the GRX500 kernel from physical NAND after installation remains
+untested here.
 
 Do not resize volumes or change boot settings on a router based on this
 simulation. The 6.18 RAM builds and the read-only diagnostic probe remain
