@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/nexelia/banner.en.svg" alt="NexeliaWRT for TP-Link Archer AX50 v1 EU" width="100%">
+  <img src="docs/nexelia/banner.png" alt="NexeliaWRT for TP-Link Archer AX50 v1 EU" width="100%">
 </p>
 
 # NexeliaWRT — TP-Link Archer AX50 v1 EU
