@@ -4,10 +4,15 @@ TP-Link Archer AX50 v1 EU · [Pliki i sumy / Files and checksums](DOWNLOADS.md)
 
 **[Intel-MIPS 7.3.7 RC5 · lokalne RTM / local RTM](RTM.md)** · 20.12.2026
 
-Bank A na jednym egzemplarzu. Publikacja pliku wstrzymana do zakończenia
-weryfikacji źródeł i praw do dystrybucji.
+Pełny, podpisany obraz dla zgodnego systemu w banku A udostępniliśmy
+21 grudnia 2026 jako wydanie wstępne. Nie używaj fabrycznego panelu TP-Link.
+Wciąż czekamy na potwierdzenie praw do dystrybucji Wave600 i Ethernet PHY.
 
-Bank A on one unit. Public distribution is pending source and licensing checks.
+The signed bank-A image was published as a prerelease on 21 December 2026.
+Do not use the stock TP-Link UI. Wave600 and Ethernet PHY redistribution
+rights remain unconfirmed.
+
+[Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5) · [GitHub](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5) · [Warunki / Notices](https://git.nexelia.pl/nexelia/NexeliaWRT/src/tag/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/NOTICE.md) · [Źródła i budowanie / Source and build](https://github.com/nexelia/NexeliaWRT/blob/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/BUILD.md)
 
 ## Publiczne wydania testowe / Public test releases
 

@@ -19,10 +19,16 @@ upstream. It is not an official OpenWrt or TP-Link release.
 ## Intel-MIPS 7.3.7 · RC5 accepted as local RTM
 
 On 20 December we accepted **`2026.12.19-rc5`** for daily use on our AX50 v1 EU
-in bank A. We collected 425 samples in two runs. Public release of the image
-awaits a complete source package and confirmation of redistribution rights.
+in bank A. We collected 425 samples in two runs.
 
-**[RC5 results and limitations](docs/nexelia/RTM.md) · [Download earlier builds and verify checksums](docs/nexelia/DOWNLOADS.md)**
+**[Complete RC5 on Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5) · [GitHub release](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5)**
+
+The signed image is 10,005,314 bytes. It requires a compatible bank-A
+installation. **Never upload it through a stock TP-Link UI.** Permission to
+redistribute Wave600 and Ethernet PHY firmware remains unconfirmed. Read
+the [licensing notice](https://git.nexelia.pl/nexelia/NexeliaWRT/src/tag/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/NOTICE.md) before downloading.
+
+[Results and limitations](docs/nexelia/RTM.md) · [Files and checksums](docs/nexelia/DOWNLOADS.md) · [Build from the Intel-MIPS tag](https://github.com/nexelia/NexeliaWRT/blob/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/BUILD.md)
 
 ## Public test images
 

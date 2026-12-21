@@ -1,16 +1,39 @@
 # NexeliaWRT · Archer AX50 v1 EU
 
-[Stan RC5 / RC5 status](RTM.md) · [Historia wydań / Release history](RELEASES.md) · [SHA-256 · 56 plików / files](SHA256SUMS.archive)
+[Stan RC5 / RC5 status](RTM.md) · [Historia wydań / Release history](RELEASES.md) · [Archiwum / Archive · SHA-256 · 56](SHA256SUMS.archive)
 
-**Intel-MIPS 7.3.7 RC5** jest lokalnym wydaniem RTM. Jego publiczny plik
-czeka na weryfikację praw do dystrybucji i przygotowanie kompletu źródeł.
-Żaden obraz z poniższej listy nie jest RC5 ani aktualizacją do panelu TP-Link.
+## Intel-MIPS 7.3.7 RC5 · lokalne RTM / local RTM
 
-**Intel-MIPS 7.3.7 RC5** is our local RTM build. Public distribution is pending
-licensing checks and preparation of the corresponding sources. None of the
-images below is RC5 or suitable for upload through the TP-Link web interface.
+**Wyłącznie dla zgodnej instalacji w banku A na Archer AX50 v1 EU.**
+Nie używaj panelu fabrycznego TP-Link. Wciąż czekamy na potwierdzenie praw
+do dystrybucji zmienionego firmware Wave600 i Ethernet PHY. Przed pobraniem
+przeczytaj [informację o licencjach](https://git.nexelia.pl/nexelia/NexeliaWRT/src/tag/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/NOTICE.md).
 
-## Jak pobrać / How to download
+**Compatible Archer AX50 v1 EU bank-A installations only.** Never upload
+through a TP-Link stock UI. Permission to distribute the modified Wave600
+and Ethernet PHY firmware remains unconfirmed. Read [the notices](https://github.com/nexelia/NexeliaWRT/blob/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/NOTICE.md)
+before downloading.
+
+| Serwer / Host | Wydanie / Release | Źródła i kontrola / Source and verification |
+| --- | --- | --- |
+| Nexelia Git | [RC5 · 13 plików / files](https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5) | [BUILD.md](https://git.nexelia.pl/nexelia/NexeliaWRT/src/tag/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/BUILD.md) |
+| GitHub | [RC5 · 13 plików / files](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5) | [BUILD.md](https://github.com/nexelia/NexeliaWRT/blob/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/BUILD.md) |
+
+**`AX50-v1-intel-mips-7.3.7-rc5-sysupgrade.bin`** · 10 005 314 B
+
+SHA-256 `27f479c52c7afe6130eeea475f341d044f95d8611a199fc1cc643c03b53a916c`
+
+Wybierz dokładnie powyższy plik w załącznikach wydania. Sprawdź podpis
+obrazu i podpis `SHA256SUMS.sig` dla listy `SHA256SUMS`. Identyfikator
+zaufanego klucza usign to `cccb68627c66a05a`. Wydanie zawiera również
+archiwa źródeł, wykaz 172 pakietów, klucz publiczny i teksty licencji.
+
+Select the exact filename above under release assets. Verify the embedded
+image signature and the signed checksum list using the trusted usign key
+`cccb68627c66a05a`. Both servers provide the same 13 files, including
+the source archives, package list, public key and license notices.
+
+## Sześć wcześniejszych wydań / Six earlier releases
 
 Otwórz wydanie w pierwszej kolumnie i wybierz podaną nazwę w sekcji **Assets**.
 Archiwa **Source code** zawierają kod. Załączniki poszczególnych wydań

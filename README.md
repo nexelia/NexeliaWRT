@@ -19,9 +19,15 @@ wariantem rozwojowym. Nasze poprawki przekazujemy również do portu źródłowe
 
 20 grudnia przyjęliśmy **`2026.12.19-rc5`** do codziennej pracy na naszym
 AX50 v1 EU w banku A. Zebraliśmy 425 pomiarów w dwóch seriach.
-Publiczny plik RC5 czeka na skompletowanie źródeł i potwierdzenie praw do dystrybucji.
 
-**[Wyniki RC5 i ograniczenia](docs/nexelia/RTM.md) · [Pobierz wcześniejsze obrazy i sprawdź sumy](docs/nexelia/DOWNLOADS.md)**
+**[Pełny RC5 w Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5) · [Wydanie na GitHubie](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5)**
+
+Podpisany obraz ma 10 005 314 B. Jest przeznaczony dla zgodnego systemu
+w banku A. **Nie wgrywaj go przez fabryczny panel TP-Link.** Wciąż czekamy
+na potwierdzenie praw do dystrybucji Wave600 i Ethernet PHY. Przed pobraniem
+sprawdź [informację o licencjach](https://git.nexelia.pl/nexelia/NexeliaWRT/src/tag/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/NOTICE.md).
+
+[Wyniki i ograniczenia RC5](docs/nexelia/RTM.md) · [Pliki i sumy](docs/nexelia/DOWNLOADS.md) · [Budowanie z tagu Intel-MIPS](https://github.com/nexelia/NexeliaWRT/blob/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/BUILD.md)
 
 ## Publiczne obrazy do testów
 

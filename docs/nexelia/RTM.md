@@ -27,9 +27,12 @@ sieci nadrzędnej ani zachowania innych urządzeń.
 
 - **RC5** ma 10 005 314 bajtów. Odczyt jądra i systemu plików z banku A
   zgadza się z zawartością podpisanego obrazu.
-- Publiczne wydanie czeka na skompletowanie odpowiadających mu źródeł
-  oraz potwierdzenie praw do dołączonych plików firmware, w tym Wave600.
-  Publiczna gałąź `nexelia-wrt` nie odtwarza samodzielnie tego obrazu.
+- [Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5) i [GitHub](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5) udostępniają pełny obraz, oba podpisy,
+  172 wpisy manifestu oraz archiwa źródeł i narzędzi. Kompilację odtwarza
+  [osobny tag Intel-MIPS](https://github.com/nexelia/NexeliaWRT/blob/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/BUILD.md) z odpowiednimi plikami urządzenia i kluczami.
+  Odtworzyliśmy identyczny obraz z oryginalnymi kluczami. Przed pobraniem
+  sprawdź [warunki dotyczące komponentów](https://git.nexelia.pl/nexelia/NexeliaWRT/src/tag/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/NOTICE.md). Czekamy na potwierdzenie
+  praw do dystrybucji firmware Wave600 i Ethernet PHY.
 - Dostępna publicznie **Beta 2** to osobna wersja Lantiq do testów w RAM.
   **Nie zapisuj jej do pamięci flash.** RC2 był wcześniejszym kandydatem.
 - **Nie potwierdziliśmy instalacji z fabrycznego panelu TP-Link.**
@@ -58,9 +61,12 @@ and recovery, as well as other units, still need testing.
 
 - **RC5** is 10,005,314 bytes. The kernel and root filesystem read back
   from bank A match the signed image.
-- Public distribution awaits a complete corresponding source package
-  and confirmation of redistribution rights for bundled firmware,
-  including Wave600. This public `nexelia-wrt` branch alone cannot rebuild RC5.
+- [Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5) and [GitHub](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5) carry the full image, both
+  signatures, the 172-package manifest and source archives. Use the
+  [dedicated Intel-MIPS tag](https://github.com/nexelia/NexeliaWRT/blob/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/BUILD.md) with the required device firmware.
+  The original keys reproduced an identical signed image. Redistribution
+  rights for the Wave600 and Ethernet PHY programs remain unconfirmed.
+  Review [the notices](https://git.nexelia.pl/nexelia/NexeliaWRT/src/tag/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/NOTICE.md) before downloading.
 - The public **Beta 2** is a separate Lantiq build for RAM boot only.
   **Do not flash it.** RC2 was an earlier release candidate.
 - **Installation through the TP-Link web interface remains unverified.**
