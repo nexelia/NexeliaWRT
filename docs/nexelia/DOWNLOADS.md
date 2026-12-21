@@ -4,7 +4,11 @@
 
 [Pierwsza instalacja / First installation](FIRST-INSTALL.md) · [Sprawdź plik offline / Check a local file](ax50-check.html)
 
-Pobierz plik HTML i otwórz go lokalnie. / Download the HTML file and open it locally.
+Pobierz plik HTML i otwórz go lokalnie. Dla RC5 sprawdza też podpis listy
+sum. Podpis w samym obrazie należy potwierdzić przy aktualizacji.
+
+Download the HTML file and open it locally. For RC5 it also verifies the
+signed checksum list. Check the embedded image signature during the upgrade.
 
 ## Intel-MIPS 7.3.7 RC5 · lokalne RTM / local RTM
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aaDei8r0ggF45EKD1Thdu6UMv+PVYnGy5PAM0Wejiyg='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lX3hzmgHar0xotLlEjzwxacopHc1WKiMkzqs4k7TKkU='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>NexeliaWRT · Archer AX50 v1 EU</title>
 <style>
@@ -27,6 +27,12 @@ h2,h3,p{margin:0}
 h2{display:flex;gap:11px;align-items:center;font-size:1.14rem;line-height:1.35;margin-bottom:16px;letter-spacing:-.02em}
 h2 b{display:grid;place-items:center;min-width:28px;height:28px;font-size:15px;border-radius:9px;background:#e9efff;color:var(--accent)}
 .options{display:grid;gap:9px}
+#bankNote{margin-top:19px;border-top:1px solid var(--stroke);padding-top:15px}
+#bankNote h3{margin:0 0 9px;font-size:.91rem;letter-spacing:0}
+#direction{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.86rem;font-weight:650}
+#direction span{padding:5px 10px;border-radius:7px;background:#eaf1ff;color:#214584}
+#bankNote[data-mode=factory] #destination{background:#ffede6;color:#973718}
+#bankHelp{font-size:.875rem;line-height:1.55;color:#425471;margin-top:8px;max-width:49ch}
 label.option{display:flex;gap:11px;align-items:center;padding:11px 14px;border:1.5px solid var(--stroke);border-radius:12px;cursor:pointer}
 .option:has(input:checked){background:#f0f5ff;border-color:#4572d3}
 .option input{flex-shrink:0;accent-color:var(--accent);height:18px;width:18px;margin:0}
@@ -45,6 +51,7 @@ button:hover,.file:hover{background:#113ea5}
 article{min-width:0}
 #fileInfo{margin-top:12px;font-size:.93rem;overflow-wrap:anywhere;line-height:1.5}
 #fileInfo small{margin-top:6px}
+#signature{display:block;color:#26436e;font-weight:600;margin:7px 0 0;font-size:.86rem}
 #fileName{unicode-bidi:isolate}
 code{font:13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;color:#334a72;user-select:all}
 #clear{color:var(--accent);font-size:14px;padding:6px 0;background:none;text-decoration:underline}
@@ -106,6 +113,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
    <label class="option"><input type="radio" name="panel" value="compat"><span><strong>NexeliaWRT · LuCI</strong><small data-i="compat">Mam potwierdzony bank A i obsługę ax50-a-v1</small></span></label>
    <label class="option"><input type="radio" name="panel" value="unknown"><span><strong data-i="other">Inny panel lub nie wiem</strong><small data-i="unknown">OpenWrt, zmodyfikowany TP-Link albo nieznany bank</small></span></label>
   </div>
+  <div id="bankNote" hidden>
+   <h3 id="bankTitle"></h3>
+   <p id="direction"><span id="origin"></span><b aria-hidden="true">→</b><span id="destination"></span></p>
+   <p id="bankHelp"></p>
+  </div>
  </article>
  <article>
   <h2><b>2</b><span data-i="select">Sprawdź plik z dysku</span></h2>
@@ -116,6 +128,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
   </div>
   <div id="fileInfo" hidden><b id="fileName" dir="auto"></b><span id="fileResult"></span><span id="size"></span>
    <div id="checksum" hidden><small>SHA-256</small><code id="hash"></code></div>
+   <span id="signature" hidden></span>
    <button id="clear" type="button" data-i="clear">Usuń wybór</button>
   </div>
   <div id="private"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg><small data-i="privacy">Plik zostaje na komputerze. Strona nie łączy się z routerem i niczego nie instaluje.</small></div>
@@ -131,7 +144,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
 <footer><span>NexeliaWRT · Intel-MIPS 7.3.7 · 2026.12.19-rc5</span><span data-i="offline">Działa bez internetu</span></footer>
 </main>
 <script>'use strict';
-// Hashes identify exact files. Device and signature checks belong to the updater.
+// RC5 release manifest verification uses Web Crypto. The updater still checks the image and device.
 (() => {
     const known = [
         ['rc5', 10005314, '27f479c52c7afe6130eeea475f341d044f95d8611a199fc1cc643c03b53a916c', 'NexeliaWRT 7.3.7 RC5 · sysupgrade'],
@@ -140,6 +153,39 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
         ['ram', 34427019, '83037d5b0cf808a0b90afae49dbf72e81cf07fcb13bfea5a4c55a8b085c44f9c', 'NexeliaWRT Beta 2 · 6.18.67 · RAM'],
         ['ram', 34825419, '9b11c6451812fe936997993bad82c99c2640187a0ed345963427e5243dbc700a', 'NexeliaWRT Beta 2 · 7.3.7 · RAM']
     ];
+    // Published usign records and the exact signed bytes of SHA256SUMS from
+    // ax50-v1-intel-mips-7.3.7-rc5. No keys or signatures are read from the selected file.
+    const release = {
+        "key": "RWTMy2hifGagWnxdPwxV/2BiHCCMnUnQRRbKb4E9aYShjveIos4YK02R",
+        "signature": "RWTMy2hifGagWqxdLqvLgDytzWVA+af/ke0HAoMXU0EOP95MZCuvtvE2qkh3mYyDdzU3Hi24RYIi8eV1Z6hiO15eTGkJAuKJOwk=",
+        "checksums": "d471ccf32e7a4587189fdb174a2521c392110767f028806c4052341ee02b64f3  AX50-v1-intel-mips-7.3.7-rc5-BUILD.md\n0af8221115ed3d677201668508c374112a7b746253426f4d033e7a79056bd96d  AX50-v1-intel-mips-7.3.7-rc5-NOTICE.md\nce0b37a72cb642ec884a221cf534dcf90584a255543cdbde83c44a334fcf20f1  AX50-v1-intel-mips-7.3.7-rc5-feed-sources.tar\n53bfa6225f4057e9b070857cce2b278f49338a186011312c2b2b3ece3ea61270  AX50-v1-intel-mips-7.3.7-rc5-host-sources.tar\na5e30f5a5e8c81356b3275208ce273179b6ac9bec0b05589060ad4ab358e8bae  AX50-v1-intel-mips-7.3.7-rc5-notices.tar.gz\n8a5d8c5762d9acac405a24d748efdd2c9e3e998052ba3f87476d2d78928bf65d  AX50-v1-intel-mips-7.3.7-rc5-openwrt-sources.tar.gz\n3e1907cef1eb9d006350f68e840dbf723d46eb7b4928f4ff42de9c2cd72dc2c1  AX50-v1-intel-mips-7.3.7-rc5-package-sources.tar\n73ac26e5247ba407691fc033d8e830e6cd31cbe8064ff5fc2564f61409dcb3ea  AX50-v1-intel-mips-7.3.7-rc5-packages.tsv\n27f479c52c7afe6130eeea475f341d044f95d8611a199fc1cc643c03b53a916c  AX50-v1-intel-mips-7.3.7-rc5-sysupgrade.bin\n32c9f9b3f98e2f37a1305f091f7a7e11358a7029ff8c6eda08d3ba5094e6d94c  AX50-v1-intel-mips-7.3.7-rc5-usign.pub\n695edd22c6d3889a684190dbdece7b0f2822ce2c124bfaac4b031c504c5d90b4  AX50-v1-intel-mips-7.3.7-rc5.manifest\n"
+    };
+    const keyId = 'cccb68627c66a05a';
+    const hex = data => Array.from(data, n => n.toString(16).padStart(2, '0')).join('');
+
+    function record(value, length) {
+        const bytes = Uint8Array.from(atob(value), c => c.charCodeAt(0));
+        // A usign Ed record starts with 'Ed' and an eight-byte public key ID.
+        if (bytes.length !== length + 10 || bytes[0] !== 69 || bytes[1] !== 100 ||
+            hex(bytes.subarray(2, 10)) !== keyId) throw new Error('usign record');
+        return bytes.subarray(10);
+    }
+
+    async function rc5Status(hash) {
+        const filename = 'AX50-v1-intel-mips-7.3.7-rc5-sysupgrade.bin';
+        const rows = release.checksums.split('\n').filter(line => line.endsWith('  ' + filename));
+        if (rows.length !== 1 || rows[0] !== hash + '  ' + filename) return 'badList';
+        try {
+            const key = await crypto.subtle.importKey('raw', record(release.key, 32),
+                                                       'Ed25519', false, ['verify']);
+            const ok = await crypto.subtle.verify('Ed25519', key, record(release.signature, 64),
+                                                  new TextEncoder().encode(release.checksums));
+            return ok === true ? 'rc5' : 'badList';
+        } catch (error) {
+            return error?.name === 'NotSupportedError' ? 'noEd25519' : 'badList';
+        }
+    }
+
     const strings = {
         pl: {
             title: 'Czy ten plik pasuje do routera?',
@@ -150,9 +196,17 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
             other: 'Inny panel lub nie wiem',
             unknown: 'OpenWrt, zmodyfikowany TP-Link albo nieznany bank',
             select: 'Sprawdź plik z dysku', open: 'Wybierz plik', drop: 'lub przeciągnij jeden plik tutaj',
+            bankNotes: {
+                factory: ['TP-Link w emulatorze', 'Start z B', 'Zapis do A',
+                    'Bank to miejsce na system. Przyjęty obraz TP-Link zastąpił zawartość A. Aktualizacja z A trafiła do B. RC5 został odrzucony.'],
+                compat: ['NexeliaWRT RC3 → RC5 w emulatorze', 'Start z A', 'Zapis do A',
+                    'Zgodny aktualizator zapisał nowe oprogramowanie w A. Bank B pozostał bez zmian. Nie sprawdziliśmy awaryjnego przełączenia po utracie zasilania.'],
+                unknown: ['Nie zakładaj, który bank zostanie zmieniony', '', '',
+                    'Sam wygląd LuCI nie wystarczy do ustalenia zgodności. Jeśli nie znasz wersji systemu i aktywnego banku, możesz tylko sprawdzić plik.']
+            },
             privacy: 'Plik zostaje na komputerze. Strona niczego nie wysyła i nie łączy się z routerem.',
             clear: 'Usuń wybór', help: 'Co sprawdza ta strona?',
-            scope: 'Porównujemy rozmiar i sumę SHA-256 z pięcioma znanymi plikami dla AX50 v1 EU. Nazwa pliku nie ma znaczenia. Strona nie sprawdza podpisu, sprzętu ani uruchomionego banku i niczego nie instaluje.',
+            scope: 'Porównujemy rozmiar i sumę SHA-256 z pięcioma znanymi plikami dla AX50 v1 EU. Dla RC5 sprawdzamy też podpis listy SHA256SUMS i zgodność sumy pliku z tą listą. Klucz publiczny i listę zawiera pobrana strona. Użyj kopii z zaufanego źródła. Podpis wewnątrz obrazu, model i bank trzeba potwierdzić osobno przy aktualizacji. Strona niczego nie instaluje.',
             banks: 'Banki A i B to dwa miejsca na system. W emulatorze oryginalny aktualizator TP-Link uruchomiony z B zapisywał przyjęty obraz producenta do A. Jeżeli chcesz zachować A, nie próbuj aktualizacji z B.',
             offline: 'Działa bez internetu', stop: 'Wstrzymaj instalację', check: 'Zgodny plik · sprawdź router',
             caution: 'Sprawdzanie pliku', unmatched: 'Nieznany plik', reading: 'Obliczam sumę SHA-256…',
@@ -166,6 +220,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
                 'Potrzebny jest dokładny plik sysupgrade dla zgodnego systemu w banku A.',
                 'Wybór pliku nie uruchamia instalacji.'],
             busy: ['caution', 'Obliczam sumę SHA-256…', 'Zaczekaj na wynik sprawdzenia całego pliku.', ''],
+            signed: 'Podpis listy SHA256SUMS potwierdzony',
+            badList: ['stop', 'Nie potwierdzono podpisanej listy RC5',
+                'Sprawdzenie podpisu listy SHA256SUMS lub zgodności pliku z listą nie powiodło się.',
+                'Przerwij. Pobierz stronę i wydanie ponownie z zaufanego źródła.'],
+            noEd25519: ['stop', 'Brak obsługi podpisu Ed25519',
+                'Ta przeglądarka nie mogła sprawdzić podpisu listy SHA256SUMS.',
+                'Nie instaluj pliku. Zapisz stronę na komputerze i otwórz ją w aktualnej przeglądarce z obsługą Ed25519.'],
             rc5: ['check', 'Plik odpowiada wydaniu RC5',
                 'Potwierdź AX50 v1 EU, aktywny bank A i obsługę ax50-a-v1. W emulatorze sprawdziliśmy aktualizację z RC3 do RC5. Odznaczenie „Zachowaj ustawienia” usuwa konfigurację.',
                 'Zapisz kopię ustawień poza routerem i połącz się kablem LAN. Sprawdź podpis i model. Porównaj sumę obrazu w LuCI. Po ostrzeżeniu kliknij „Anuluj”, nawet gdy „Kontynuuj” jest aktywne.'],
@@ -191,9 +252,17 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
             other: 'Other interface or unsure',
             unknown: 'OpenWrt, modified TP-Link or unknown bank',
             select: 'Check a local file', open: 'Choose file', drop: 'or drop one file here',
+            bankNotes: {
+                factory: ['TP-Link in emulation', 'Boot from B', 'Write to A',
+                    'A bank is a slot for firmware. The accepted TP-Link image replaced A. Updating from A wrote to B. RC5 was rejected.'],
+                compat: ['NexeliaWRT RC3 → RC5 in emulation', 'Boot from A', 'Write to A',
+                    'The compatible updater installed the new firmware in A. Bank B stayed unchanged. Failover after loss of power was not tested.'],
+                unknown: ['Do not assume which bank will change', '', '',
+                    'Seeing LuCI does not establish compatibility. If you cannot confirm the system and active bank, limit the check to the file.']
+            },
             privacy: 'Your file stays on this computer. This page sends nothing and never connects to your router.',
             clear: 'Clear selection', help: 'What does this page check?',
-            scope: 'We compare file size and SHA-256 against five known AX50 v1 EU files. The filename is ignored. This page cannot verify signatures, hardware or the active bank. It does not install firmware.',
+            scope: 'We compare file size and SHA-256 against five known AX50 v1 EU files. For RC5 we also verify the signature on SHA256SUMS and match the file against the signed list. The public key and list come with this page. Use a copy from a trusted source. The updater still needs to check the embedded image signature, hardware and active bank. This page installs nothing.',
             banks: 'Banks A and B hold two systems. In emulation, the TP-Link updater running from B wrote an accepted vendor image to A. To preserve A, do not update from B.',
             offline: 'Works offline', stop: 'Do not install', check: 'File matches · check router',
             caution: 'Checking file', unmatched: 'Unknown file', reading: 'Computing SHA-256…',
@@ -207,6 +276,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
                 'You need the exact sysupgrade image for a compatible installation in bank A.',
                 'Choosing a file does not start installation.'],
             busy: ['caution', 'Computing SHA-256…', 'Please wait until the entire file has been checked.', ''],
+            signed: 'SHA256SUMS signature verified',
+            badList: ['stop', 'Signed RC5 list not confirmed',
+                'The signature check failed or the file does not match the SHA256SUMS list.',
+                'Stop. Download the checker and release again from a trusted source.'],
+            noEd25519: ['stop', 'Ed25519 is unavailable',
+                'This browser could not verify the SHA256SUMS signature.',
+                'Do not install this file. Save the page locally and open it in a current browser with Ed25519 support.'],
             rc5: ['check', 'The file matches the RC5 release',
                 'Confirm AX50 v1 EU, active bank A and ax50-a-v1 support. We tested the RC3 to RC5 upgrade in emulation. Clearing “Keep settings” erases your configuration.',
                 'Save a backup off the router and connect over Ethernet. Use Backup / Flash Firmware in LuCI. Check the signature, device and checksum. Cancel on any warning, even if Continue is available.'],
@@ -233,6 +309,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
         document.documentElement.lang = lang;
         for (const element of document.querySelectorAll('[data-i]')) element.textContent = t[element.dataset.i];
         const panel = document.querySelector('input[name="panel"]:checked')?.value;
+        const mode = panel === 'factory' || panel === 'compat' ? panel : 'unknown';
+        const [note, origin, destination, hint] = t.bankNotes[mode];
+        byId('bankNote').hidden = false;
+        byId('bankNote').dataset.mode = mode;
+        byId('direction').hidden = !origin;
+        text('bankTitle', note);
+        text('origin', origin);
+        text('destination', destination);
+        text('bankHelp', hint);
         const {file, kind, hash, name} = state;
         byId('fileInfo').hidden = !kind;
         byId('checksum').hidden = !hash;
@@ -240,6 +325,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
         text('fileResult', name || (kind === 'busy' ? t.reading : kind === 'missing' ? t.unmatched : ''));
         text('size', file ? file.size.toLocaleString(lang) + ' B' : '');
         text('hash', hash || '');
+        byId('signature').hidden = kind !== 'rc5';
+        text('signature', kind === 'rc5' ? t.signed + ' · usign ' + keyId : '');
         let decision = kind;
         if (!kind || kind === 'rc5') {
             if (panel === 'factory') decision = 'factoryStop';
@@ -281,9 +368,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub
             if (buffer.byteLength !== file.size) throw new Error();
             const sum = await crypto.subtle.digest('SHA-256', buffer);
             if (generation !== token) return;
-            const hash = Array.from(new Uint8Array(sum), n => n.toString(16).padStart(2, '0')).join('');
+            const hash = hex(new Uint8Array(sum));
             const match = known.find(entry => entry[1] === file.size && entry[2] === hash);
-            state = {file, hash, kind: match ? match[0] : 'missing', name: match?.[3]};
+            let kind = match ? match[0] : 'missing';
+            if (kind === 'rc5') kind = await rc5Status(hash);
+            if (generation !== token) return;
+            state = {file, hash, kind, name: match?.[3]};
         } catch {
             if (generation !== token) return;
             state = {file, kind: 'error'};

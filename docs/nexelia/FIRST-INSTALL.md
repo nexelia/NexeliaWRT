@@ -19,9 +19,19 @@ Jeśli zależy Ci na zawartości banku A, nie próbuj aktualizacji z B.
    ale nie masz potwierdzenia banku A i obsługi `ax50-a-v1`, wybierz
    **Inny panel lub nie wiem**.
 
-Strona porównuje rozmiary i SHA-256 pięciu znanych plików. Nie wysyła
-danych ani nie łączy się z routerem. Podpis, zgodność sprzętu i aktywny
-bank należy sprawdzić osobno. Samo dopasowanie pliku nie upoważnia do zapisu.
+Strona porównuje rozmiar i SHA-256 z pięcioma znanymi plikami. Dla RC5
+przeglądarka dodatkowo [sprawdza podpis Ed25519](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/verify)
+dołączonej listy `SHA256SUMS` i porównuje sumę obrazu z właściwym wpisem.
+Klucz publiczny usign `cccb68627c66a05a`, podpis i lista pochodzą z
+[wydania RC5](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5).
+Zaufanie do strony zależy od miejsca jej pobrania. Jeśli przeglądarka
+nie może potwierdzić podpisu, zatrzymaj się.
+
+Sprawdzenie listy nie obejmuje wewnętrznego podpisu obrazu. Przy aktualizacji
+nadal trzeba potwierdzić ten podpis, model i aktywny bank. Strona niczego
+nie instaluje, nie łączy się z routerem i nie wysyła plików. Schemat banków
+przedstawia wynik emulacji dla wybranego systemu. Nie odczytuje stanu
+Twojego urządzenia.
 
 | Co masz | Co można zrobić |
 | --- | --- |
@@ -113,10 +123,19 @@ If A must be preserved, do not start an update from B.
    cannot confirm active bank A and `ax50-a-v1` support, select **Other
    interface or unsure**.
 
-The page compares size and SHA-256 against five known files. It sends nothing,
-never contacts the router and cannot install an image. Verify signatures,
-hardware and the active bank separately. On a compatible bank-A installation
-back up settings off-device, use Ethernet and check the upgrade in LuCI.
+The page compares size and SHA-256 against five known files. For RC5
+it also [verifies the Ed25519 signature](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/verify)
+on the bundled `SHA256SUMS` and checks the relevant file entry. The usign
+public key `cccb68627c66a05a`, list and signature come from the
+[RC5 release](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-v1-intel-mips-7.3.7-rc5).
+Use a copy of the page from a trusted source. Stop if your browser cannot
+verify the signature.
+
+The checklist covers the signed list. Verify the embedded image signature,
+device and active bank separately during the update. The diagram shows
+emulated behavior for your selection. This page sends nothing, never
+contacts the router and cannot install an image. On a compatible bank-A
+installation back up settings off-device, use Ethernet and check the upgrade in LuCI.
 Stop on any warning. Never force a flash. Beta 2 images and the
 [OpenWrt #27455](https://github.com/openwrt/openwrt/pull/27455) profile are
 for RAM boot only. TP-Link ZIP and BIN files cannot install NexeliaWRT.
@@ -182,10 +201,12 @@ is also unsuitable for a stock web upload.
 
 ## Testy strony / Page tests
 
-From the repository root with Node.js, Playwright and Chromium available,
+From the repository root with Node.js supporting Web Crypto Ed25519, Playwright and Chromium available,
 run `node docs/nexelia/tests/ax50-check.cjs`. Optionally set `CHROMIUM` to
-the browser executable. The tests work offline. Provide any of these
-environment variables as absolute paths for more cases.
+the browser executable. Offline tests verify the signed manifest even
+without a local firmware image. With `RC5` they also check file selection,
+rejection, interrupted verification and unavailable Ed25519 support.
+Provide any of these environment variables as absolute paths for more cases.
 
 | Variable | Local file |
 | --- | --- |

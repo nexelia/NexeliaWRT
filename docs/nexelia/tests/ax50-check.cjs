@@ -5,8 +5,27 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {pathToFileURL} = require('node:url');
-const {createHash} = require('node:crypto');
+const {createHash, webcrypto} = require('node:crypto');
 const {chromium} = require('playwright');
+
+async function checkRelease(source) {
+    // Test the published evidence even on systems without a firmware image.
+    const release = JSON.parse(source.match(/const release = (\{[\s\S]*?\n    \});/)[1]);
+    const key = Buffer.from(release.key, 'base64');
+    const sig = Buffer.from(release.signature, 'base64');
+    const manifest = Buffer.from(release.checksums, 'utf8');
+    assert.equal(key.length, 42);
+    assert.equal(sig.length, 74);
+    assert.equal(key.subarray(0, 10).toString('hex'), '4564cccb68627c66a05a');
+    assert.deepEqual(key.subarray(0, 10), sig.subarray(0, 10));
+    assert.equal(createHash('sha256').update(manifest).digest('hex'),
+                 '962dfb5a17d8f89df9e07e365a0a45a97649388556c48e5086d4243105fd722e');
+    assert.equal(manifest.toString().split('\n').filter(line => line.endsWith('-sysupgrade.bin')).length, 1);
+    const pub = await webcrypto.subtle.importKey('raw', key.subarray(10), 'Ed25519', false, ['verify']);
+    assert.equal(await webcrypto.subtle.verify('Ed25519', pub, sig.subarray(10), manifest), true);
+    assert.equal(await webcrypto.subtle.verify('Ed25519', pub, sig.subarray(10), Buffer.from('wrong list')), false);
+    console.log('PASS published SHA256SUMS + Ed25519, rejection of unrelated list');
+}
 
 async function run(browser) {
     const file = path.resolve(__dirname, '../ax50-check.html');
@@ -14,6 +33,7 @@ async function run(browser) {
     const source = fs.readFileSync(file, 'utf8');
     const parts = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)];
     assert.equal(parts.length, 1);
+    await checkRelease(parts[0][1]);
     const sha = createHash('sha256').update(parts[0][1]).digest('base64');
     assert.ok(source.includes("script-src 'sha256-" + sha + "'"));
     assert.ok(source.includes("connect-src 'none'") && source.includes("form-action 'none'"));
@@ -50,10 +70,16 @@ async function run(browser) {
     await status('stop', /panel TP-Link/);
     await layout();
     await shot('start');
+    assert.equal(await loc('origin').textContent(), 'Start z B');
+    assert.equal(await loc('destination').textContent(), 'Zapis do A');
     await panel('unknown');
     await status('stop', /potwierdź wersję/);
+    assert.ok(await loc('direction').isHidden());
     await panel('compat');
     await status('stop', /Wybierz obraz/);
+    assert.equal(await loc('origin').textContent(), 'Start z A');
+    assert.equal(await loc('destination').textContent(), 'Zapis do A');
+    assert.match(await loc('bankHelp').innerText(), /Bank B pozostał bez zmian/);
     const fake = {name: 'AX50-v1-intel-mips-7.3.7-rc5-sysupgrade.bin', mimeType: 'application/octet-stream',
         buffer: Buffer.alloc(10005314)};
     await choose(fake);
@@ -115,27 +141,75 @@ async function run(browser) {
         if (key === 'RC5') {
             assert.match(await loc('reason').innerText(), /Odznaczenie.*usuwa konfigurację/);
             assert.match(await loc('next').innerText(), /poza routerem/);
+            assert.match(await loc('signature').innerText(), /Podpis listy SHA256SUMS potwierdzony.*cccb68627c66a05a/);
             await shot('compatible');
+            for (const width of [320, 375, 750, 760, 940]) {
+                await page.setViewportSize({width, height: 900});
+                await layout();
+            }
+            await page.setViewportSize({width: 1220, height: 980});
             await loc('lang').selectOption('en');
             await status('check', /matches the RC5/);
+            assert.match(await loc('signature').innerText(), /SHA256SUMS signature verified/);
             assert.match(await loc('reason').innerText(), /Clearing.*erases your configuration/);
             assert.match(await loc('next').innerText(), /off the router/);
             await panel('unknown');
             await status('stop', /Confirm router/);
             await panel('factory');
             await status('stop', /Do not upload/);
+            assert.equal(await loc('origin').textContent(), 'Boot from B');
+            assert.equal(await loc('destination').textContent(), 'Write to A');
             await loc('lang').selectOption('pl');
             await status('stop', /panel TP-Link/);
             await shot('factory');
+            assert.match(await loc('signature').innerText(), /cccb68627c66a05a/);
+            await panel('compat');
+            // Test only failure and cancellation paths. Never replace a negative
+            // verification result with a positive one.
+            await page.evaluate(() => {
+                const verify = crypto.subtle.verify.bind(crypto.subtle);
+                window.resetVerification = () => { delete crypto.subtle.verify; };
+                crypto.subtle.verify = async () => { throw new DOMException('Unavailable', 'NotSupportedError'); };
+                window.delayVerification = () => {
+                    crypto.subtle.verify = async (...args) => {
+                        await new Promise(resolve => { window.finishVerification = resolve; });
+                        return verify(...args);
+                    };
+                };
+            });
+            await choose(candidate);
+            await status('stop', /Brak obsługi podpisu/);
+            assert.equal(await loc('signature').isHidden(), true);
+            await loc('lang').selectOption('en');
+            await status('stop', /Ed25519 is unavailable/);
+            await page.evaluate(() => { crypto.subtle.verify = async () => false; });
+            await choose(candidate);
+            await status('stop', /Signed RC5 list not confirmed/);
+            assert.equal(await loc('signature').textContent(), '');
+            await loc('lang').selectOption('pl');
+            await status('stop', /Nie potwierdzono/);
+            await page.evaluate(() => window.delayVerification());
+            await loc('image').setInputFiles(candidate);
+            await page.waitForFunction(() => typeof window.finishVerification === 'function');
+            await loc('clear').click();
+            await page.evaluate(() => { window.finishVerification(); window.resetVerification(); });
+            await status('stop', /Wybierz obraz/);
+            assert.equal(await loc('signature').textContent(), '');
+            await choose(candidate);
+            await status('check', /odpowiada wydaniu RC5/);
+            await panel('factory');
+            await status('stop', /panel TP-Link/);
             const buffer = fs.readFileSync(candidate);
             buffer[buffer.length - 1] ^= 1;
             await panel('compat');
             await choose({...fake, buffer});
             await status('stop', /Nie rozpoznaję/);
+            assert.equal(await loc('signature').isHidden(), true);
             await choose({...fake, name: 'renamed', buffer: fs.readFileSync(candidate)});
             await status('check', /odpowiada wydaniu RC5/);
             await panel('factory');
         } else {
+            assert.equal(await loc('signature').isHidden(), true);
             if (key.startsWith('RAM_')) {
                 assert.match(await loc('reason').innerText(), /odrzuciły ten obraz RAM/);
                 await loc('lang').selectOption('en');
