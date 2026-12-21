@@ -30,6 +30,8 @@ the [licensing notice](https://git.nexelia.pl/nexelia/NexeliaWRT/src/tag/ax50-v1
 
 [Results and limitations](docs/nexelia/RTM.md) · [Files and checksums](docs/nexelia/DOWNLOADS.md) · [Build from the Intel-MIPS tag](https://github.com/nexelia/NexeliaWRT/blob/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/BUILD.md)
 
+[First installation and test results](docs/nexelia/FIRST-INSTALL.md#english) · [Check a file offline](docs/nexelia/ax50-check.html) — download the HTML file and open it locally.
+
 ## Public test images
 
 **[Lantiq Beta 2 for RAM testing](https://github.com/nexelia/NexeliaWRT/releases/tag/nexelia-ax50-beta2-ram-20261215)** includes Linux 7.3.7 and 6.18.67.
