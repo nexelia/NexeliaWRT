@@ -106,6 +106,9 @@ class RouterSSH:
             self.client.close()
             self.client = None
         client = paramiko.SSHClient()
+        temporary_stock_key = bool(
+            self.identity_file and Path(self.identity_file).parent.name.startswith("ax50-unlock-")
+        )
         base = os.environ.get("LOCALAPPDATA") if os.name == "nt" else os.environ.get("XDG_STATE_HOME")
         if not base:
             base = os.path.join(os.path.expanduser("~"), ".local", "state")
@@ -115,13 +118,17 @@ class RouterSSH:
             host_file.touch(mode=0o600)
         if os.name != "nt":
             os.chmod(host_file, 0o600)
-        client.load_host_keys(str(host_file))
+        # Stock regenerates its Dropbear host key after config restore. This
+        # one-time SSH server is created by the authenticated Web UI unlock;
+        # do not pin its key as a persistent OpenWrt identity.
+        if not temporary_stock_key:
+            client.load_host_keys(str(host_file))
         client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
         opts = dict(hostname=self.ip, port=self.port, username=self.user,
                     timeout=15, banner_timeout=15, auth_timeout=15,
                     allow_agent=True, look_for_keys=self.identity_file is None)
         if self.identity_file:
-            if Path(self.identity_file).parent.name.startswith("ax50-unlock-"):
+            if temporary_stock_key:
                 opts["pkey"] = paramiko.RSAKey.from_private_key_file(self.identity_file)
                 opts["disabled_algorithms"] = {"pubkeys": ["rsa-sha2-256", "rsa-sha2-512"]}
             else:

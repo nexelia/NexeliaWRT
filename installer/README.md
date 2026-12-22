@@ -13,13 +13,18 @@ require UART recovery. Use stable power and keep backups.
 ## Current validation
 
 The CLI engine has physically installed RTM.03 and OWC.03 from stock on one
-AX50. On 2026-12-22, the GUI worker from this source installed RTM.03 from
-stock B into inactive A; kernel and rootfs read-back hashes matched the image,
-and RTM.03 booted. The packaged Debian and Windows GUIs passed image, hash,
-and simulated A/B tests. A full write using either packaged executable is
-pending. OWC.03 previously
-booted with a preserved OpenWrt overlay that changed LAN to 192.168.77.1 and
-disabled DHCP. A clean boot requires physical verification.
+AX50. On 2026-12-22, the GUI worker from this source installed both images
+from stock B into inactive A; kernel and rootfs read-back hashes matched.
+RTM.03 booted. OWC.03 passed two clean boots with LAN DHCP at 192.168.1.1,
+10/10 then 5/5 wired pings, LuCI login page, and separate WAN. The earlier
+192.168.77.1 and disabled DHCP came from a preserved shared OpenWrt overlay.
+The packaged Debian and Windows GUIs passed image, hash, and simulated A/B
+tests. A full write using either packaged executable remains pending. OWC.03
+is experimental; full Wi-Fi and WAN service tests remain pending.
+
+The stock router regenerates the temporary Dropbear host key after config
+restore. The installer does not pin that short-lived key as the OpenWrt host
+identity. Persistent SSH host checks remain in use for normal OpenWrt access.
 
 ## Build
 
