@@ -9,7 +9,7 @@
       "description": "NexeliaWRT z LuCI i DirectConnect. Codzienny system testowanego AX50.",
       "filename": "NexeliaWRT-AX50-v1-EU-7.3.7-2026.12.21-RTM.03-fullimage-TEST.img",
       "sha256": "a2ffd1ff62997fd9178537b51ca102227406435f3eac0641900f7d9119cfe907",
-      "url": "https://github.com/nexelia/NexeliaWRT/releases/download/ax50-first-install-test-20261222/NexeliaWRT-AX50-v1-EU-7.3.7-2026.12.21-RTM.03-fullimage-TEST.img",
+      "url": "https://github.com/nexelia/NexeliaWRT/releases/download/ax50-first-install-test-20261222-r2/NexeliaWRT-AX50-v1-EU-7.3.7-2026.12.21-RTM.03-fullimage-TEST.img",
       "management_ip": "192.168.1.231",
       "status": "Test sprzętowy stock B → A zaliczony"
     },
@@ -20,7 +20,7 @@
       "description": "Eksperymentalna baza OpenWrt. Czysty obraz ma domyślne DHCP LAN; zachowana konfiguracja routera może zmienić adres i porty.",
       "filename": "OpenWrt-AX50-v1-EU-6.18.67-2026.12.21-OWC.03-fullimage-TEST.img",
       "sha256": "84657abe790fd27b9a5f4b869ec4fc96963c7aa9d1443d8b6c7e8c1912ca2522",
-      "url": "https://github.com/nexelia/NexeliaWRT/releases/download/ax50-first-install-test-20261222/OpenWrt-AX50-v1-EU-6.18.67-2026.12.21-OWC.03-fullimage-TEST.img",
+      "url": "https://github.com/nexelia/NexeliaWRT/releases/download/ax50-first-install-test-20261222-r2/OpenWrt-AX50-v1-EU-6.18.67-2026.12.21-OWC.03-fullimage-TEST.img",
       "management_ip": "192.168.1.1",
       "status": "Obraz laboratoryjny; czysty start wymaga testu"
     }

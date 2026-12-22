@@ -13,9 +13,11 @@ require UART recovery. Use stable power and keep backups.
 ## Current validation
 
 The CLI engine has physically installed RTM.03 and OWC.03 from stock on one
-AX50. The Debian and Windows GUIs passed image, hash, and simulated A/B tests.
-The GUI with Paramiko passed read-only tests on the physical router. A full
-stock-to-firmware write using the packaged GUI is pending. OWC.03 previously
+AX50. On 2026-12-22, the GUI worker from this source installed RTM.03 from
+stock B into inactive A; kernel and rootfs read-back hashes matched the image,
+and RTM.03 booted. The packaged Debian and Windows GUIs passed image, hash,
+and simulated A/B tests. A full write using either packaged executable is
+pending. OWC.03 previously
 booted with a preserved OpenWrt overlay that changed LAN to 192.168.77.1 and
 disabled DHCP. A clean boot requires physical verification.
 

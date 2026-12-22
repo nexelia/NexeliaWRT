@@ -121,7 +121,11 @@ class RouterSSH:
                     timeout=15, banner_timeout=15, auth_timeout=15,
                     allow_agent=True, look_for_keys=self.identity_file is None)
         if self.identity_file:
-            opts["key_filename"] = self.identity_file
+            if Path(self.identity_file).parent.name.startswith("ax50-unlock-"):
+                opts["pkey"] = paramiko.RSAKey.from_private_key_file(self.identity_file)
+                opts["disabled_algorithms"] = {"pubkeys": ["rsa-sha2-256", "rsa-sha2-512"]}
+            else:
+                opts["key_filename"] = self.identity_file
         elif not batch_mode:
             opts["password"] = ""
         try:

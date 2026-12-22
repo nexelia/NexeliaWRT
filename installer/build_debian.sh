@@ -26,7 +26,7 @@ install -m 644 "$repo/installer/nexelia-wrt.png" \
 install -m 644 "$repo/installer/README.md" "$stage/usr/share/doc/nexelia-ax50-installer/README.md"
 cat > "$stage/DEBIAN/control" <<'EOF'
 Package: nexelia-ax50-installer
-Version: 0.1.0~rc1
+Version: 0.1.0~rc2
 Section: net
 Priority: optional
 Architecture: amd64
@@ -36,7 +36,7 @@ Description: AX50 v1 EU first installation tool
  Installs NexeliaWRT or a test OpenWrt image from stock TP-Link firmware.
 EOF
 dpkg-deb --build --root-owner-group "$stage" \
-  "$out/nexelia-ax50-installer_0.1.0-rc1_amd64.deb"
-dpkg-deb --contents "$out/nexelia-ax50-installer_0.1.0-rc1_amd64.deb" > "$out/deb-contents.txt"
-(cd "$out" && sha256sum nexelia-ax50-installer_0.1.0-rc1_amd64.deb > SHA256SUMS)
-echo "Built $out/nexelia-ax50-installer_0.1.0-rc1_amd64.deb"
+  "$out/nexelia-ax50-installer_0.1.0-rc2_amd64.deb"
+dpkg-deb --contents "$out/nexelia-ax50-installer_0.1.0-rc2_amd64.deb" > "$out/deb-contents.txt"
+(cd "$out" && sha256sum nexelia-ax50-installer_0.1.0-rc2_amd64.deb > SHA256SUMS)
+echo "Built $out/nexelia-ax50-installer_0.1.0-rc2_amd64.deb"

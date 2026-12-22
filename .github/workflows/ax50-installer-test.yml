@@ -24,7 +24,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           New-Item -ItemType Directory -Force installer/images | Out-Null
-          gh release download ax50-first-install-test-20261222 --repo ${{ github.repository }} --pattern '*.img' --dir installer/images
+          gh release download ax50-first-install-test-20261222-r2 --repo ${{ github.repository }} --pattern '*.img' --dir installer/images
           $env:QT_QPA_PLATFORM = 'offscreen'
           python installer/test_engine_sim.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -54,4 +54,4 @@ jobs:
           $hash = (Get-FileHash release-win/NexeliaAX50.exe -Algorithm SHA256).Hash.ToLower()
           "$hash  NexeliaAX50.exe" | Out-File -Encoding ascii release-win/SHA256SUMS
           Compress-Archive -Path release-win/* -DestinationPath NexeliaAX50-test-windows-x64.zip
-          gh release upload ax50-first-install-test-20261222 NexeliaAX50-test-windows-x64.zip --repo ${{ github.repository }} --clobber
+          gh release upload ax50-first-install-test-20261222-r2 NexeliaAX50-test-windows-x64.zip --repo ${{ github.repository }} --clobber
