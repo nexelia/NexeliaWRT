@@ -1,6 +1,8 @@
 name: AX50 installer test build
 on:
   workflow_dispatch:
+  push:
+    branches: [codex/ax50-installer-test]
 permissions:
   contents: write
 jobs:
