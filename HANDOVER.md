@@ -79,3 +79,22 @@ RTM.04 na bazie podpisanego RTM.03, zachować jądro i konfigurację,
 zweryfikować podpis obrazów i pakietu oraz pobieranie z działającego
 AX50. Instalację użytkownik chce wykonać z panelu pod prowadzeniem.
 Nie uruchamiać zapisu NAND w ramach sprawdzenia/pobierania.
+
+### RTM.04 gotowe do pobrania OTA
+
+Obraz 2026.12.24-RTM.04, SHA-256
+271d44c4210f9ef872b2dee82ab54e7e2261eeae83bd36ac3a24c0147dcc716e,
+9575246 B. Podpisano istniejącym kluczem cccb68627c66a05a. Weryfikacja
+ucert i APK poprawna; jądro identyczne z RTM.03, manifest ax50-ab-v2,
+limity obu banków i sumy części poprawne. Skrypt budowy korzysta z
+prywatnego katalogu podpisującego i narzędzi hosta istniejącej kompilacji.
+Test QEMU MIPS rzeczywistych BusyBox/UCI obrazu: 16 odczytów, filtr
+źródła, oba przełączniki PASS. Eksport YAML LuCI: PASS, oba warianty,
+jednostki, identyfikatory, brakujące dane i walidacja adresów.
+Fizyczny AX50 nadal RTM.03 A: validate_firmware_image valid=true,
+allow_backup=true i poprawne podpisy; sysupgrade -T exit 0. Nie
+wykonano flashowania ani restartu. Przygotowano podpisany kanał AB
+do istniejącej ścieżki /updates/ax50-v1-eu/nexeliawrt. Aktualizator
+w działającym obrazie zapisuje aktualny bank z RAM, zachowując drugi.
+Podczas kontrolowanej aktualizacji użytkownik zachowuje konfigurację.
+Nowy dodatek domyślnie wyłączony, aktywacja w System → Home Assistant.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the AX50 bank-A-only sysupgrade payload; append OpenWrt metadata afterwards."""
+"""Build the AX50 A/B sysupgrade payload; append OpenWrt metadata afterwards."""
 import argparse,hashlib,io,json,os,struct,tarfile,zlib
 import lzma
 from pathlib import Path
@@ -27,7 +27,7 @@ def build(kernel,rootfs,output):
         raise ValueError('Unsafe AX50 U-Boot LZMA input/output overlap margin')
     if root[:4]!=b'hsqs' or not 96<=struct.unpack_from('<Q',root,40)[0]<=len(root):
         raise ValueError('Expected complete little-endian squashfs rootfs')
-    manifest={'format':'ax50-a-v1','board':'tplink,archer-ax50-v1'}
+    manifest={'format':'ax50-ab-v2','board':'tplink,archer-ax50-v1'}
     for key,data in parts.items():
         manifest[key]={'size':len(data),'sha256':hashlib.sha256(data).hexdigest()}
     parts['CONTROL']=b'BOARD=tplink,archer-ax50-v1\n'
