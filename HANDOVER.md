@@ -286,3 +286,20 @@ Baza: podpisane RTM.07, kernel/sterowniki bez zmian, poprawki panelu249a2f6f01.
 Zweryfikować nowy rootfs, podpisy, limity A/B, domyślne zasoby r08c,
 konfigurację nazw urządzeń i walidację na fizycznym AX50. Po publikacji
 pobrać obraz przez działający aktualizator, bez wywoływania install.
+
+### RTM.08 opublikowane; zasada kolejnych wydań
+
+Kanałstable:2026.12.24-RTM.08,12524366 B, SHA-256
+ e351f8df3dc2fe3c02218f80bfa23c1c233b1f2f17d914f5132c36b4fb56d31d.
+W katalogu wydania na git.nexelia.pl podpisany obraz/zmiany, poprawka źródeł,
+pochodzenieOUI, instrukcja i wyniki testów. Źródła commit a9d900fae6.
+Pobranie z przyciskuPobierz uruchomiono przed ostatnią wiadomością użytkownika;
+aktualizator zakończył ready dlaRTM.08. Nie uruchomiono instalacji; system
+nadalRTM.07. Usunięto tylko tymczasową kopię obrazu używaną do walidacji,
+pozostawiając gotowy obraz aktualizatora.
+
+Użytkownik doprecyzował: kolejne wydania tylko budować, testować i publikować.
+Sprawdzenie aktualizacji, pobieranie oraz instalację z panelu wykonuje sam.
+Nie klikać tych czynności ani nie uruchamiać ich przez CLI, chyba że wyraźnie
+zleci test konkretnego kroku. Walidacja pliku i testy bez zapisu nadal w zakresie.
+Pełnego rozruchuRTM.08 jeszcze nie potwierdzono — oczekuje na instalację użytkownika.
