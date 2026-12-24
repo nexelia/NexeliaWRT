@@ -22,3 +22,9 @@ Użyto wbudowanego imagegen: zachowaj istniejący router, ujęcie, kulistą
 orbitę, wstęgi, znaczniki i poświatę; usuń otaczający interfejs i stały
 napis statusu; przezroczyste tło. Wszystkie widoki używają tego samego
 pliku ax50.png. Pierścienie CSS na pulpicie są wyłączone.
+
+Finalna korekta: router pozostał pierwotnym oddzielnym ax50.png.
+Wyłącznie otoczkę zastąpiono osobnym orbit.png umieszczonym za nim.
+Wykresy korzystają z wygładzonych SVG i przezroczystych gradientów,
+bez wartości przykładowych. Ikony pochodzą z prostych ścieżek SVG
+zapisanych jako kod źródłowy w icons/.

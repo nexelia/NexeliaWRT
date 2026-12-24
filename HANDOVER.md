@@ -198,3 +198,20 @@ porównanie wszystkich źródeł z rootfs oraz praw odczytu zasobów PASS.
 Fizyczny walidator AX50: RTM.06 valid=true, allow_backup=true;
 sysupgrade -T exit0. Kernel identyczny z bazowymRTM.05, układAB-v2.
 Nie uruchomiono pełnego RTM.06 ani zapisu nowego obrazu na urządzeniu.
+
+### RTM.06 opublikowane do kontrolowanej instalacji
+
+Podpisany obraz ma12176206 B i SHA-256
+e25226e38b2269f8fb4bee7b13bb8a949ffba57f67e73e63c22da46b94b79498.
+KanałAB stable na git.nexelia.pl wskazuje2026.12.24-RTM.06. W katalogu
+wersji są podpisane zmiany, źródłowa poprawka względemRTM.05, instrukcja,
+NOTICE i ograniczenia prób. Obraz zweryfikowano na fizycznymAX50 przez
+validate_firmware_image i sysupgrade -T, bez zapisu. Rzeczywisty
+aktualizator RTM.05 pobrał podpisaną listę i rozpoczął pobieranieRTM.06.
+Przed uznaniem rozruchu za potwierdzony sprawdzić wersję i usługi po
+instalacji użytkownika. Nie uruchomiono samodzielnie install/reboot.
+
+Ostatnia poprawka dotyczyła prawaodczytu zasobów aktualizatora i cache;
+normalny formularz aktualizacji oraz Sprawdź aktualizacje działają.
+Na390px potwierdzono ponownie brak rozwiniętych naraz podmenu, pełną
+szerokość polaIPv4 oraz brak przewijania poziomego formularzaHA.
