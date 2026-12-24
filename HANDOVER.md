@@ -120,3 +120,24 @@ pobraniem, a instalacja dopiero po poprawnej weryfikacji. Lista zmian
 będzie podpisana istniejącym kluczem i związana z wersją i SHA obrazu.
 RTM.04 pozostaje aktywnym kanałem; RTM.05 przygotować bez zmiany kanału
 i bez zapisu routera. AX50 nadal RTM.03 przy rozpoczęciu.
+
+### RTM.05 — zakończenie prób przed instalacją
+
+Obraz 2026.12.24-RTM.05, 9575246 B, SHA-256
+4529069ae98014574ab237497e3d5b127303ed4990e5e865209979930bd35dfb.
+Jądro zachowano z RTM.04/RTM.03. Do rootfs włączono nowy panel i worker
+weryfikujący podpisane opisy zmian powiązane z wersją i SHA obrazu.
+Pobierz nie instaluje; upgrade po potwierdzeniu pobiera i instaluje
+wyłącznie po pełnej weryfikacji. Pasek: fazy orientacyjne, realne bajty
+pobierania, zapis i restart bez pozornego procentu.
+
+Osiem testów odizolowanego workera PASS: A/B, pobierz bez zapisu,
+pobierz+instaluj, uszkodzony obraz, odrzucenie walidacji, podpis opisu,
+opis innego obrazu, rzeczywiste bajty i wykrycie przerwania. Wszystkie
+operacje flash w tych testach są atrapami. Test UI Node PASS: przyciski,
+potwierdzenie, rozdzielenie pobierania i instalacji, brak procentu
+podczas zapisu. Status JSON sprawdzono rzeczywistym MIPS jshn/BusyBox
+przez QEMU. Podpisy obrazu, APK i kanału oraz tożsamość plików rootfs
+ze źródłami poprawne. Fizyczny AX50 uruchomił już RTM.04, następnie
+zweryfikował RTM.05: valid=true, allow_backup=true, sysupgrade -T exit0.
+Nie zapisano RTM.05 na NAND. Przygotowano nowy podpisany kanał z opisem.

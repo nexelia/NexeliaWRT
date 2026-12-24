@@ -1,0 +1,7 @@
+{
+  "luci-nexelia-update": {
+    "description": "Check and install signed NexeliaWRT releases on the AX50 v1 EU",
+    "read": { "ubus": { "nexelia.update": [ "status" ] } },
+    "write": { "ubus": { "nexelia.update": [ "check", "upgrade", "download", "install", "discard" ] } }
+  }
+}

@@ -1,0 +1,13 @@
+NexeliaWRT RTM.05 — aktualizacje online
+
+• Lista zmian dla wybranego wydania, sprawdzana podpisem Nexelii.
+• Przycisk „Sprawdź aktualizacje”, także gdy obraz jest już pobrany.
+• „Pobierz” — pobranie i weryfikacja bez instalacji.
+• „Pobierz i zaktualizuj” — jedno potwierdzenie, następnie pobranie, weryfikacja i instalacja.
+• Pasek etapów aktualizacji oraz rzeczywista ilość pobranych danych.
+• Podczas zapisu i restartu wskaźnik trwającej operacji bez pozornego procentu.
+• Komunikaty uwzględniają pracę zarówno z banku A, jak i B.
+• Zachowany opcjonalny dodatek Home Assistant z RTM.04.
+
+Ustawienia zostają zachowane. Zapis dotyczy bieżącego banku, drugi pozostaje bez zmian.
+Jądro i sterowniki są takie same jak w RTM.04. Po instalacji router uruchomi się ponownie.

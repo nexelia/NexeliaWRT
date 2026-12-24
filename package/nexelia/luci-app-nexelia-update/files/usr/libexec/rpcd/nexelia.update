@@ -1,0 +1,24 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# rpcd provides the authenticated ubus session and enforces the read/write ACL.
+case "$1" in
+list)
+    echo '{"status":{},"check":{},"upgrade":{"digest":"str"},"download":{"digest":"str"},"install":{"digest":"str"},"discard":{}}'
+    ;;
+call)
+    case "$2" in
+        status|check|discard) exec /usr/libexec/nexelia-update "$2" ;;
+        download|install|upgrade)
+            . /usr/share/libubox/jshn.sh
+            IFS= read -r request || [ -n "$request" ] || exit 1
+            json_load "$request" || exit 1
+            json_get_var digest digest
+            case "$digest" in ''|*[!0-9a-f]*) exit 1 ;; esac
+            [ "$(printf '%s' "$digest" | wc -c)" = 64 ] || exit 1
+            exec /usr/libexec/nexelia-update "$2" "$digest"
+            ;;
+        *) exit 1 ;;
+    esac
+    ;;
+*) exit 1 ;;
+esac
