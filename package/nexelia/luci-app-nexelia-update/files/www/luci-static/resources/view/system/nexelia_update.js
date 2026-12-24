@@ -28,6 +28,8 @@ var states = {
     ready: tr('Obraz przeszedł weryfikację. Możesz go teraz zainstalować.', 'The image has been verified. You can install it now.'),
     rechecking: tr('Ponownie sprawdzam wybrany plik przed zapisem…', 'Rechecking the selected file before installation…'),
     installing: tr('Trwa aktualizacja. Nie odłączaj zasilania. Po restarcie panel połączy się ponownie.', 'Installing. Keep the router powered on. The web interface will reconnect after restart.'),
+    restarting: tr('Oczekiwanie na ponowne połączenie z routerem…', 'Waiting for the router to reconnect…'),
+    complete: tr('Router uruchomił oczekiwane wydanie.', 'The router is running the expected release.'),
     error: tr('Aktualizacja zatrzymana.', 'Update stopped.')
 };
 var errors = {
@@ -45,7 +47,7 @@ var errors = {
     install: tr('System nie rozpoczął instalacji. Sprawdź dziennik systemowy.', 'The upgrade did not start. Check the system log.'),
     interrupted: tr('Poprzednia operacja została przerwana. Sprawdź wersje ponownie.', 'The previous operation was interrupted. Check again.')
 };
-function waiting(s) { return [ 'checking', 'downloading', 'verifying', 'rechecking', 'installing' ].indexOf(s) >= 0; }
+function waiting(s) { return [ 'checking', 'downloading', 'verifying', 'rechecking', 'installing', 'restarting' ].indexOf(s) >= 0; }
 function row(name, value) {
     return E('div', { 'class': 'tr' }, [
         E('div', { 'class': 'td left', 'style': 'width:38%' }, name),
@@ -73,7 +75,7 @@ return view.extend({
                 if (!info || !Object.prototype.hasOwnProperty.call(states, info.state)) throw Error('RPC');
                 draw(info);
             }).catch(function() {
-                if (last && last.state === 'installing') return;
+                if (last && ['installing','restarting'].indexOf(last.state) >= 0) return;
                 if (last) draw(last);
                 error();
             }).finally(function() { busy = false; });
@@ -96,66 +98,91 @@ return view.extend({
             ]);
         }
         function draw(data) {
+            if (waiting(data.state) && last && !data.digest) {
+                data = Object.assign({}, data, {version:last.version, digest:last.digest, size:last.size, changelog:last.changelog});
+            }
             last = data;
             var state = data.state;
             var hasRelease = /^[0-9a-f]{64}$/.test(data.digest || '') && !!data.version && data.size > 0;
-            var content = [
-                E('h3', {}, distribution + ' · Archer AX50 v1 EU'),
-                E('p', { 'role': 'status', 'aria-live': 'polite', 'class': waiting(state) ? 'spinning' : '', 'id': 'nx-state' }, states[state] || states.error)
-            ];
-            if (state === 'error') content.push(E('div', { 'class': 'alert-message error' }, errors[data.error] || states.error));
-            var rows = [
-                row(tr('Zainstalowano', 'Installed'), data.current || '—'),
-                row(tr('Kanał', 'Update channel'), distribution + ' · ' + channel),
-                row(tr('Serwer', 'Server'), 'git.nexelia.pl')
-            ];
+            var content = [];
+            var title = hasRelease ? distribution + ' ' + data.version : distribution;
+            content.push(E('div', {'class':'nx-release-heading'}, [
+                E('span', {'class':'nx-release-symbol','aria-hidden':'true'}, [E('img', {src:L.env.media+'/icons/update.svg',alt:''})]),
+                E('div', {}, [E('span', {'class':'nx-release-badge'}, state === 'current' ? tr('Aktualna wersja','Up to date') : tr('Aktualizacje systemu','System updates')),
+                    E('h3', {}, title), E('p', {}, tr('Zainstalowano ', 'Installed ') + (data.current || '—'))]),
+                E('strong', {'class':'nx-release-size'}, hasRelease ? displaySize(data.size) : '')
+            ]));
+            content.push(E('p', { 'role':'status', 'aria-live':'polite', 'id':'nx-state' }, states[state] || states.error));
+            if (state === 'error') content.push(E('div', {'class':'alert-message error'}, errors[data.error] || states.error));
             if (hasRelease) {
-                rows.push(row(tr('Na serwerze', 'On server'), data.version + ' · ' + displaySize(data.size)));
-                rows.push(row('SHA-256', E('code', { 'style': 'white-space:normal;overflow-wrap:anywhere' }, data.digest)));
-            }
-            content.push(E('div', { 'class': 'table' }, rows));
-            if (hasRelease) {
-                content.push(E('h4', {}, tr('Co nowego w tej wersji', 'What is new')));
-                content.push(E('div', { 'style': 'white-space:pre-wrap;overflow-wrap:anywhere;max-height:24em;overflow:auto' },
-                    data.changelog || tr('Brak podpisanego opisu zmian dla tej wersji.', 'No signed release notes for this version.')));
-            }
-            if (waiting(state) || state === 'ready') {
-                var attrs = { max: 100, 'style': 'width:100%;height:1.3em', 'aria-label': tr('Postęp aktualizacji', 'Update progress') };
-                if (data.progress >= 0) attrs.value = data.progress;
-                content.push(E('progress', attrs));
-                content.push(E('p', {}, state === 'downloading' && data.size > 0
-                    ? tr('Pobrano ', 'Downloaded ') + displaySize(data.received || 0) + ' / ' + displaySize(data.size)
-                    : tr('Postęp orientacyjny według etapów. Zapis i restart mogą potrwać kilka minut.', 'Approximate progress by stage. Writing and rebooting may take several minutes.')));
+                var notes = data.changelog || tr('Brak podpisanego opisu zmian dla tej wersji.', 'No signed release notes for this version.');
+                var bullets = notes.split('\n').filter(function(line) { return /^[•*−-]\s/.test(line.trim()); }).slice(0, 4);
+                if (!bullets.length) bullets = notes.split('\n').filter(function(line) { return line.trim(); }).slice(0, 4);
+                content.push(E('section', {'class':'nx-release-notes'}, [
+                    E('h4', {}, tr('Co nowego', 'What is new')),
+                    E('ul', {}, bullets.map(function(line) { return E('li', {}, line.replace(/^\s*[•*−-]\s*/, '')); })),
+                    E('details', {}, [E('summary', {}, tr('Pełna lista zmian', 'Full release notes')), E('div', {'class':'nx-full-notes'}, notes)])
+                ]));
             }
             var buttons = [];
-            if (writable && !waiting(state)) {
-                if (state === 'available' && hasRelease) {
+            if (writable && data.error !== 'device' && data.error !== 'version') {
+                buttons.push(action(tr('Sprawdź aktualizacje', 'Check for updates'), 'cbi-button-neutral', function() { return send('check'); }));
+                if (hasRelease && ['available','downloading','verifying','rechecking','installing'].indexOf(state) >= 0) {
                     buttons.push(action(tr('Pobierz', 'Download'), 'cbi-button-neutral', function() { return send('download', data.digest); }));
                     buttons.push(action(tr('Pobierz i zaktualizuj', 'Download and update'), 'cbi-button-action important', function() { confirmUpdate(data, true); }));
                 }
-                else if (state === 'ready' && hasRelease)
-                    buttons.push(action(tr('Zainstaluj aktualizację', 'Install update'), 'cbi-button-action important', function() { confirmUpdate(data); }));
-                if (state === 'ready')
+                if (state === 'ready' && hasRelease) {
                     buttons.push(action(tr('Usuń pobrany obraz', 'Discard download'), 'cbi-button-neutral', function() { return send('discard'); }));
-                if (data.error !== 'device' && data.error !== 'version')
-                    buttons.push(action(tr('Sprawdź aktualizacje', 'Check for updates'), buttons.length ? 'cbi-button-neutral' : 'cbi-button-action', function() { return send('check'); }));
+                    buttons.push(action(tr('Zainstaluj aktualizację', 'Install update'), 'cbi-button-action important', function() { confirmUpdate(data); }));
+                }
+                buttons.forEach(function(button) { button.disabled = waiting(state); });
             }
-            if (buttons.length) content.push(E('div', { 'class': 'right', 'style': 'display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.6em;margin-top:1em' }, buttons));
-            if (!writable)
-                content.push(E('p', {}, tr('Do instalacji potrzebne są uprawnienia administratora.', 'Administrator privileges are required.')));
-            if (!['installing','rechecking'].includes(state))
-                content.push(E('p', {}, [ E('a', { 'href': L.url('admin','system','flash') }, tr('Wykonaj kopię ustawień', 'Back up settings')) ]));
+            if (buttons.length) content.push(E('div', {'class':'nx-update-actions'}, buttons));
+            if (waiting(state) || state === 'ready' || state === 'complete') {
+                var stage = state === 'downloading' ? 0 : ['verifying','rechecking','ready'].indexOf(state) >= 0 ? 1 : state === 'installing' ? 2 : state === 'restarting' ? 3 : state === 'complete' ? 4 : -1;
+                var labels = [tr('Pobieranie','Download'), tr('Weryfikacja','Verification'), tr('Instalacja','Installation'), tr('Restart','Restart')];
+                var downloaded = Math.max(0, Math.min(data.size || 0, data.received || 0));
+                var percent = data.size > 0 ? Math.floor(downloaded * 100 / data.size) : 0;
+                var attrs = {max:100, 'class':'nx-update-progress', 'aria-label':tr('Postęp bieżącego etapu','Current stage progress')};
+                if (state === 'downloading') attrs.value = percent;
+                if (state === 'ready' || state === 'complete') attrs.value = 100;
+                var caption = state === 'complete' ? tr('Aktualizacja zakończona','Update complete') : state === 'restarting' ? tr('Oczekiwanie na router','Waiting for router') : state === 'ready' ? tr('Obraz zweryfikowany', 'Image verified') : state === 'checking' ? tr('Sprawdzanie aktualizacji','Checking for updates') : labels[Math.max(0,stage)];
+                content.push(E('section', {'class':'nx-progress-card'}, [
+                    E('div', {'class':'nx-progress-heading'}, [E('strong', {}, [E('img', {'class':'nx-icon',src:L.env.media+'/icons/update.svg',alt:''}),caption]), E('span', {}, state === 'downloading' ? displaySize(downloaded) + ' / ' + displaySize(data.size) + ' · ' + percent + '%' : state === 'ready' ? tr('Gotowy do instalacji','Ready to install') : state === 'complete' ? data.current : tr('W toku…','In progress…'))]),
+                    E('progress', attrs),
+                    E('ol', {'class':'nx-update-steps'}, labels.map(function(label,index) {
+                        var done = index < stage || (state === 'ready' && index === 1);
+                        return E('li', {'class':done ? 'nx-step-done' : index === stage ? 'nx-step-active' : '', 'aria-current':index === stage ? 'step' : null}, [E('span', {'class':'nx-step-circle','aria-hidden':'true'}, done ? '✓' : ''), E('span', {}, label)]);
+                    })),
+                    E('p', {'class':'nx-progress-note'}, tr('Pasek dotyczy bieżącego etapu. Router nie podaje procentu zapisu pamięci ani restartu.', 'The bar describes the current stage. The router does not report a percentage for flash writes or restart.'))
+                ]));
+            }
+            var rows = [row(tr('Kanał','Update channel'),distribution + ' · ' + channel),row(tr('Serwer','Server'),'git.nexelia.pl')];
+            if (hasRelease) rows.push(row('SHA-256', E('code', {'style':'overflow-wrap:anywhere;white-space:normal'}, data.digest)));
+            content.push(E('details', {'class':'nx-update-details'}, [E('summary', {}, tr('Szczegóły wydania','Release details')), E('div', {'class':'table'}, rows)]));
+            if (!writable) content.push(E('p', {}, tr('Do instalacji potrzebne są uprawnienia administratora.', 'Administrator privileges are required.')));
             body.replaceChildren.apply(body, content);
             if (state === 'installing' && !reconnecting) {
                 reconnecting = true;
+                try { window.sessionStorage.setItem('nx-update-pending', JSON.stringify({version:data.version, time:Date.now()})); } catch (_) {}
                 window.setTimeout(function() {
-                    if (last.state === 'installing') ui.awaitReconnect(window.location.host);
+                    if (last.state === 'installing') {
+                        draw(Object.assign({}, last, {state:'restarting'}));
+                        ui.awaitReconnect(window.location.host);
+                    }
                 }, 30000);
             }
         }
+        try {
+            var pending = JSON.parse(window.sessionStorage.getItem('nx-update-pending') || 'null');
+            if (pending && Date.now() - pending.time < 1800000 && pending.version === initial.current) {
+                initial = Object.assign({}, initial, {state:'complete'});
+                window.sessionStorage.removeItem('nx-update-pending');
+            }
+        } catch (_) {}
         draw(initial);
         poll.add(function() {
-            if (last && waiting(last.state) && !busy) return send('status');
+            if (last && last.state !== 'restarting' && waiting(last.state) && !busy) return send('status');
         }, 2);
         return E('div', {}, [
             E('h2', {}, tr('Aktualizacje Nexelia WRT', 'Nexelia WRT updates')),

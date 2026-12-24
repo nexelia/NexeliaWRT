@@ -45,7 +45,7 @@ json_dump() { printf '%s\\n' "$J"; }
   p=self.r/'var/actions';return p.read_text().splitlines() if p.exists() else []
  def test_download_only_and_notes(self):
   s=self.query('check');self.assertEqual(s['state'],'available');self.assertIn('"test"',s['changelog'])
-  s=self.query('download',self.sha);self.assertEqual(s['state'],'ready');self.assertEqual(s['progress'],85);self.assertNotIn('write',self.actions())
+  s=self.query('download',self.sha);self.assertEqual(s['state'],'ready');self.assertEqual(s['progress'],100);self.assertNotIn('write',self.actions())
  def test_combined(self):
   self.query('check');self.assertEqual(self.query('upgrade',self.sha)['state'],'installing');self.assertEqual(self.actions(),['verify','verify','write'])
  def test_corrupt_image_never_installs(self):
@@ -64,7 +64,7 @@ json_dump() { printf '%s\\n' "$J"; }
   (state/'status').write_text(json.dumps(info));(state/'part').write_bytes(b'Q'*2097152)
   with (state/'lock').open('rb') as lock:
    fcntl.flock(lock,fcntl.LOCK_EX)
-   current=self.query('status');self.assertEqual(current['received'],2097152);self.assertEqual(current['progress'],40)
+   current=self.query('status');self.assertEqual(current['received'],2097152);self.assertEqual(current['progress'],50)
   self.assertEqual(self.query('status')['error'],'interrupted')
  def test_invalid_firmware_does_not_install(self):
   self.query('check');self.mock('sysupgrade','exit 1','sbin')

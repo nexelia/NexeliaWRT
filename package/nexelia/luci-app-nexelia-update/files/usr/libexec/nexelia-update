@@ -45,14 +45,14 @@ board_ok() {
 answer() {
     local progress=0 received=0 notes=''
     case "$1" in
-        checking) progress=5 ;;
+        checking) progress=-1 ;;
         downloading)
             if [ -f "$work/part" ]; then received=$(wc -c <"$work/part"); fi
-            [ "$size" -gt 0 ] && progress=$((10 + received * 60 / size)) || progress=10
-            [ "$progress" -le 70 ] || progress=70 ;;
-        verifying) progress=80 ;;
-        ready) progress=85 ;;
-        rechecking) progress=90 ;;
+            [ "$size" -gt 0 ] && progress=$((received * 100 / size)) || progress=0
+            [ "$progress" -le 100 ] || progress=100 ;;
+        verifying) progress=-1 ;;
+        ready) progress=100 ;;
+        rechecking) progress=-1 ;;
         installing) progress=-1 ;;
     esac
     if [ -n "$digest" ] && [ "$(cat "$work/notes-digest" 2>/dev/null)" = "$digest" ]; then

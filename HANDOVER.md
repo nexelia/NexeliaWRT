@@ -215,3 +215,18 @@ Ostatnia poprawka dotyczyła prawaodczytu zasobów aktualizatora i cache;
 normalny formularz aktualizacji oraz Sprawdź aktualizacje działają.
 Na390px potwierdzono ponownie brak rozwiniętych naraz podmenu, pełną
 szerokość polaIPv4 oraz brak przewijania poziomego formularzaHA.
+
+### 24 grudnia: korekta postępu aktualizacji po zgłoszeniu użytkownika
+
+RTM.06 uruchomiony na fizycznym AX50, potwierdzony przez system.board/SSH.
+Przed podmianą UI: status idle, brak aktywnej aktualizacji. Nowa gałąź
+codex/ax50-rtm07-updater-layout. Zakres: wyłącznie widok aktualizatora,
+CSS oraz semantyka raportowanego procentu; bez zmiany procedury zapisu.
+Pobieranie liczone z bajtów 0–100; weryfikacja/zapis bez fikcyjnego procentu.
+Kopia plików panelu przed wdrożeniem w /tmp/nexelia-updater-layout-before.tar.
+
+Wdrożono trzy pliki poprawki bez restartu i zmian konfiguracji. Fizyczny
+panel w Chrome pokazuje nowy nagłówek, kartę etapów i podpisany check.
+Backend: 8 testów PASS; Node UI PASS, także zakończenie tylko po odczycie
+oczekiwanej wersji. RTM.06 nadal oficjalnym obrazem; opublikowanych binariów
+nie zmieniano. Poprawka źródłowa musi wejść do następnego obrazu (RTM.07).
