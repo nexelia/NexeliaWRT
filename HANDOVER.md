@@ -141,3 +141,15 @@ przez QEMU. Podpisy obrazu, APK i kanału oraz tożsamość plików rootfs
 ze źródłami poprawne. Fizyczny AX50 uruchomił już RTM.04, następnie
 zweryfikował RTM.05: valid=true, allow_backup=true, sysupgrade -T exit0.
 Nie zapisano RTM.05 na NAND. Przygotowano nowy podpisany kanał z opisem.
+
+### RTM.05 — publikacja i próba odczytu na sprzęcie
+
+Kanał stable wskazuje RTM.05. RTM.04 został uruchomiony na AX50, jego
+dotychczasowy aktualizator potwierdził available RTM.05. Nowy worker
+RTM.05 uruchomiono tymczasowo z osobnym katalogiem /tmp, wyłącznie
+w trybie check/status: prawidłowo odebrał i zweryfikował opis zmian
+z publicznego serwera. Test wykrył brak twardych dowiązań plików notes
+w głównym katalogu kanału; dodano je i poprawiono skrypt deploy.
+Po poprawce rzeczywisty MIPS/jshn zwrócił pełny opis UTF-8.
+Nie zmieniono zainstalowanych plików RTM.04 ani nie wykonano zapisu
+RTM.05. Nowy panel będzie dostępny po aktualizacji do .05.

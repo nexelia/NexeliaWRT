@@ -26,6 +26,10 @@ os.chmod(src,0o755)
 for p in src.iterdir(): assert p.is_file() and not p.is_symlink();os.chmod(p,0o644)
 shutil.copytree(src,dest/version)
 os.link(dest/version/image.name,dest/image.name)
+notes=[digest+'.notes',digest+'.notes.sig']
+assert all((src/n).is_file() for n in notes) or all(not (src/n).exists() for n in notes)
+for name in notes:
+ if (dest/version/name).is_file():os.link(dest/version/name,dest/name)
 shutil.copyfile(dest/version/'stable.txt',dest/'stable.next')
 os.chmod(dest/'stable.next',0o644)
 os.replace(dest/'stable.next',dest/'stable.txt')
