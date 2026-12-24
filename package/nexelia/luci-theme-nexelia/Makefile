@@ -14,6 +14,10 @@ define Package/luci-theme-nexelia
   PKGARCH:=all
 endef
 
+define Package/luci-theme-nexelia/conffiles
+/etc/config/nexelia_devices
+endef
+
 define Build/Compile
 endef
 

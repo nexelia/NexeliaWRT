@@ -6,6 +6,9 @@
 'require poll';
 'require network';
 
+var nxMenuTitles = {"Wi-Fi client mode": "Klient Wi-Fi / relayd", "Ethernet port role": "Rola portu WAN", "AX50 AP": "Wi-Fi dla urządzeń lokalnych", "Password Policy": "Wymagania dotyczące hasła"};
+function nxMenuTitle(title) { return /^pl\b/i.test(document.documentElement.lang) && nxMenuTitles[title] ? nxMenuTitles[title] : _(title); }
+
 return baseclass.extend({
 	__init__() {
 		ui.menu.load().then((tree) => this.render(tree));
@@ -50,7 +53,7 @@ return baseclass.extend({
 			const className = 'tabmenu-item-%s %s'.format(child.name, activeClass);
 
 			ul.appendChild(E('li', { 'class': className }, [
-				E('a', { 'href': L.url(url, child.name) }, [ _(child.title) ] )]));
+				E('a', { 'href': L.url(url, child.name) }, [ nxMenuTitle(child.title) ] )]));
 
 			if (isActive)
 				activeNode = child;
@@ -101,7 +104,7 @@ return baseclass.extend({
 
     renderMainMenu(tree, url, level) {
 		const ul = level ? E('ul', { 'class': 'dropdown-menu' }) : document.querySelector('#topmenu');
-		const children = ui.menu.getChildren(tree);
+		const children = ui.menu.getChildren(tree).filter(child => !(url === 'admin/status' && child.name === 'nexelia_devices'));
 
 		if (children.length == 0 || level > 1)
 			return E([]);
@@ -114,7 +117,7 @@ return baseclass.extend({
 
 			const li = E('li', { 'class': subclass, 'data-nx-menu': child.name }, [
 				E('a', { 'class': linkclass, 'href': linkurl }, [
-					child.name === 'status' ? 'Przegląd' : _(child.title),
+					child.name === 'status' ? 'Przegląd' : nxMenuTitle(child.title),
 				]),
 				submenu
 			]);
@@ -145,7 +148,7 @@ return baseclass.extend({
 				: index === 0;
 
 			ul.appendChild(E('li', { 'class': isActive ? 'active' : '' }, [
-				E('a', { 'href': L.url(child.name) }, [ _(child.title) ])
+				E('a', { 'href': L.url(child.name) }, [ nxMenuTitle(child.title) ])
 			]));
 
 			if (isActive)

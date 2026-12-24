@@ -12,8 +12,24 @@
         ],
         "luci-rpc": [
           "getHostHints"
+        ],
+        "network.rrdns": [
+          "lookup"
         ]
-      }
+      },
+      "uci": [
+        "nexelia_devices"
+      ]
+    },
+    "write": {
+      "ubus": {
+        "nexelia.dashboard": [
+          "setname"
+        ]
+      },
+      "uci": [
+        "nexelia_devices"
+      ]
     }
   }
 }

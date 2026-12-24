@@ -14,3 +14,13 @@
 - Nowa karta postępu z czterema etapami; poprawiony procent pobierania.
 - Odświeżenie cache zasobów panelu po aktualizacji.
 - Jądro, sterowniki, konfiguracja sieci i integracja HA bez zmian względem RTM.06.
+
+### Panel po RTM.07 — polskie formularze i urządzenia
+
+- Polskie strony klienta Wi-Fi/relayd, roli portu WAN i wymagań hasła,
+  także tytuły i zakładki. Opis AP wyjaśnia zajęte radio 5GHz.
+- Spójne przyciski Zapisz / Zapisz i zastosuj; poprawka tła listy rozwijanej.
+- Urządzenia wyłącznie w głównym menu; rozpoznawanie nazw DHCP/DNS,
+  producentów MAC i trwałe własne nazwy, bez modyfikowania DHCP.
+- Usunięty nieistniejący feed intel-mips/xrx500; ogólne pakiety base dostępne.
+  Nie zapewnia to repozytorium modułów jądra dla downstreamowego targetu.

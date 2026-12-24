@@ -1,7 +1,22 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
 case "$1:$2" in
- list:) echo '{"status":{}}' ;;
+ list:) echo '{"status":{},"setname":{"mac":"String","name":"String"}}' ;;
+ call:setname)
+  . /usr/share/libubox/jshn.sh
+  json_load "$(cat)" || exit 1
+  json_get_var mac mac
+  json_get_var name name
+  printf '%s' "$mac" | grep -Eq '^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$' || exit 1
+  [ -n "$name" ] && [ "$(printf '%s' "$name" | wc -c)" -le 256 ] || exit 1
+  clean=$(printf '%s' "$name" | tr -d '[:cntrl:]')
+  [ "$clean" = "$name" ] || exit 1
+  id=mac_$(printf '%s' "$mac" | tr -d ':' | tr A-F a-f)
+  uci -q set "nexelia_devices.$id=host" &&
+  uci -q set "nexelia_devices.$id.mac=$mac" &&
+  uci -q set "nexelia_devices.$id.name=$name" &&
+  uci -q commit nexelia_devices || exit 1
+  echo '{"saved":true}' ;;
  call:status)
   . /usr/share/libubox/jshn.sh
   metrics=$(/usr/libexec/nexelia-metrics)

@@ -250,3 +250,30 @@ Z przycisku Pobierz w Chrome pobrano obraz z publicznego repo; backend
 zakończył ready dla2026.12.24-RTM.07. Widoczna karta weryfikacji zgodna
 z etapami; instalacji nie uruchamiano. Router nadalRTM.06, gotowy do
 kliknięcia Zainstaluj aktualizację. Zachowane sieć i konfiguracjaHA.
+
+### 24 grudnia: polskie formularze, pakiety i identyfikacja urządzeń
+
+AX50 działa już na RTM.07. Użytkownik zgłosił brak tłumaczeń trzech stron,
+niejasny opis AP, przyciski zapisu, powtórzenie menu i brak nazw urządzeń.
+Repozytorium upstream intel-mips/xrx500 zwraca404 — target downstream;
+nie należy podmieniać go na Lantiq. Poprawka usuwa dokładnie ten błędny feed,
+zachowując działający ogólny base. Bez instalacji i podmiany pakietów.
+5GHz jest aktywnym klientem do routera nadrzędnego; opis AP wyjaśnia to
+bez uruchamiania drugiego AP i bez zmian sieci. Identyfikacja łączy nazwy
+DHCP/DNS, producenta i własne nazwy w niezależnej konfiguracji; MAC prywatny
+nie otrzymuje zgadywanego producenta. Źródło OUI i uwagi w OUI-SOURCE.md.
+
+Poprawki działają na bieżącym RTM.07 w overlay. Kopia sprzed zmian:
+~/.local/share/nexelia-ax50/panel-polish-before.tar (prywatna, poza Git).
+Nowy widok nazw używa ściśle ograniczonego nexelia.dashboard.setname;
+nie zatwierdza globalnych zmian UCI i nie zmienia DHCP. Początkowy test
+wykrył brak możliwości commit z GUI; zastąpiono go dedykowanym setterem.
+Stary delta testowy usunięty tylko dla nexelia_devices, bez zmian sieci.
+Istniejącym sesjom administratora odświeżono wyłącznie uprawnienie setname.
+Baza producentów40 538 prefiksów z Wireshark; pochodzenie/hasha wOUI-SOURCE.md.
+Wersjonowane zasoby r08c zapobiegają starym widokom z cache. Chrome:
+polskie3formularze i zakładka, jasny opis AP, dropdownzapisu, menu i alias
+ESP32 po przeładowaniu PASS. Aktualizuj listy:928 pakietów, bez404.
+Przygotowany scripts/ax50-home-build-rtm08.sh włącza poprawki do następnego
+obrazu; RTM.08 jeszcze nie zbudowane ani opublikowane. Publiczny stableRTM.07
+nie został podmieniony. Aktualizator i jądro bez zmian w tej poprawce panelu.
