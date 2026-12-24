@@ -111,3 +111,12 @@ Nie uruchomiono install ani sysupgrade zapisującego NAND. Panel LuCI
 otwarto w przeglądarce do samodzielnego logowania i instalacji.
 Po restarcie wymagana kontrola RTM.04, usług sieciowych i dodatku HA.
 Integracja wymaga włączenia i aktualnego prywatnego adresu HA.
+
+## RTM.05 — panel aktualizacji: rozpoczęcie
+
+Użytkownik zlecił listę zmian i opcje Sprawdź aktualizacje, Pobierz oraz
+Pobierz i zaktualizuj. Przy drugiej opcji potwierdzenie nastąpi przed
+pobraniem, a instalacja dopiero po poprawnej weryfikacji. Lista zmian
+będzie podpisana istniejącym kluczem i związana z wersją i SHA obrazu.
+RTM.04 pozostaje aktywnym kanałem; RTM.05 przygotować bez zmiany kanału
+i bez zapisu routera. AX50 nadal RTM.03 przy rozpoczęciu.
