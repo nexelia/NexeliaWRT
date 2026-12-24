@@ -13,3 +13,7 @@ RTM.07: 10 testów backendu PASS; chwilowy błąd pobierania przechodzi po
 ponowieniu, trwały daje network i nie uruchamia zapisu. Na fizycznym AX50
 trzy kolejne pełne check zakończone current. Przyczyna wcześniejszego
 pojedynczego network nie jest potwierdzona; nie deklarujemy jej usunięcia.
+
+Po publikacjiRTM.07: pobranie z przycisku Pobierz w panelu fizycznegoAX50,
+kontrola podpisu/rozmiaru/hash/zgodności i sysupgrade -T zakończone ready.
+Nie uruchamiano install/reboot; test pełnego rozruchuRTM.07 nadal oczekuje.

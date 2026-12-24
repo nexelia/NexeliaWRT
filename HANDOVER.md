@@ -241,3 +241,12 @@ przyczyny nie potwierdzono. Dodano do trzech prób w dotychczasowym
 w tym chwilowy/trwały błąd sieci. Wersjonowane zasoby r07 odświeżają cache.
 AdGuard Home omówiony jako osobny dodatek; nie jest częścią RTM.07.
 W relayd wymaga wskazania AX50 jako DNS klientów; sam most nie filtruje DNS.
+
+RTM.07 opublikowane w kanale stable na git.nexelia.pl. Obraz 12176206 B,
+SHA-256 95d1dfd26ba521f0c61e168dc968c5def417961df1052e5cf118e4a224599423.
+Źródła: commit72c733fb3a, poprawka doRTM.06 i opis testów przy wydaniu.
+Fizyczny AX50: valid=true, allow_backup=true, sysupgrade -T exit0.
+Z przycisku Pobierz w Chrome pobrano obraz z publicznego repo; backend
+zakończył ready dla2026.12.24-RTM.07. Widoczna karta weryfikacji zgodna
+z etapami; instalacji nie uruchamiano. Router nadalRTM.06, gotowy do
+kliknięcia Zainstaluj aktualizację. Zachowane sieć i konfiguracjaHA.
