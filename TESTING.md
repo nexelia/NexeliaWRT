@@ -29,3 +29,16 @@ poprawione przyciski wraz z rozwijaną częścią Zapisz i zastosuj.
 Zapis nazwy ESP32 z GUI i ponowny odczyt po przeładowaniu PASS.
 Przycisk Aktualizuj listy zwrócił OK:928 distinct packages available, bez404.
 Nie instalowano dodatkowych pakietów i nie zmieniano sieci ani haseł.
+
+### Obraz RTM.08
+
+Zbudowany i podpisany z RTM.07:12524366 B, SHA-256
+e351f8df3dc2fe3c02218f80bfa23c1c233b1f2f17d914f5132c36b4fb56d31d.
+PASS: podpisy firmware/APK, limity A/B, wszystkie źródła panelu w rootfs,
+prawa HTTP, releaseRTM.08, aliaszasobówr08c, pusty domyślny plik nazw;
+kernel identyczny bajtowo zRTM.07. Node panel i UI aktualizatora PASS;
+10 testów backendu aktualizatora PASS. QEMU MIPS:16 odczytówHA, filtr źródła,
+przełączniki PASS; oba eksportyYAML i szablonyJinja PASS.
+Fizyczny AX50:validate_firmware_image valid=true, allow_backup=true,
+signature/device_match=true; sysupgrade-T exit0. /etc/config/nexelia_devices
+jest uwzględniony w sysupgrade-l. Nie uruchomiono install/reboot.

@@ -24,3 +24,9 @@
   producentów MAC i trwałe własne nazwy, bez modyfikowania DHCP.
 - Usunięty nieistniejący feed intel-mips/xrx500; ogólne pakiety base dostępne.
   Nie zapewnia to repozytorium modułów jądra dla downstreamowego targetu.
+
+### 2026.12.24-RTM.08
+
+Wydanie powyższych poprawek panelu w podpisanym obrazie do aktualizacji online.
+Kernel i sterowniki zachowane z RTM.07. Własne nazwy urządzeń są konfiguracją
+zachowywaną przy aktualizacji. Pełny rozruch oczekuje na instalację użytkownika.
