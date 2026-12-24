@@ -81,12 +81,27 @@ fail() {
     exit 1
 }
 fetch() {
-    # Two independent limits, a per-request timeout and a maximum file size.
-    # No URL, hostname, client flags or local paths are accepted from the client.
-    ( ulimit -f "$3" || exit 1
-      exec timeout -s KILL "$4" uclient-fetch --no-proxy -q -T 40 \
-        --ca-certificate=/etc/ssl/certs/ca-certificates.crt -O "$2" "$base/$1" )
+    # Retry twice within the original total deadline. Timeout directly owns
+    # the fetch process, so it cannot leave a downloader running after failure.
+    # No client-selected URL/options and no relaxation of TLS or signatures.
+    local attempt=1 budget=$((($4 - 3) / 3))
+    [ "$budget" -gt 0 ] || return 1
+    while [ "$attempt" -le 3 ]; do
+        rm -f "$2"
+        if ( ulimit -f "$3" || exit 1
+             exec timeout -s KILL "$budget" uclient-fetch --no-proxy -q -T 40 \
+               --ca-certificate=/etc/ssl/certs/ca-certificates.crt -O "$2" "$base/$1" ); then
+            return 0
+        fi
+        logger -t nexelia-update "network request failed (attempt $attempt/3)"
+        [ "$attempt" -lt 3 ] || break
+        sleep "$attempt"
+        attempt=$((attempt + 1))
+    done
+    rm -f "$2"
+    return 1
 }
+
 manifest() {
     local envelope="$1" kind model target bank channel ver bytes hash rest
     [ -f "$envelope" ] && [ "$(wc -c <"$envelope")" -le 2048 ] &&

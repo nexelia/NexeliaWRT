@@ -8,3 +8,8 @@ brak procentu zapisu/weryfikacji/restartu, zgodność wersji po restarcie.
 Fizyczny AX50 uruchomiony na RTM.06, sprawdzenie kanału w przeglądarce
 z nowym UI. Poprawka wgrana do działającego panelu bez restartu.
 Nie wykonywano kolejnej instalacji firmware wyłącznie dla testowania paska.
+
+RTM.07: 10 testów backendu PASS; chwilowy błąd pobierania przechodzi po
+ponowieniu, trwały daje network i nie uruchamia zapisu. Na fizycznym AX50
+trzy kolejne pełne check zakończone current. Przyczyna wcześniejszego
+pojedynczego network nie jest potwierdzona; nie deklarujemy jej usunięcia.

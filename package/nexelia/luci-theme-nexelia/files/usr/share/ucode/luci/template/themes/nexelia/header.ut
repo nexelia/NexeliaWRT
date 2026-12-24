@@ -31,8 +31,8 @@
 		{% endif %}
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="darkreader-lock">
-		<link rel="stylesheet" href="{{ media }}/cascade.css?v=nexelia-orbit-r06">
-		<link rel="stylesheet" media="only screen and (max-device-width: 854px)" href="{{ media }}/mobile.css?v=nexelia-orbit-r06" />
+		<link rel="stylesheet" href="{{ media }}/cascade.css?v=nexelia-orbit-r07">
+		<link rel="stylesheet" media="only screen and (max-device-width: 854px)" href="{{ media }}/mobile.css?v=nexelia-orbit-r07" />
 		<link rel="icon" href="{{ media }}/logo.png" sizes="48x48">
 		
 		{% if (dispatched?.css): %}

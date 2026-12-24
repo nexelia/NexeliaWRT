@@ -21,6 +21,7 @@ class Worker(unittest.TestCase):
   self.put('web/'+self.sha+'.bin',self.image)
   self.put('web/'+self.sha+'.notes',f'{self.version} {self.sha}\nZmiany: "test"\nNowy panel.\n');self.sign('web/'+self.sha+'.notes','web/'+self.sha+'.notes.sig')
   self.put('web/meta',json.dumps({'version':dict(dist='NexeliaWRT',target='intel-mips/xrx500',board='tplink_archer-ax50-v1',version=self.version)}))
+  self.mock('logger','exit 0')
   self.mock('awk','exec /usr/bin/mawk "$@"')
   self.mock('df','echo "tmpfs 65536 0 65536 0% /tmp"')
   self.mock('uclient-fetch','for last; do :; done; cp "/web/${last##*/}" "$7"')
@@ -46,6 +47,12 @@ json_dump() { printf '%s\\n' "$J"; }
  def test_download_only_and_notes(self):
   s=self.query('check');self.assertEqual(s['state'],'available');self.assertIn('"test"',s['changelog'])
   s=self.query('download',self.sha);self.assertEqual(s['state'],'ready');self.assertEqual(s['progress'],100);self.assertNotIn('write',self.actions())
+ def test_transient_network_failure_retried(self):
+  self.mock('uclient-fetch', 'if [ ! -f /var/retried ]; then touch /var/retried; exit 4; fi; for last; do :; done; cp "/web/${last##*/}" "$7"')
+  self.assertEqual(self.query('check')['state'],'available')
+ def test_persistent_network_failure_stops(self):
+  self.mock('uclient-fetch','exit 4')
+  self.assertEqual(self.query('check')['error'],'network');self.assertEqual(self.actions(),[])
  def test_combined(self):
   self.query('check');self.assertEqual(self.query('upgrade',self.sha)['state'],'installing');self.assertEqual(self.actions(),['verify','verify','write'])
  def test_corrupt_image_never_installs(self):

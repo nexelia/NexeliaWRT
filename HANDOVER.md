@@ -230,3 +230,14 @@ panel w Chrome pokazuje nowy nagłówek, kartę etapów i podpisany check.
 Backend: 8 testów PASS; Node UI PASS, także zakończenie tylko po odczycie
 oczekiwanej wersji. RTM.06 nadal oficjalnym obrazem; opublikowanych binariów
 nie zmieniano. Poprawka źródłowa musi wejść do następnego obrazu (RTM.07).
+
+### RTM.07 — ponawianie pobierania i wydanie poprawki
+
+Użytkownik zgłosił błąd network po wcześniejszym sprawdzeniu UI. W chwili
+odczytu router raportował już current. Osiem bezpośrednich pobrań HTTPS
+oraz trzy kolejne pełne sprawdzenia kanału powiodły się; historycznej
+przyczyny nie potwierdzono. Dodano do trzech prób w dotychczasowym
+łącznym limicie czasu, bez zmiany TLS i kontroli podpisów. Testy: 10 PASS,
+w tym chwilowy/trwały błąd sieci. Wersjonowane zasoby r07 odświeżają cache.
+AdGuard Home omówiony jako osobny dodatek; nie jest częścią RTM.07.
+W relayd wymaga wskazania AX50 jako DNS klientów; sam most nie filtruje DNS.
