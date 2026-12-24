@@ -1,0 +1,14 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+case "$1:$2" in
+ list:) echo '{"status":{}}' ;;
+ call:status)
+  . /usr/share/libubox/jshn.sh
+  metrics=$(/usr/libexec/nexelia-metrics)
+  json_load "$metrics" || exit 1
+  json_add_boolean ha_enabled "$(uci -q get ax50_home.main.enabled || echo 0)"
+  if pidof relayd >/dev/null; then json_add_boolean relayd 1; else json_add_boolean relayd 0; fi
+  json_add_string release "$(cat /etc/ax50-release)"
+  json_dump ;;
+ *) exit 1 ;;
+esac

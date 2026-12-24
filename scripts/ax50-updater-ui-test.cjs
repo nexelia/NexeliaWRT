@@ -9,7 +9,7 @@ let calls=[],modal,task;
 const data={state:'available',current:'RTM.04',version:'RTM.05',digest:'a'.repeat(64),size:9000000,changelog:'Nowe funkcje <script>test</script>',progress:0};
 const view=new Function('rpc','document','view','L','E','ui','poll','window',src)(
  {declare:d=>(digest)=>{calls.push([d.method,digest]);return Promise.resolve({...data,state:'downloading'});}},
- {documentElement:{lang:'pl'}},{extend:x=>x},{hasViewPermission:()=>true,url:()=>'/backup'},node,
+ {documentElement:{lang:'pl'}},{extend:x=>x},{env:{media:'/luci-static/nexelia'},hasViewPermission:()=>true,url:()=>'/backup'},node,
  {showModal:(t,c)=>modal=c,hideModal:()=>{},addNotification:()=>{},awaitReconnect:()=>{}},{add:f=>task=f},{setTimeout:()=>{},location:{host:'test'}});
 async function main(){
  const screen=view.render(data);let buttons=all(screen,'button');

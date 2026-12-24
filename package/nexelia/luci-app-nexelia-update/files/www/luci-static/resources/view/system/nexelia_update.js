@@ -160,7 +160,13 @@ return view.extend({
         return E('div', {}, [
             E('h2', {}, tr('Aktualizacje systemu', 'Firmware updates')),
             E('div', { 'class': 'cbi-map-descr' }, tr('Wydania przygotowuje i podpisuje Nexelia. Router niczego nie zainstaluje bez Twojego potwierdzenia.', 'Nexelia builds and signs these releases. The router only installs updates after your confirmation.')),
-            body
+            E('div', {'class':'nx-update-layout'}, [body, E('aside', {'class':'nx-card nx-update-aside'}, [
+                E('img', {'class':'nx-product',src:L.env.media+'/ax50.png',alt:'TP-Link Archer AX50'}),
+                E('h3',{},tr('Twoje ustawienia zostaną zachowane', 'Your settings will be kept')),
+                E('p',{},tr('Aktualizacja zapisuje bieżący bank. Drugi bank pozostaje bez zmian.', 'The update writes the running bank and leaves the other bank intact.')),
+                E('a', {'class':'btn',href:L.url('admin','system','flash')},tr('Wykonaj kopię ustawień', 'Back up settings')),
+                E('p',{},tr('Nie odłączaj zasilania podczas zapisu i restartu.', 'Keep power connected while writing and rebooting.'))
+            ])])
         ]);
     },
     handleSaveApply: null, handleSave: null, handleReset: null

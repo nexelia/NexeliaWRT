@@ -1,0 +1,7 @@
+#!/bin/sh
+. /etc/openwrt_release
+[ "$DISTRIB_ID" = NexeliaWRT ] || exit 0
+uci -q set luci.themes.NexeliaOrbit='/luci-static/nexelia'
+uci -q set luci.main.mediaurlbase='/luci-static/nexelia'
+uci commit luci
+exit 0

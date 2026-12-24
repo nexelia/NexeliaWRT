@@ -1,0 +1,22 @@
+{
+  "admin/status": {
+    "action": {
+      "type": "firstchild",
+      "preferred": "nexelia",
+      "recurse": true
+    }
+  },
+  "admin/status/nexelia": {
+    "title": "Nexelia WRT",
+    "order": 0,
+    "action": {
+      "type": "view",
+      "path": "status/nexelia"
+    },
+    "depends": {
+      "acl": [
+        "luci-nexelia-dashboard"
+      ]
+    }
+  }
+}

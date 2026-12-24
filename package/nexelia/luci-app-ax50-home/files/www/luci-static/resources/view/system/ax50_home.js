@@ -86,7 +86,13 @@ return view.extend({
 					} catch (e) { ui.addNotification(null, E('p', {}, e.message), 'error'); }
 				}
 			}, tr('Pobierz konfigurację HA', 'Download HA configuration'));
-			return E('div', {}, [formNode,
+			var visual = E('aside', {'class':'nx-card'}, [
+                E('h3', {}, tr('Archer AX50 i Twój dom', 'Archer AX50 and your home')),
+                E('div', {'class':'nx-ha-visual'}, [E('img', {'class':'nx-product',src:L.env.media+'/ax50.png',alt:'TP-Link Archer AX50'}),E('span',{'class':'nx-home-symbol','aria-hidden':'true'},'⌂')]),
+                E('p',{},tr('16 pomiarów dostępnych po włączeniu integracji. Lista klientów jest osobną, opcjonalną funkcją.', 'Enable the integration to share 16 readings. The client list is a separate optional feature.')),
+                E('div',{'class':'nx-feature-grid'},['Procesor','Pamięć','Temperatury','Porty LAN','Sygnał Wi-Fi','Liczniki ruchu'].map(function(name){return E('div',{'class':'nx-feature'},name);}))
+            ]);
+            return E('div', {}, [E('h2',{},'Home Assistant'),E('div',{'class':'nx-integration'},[E('div',{},[formNode,E('p',{},download)]),visual]),
 				E('div', {'class':'cbi-section'}, [
 					E('h3', {}, tr('Konfiguracja Home Assistanta', 'Home Assistant configuration')),
 					E('p', {}, tr('Procesor, pamięć, temperatury, łącze Wi-Fi i porty LAN. Zakres zależy od trybu pracy routera.',
@@ -96,7 +102,6 @@ return view.extend({
 					E('pre', {}, '- !include nexelia_ax50.yaml'),
 					E('p', {}, tr('Plik używa adresu routera otwartego w przeglądarce i uwzględnia wybraną opcję listy klientów. Nie zmienia ustawień HA.',
 						'The file uses the router address in this browser and your client list selection. It does not modify HA.')),
-					download
 				])
 			]);
 		});

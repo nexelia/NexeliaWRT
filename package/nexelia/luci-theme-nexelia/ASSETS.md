@@ -1,0 +1,17 @@
+# Grafika i autorstwo
+
+Logo Nexelia: istniejący znak projektu z packages/nexelia-monitor/logo.png
+Nexelia OS. Nie zmieniano znaku ani jego kolorów.
+
+ax50.png: render wygenerowany wbudowanym imagegen na podstawie
+zatwierdzonego podglądu pulpitu. Polecenie: wyodrębnij/re-renderuj wyłącznie
+czarny czteroantenowy TP-Link Archer AX50 widoczny w centrum zaakceptowanego
+podglądu; zachowaj kształt, ujęcie lekko z góry, panele w X, otwory
+wentylacyjne, mały znak TP-Link i diody; przezroczyste tło, bez orbity,
+bez interfejsu i napisów. Jeden plik do wszystkich widoków routera.
+To ilustracja urządzenia, nie oznaczenie partnerstwa z producentem.
+
+Szablony nagłówka/stopki i nawigacja pochodzą z luci-theme-bootstrap,
+Apache-2.0, Steven Barth, David Menting, Jo-Philipp Wich i zespół LuCI.
+Zachowano informacje o autorach w plikach. CSS i panel Nexelia są
+rozwijane w Nexelii; informacje o LuCI i bazie OpenWrt są w stopce.
