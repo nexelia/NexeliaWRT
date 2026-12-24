@@ -98,3 +98,16 @@ do istniejącej ścieżki /updates/ax50-v1-eu/nexeliawrt. Aktualizator
 w działającym obrazie zapisuje aktualny bank z RAM, zachowując drugi.
 Podczas kontrolowanej aktualizacji użytkownik zachowuje konfigurację.
 Nowy dodatek domyślnie wyłączony, aktywacja w System → Home Assistant.
+
+### Kanał online uruchomiony i sprawdzony z AX50
+
+Opublikowano podpisany RTM.04 pod dotychczasową ścieżką HTTPS na
+git.nexelia.pl; stable.txt przełączono po obrazie. Katalog wersji zawiera
+źródłową poprawkę, odnośniki do kodu, instrukcję i wyniki testów.
+Dotychczasowe kanały były puste; nie zastępowano wcześniejszego obrazu.
+AX50 wykrył available, pobrał plik przez swój rzeczywisty aktualizator,
+zweryfikował go i zgłosił ready. Nadal /etc/ax50-release=RTM.03.
+Nie uruchomiono install ani sysupgrade zapisującego NAND. Panel LuCI
+otwarto w przeglądarce do samodzielnego logowania i instalacji.
+Po restarcie wymagana kontrola RTM.04, usług sieciowych i dodatku HA.
+Integracja wymaga włączenia i aktualnego prywatnego adresu HA.
