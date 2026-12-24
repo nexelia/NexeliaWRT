@@ -68,3 +68,14 @@ root z archiwum sysupgrade przy użyciu unsquashfs bez dev/console.
   i zgodność identyfikatorów oraz jednostek z Nexelia HOME.
 - Pozostaje test LuCI na fizycznym AX50 oraz sprawdzenie bieżących odczytów
   w HA po włączeniu. Nie opublikowano OTA i nie wykonano flashowania.
+
+## NexeliaWRT RTM.04 z Home Assistant i OTA — rozpoczęcie
+
+Użytkownik zlecił wbudowanie dodatku OWC.04 również w NexeliaWRT i
+przeprowadzenie aktualizacji online. AX50 nadal zgłasza RTM.03 w A.
+SSH kluczem nexelia_ax50_rest działa. Kanał HTTPS stable.txt nie został
+dotąd opublikowany (na OVH katalog kanału jest pusty). Przygotować
+RTM.04 na bazie podpisanego RTM.03, zachować jądro i konfigurację,
+zweryfikować podpis obrazów i pakietu oraz pobieranie z działającego
+AX50. Instalację użytkownik chce wykonać z panelu pod prowadzeniem.
+Nie uruchamiać zapisu NAND w ramach sprawdzenia/pobierania.
