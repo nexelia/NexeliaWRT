@@ -153,3 +153,14 @@ w głównym katalogu kanału; dodano je i poprawiono skrypt deploy.
 Po poprawce rzeczywisty MIPS/jshn zwrócił pełny opis UTF-8.
 Nie zmieniono zainstalowanych plików RTM.04 ani nie wykonano zapisu
 RTM.05. Nowy panel będzie dostępny po aktualizacji do .05.
+
+## RTM.06 Orbit — rozpoczęcie
+
+Użytkownik zatwierdził cztery rendery całego panelu: Przegląd, Wi-Fi,
+Aktualizacje, Home Assistant. Wdrażamy wspólny motyw wszystkich stron
+Nexelia WRT oraz tę samą renderowaną sylwetkę AX50 z podglądu.
+AX50 pracuje na RTM.05. Zbudować i sprawdzić motyw na rzeczywistych
+formularzach LuCI, zachowując ACL, walidację, oryginalne autorstwo LuCI
+i funkcje. Przygotować podpisane RTM.06 i opublikować OTA po testach.
+Zapis firmware użytkownik wykonuje z panelu. Obecnych ustawień sieci
+ani integracji HA nie zmieniać.
