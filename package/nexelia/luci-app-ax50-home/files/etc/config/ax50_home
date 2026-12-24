@@ -1,0 +1,3 @@
+config telemetry 'main'
+	option enabled '0'
+	option clients '0'

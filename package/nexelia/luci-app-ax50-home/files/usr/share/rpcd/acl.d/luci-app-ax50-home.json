@@ -1,0 +1,7 @@
+{
+	"luci-app-ax50-home": {
+		"description": "Configure local Home Assistant telemetry on the AX50",
+		"read": { "uci": [ "ax50_home" ] },
+		"write": { "uci": [ "ax50_home" ] }
+	}
+}
