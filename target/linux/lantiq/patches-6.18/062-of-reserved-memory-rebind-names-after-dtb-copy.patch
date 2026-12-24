@@ -5,12 +5,10 @@ under the current reserved-memory node while the old init blob is alive.
 
 --- a/drivers/of/of_reserved_mem.c
 +++ b/drivers/of/of_reserved_mem.c
-@@ -256,6 +256,18 @@
- 	if (node < 0) {
- 		pr_info("Reserved memory: No reserved-memory node in the DT\n");
+@@ -258,6 +258,18 @@ void __init fdt_scan_reserved_mem_reg_no
  		return;
-+	}
-+
+ 	}
+ 
 +	/* Dynamic names may still refer to the original appended DTB. */
 +	for (int i = 0; i < reserved_mem_count; i++) {
 +		struct reserved_mem *rmem = &reserved_mem[i];
@@ -21,6 +19,8 @@ under the current reserved-memory node while the old init blob is alive.
 +		offset = fdt_subnode_offset(fdt, node, rmem->name);
 +		if (offset >= 0)
 +			rmem->name = fdt_get_name(fdt, offset, NULL);
- 	}
- 
++	}
++
  	/* Attempt dynamic allocation of a new reserved_mem array */
+ 	if (alloc_reserved_mem_array())
+ 		return;

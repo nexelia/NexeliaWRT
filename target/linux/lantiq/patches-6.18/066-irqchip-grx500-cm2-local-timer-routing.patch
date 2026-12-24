@@ -8,7 +8,7 @@ local IRQ is changed; firmware-owned inputs are not reset.
 
 --- a/drivers/irqchip/irq-mips-gic.c
 +++ b/drivers/irqchip/irq-mips-gic.c
-@@ -530,10 +530,37 @@
+@@ -530,11 +530,38 @@ static struct irq_chip gic_local_irq_con
  	.irq_unmask		=	gic_unmask_local_irq,
  };
  
@@ -38,27 +38,28 @@ local IRQ is changed; firmware-owned inputs are not reset.
  {
  	struct gic_all_vpes_chip_data *cd;
  	int intr, cpu;
-+
+ 
 +#ifdef CONFIG_SOC_GRX500
 +	grx500_gic_update_local_irq(d, false);
 +	return;
 +#endif
- 
++
  	if (!mips_cps_multicluster_cpus())
  		return;
-@@ -550,6 +577,11 @@
- {
+ 
+@@ -551,6 +578,11 @@ static void gic_unmask_local_irq_all_vpe
  	struct gic_all_vpes_chip_data *cd;
  	int intr, cpu;
-+
+ 
 +#ifdef CONFIG_SOC_GRX500
 +	grx500_gic_update_local_irq(d, true);
 +	return;
 +#endif
- 
++
  	if (!mips_cps_multicluster_cpus())
  		return;
-@@ -721,10 +753,23 @@
+ 
+@@ -721,10 +753,23 @@ static int gic_irq_domain_map(struct irq
  	if (!gic_local_irq_is_routable(intr))
  		return -EPERM;
  

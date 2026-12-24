@@ -14,8 +14,6 @@ Signed-off-by: Krzysztof Kucharczyk <kruchczan@gmail.com>
  arch/mips/kernel/smp-cps.c | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/arch/mips/kernel/smp-cps.c b/arch/mips/kernel/smp-cps.c
-index 4dbf295..4c8870f 100644
 --- a/arch/mips/kernel/smp-cps.c
 +++ b/arch/mips/kernel/smp-cps.c
 @@ -297,7 +297,12 @@ static void __init cps_smp_setup(void)

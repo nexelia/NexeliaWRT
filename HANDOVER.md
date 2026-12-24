@@ -68,3 +68,16 @@ root z archiwum sysupgrade przy użyciu unsquashfs bez dev/console.
   i zgodność identyfikatorów oraz jednostek z Nexelia HOME.
 - Pozostaje test LuCI na fizycznym AX50 oraz sprawdzenie bieżących odczytów
   w HA po włączeniu. Nie opublikowano OTA i nie wykonano flashowania.
+
+### 24 grudnia: CI Lantiq6.18 — naprawa zgłoszenia Build Kernel
+
+Run51560524209 na tej gałęziHA zatrzymał się na odświeżaniu łatek oraz
+interaktywnych wyborach Kconfig. Odświeżono40 łatek według artefaktuCI
+(15 generic,25 lantiq); uzupełniono domyślne symboleGRX500 i wyłączono
+nieużywanyRTL8723BS naxrx500. Porównanie całej serii636 łatek:
+646 ścieżek identycznych, refresh idempotentny. Wszystkie7 konfiguracji
+Lantiq all-kmods przechodzą listnewconfig i syncconfig bez wejścia.
+Instrukcje i testy: docs/AX50-KERNEL-CI-20261224.md oraz dwa nowe skrypty.
+Pełną kompilację uruchamia ponowny push na gałąźHA. Nie zmieniano routera
+ani opublikowanych obrazówRTM.08. Nie deklarować wyniku pełnej kompilacji,
+dopóki GitHub jej nie zakończy.

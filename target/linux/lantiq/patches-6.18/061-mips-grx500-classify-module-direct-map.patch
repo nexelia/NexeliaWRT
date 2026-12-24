@@ -8,7 +8,9 @@ The same predicate also selects the physical versus virtual PLT table.
 
 --- a/arch/mips/kernel/module.c
 +++ b/arch/mips/kernel/module.c
-@@ -221,7 +221,11 @@ static inline bool is_phys_addr(void *ptr)
+@@ -219,7 +219,11 @@ void *arch_execmem_alloc(enum execmem_ty
+ 
+ static inline bool is_phys_addr(void *ptr)
  {
 -#ifdef CONFIG_64BIT
 +#if defined(CONFIG_SOC_GRX500) && defined(CONFIG_EVA)
@@ -19,5 +21,3 @@ The same predicate also selects the physical versus virtual PLT table.
  	return (KSEGX((unsigned long)ptr) == CKSEG0);
  #else
  	return (KSEGX(ptr) == KSEG0);
- #endif
- }

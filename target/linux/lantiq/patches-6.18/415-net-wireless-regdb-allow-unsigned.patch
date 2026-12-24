@@ -1,6 +1,6 @@
 --- a/net/wireless/Kconfig
 +++ b/net/wireless/Kconfig
-@@ -92,7 +92,7 @@
+@@ -92,7 +92,7 @@ config CFG80211_CERTIFICATION_ONUS
  
  config CFG80211_REQUIRE_SIGNED_REGDB
  	bool "require regdb signature" if CFG80211_CERTIFICATION_ONUS

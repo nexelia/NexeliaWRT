@@ -1,6 +1,8 @@
 --- a/arch/mips/lantiq/Platform
 +++ b/arch/mips/lantiq/Platform
-@@ -5,3 +5,7 @@
+@@ -3,7 +3,11 @@
+ #
+ 
  cflags-$(CONFIG_LANTIQ)		+= -I$(srctree)/arch/mips/include/asm/mach-lantiq
 +ifeq ($(CONFIG_SOC_GRX500),y)
 +load-$(CONFIG_LANTIQ)		= 0xffffffff60020000
@@ -8,3 +10,5 @@
  load-$(CONFIG_LANTIQ)		= 0xffffffff80002000
 +endif
  cflags-$(CONFIG_SOC_TYPE_XWAY)	+= -I$(srctree)/arch/mips/include/asm/mach-lantiq/xway
+ cflags-$(CONFIG_SOC_FALCON)	+= -I$(srctree)/arch/mips/include/asm/mach-lantiq/falcon
+ cflags-$(CONFIG_SOC_GRX500)	+= -I$(srctree)/arch/mips/include/asm/mach-lantiq/grx500

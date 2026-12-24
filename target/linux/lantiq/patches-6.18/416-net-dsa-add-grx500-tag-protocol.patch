@@ -1,15 +1,15 @@
 --- a/include/net/dsa.h
 +++ b/include/net/dsa.h
-@@ -60,6 +60,8 @@
- #define DSA_TAG_PROTO_YT921X_VALUE		32
+@@ -61,6 +61,8 @@ struct tc_action;
  #define DSA_TAG_PROTO_YT922X_VALUE		33
  #define DSA_TAG_PROTO_YT922X_4B_VALUE		34
-+
-+#define DSA_TAG_PROTO_GRX500_VALUE		128
  
++#define DSA_TAG_PROTO_GRX500_VALUE		128
++
  enum dsa_tag_protocol {
  	DSA_TAG_PROTO_NONE		= DSA_TAG_PROTO_NONE_VALUE,
-@@ -97,6 +99,7 @@
+ 	DSA_TAG_PROTO_BRCM		= DSA_TAG_PROTO_BRCM_VALUE,
+@@ -97,6 +99,7 @@ enum dsa_tag_protocol {
  	DSA_TAG_PROTO_YT921X		= DSA_TAG_PROTO_YT921X_VALUE,
  	DSA_TAG_PROTO_YT922X		= DSA_TAG_PROTO_YT922X_VALUE,
  	DSA_TAG_PROTO_YT922X_4B		= DSA_TAG_PROTO_YT922X_4B_VALUE,
@@ -19,7 +19,7 @@
  struct dsa_switch;
 --- a/net/dsa/Kconfig
 +++ b/net/dsa/Kconfig
-@@ -69,6 +69,13 @@
+@@ -69,6 +69,13 @@ config NET_DSA_TAG_BRCM_PREPEND
  	  Broadcom switches which places the tag before the Ethernet header
  	  (prepended).
  
@@ -35,7 +35,7 @@
  	help
 --- a/net/dsa/Makefile
 +++ b/net/dsa/Makefile
-@@ -24,6 +24,7 @@
+@@ -24,6 +24,7 @@ obj-$(CONFIG_NET_DSA_TAG_AR9331) += tag_
  obj-$(CONFIG_NET_DSA_TAG_BRCM_COMMON) += tag_brcm.o
  obj-$(CONFIG_NET_DSA_TAG_DSA_COMMON) += tag_dsa.o
  obj-$(CONFIG_NET_DSA_TAG_GSWIP) += tag_gswip.o

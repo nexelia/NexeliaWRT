@@ -1,10 +1,9 @@
 --- a/drivers/irqchip/irq-mips-gic.c
 +++ b/drivers/irqchip/irq-mips-gic.c
-@@ -272,6 +272,16 @@
- {
+@@ -273,6 +273,16 @@ static void gic_unmask_irq(struct irq_da
  	unsigned int intr = GIC_HWIRQ_TO_SHARED(d->hwirq);
  	unsigned int cpu;
-+
+ 
 +#ifdef CONFIG_SOC_GRX500
 +	/* Clear PCIe INTx latches before unmasking the corresponding GIC IRQ. */
 +	if (intr >= 144 && intr <= 147)
@@ -14,10 +13,11 @@
 +	else if (intr >= 163 && intr <= 166)
 +		__raw_writel(BIT(13 + intr - 163), (void __iomem *)(0xb8d00000 + 0xf8));
 +#endif
- 
++
  	if (gic_irq_lock_cluster(d)) {
  		write_gic_redir_smask(intr);
-@@ -1005,6 +1015,10 @@
+ 		mips_cm_unlock_other();
+@@ -1005,6 +1015,10 @@ static int __init gic_of_init(struct dev
  	for (cl = 0; cl < nclusters; cl++) {
  		if (cl == cpu_cluster(&current_cpu_data)) {
  			for (i = 0; i < gic_shared_intrs; i++) {
