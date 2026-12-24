@@ -9,6 +9,9 @@
         "system": [
           "board",
           "info"
+        ],
+        "luci-rpc": [
+          "getHostHints"
         ]
       }
     }

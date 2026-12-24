@@ -1,0 +1,16 @@
+Nexelia WRT RTM.06 — motyw Orbit
+
+• Nowy wspólny wygląd panelu: granatowe tło, szkliste karty, turkusowo-fioletowe akcenty i logo Nexelia WRT.
+• Pulpit z rzeczywistymi odczytami CPU, pamięci, temperatur, portów LAN i ruchu sieciowego.
+• Osobna renderowana orbita za dotychczasową grafiką TP-Link Archer AX50.
+• Wygładzone wykresy z gradientowym wypełnieniem, ikonami i punktami końcowymi.
+• Spójne formularze, tabele, okna i przyciski na stronach LuCI.
+• Karty podsumowania Wi-Fi i wyszukiwarka znanych urządzeń.
+• Dostosowanie układu do telefonu i klawiatury, z uwzględnieniem ograniczenia animacji.
+• Zachowane aktualizacje online i opcjonalna integracja Home Assistant.
+• Poprawne uprawnienia plików widoków i odświeżanie zasobów po zmianie motywu.
+
+Ustawienia zostają zachowane; pierwszy start wybiera motyw Nexelia Orbit.
+Jądro i sterowniki są takie same jak w RTM.05. Drugi bank nie jest zapisywany.
+Wydanie przeszło testy interfejsu na działającym RTM.05 i walidację obrazu na AX50.
+Pełny rozruch obrazu RTM.06 pozostaje do sprawdzenia po instalacji.

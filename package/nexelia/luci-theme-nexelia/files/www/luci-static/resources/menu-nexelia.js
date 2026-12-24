@@ -4,6 +4,7 @@
 'require ui';
 'require rpc';
 'require poll';
+'require network';
 
 return baseclass.extend({
 	__init__() {
@@ -24,6 +25,7 @@ return baseclass.extend({
 		let url = '';
 
 		this.renderModeMenu(tree);
+        this.renderWirelessSummary();
 
 		if (L.env.dispatchpath.length >= 3) {
 			for (var i = 0; i < 3 && node; i++) {
@@ -66,7 +68,38 @@ return baseclass.extend({
 		return ul;
 	},
 
-	renderMainMenu(tree, url, level) {
+	renderWirelessSummary() {
+        if (L.env.dispatchpath.join('/') !== 'admin/network/wireless') return;
+        var main=document.getElementById('maincontent'),summary=null;
+        if (!main) return;
+        function mount() {
+            var view=main.querySelector('#view');
+            if (!view || !view.querySelector('#cbi-wireless-wifi-device')) return false;
+            if (!summary) { summary=E('div',{'class':'nx-wifi-summary'}); view.insertBefore(summary,view.firstChild); }
+            return true;
+        }
+        function update() { if(!mount())return Promise.resolve(); return network.getWifiNetworks().then(function(nets){
+            var cards=[0,1].map(function(index){
+                var items=nets.filter(function(n){return n.getWifiDeviceName() === 'radio'+index;});
+                var active=items.filter(function(n){return n.isUp();});
+                var primary=active.find(function(n){return n.getMode() === 'sta';})||active[0];
+                return E('section',{'class':'nx-card '+(index?'nx-purple':'nx-cyan')},[
+                    E('h3',{},index?'5 GHz':'2,4 GHz'),
+                    E('img',{'class':'nx-product',src:L.env.media+'/ax50.png',alt:'TP-Link Archer AX50'}),
+                    E('div',{'class':'nx-radio-caption'},primary?(primary.getMode()==='sta'?'Połączenie z siecią':'Punkt dostępowy'):'Brak aktywnej sieci'),
+                    E('strong',{},primary?primary.getSSID()||'—':'Wyłączone'),
+                    E('p',{'class':'nx-good'},primary?'● Aktywne połączenie':'—'),
+                    E('p',{'class':'nx-muted'},'Pełna konfiguracja i przyciski edycji znajdują się poniżej.')
+                ]);
+            }); summary.replaceChildren.apply(summary,cards);
+        }).catch(function(){summary.replaceChildren(E('p',{},'Nie udało się odczytać stanu Wi-Fi.'));}); }
+        var observer=new MutationObserver(function(){if(mount()){observer.disconnect();update();}});
+        observer.observe(main,{childList:true,subtree:true});
+        if(mount()){observer.disconnect();update();}
+        poll.add(update,15);
+    },
+
+    renderMainMenu(tree, url, level) {
 		const ul = level ? E('ul', { 'class': 'dropdown-menu' }) : document.querySelector('#topmenu');
 		const children = ui.menu.getChildren(tree);
 
@@ -79,7 +112,7 @@ return baseclass.extend({
 			const linkclass = (!level && submenu.firstElementChild) ? 'menu' : '';
 			const linkurl = submenu.firstElementChild ? '#' : L.url(url, child.name);
 
-			const li = E('li', { 'class': subclass }, [
+			const li = E('li', { 'class': subclass, 'data-nx-menu': child.name }, [
 				E('a', { 'class': linkclass, 'href': linkurl }, [
 					child.name === 'status' ? 'Przegląd' : _(child.title),
 				]),
@@ -89,9 +122,17 @@ return baseclass.extend({
 			ul.appendChild(li);
 		});
 
-		ul.style.display = '';
-
-		return ul;
+        if (!level) {
+            var net=children.find(function(c){return c.name==='network';});
+            if(net && net.children && net.children.wireless) {
+                ul.appendChild(E('li',{'data-nx-menu':'wireless'},E('a',{href:L.url('admin','network','wireless')},'Wi-Fi')));
+                ul.appendChild(E('li',{'data-nx-menu':'nexelia_devices'},E('a',{href:L.url('admin','status','nexelia_devices')},'Urządzenia')));
+            }
+            var order=['status','network','wireless','nexelia_devices','system','services','vpn','logout'];
+            Array.from(ul.children).sort(function(a,b){return order.indexOf(a.getAttribute('data-nx-menu'))-order.indexOf(b.getAttribute('data-nx-menu'));}).forEach(function(li){ul.appendChild(li);});
+        }
+        ul.style.display = '';
+        return ul;
 	},
 
 	renderModeMenu(tree) {

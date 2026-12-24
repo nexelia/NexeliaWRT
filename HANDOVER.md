@@ -164,3 +164,37 @@ formularzach LuCI, zachowując ACL, walidację, oryginalne autorstwo LuCI
 i funkcje. Przygotować podpisane RTM.06 i opublikować OTA po testach.
 Zapis firmware użytkownik wykonuje z panelu. Obecnych ustawień sieci
 ani integracji HA nie zmieniać.
+
+### RTM.06 — poprawki po uwagach i wynik testów
+
+Motyw ma wspólny nagłówek, nawigację, formularze i tabele. Główny pulpit
+pokazuje rzeczywiste statystyki, bez przykładowych wartości. Dodano
+standardowe ikony SVG, podniesiono status pod routerem, użyto osobnej
+renderowanej orbity za niezmienioną ilustracją routera. Wykresy mają
+wygładzanie, gradientowe wypełnienie i punkty końcowe. Nie generować
+kolejnych koncepcji; użytkownik oczekuje zgodności z zaakceptowanym
+renderem i oszczędzania limitu.
+
+W podglądzie wystąpiły dwa błędy: stare zasoby z cache przeglądarki
+i HTTP403 widoku aktualizacji (plik0600). Naprawiono prawa wszystkich
+zasobów web i wersjonowano ścieżkę zasobów przez symlink r06. Oryginalny
+centralny szablon LuCI przywrócono; nie jest zmieniany w obrazie.
+Podgląd testowy zmienił wyłącznie pliki motywu, UI i konfigurację LuCI.
+Kopia poprzedniej konfiguracji i dwóch widoków jest prywatnie w
+~/.local/share/nexelia-ax50/orbit-preview-before.tar. Nie zmieniano sieci
+ani danych HA; root nadal RTM.05, bank A.
+
+Testy na AX50: pulpit z rzeczywistymi pomiarami, HA, Wi-Fi, interfejsy,
+system oraz przycisk Sprawdź aktualizacje. Aktualizator poprawnie
+wyświetlił podpisane zmiany RTM.05. Układ HA sprawdzono przy390px,
+bez poziomego przewijania i z pełną szerokością wejściaIPv4.
+Zmian ustawień i przycisku instalacji nie zatwierdzano.
+
+Testy automatyczne: Node dashboard PASS (pomiar, obliczanie transferu,
+restart liczników, krzywe i gradienty), UI updater PASS, składnia JS i
+powłoki PASS. QEMU MIPS dodatkuHA: 16 odczytów, filtr i przełączniki PASS;
+oba eksporty YAML PASS. Podpisy pakietówHA/theme i firmware PASS,
+porównanie wszystkich źródeł z rootfs oraz praw odczytu zasobów PASS.
+Fizyczny walidator AX50: RTM.06 valid=true, allow_backup=true;
+sysupgrade -T exit0. Kernel identyczny z bazowymRTM.05, układAB-v2.
+Nie uruchomiono pełnego RTM.06 ani zapisu nowego obrazu na urządzeniu.

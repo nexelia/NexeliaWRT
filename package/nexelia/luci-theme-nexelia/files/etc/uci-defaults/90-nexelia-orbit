@@ -3,5 +3,6 @@
 [ "$DISTRIB_ID" = NexeliaWRT ] || exit 0
 uci -q set luci.themes.NexeliaOrbit='/luci-static/nexelia'
 uci -q set luci.main.mediaurlbase='/luci-static/nexelia'
+uci -q set luci.main.resourcebase='/luci-static/nexelia-resources-r06'
 uci commit luci
 exit 0

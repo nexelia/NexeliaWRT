@@ -15,3 +15,10 @@ Szablony nagłówka/stopki i nawigacja pochodzą z luci-theme-bootstrap,
 Apache-2.0, Steven Barth, David Menting, Jo-Philipp Wich i zespół LuCI.
 Zachowano informacje o autorach w plikach. CSS i panel Nexelia są
 rozwijane w Nexelii; informacje o LuCI i bazie OpenWrt są w stopce.
+
+Po korekcie użytkownika zastąpiono uproszczone otoczenie CSS pełnym
+renderowanym motywem: router i turkusowo-fioletowa otoczka z podglądu.
+Użyto wbudowanego imagegen: zachowaj istniejący router, ujęcie, kulistą
+orbitę, wstęgi, znaczniki i poświatę; usuń otaczający interfejs i stały
+napis statusu; przezroczyste tło. Wszystkie widoki używają tego samego
+pliku ax50.png. Pierścienie CSS na pulpicie są wyłączone.

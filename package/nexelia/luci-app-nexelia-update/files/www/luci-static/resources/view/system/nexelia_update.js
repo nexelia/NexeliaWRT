@@ -7,7 +7,7 @@
 
 var pl = /^pl\b/i.test(document.documentElement.lang);
 function tr(polish, english) { return pl ? polish : english; }
-var distribution = 'NexeliaWRT';
+var distribution = 'Nexelia WRT';
 var channel = 'Intel-MIPS';
 var api = {};
 [ 'status', 'check', 'download', 'upgrade', 'install', 'discard' ].forEach(function(method) {
@@ -158,7 +158,7 @@ return view.extend({
             if (last && waiting(last.state) && !busy) return send('status');
         }, 2);
         return E('div', {}, [
-            E('h2', {}, tr('Aktualizacje systemu', 'Firmware updates')),
+            E('h2', {}, tr('Aktualizacje Nexelia WRT', 'Nexelia WRT updates')),
             E('div', { 'class': 'cbi-map-descr' }, tr('Wydania przygotowuje i podpisuje Nexelia. Router niczego nie zainstaluje bez Twojego potwierdzenia.', 'Nexelia builds and signs these releases. The router only installs updates after your confirmation.')),
             E('div', {'class':'nx-update-layout'}, [body, E('aside', {'class':'nx-card nx-update-aside'}, [
                 E('img', {'class':'nx-product',src:L.env.media+'/ax50.png',alt:'TP-Link Archer AX50'}),

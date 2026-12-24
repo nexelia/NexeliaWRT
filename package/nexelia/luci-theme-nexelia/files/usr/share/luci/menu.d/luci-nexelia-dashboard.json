@@ -18,5 +18,18 @@
         "luci-nexelia-dashboard"
       ]
     }
+  },
+  "admin/status/nexelia_devices": {
+    "title": "Urządzenia",
+    "order": 0.5,
+    "action": {
+      "type": "view",
+      "path": "status/nexelia_devices"
+    },
+    "depends": {
+      "acl": [
+        "luci-nexelia-dashboard"
+      ]
+    }
   }
 }
