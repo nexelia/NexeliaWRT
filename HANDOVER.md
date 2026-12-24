@@ -277,3 +277,12 @@ ESP32 po przeładowaniu PASS. Aktualizuj listy:928 pakietów, bez404.
 Przygotowany scripts/ax50-home-build-rtm08.sh włącza poprawki do następnego
 obrazu; RTM.08 jeszcze nie zbudowane ani opublikowane. Publiczny stableRTM.07
 nie został podmieniony. Aktualizator i jądro bez zmian w tej poprawce panelu.
+
+### RTM.08 — rozpoczęcie wydania
+
+Użytkownik zlecił budowę, testy i publikację RTM.08 w kanale panelu.
+Nie instalować samodzielnie: użytkownik wykona aktualizację przez panel.
+Baza: podpisane RTM.07, kernel/sterowniki bez zmian, poprawki panelu249a2f6f01.
+Zweryfikować nowy rootfs, podpisy, limity A/B, domyślne zasoby r08c,
+konfigurację nazw urządzeń i walidację na fizycznym AX50. Po publikacji
+pobrać obraz przez działający aktualizator, bez wywoływania install.
