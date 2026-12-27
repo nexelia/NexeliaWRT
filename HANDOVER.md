@@ -1,5 +1,16 @@
 # Publiczne wydanie AX50 — 27 grudnia 2026
 
+## Powtórne budowanie instalatora — poprawka CI
+
+Użytkownik zgłosił błąd Git dotyczący instalatora. Log przebiegu 52078035416
+potwierdza sukces testów i kompilacji oraz błąd duplikatu zasobu
+NexeliaAX50-0.2.0-windows-x64.zip przy uploadzie. Wersja 0.2.1 ma zielony
+przebieg 52079090659. Workflow poprawiono tak, aby powtórzenie zachowywało
+opublikowany plik wyłącznie po sprawdzeniu zgodności źródeł aplikacji z tagiem
+wersji. Zmiana aplikacji wymaga podniesienia wersji; nie używać --clobber.
+Zmiany samych opisów i zdjęć nie uruchamiają kompilacji instalatora.
+Nową ścieżkę należy potwierdzić natywnym przebiegiem Windows przed zamknięciem.
+
 Użytkownik zlecił publikację RTM, OWC, instalatora Windows/Debian,
 porównania i rzeczywistych zrzutów na GitHub, Nexelia Git i nexelia.pl.
 Zakres zestawu: RTM.08 Intel-MIPS 7.3.7 i eksperymentalny OWC.04 Lantiq

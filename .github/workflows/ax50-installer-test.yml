@@ -3,6 +3,11 @@ on:
   workflow_dispatch:
   push:
     branches: [codex/ax50-public-rtm08]
+    paths:
+      - 'installer/**'
+      - '!installer/README.md'
+      - 'scripts/ax50-fullimage.py'
+      - '.github/workflows/ax50-installer-test.yml'
 permissions:
   contents: write
 jobs:
@@ -59,5 +64,22 @@ jobs:
           Copy-Item installer/README.md release-win/
           $hash = (Get-FileHash release-win/NexeliaAX50.exe -Algorithm SHA256).Hash.ToLower()
           "$hash  NexeliaAX50.exe" | Out-File -Encoding ascii release-win/SHA256SUMS
-          Compress-Archive -Path release-win/* -DestinationPath NexeliaAX50-0.2.1-windows-x64.zip
-          gh release upload ax50-rtm08-owc04-20261226 NexeliaAX50-0.2.1-windows-x64.zip --repo ${{ github.repository }}
+          $version = '0.2.1'
+          $assetName = "NexeliaAX50-$version-windows-x64.zip"
+          $releaseTag = 'ax50-rtm08-owc04-20261226'
+          Compress-Archive -Path release-win/* -DestinationPath $assetName
+          $publishedAssets = @(gh release view $releaseTag --repo ${{ github.repository }} --json assets --jq '.assets[].name')
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect published release assets' }
+          if ($publishedAssets -contains $assetName) {
+            # A rerun must preserve immutable release bytes and their published hashes.
+            # Reuse is allowed only for the already tagged application source.
+            $sourceTag = "ax50-installer-$version"
+            git fetch --depth=1 origin "refs/tags/${sourceTag}:refs/tags/${sourceTag}"
+            if ($LASTEXITCODE -ne 0) { throw "Cannot verify release source tag $sourceTag" }
+            git diff --exit-code $sourceTag HEAD -- installer/app.py installer/engine.py installer/portable.py installer/catalog.json installer/requirements-build.txt installer/nexelia-wrt.ico installer/nexelia-wrt.png
+            if ($LASTEXITCODE -ne 0) { throw "Installer source changed; bump version before publishing another $assetName" }
+            Write-Output "::notice::Published $assetName already exists with the same tagged application source; preserving the existing asset. Build and tests passed."
+          } else {
+            gh release upload $releaseTag $assetName --repo ${{ github.repository }}
+            if ($LASTEXITCODE -ne 0) { throw 'Release asset upload failed' }
+          }
