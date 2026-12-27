@@ -1,3 +1,13 @@
+**Najnowszy instalator: 0.2.1 — Windows x64 i Debian 13 amd64.**
+
+[Post wydania, pobieranie, instrukcja i porównanie na forum Nexelia](https://nexelia.pl/index.php?threads/nexeliawrt-rtm-08-instalator-ax50-dla-windows-i-debiana-por%C3%B3wnanie-z-owc-04.54/).
+
+0.2.1 dodaje zapasowe pobieranie obrazu z GitHuba po błędzie Nexelia Git. Każdy obraz przechodzi tę samą kontrolę SHA-256. Publiczne pobieranie nie używa tokenów. Gotowy program Debian pobrał oba obrazy na pustym cache i przeszedł self-test oraz próbę GUI. [Budowa i testy Windows 0.2.1](https://github.com/nexelia/NexeliaWRT/actions/runs/52079090659) zakończone powodzeniem. Silnik zapisu i obrazy firmware pozostają takie jak w zestawie 0.2.0; nowa wersja instalatora nie była użyta do fizycznego zapisu AX50.
+
+Wybierz pliki **0.2.1**; 0.2.0 zachowano jako archiwalne. Sumy nowych paczek: **SHA256SUMS-0.2.1**. Instrukcja: **INSTALL-0.2.1.md**. Źródła aplikacji: **NexeliaAX50-0.2.1-source.tar.gz**. Noty składników są w **NexeliaAX50-0.2.0-third-party-notices.tar.gz**; wersje zależności w 0.2.1 pozostały takie same.
+
+---
+
 NexeliaWRT RTM.08 i eksperymentalny OpenWrt OWC.04 dla **TP-Link Archer AX50 v1 EU**. Publiczny zestaw do testów pierwszej instalacji i późniejszych aktualizacji. Nie używaj na AX50 v2, AX53, AX55 ani innych modelach.
 
 | Wariant | Baza | Stan |

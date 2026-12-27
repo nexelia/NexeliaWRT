@@ -1,0 +1,57 @@
+[B]NexeliaWRT RTM.08 i eksperymentalny OWC.04 są dostępne do pobrania wraz z instalatorem dla Windows x64 i Debiana 13 amd64.[/B]
+
+Zestaw przeznaczony jest wyłącznie dla [B]TP-Link Archer AX50 v1 EU[/B]. Nie używaj na AX50 v2, AX53, AX55 ani innych modelach.
+
+[HEADING=2]Pobierz instalator 0.2.1[/HEADING]
+[LIST]
+[*][URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/NexeliaAX50-0.2.1-windows-x64.zip][B]Windows x64 — pobierz ZIP[/B][/URL]. Rozpakuj i uruchom NexeliaAX50.exe.
+[*][URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/nexelia-ax50-installer_0.2.1_amd64.deb][B]Debian 13 amd64 — pobierz DEB[/B][/URL]. Zainstaluj lokalny pakiet i uruchom program z menu aplikacji.
+[*][URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/NexeliaAX50-0.2.1-debian13-amd64]Debian — program przenośny[/URL]. Nadaj plikowi prawo uruchamiania.
+[/LIST]
+Instalator pobiera tylko wybrany obraz. W 0.2.1 dodaliśmy kopię pobierania na GitHubie na wypadek timeoutu Nexelia Git. Każdy pobrany obraz nadal musi przejść kontrolę SHA-256. Program nie wysyła tokenów do publicznych serwerów pobierania.
+
+[HEADING=2]Pełne obrazy firmware[/HEADING]
+[LIST]
+[*][B]NexeliaWRT RTM.08:[/B] [URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/NexeliaWRT-AX50-v1-EU-7.3.7-RTM.08-first-install.img]fullimage do pierwszego wgrania[/URL] · [URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/NexeliaWRT-AX50-v1-EU-7.3.7-RTM.08-sysupgrade.bin]podpisany sysupgrade[/URL].
+[*][B]OWC.04, eksperymentalny:[/B] [URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/OpenWrt-AX50-v1-EU-6.18.67-OWC.04-first-install.img]fullimage do pierwszego wgrania[/URL] · [URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/OpenWrt-AX50-v1-EU-6.18.67-OWC.04-sysupgrade.bin]podpisany sysupgrade[/URL].
+[/LIST]
+Do pierwszej instalacji nie trzeba osobno pobierać obrazu — wybierasz go w programie. Pliki nie zawierają konfiguracji naszej sieci, haseł ani kluczy SSH.
+
+
+[B]Co dostajesz?[/B]
+[LIST]
+[*]NexeliaWRT RTM.08 — Intel-MIPS / Linux 7.3.7, panel Orbit, polskie opisy, identyfikacja producentów i aliasy urządzeń, DirectConnect, opcjonalne Home Assistant oraz podpisane aktualizacje online.
+[*]OpenWrt Community OWC.04 — eksperymentalny port Lantiq / Linux 6.18.67, standardowy LuCI, osobny aktualizator Nexelii i opcjonalne HA. To nie jest oficjalne wydanie projektu OpenWrt.
+[*]Instalator 0.2.1 dla Windows x64 i Debian 13 amd64, pobierający tylko wybrany obraz z Nexelia Git. Python i narzędzia SSH są dołączone.
+[*]Oba warianty jako fullimage do pierwszego wgrania oraz podpisany sysupgrade do aktualizacji istniejącego systemu. Źródła, sumy SHA-256, noty i wyniki testów są dołączone.
+[/LIST]
+
+[B]Pierwsza instalacja a aktualizacja[/B]
+[LIST=1]
+[*]Sprawdź etykietę AX50 v1 EU, zachowaj kopię ustawień i zapewnij stabilne zasilanie. Podłącz komputer kablem do portu LAN routera.
+[*]Otwórz instalator i wybierz NexeliaWRT lub eksperymentalny OWC. Podaj adres fabrycznego panelu, zwykle 192.168.0.1, i własne hasło administratora. Przy pierwszym uruchomieniu fabrycznego AX50 trzeba wcześniej utworzyć hasło.
+[*]Sprawdź obraz, przeczytaj potwierdzenie i rozpocznij instalację. Nie odłączaj kabla ani zasilania.
+[*]Poczekaj na restart. Czysty system zwykle używa 192.168.1.1; zachowany overlay może zachować wcześniejszą konfigurację. Ustaw własne hasło i sprawdź LAN, WAN i Wi-Fi.
+[/LIST]
+Z fabrycznego TP-Linka użyj instalatora i first-install.img. Program zapisuje nieaktywny bank i przełącza rozruch. Nie wysyłaj tego pliku jako zwykłej aktualizacji w panelu TP-Linka. Do kolejnych aktualizacji NexeliaWRT/OWC służy panel routera i właściwy kanał podpisanych wydań albo odpowiedni sysupgrade.bin. Nie mieszaj kanałów i nie wymuszaj odrzuconego obrazu.
+
+[B]Porównanie i prawdziwe zrzuty[/B]
+Poniżej opisujemy różnice paneli i funkcji; galeria pokazuje oba rzeczywiste interfejsy. NexeliaWRT ma Orbit, nowe karty i stronę urządzeń; OWC pozostaje przy standardowym LuCI. Nie deklarujemy przewagi prędkości bez równoważnych pomiarów. AdGuard Home nie jest częścią RTM.08.
+
+[IMG]https://nexelia.pl/firmware/ax50/img/nexelia-rtm08-overview-lab.jpg[/IMG]
+NexeliaWRT RTM.08 — rzeczywisty rootfs w QEMU/Malta.
+
+[IMG]https://nexelia.pl/firmware/ax50/img/owc04-overview-lab.jpg[/IMG]
+OWC.04 — rzeczywisty rootfs w QEMU/Malta. Odczyty na zrzutach dotyczą VM, a nie fizycznego AX50. Pomocnicze jądro laboratorium to Malta 7.3.7; właściwy obraz OWC.04 zawiera jądro 6.18.67. To podgląd paneli, nie test sterowników routera.
+
+[B]Uczciwy stan testów[/B]
+RTM.08 działa po OTA na naszym fizycznym AX50. Mechanizm pierwszego wgrania wcześniej sprawdzono sprzętowo z RTM.03/OWC.03. Nowe kontenery 08/04 i gotowe aplikacje 0.2.1 przechodzą kontrolę integralności oraz symulacje obu kierunków A/B. Pierwsze sprzętowe wgranie tych nowych plików aplikacjami 0.2.1 pozostaje do sprawdzenia. OWC.04 wymaga pełnego testu rozruchu, Wi-Fi i WAN na AX50.
+
+[B]Ryzyko i prawa[/B]
+Instalacja może spowodować utratę ustawień lub uszkodzenie routera. Naprawa może wymagać UART. Zachowaj kopie, zapewnij stabilne zasilanie i nie przerywaj zapisu. Korzystasz na własne ryzyko, bez gwarancji zgodnie z odpowiednimi licencjami. Prawa do dalszej dystrybucji odrębnych blobów Wave600 i Ethernet PHY pozostają niepotwierdzone; zachowujemy pełne noty, warunki i autorstwo. To niezależny projekt, bez poparcia TP-Linka i OpenWrt.
+
+Podziękowania dla autorów OpenWrt i LuCI, Mateusza Przybylskiego (mordesku), Christiana Schmidbauera (grische) i pozostałych współtwórców. Nexelia odpowiada za własne poprawki, integrację i pakiet wydania.
+
+[URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226]Wydanie w Nexelia Git[/URL] · [URL=https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226]Kopia na GitHubie[/URL] · [URL=https://github.com/nexelia/NexeliaWRT/issues]Wyniki i zgłoszenia testów[/URL] · [URL=https://buycoffee.to/nexelia]Wsparcie rozwoju[/URL]
+
+Przy zgłoszeniu podaj model i rewizję, wydanie, system komputera i etap błędu. Usuń hasła, klucze i prywatne dane z logów.

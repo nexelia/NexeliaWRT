@@ -15,9 +15,9 @@ Projekt bazuje na [porcie Mateusza „mordesku” Przybylskiego](https://github.
 i pracy społeczności [OpenWrt](https://openwrt.org/). NexeliaWRT jest niezależnym
 wariantem rozwojowym. Nasze poprawki przekazujemy również do portu źródłowego.
 
-## Najnowszy zestaw: RTM.08 + OWC.04 / instalator 0.2.0
+## Najnowszy zestaw: RTM.08 + OWC.04 / instalator 0.2.1
 
-**[Pobierz instalator Windows/Debian i obrazy](https://nexelia.pl/firmware/ax50/)** · **[Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226)** · **[GitHub](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226)**
+**[Pobierz instalator Windows/Debian i obrazy](https://nexelia.pl/index.php?threads/nexeliawrt-rtm-08-instalator-ax50-dla-windows-i-debiana-por%C3%B3wnanie-z-owc-04.54/)** · **[Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226)** · **[GitHub](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226)**
 
 Wyłącznie **Archer AX50 v1 EU**. NexeliaWRT RTM.08: Intel-MIPS / Linux 7.3.7,
 panel Orbit i podpisane aktualizacje online. OWC.04: eksperymentalny port

@@ -16,9 +16,9 @@ and the work of the [OpenWrt community](https://openwrt.org/). NexeliaWRT is
 an independent development fork. Hardware and driver fixes are also submitted
 upstream. It is not an official OpenWrt or TP-Link release.
 
-## Latest download set: RTM.08 + OWC.04 / installer 0.2.0
+## Latest download set: RTM.08 + OWC.04 / installer 0.2.1
 
-**[Windows/Debian installer, images and comparison](https://nexelia.pl/firmware/ax50/)** · **[Nexelia Git release](https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226)** · **[GitHub release](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226)**
+**[Windows/Debian installer, images and comparison](https://nexelia.pl/index.php?threads/nexeliawrt-rtm-08-instalator-ax50-dla-windows-i-debiana-por%C3%B3wnanie-z-owc-04.54/)** · **[Nexelia Git release](https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226)** · **[GitHub release](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226)**
 
 For **Archer AX50 v1 EU only**. NexeliaWRT RTM.08: Intel-MIPS / Linux 7.3.7,
 Orbit UI and signed OTA. OWC.04: experimental Lantiq / Linux 6.18.67 community
@@ -27,7 +27,7 @@ only the selected first-install image and writes the inactive bank. Use the rout
 updater or matching signed sysupgrade for later updates.
 
 RTM.08 boots on our physical AX50 after OTA. First installation of these new
-containers using installer 0.2.0 and full OWC.04 hardware boot remain unverified.
+containers using installer 0.2.1 and full OWC.04 hardware boot remain unverified.
 Read the [test scope](publication/rtm08/TESTS.md),
 [source information](publication/rtm08/SOURCE.md) and
 [licensing notice](publication/rtm08/NOTICE.md), including the unconfirmed

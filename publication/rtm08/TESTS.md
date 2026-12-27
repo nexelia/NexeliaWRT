@@ -32,3 +32,15 @@ Stan publikacji: 27 grudnia 2026. Pliki firmware zachowują datę wydania
 Do zgłoszenia testu podaj model i rewizję, wydanie, system komputera,
 etap i zanonimizowany błąd. Nie wysyłaj hasła, kopii konfiguracji, kluczy
 ani pełnych logów zawierających prywatne adresy i nazwy sieci.
+
+## Instalator 0.2.1 i końcowa publikacja
+
+Pusta pamięć podręczna w gotowym programie 0.2.0 wykazała timeout Nexelia Git.
+0.2.1 zachowuje silnik zapisu i obrazy, dodaje zapasowe pobieranie z GitHuba
+oraz nie przekazuje tokenów do publicznego pobierania. Testy obejmują timeout
+pierwszego źródła, poprawny mirror, uszkodzone pliki i usuwanie pliku tymczasowego.
+Gotowy program Debian 0.2.1 pobrał oba obrazy na pustym cache i przeszedł
+self-test oraz próbę GUI. Windows CI 52079090659 zakończone powodzeniem.
+Źródła aplikacji: commit d32c9aedf98507b2d49542f69a2644fe61eaa977.
+Publikacja na forum: wątek 54, przypięty w dziale Poradniki: elektronika,
+firmware i IoT. Strona główna pokazuje go jako wyróżniony artykuł.
