@@ -6,6 +6,7 @@ out=${1:-"$repo/installer-out"}
 python=${PYTHON:-python3}
 mkdir -p "$out"
 QT_QPA_PLATFORM=offscreen "$python" "$repo/installer/app.py" --self-test --smoke-ui
+"$python" "$repo/installer/test_download.py"
 QT_QPA_PLATFORM=offscreen "$python" "$repo/installer/test_app.py"
 "$python" "$repo/installer/test_portable.py"
 "$python" -m PyInstaller --noconfirm --clean --onefile --windowed \
@@ -27,7 +28,7 @@ install -m 644 "$repo/installer/nexelia-wrt.png" \
 install -m 644 "$repo/installer/README.md" "$stage/usr/share/doc/nexelia-ax50-installer/README.md"
 cat > "$stage/DEBIAN/control" <<'EOF'
 Package: nexelia-ax50-installer
-Version: 0.2.0
+Version: 0.2.1
 Section: net
 Priority: optional
 Architecture: amd64
@@ -37,7 +38,7 @@ Description: AX50 v1 EU first installation tool
  Installs NexeliaWRT or a test OpenWrt image from stock TP-Link firmware.
 EOF
 dpkg-deb --build --root-owner-group "$stage" \
-  "$out/nexelia-ax50-installer_0.2.0_amd64.deb"
-dpkg-deb --contents "$out/nexelia-ax50-installer_0.2.0_amd64.deb" > "$out/deb-contents.txt"
-(cd "$out" && sha256sum nexelia-ax50-installer_0.2.0_amd64.deb > SHA256SUMS)
-echo "Built $out/nexelia-ax50-installer_0.2.0_amd64.deb"
+  "$out/nexelia-ax50-installer_0.2.1_amd64.deb"
+dpkg-deb --contents "$out/nexelia-ax50-installer_0.2.1_amd64.deb" > "$out/deb-contents.txt"
+(cd "$out" && sha256sum nexelia-ax50-installer_0.2.1_amd64.deb > SHA256SUMS)
+echo "Built $out/nexelia-ax50-installer_0.2.1_amd64.deb"

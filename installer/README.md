@@ -1,8 +1,8 @@
-# Nexelia AX50 Installer 0.2.0
+# Nexelia AX50 Installer 0.2.1
 
 Publiczny instalator do testów pierwszego wgrania **wyłącznie TP-Link Archer
 AX50 v1 EU**. Windows x64: rozpakuj ZIP i uruchom NexeliaAX50.exe. Debian 13
-amd64: zainstaluj lokalny DEB przez `sudo apt install ./nexelia-ax50-installer_0.2.0_amd64.deb`
+amd64: zainstaluj lokalny DEB przez `sudo apt install ./nexelia-ax50-installer_0.2.1_amd64.deb`
 i uruchom program z menu. Dostępny jest również sam przenośny plik programu
 na Debiana. Nie trzeba instalować Pythona ani narzędzi SSH osobno.
 
@@ -45,7 +45,7 @@ kontenery zawierają dokładnie to samo jądro i rootfs co sysupgrade.
 Testy instalatora obejmują weryfikację obu obrazów i symulacje A/B, odrzucenie
 niezapisywalnego środowiska oraz brak zapisu w dry-run. Mechanizm pierwszej
 instalacji wcześniej zainstalował fizycznie RTM.03 i OWC.03; nie jest to dowód
-sprzętowej próby nowymi aplikacjami 0.2.0. OWC.04 ma testy struktury i dodatku,
+sprzętowej próby nowymi aplikacjami 0.2.1. OWC.04 ma testy struktury i dodatku,
 lecz jego pełny rozruch oraz pełne testy Wi-Fi i WAN pozostają niepotwierdzone.
 
 ## Źródła i autorstwo

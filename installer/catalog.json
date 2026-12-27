@@ -11,7 +11,10 @@
       "sha256": "a9cd5feeba705d658e87e2d212ec7a610941ba2107de3f71d1c51fe8133560d9",
       "url": "https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/NexeliaWRT-AX50-v1-EU-7.3.7-RTM.08-first-install.img",
       "management_ip": "192.168.1.1",
-      "status": "RTM.08 działa na AX50; nowy kontener sprawdzony bez zapisu"
+      "status": "RTM.08 działa na AX50; nowy kontener sprawdzony bez zapisu",
+      "fallback_urls": [
+        "https://github.com/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/NexeliaWRT-AX50-v1-EU-7.3.7-RTM.08-first-install.img"
+      ]
     },
     {
       "id": "owc04",
@@ -22,7 +25,10 @@
       "sha256": "83ad0e2765643b70554bf5eed0ff2c147fd96955289a225dedd9a31d49469283",
       "url": "https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/OpenWrt-AX50-v1-EU-6.18.67-OWC.04-first-install.img",
       "management_ip": "192.168.1.1",
-      "status": "Eksperymentalny; testy struktury i dodatku, pełny start OWC.04 niepotwierdzony"
+      "status": "Eksperymentalny; testy struktury i dodatku, pełny start OWC.04 niepotwierdzony",
+      "fallback_urls": [
+        "https://github.com/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/OpenWrt-AX50-v1-EU-6.18.67-OWC.04-first-install.img"
+      ]
     }
   ]
 }

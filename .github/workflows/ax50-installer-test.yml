@@ -30,6 +30,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python installer/app.py --self-test --smoke-ui
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python installer/test_download.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python installer/test_app.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python installer/test_portable.py
@@ -57,5 +59,5 @@ jobs:
           Copy-Item installer/README.md release-win/
           $hash = (Get-FileHash release-win/NexeliaAX50.exe -Algorithm SHA256).Hash.ToLower()
           "$hash  NexeliaAX50.exe" | Out-File -Encoding ascii release-win/SHA256SUMS
-          Compress-Archive -Path release-win/* -DestinationPath NexeliaAX50-0.2.0-windows-x64.zip
-          gh release upload ax50-rtm08-owc04-20261226 NexeliaAX50-0.2.0-windows-x64.zip --repo ${{ github.repository }}
+          Compress-Archive -Path release-win/* -DestinationPath NexeliaAX50-0.2.1-windows-x64.zip
+          gh release upload ax50-rtm08-owc04-20261226 NexeliaAX50-0.2.1-windows-x64.zip --repo ${{ github.repository }}

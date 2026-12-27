@@ -29,28 +29,38 @@ cache_base = os.environ.get('LOCALAPPDATA') or os.environ.get('XDG_CACHE_HOME') 
 IMAGE_CACHE = Path(cache_base) / 'nexelia-ax50' / 'images'
 
 
+def download_image(item, temp):
+    errors = []
+    for url in [item['url'], *item.get('fallback_urls', [])]:
+        # Public downloads never need credentials, including CI's GitHub token.
+        request = urllib.request.Request(url, headers={
+            'Accept': 'application/octet-stream', 'User-Agent': 'Nexelia-AX50-Installer'})
+        digest = hashlib.sha256()
+        try:
+            with urllib.request.urlopen(request, timeout=30) as source, temp.open('wb') as output:
+                while chunk := source.read(1024 * 1024):
+                    output.write(chunk)
+                    digest.update(chunk)
+                    if output.tell() > 64 * 1024 * 1024:
+                        raise ValueError('Obraz przekracza dozwolony rozmiar')
+            if digest.hexdigest() != item['sha256']:
+                raise ValueError('Pobrany obraz ma niezgodną sumę SHA-256')
+            return
+        except Exception as exc:
+            temp.unlink(missing_ok=True)
+            errors.append(type(exc).__name__)
+    raise RuntimeError('Nie udało się pobrać obrazu z serwera ani kopii zapasowej: ' + ', '.join(errors))
+
+
 def verify_image(item):
     path = HERE / 'images' / item['filename']
     if not path.is_file():
         path = IMAGE_CACHE / item['filename']
         if not path.is_file():
             IMAGE_CACHE.mkdir(parents=True, exist_ok=True)
-            token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
-            headers = {'Accept': 'application/octet-stream', 'User-Agent': 'Nexelia-AX50-Installer'}
-            if token:
-                headers['Authorization'] = f'Bearer {token}'
-            request = urllib.request.Request(item['url'], headers=headers)
             temp = path.with_suffix('.download')
-            digest = hashlib.sha256()
             try:
-                with urllib.request.urlopen(request, timeout=30) as source, temp.open('wb') as output:
-                    while chunk := source.read(1024 * 1024):
-                        output.write(chunk)
-                        digest.update(chunk)
-                        if output.tell() > 64 * 1024 * 1024:
-                            raise ValueError('Obraz przekracza dozwolony rozmiar')
-                if digest.hexdigest() != item['sha256']:
-                    raise ValueError('Pobrany obraz ma niezgodną sumę SHA-256')
+                download_image(item, temp)
                 temp.replace(path)
             finally:
                 temp.unlink(missing_ok=True)
