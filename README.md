@@ -15,6 +15,22 @@ Projekt bazuje na [porcie Mateusza „mordesku” Przybylskiego](https://github.
 i pracy społeczności [OpenWrt](https://openwrt.org/). NexeliaWRT jest niezależnym
 wariantem rozwojowym. Nasze poprawki przekazujemy również do portu źródłowego.
 
+## Najnowszy zestaw: RTM.08 + OWC.04 / instalator 0.2.0
+
+**[Pobierz instalator Windows/Debian i obrazy](https://nexelia.pl/firmware/ax50/)** · **[Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226)** · **[GitHub](https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226)**
+
+Wyłącznie **Archer AX50 v1 EU**. NexeliaWRT RTM.08: Intel-MIPS / Linux 7.3.7,
+panel Orbit i podpisane aktualizacje online. OWC.04: eksperymentalny port
+Lantiq / Linux 6.18.67 ze standardowym LuCI; to nie jest oficjalne wydanie OpenWrt.
+Instalator pobiera tylko wybrany fullimage i zapisuje nieaktywny bank.
+Do późniejszej aktualizacji użyj panelu lub właściwego podpisanego sysupgrade.
+
+[Porównanie i rzeczywiste zrzuty](publication/rtm08/COMPARISON.md) ·
+[Instrukcja](installer/README.md) · [Testy i ograniczenia](publication/rtm08/TESTS.md) ·
+[Źródła](publication/rtm08/SOURCE.md) · [Licencje i odrębne bloby](publication/rtm08/NOTICE.md).
+RTM.08 działa po OTA na naszym AX50. Pierwsze wgranie nowych kontenerów aplikacją
+0.2.0 oraz pełny rozruch OWC.04 wymagają próby sprzętowej.
+
 ## Intel-MIPS 7.3.7 · RC5 przyjęte jako lokalne RTM
 
 20 grudnia przyjęliśmy **`2026.12.19-rc5`** do codziennej pracy na naszym
