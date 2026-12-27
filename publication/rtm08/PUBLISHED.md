@@ -19,3 +19,9 @@ Windows build: https://github.com/nexelia/NexeliaWRT/actions/runs/52079090659
 Publiczne adresy sprawdzono bez cookies i bez nagłówka Authorization.
 Weryfikacja obejmuje rozmiar i SHA-256 pobranych plików. Fizyczne ograniczenia
 prób, QEMU/Malta i status OWC opisano w TESTS.md i w samym poście.
+
+Aktualizacja ilustracji: zrzut NexeliaWRT w poście 54 i na głównej pochodzi
+z fizycznego TP-Link AX50 pracującego na RTM.08. Osobny zrzut pokazuje
+pełny wykres ruchu i cztery porty LAN. OWC nadal jest oznaczone jako QEMU.
+Do postu i instrukcji dopisano pierwsze logowanie WWW: root / puste hasło
+na czystym systemie; zachowane ustawienia mogą zachować poprzednie dane.

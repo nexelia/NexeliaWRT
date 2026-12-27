@@ -29,12 +29,17 @@ nie dowodzi większej wydajności.
 
 ## Zrzuty paneli
 
-Oba zrzuty wykonano w przeglądarce z rzeczywistych systemów plików wydania,
-uruchomionych w QEMU/Malta. Nie są renderami ani zdjęciami domowej sieci.
-Laboratorium używa pomocniczego jądra Malta 7.3.7; widoczne odczyty opisują VM,
-a brak temperatur i portów wynika z braku fizycznego AX50.
+Zrzut NexeliaWRT RTM.08 wykonano z działającego fizycznego Archer AX50 v1 EU
+27 grudnia 2026. Wyświetla rzeczywiste odczyty procesora, pamięci, temperatur,
+sygnału łącza, ruchu i portów; nie podstawiano danych ani wykresów.
+
+Zrzut OWC.04 nadal pochodzi z rzeczywistego rootfs w QEMU/Malta.
+Laboratorium używa pomocniczego jądra Malta 7.3.7; widoczne odczyty OWC opisują
+VM, a brak temperatur i portów wynika z braku fizycznego AX50.
 Właściwy obraz OWC.04 zawiera jądro 6.18.67. Ten podgląd go nie testuje.
 
-![Panel NexeliaWRT RTM.08 — laboratorium QEMU](site/img/nexelia-rtm08-overview-lab.jpg)
+![Panel NexeliaWRT RTM.08 — fizyczny AX50](site/img/nexelia-rtm08-overview-ax50-20261227.jpg)
+
+![Ruch sieciowy i porty fizycznego AX50](site/img/nexelia-rtm08-ports-ax50-20261227.jpg)
 
 ![Panel OWC.04 — laboratorium QEMU](site/img/owc04-overview-lab.jpg)

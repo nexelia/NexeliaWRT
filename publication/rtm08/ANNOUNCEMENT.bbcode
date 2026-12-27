@@ -35,14 +35,27 @@ Do pierwszej instalacji nie trzeba osobno pobierać obrazu — wybierasz go w pr
 [/LIST]
 Z fabrycznego TP-Linka użyj instalatora i first-install.img. Program zapisuje nieaktywny bank i przełącza rozruch. Nie wysyłaj tego pliku jako zwykłej aktualizacji w panelu TP-Linka. Do kolejnych aktualizacji NexeliaWRT/OWC służy panel routera i właściwy kanał podpisanych wydań albo odpowiedni sysupgrade.bin. Nie mieszaj kanałów i nie wymuszaj odrzuconego obrazu.
 
+[HEADING=2]Pierwsze logowanie po instalacji[/HEADING]
+Przy czystej instalacji NexeliaWRT RTM.08 i OWC.04:
+[LIST]
+[*][B]Panel WWW:[/B] zwykle [URL=http://192.168.1.1/]http://192.168.1.1/[/URL] po bezpośrednim podłączeniu do LAN routera.
+[*][B]Login:[/B] [ICODE]root[/ICODE].
+[*][B]Hasło:[/B] puste — pozostaw pole niewypełnione i kliknij Zaloguj.
+[*]Po zalogowaniu od razu ustaw własne hasło w [B]System → Administracja[/B].
+[/LIST]
+Aktualizacja z zachowaniem konfiguracji lub zachowany overlay mogą pozostawić wcześniejsze hasło i adres panelu. Puste hasło dotyczy czystego systemu, a nie resetowania danych istniejącego użytkownika. Instalator startujący z fabrycznego TP-Linka wymaga Twojego hasła administratora ustawionego w panelu TP-Linka; nie jest to hasło root nowego firmware.
+
 [B]Porównanie i prawdziwe zrzuty[/B]
 Poniżej opisujemy różnice paneli i funkcji; galeria pokazuje oba rzeczywiste interfejsy. NexeliaWRT ma Orbit, nowe karty i stronę urządzeń; OWC pozostaje przy standardowym LuCI. Nie deklarujemy przewagi prędkości bez równoważnych pomiarów. AdGuard Home nie jest częścią RTM.08.
 
-[IMG]https://nexelia.pl/firmware/ax50/img/nexelia-rtm08-overview-lab.jpg[/IMG]
-NexeliaWRT RTM.08 — rzeczywisty rootfs w QEMU/Malta.
+[IMG]https://nexelia.pl/firmware/ax50/img/nexelia-rtm08-overview-ax50-20261227.jpg[/IMG]
+NexeliaWRT RTM.08 — zrzut z działającego fizycznego TP-Link Archer AX50 v1 EU, 27 grudnia 2026. Procesor, pamięć, temperatury obu radii, sygnał łącza, ruch sieciowy i stan portów to rzeczywiste odczyty routera.
+
+[IMG]https://nexelia.pl/firmware/ax50/img/nexelia-rtm08-ports-ax50-20261227.jpg[/IMG]
+Ten sam fizyczny AX50 — rzeczywisty ruch sieciowy, stan wszystkich portów LAN, połączenie Wi-Fi i tryb AP + relayd.
 
 [IMG]https://nexelia.pl/firmware/ax50/img/owc04-overview-lab.jpg[/IMG]
-OWC.04 — rzeczywisty rootfs w QEMU/Malta. Odczyty na zrzutach dotyczą VM, a nie fizycznego AX50. Pomocnicze jądro laboratorium to Malta 7.3.7; właściwy obraz OWC.04 zawiera jądro 6.18.67. To podgląd paneli, nie test sterowników routera.
+OWC.04 — rzeczywisty rootfs w QEMU/Malta. Odczyty na tym zrzucie OWC dotyczą VM, a nie fizycznego AX50. Pomocnicze jądro laboratorium to Malta 7.3.7; właściwy obraz OWC.04 zawiera jądro 6.18.67. Ten zrzut OWC pokazuje panel; nie jest testem sterowników AX50.
 
 [B]Uczciwy stan testów[/B]
 RTM.08 działa po OTA na naszym fizycznym AX50. Mechanizm pierwszego wgrania wcześniej sprawdzono sprzętowo z RTM.03/OWC.03. Nowe kontenery 08/04 i gotowe aplikacje 0.2.1 przechodzą kontrolę integralności oraz symulacje obu kierunków A/B. Pierwsze sprzętowe wgranie tych nowych plików aplikacjami 0.2.1 pozostaje do sprawdzenia. OWC.04 wymaga pełnego testu rozruchu, Wi-Fi i WAN na AX50.

@@ -32,3 +32,18 @@ obsługuje zapasowy GitHub po błędzie Nexelia Git; źródła d32c9aedf9.
 Nowy program Debian pobrał oba obrazy na pustym cache i przeszedł self-test
 oraz test GUI. Windows CI 52079090659 zakończone powodzeniem.
 Ograniczenia fizycznych prób opisano w publication/rtm08/TESTS.md.
+
+## Prawdziwy AX50 i pierwsze logowanie — 27 grudnia 2026
+
+Na życzenie użytkownika zastąpiono emulowany zrzut NexeliaWRT w poście 54
+i na głównej dwoma zrzutami fizycznego AX50 z działającym RTM.08.
+Przechwycono aktualne odczyty i wykresy bez ich podmieniania. OWC pozostaje
+podpisane jako QEMU/Malta. Nie wykonano flashowania ani zmiany konfiguracji.
+Tymczasowy podgląd po istniejącym SSH działał tylko na localhost; sesję
+WWW usunięto po zrzutach. Dane dostępu nie trafiły do repozytorium.
+
+Oba publiczne sysupgrade sprawdzono odczytowo: wpis root w /etc/shadow
+ma puste pole hasła. Pierwsze logowanie WWW do czystego systemu: root,
+puste hasło; od razu ustawić własne w System → Administracja. Zachowana
+konfiguracja/overlay mogą zachować wcześniejsze hasło i adres. Fabryczny
+TP-Link ma własne hasło administratora ustawione przez właściciela.

@@ -38,6 +38,15 @@ programu U-Boot, firmware PHY ani kalibracji. Ryzyko utraty konfiguracji
 lub uszkodzenia urządzenia nadal istnieje; naprawa może wymagać UART.
 Korzystasz na własne ryzyko, bez gwarancji zgodnie z odpowiednimi licencjami.
 
+## Pierwsze logowanie do firmware
+
+W czystym NexeliaWRT RTM.08 i OWC.04 login panelu WWW to `root`,
+a hasło jest puste: pozostaw pole hasła niewypełnione. Panel zwykle działa
+pod http://192.168.1.1/ po podłączeniu do LAN. Od razu ustaw własne hasło
+w System → Administracja. Zachowana konfiguracja/overlay mogą pozostawić
+wcześniejsze hasło i adres. Instalator na fabrycznym TP-Linku używa hasła,
+które właściciel wcześniej ustawił w panelu TP-Linka.
+
 ## Uczciwy zakres testów
 
 RTM.08 uruchomił się na fizycznym AX50 po aktualizacji z panelu. Nowe
