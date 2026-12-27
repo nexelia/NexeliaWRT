@@ -9,7 +9,10 @@ przebieg 52079090659. Workflow poprawiono tak, aby powtórzenie zachowywało
 opublikowany plik wyłącznie po sprawdzeniu zgodności źródeł aplikacji z tagiem
 wersji. Zmiana aplikacji wymaga podniesienia wersji; nie używać --clobber.
 Zmiany samych opisów i zdjęć nie uruchamiają kompilacji instalatora.
-Nową ścieżkę należy potwierdzić natywnym przebiegiem Windows przed zamknięciem.
+Nowa ścieżka potwierdzona: Windows CI 52131411021 zakończone sukcesem.
+Testy i kompilacja przeszły, istniejący zasób zachowano po sprawdzeniu tagu.
+Id pliku 951079497, data modyfikacji i SHA-256 pozostały bez zmian.
+Lokalna kontrola wykazała także odrzucenie zmienionej wersji aplikacji.
 
 Użytkownik zlecił publikację RTM, OWC, instalatora Windows/Debian,
 porównania i rzeczywistych zrzutów na GitHub, Nexelia Git i nexelia.pl.
