@@ -128,7 +128,8 @@ def run_case(image, running, dry=False, locked=False, env_writable=True):
 
 def main():
     all_results = []
-    for image in sorted(ROOT.glob('*fullimage-TEST.img')):
+    for item in json.loads((ROOT.parent / 'catalog.json').read_text())['images']:
+        image = ROOT / item['filename']
         for running in ('A', 'B'):
             all_results.append(run_case(image, running, locked=False))
         all_results.append(run_case(image, 'A', dry=True, locked=True))

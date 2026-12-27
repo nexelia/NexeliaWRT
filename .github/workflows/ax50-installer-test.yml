@@ -1,8 +1,8 @@
-name: AX50 installer test build
+name: AX50 public installer build
 on:
   workflow_dispatch:
   push:
-    branches: [codex/ax50-installer-test]
+    branches: [codex/ax50-public-rtm08]
 permissions:
   contents: write
 jobs:
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: codex/ax50-installer-test
+          ref: codex/ax50-public-rtm08
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -24,7 +24,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           New-Item -ItemType Directory -Force installer/images | Out-Null
-          gh release download ax50-first-install-test-20261222-r3 --repo ${{ github.repository }} --pattern '*.img' --dir installer/images
+          gh release download ax50-rtm08-owc04-20261226 --repo ${{ github.repository }} --pattern '*first-install.img' --dir installer/images
           $env:QT_QPA_PLATFORM = 'offscreen'
           python installer/test_engine_sim.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -48,6 +48,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $env:QT_QPA_PLATFORM = 'offscreen'
+          New-Item -ItemType Directory -Force "$env:LOCALAPPDATA/nexelia-ax50/images" | Out-Null
+          Copy-Item installer/images/*.img "$env:LOCALAPPDATA/nexelia-ax50/images/"
           $p = Start-Process -FilePath (Resolve-Path dist/NexeliaAX50.exe) -ArgumentList @('--self-test','--smoke-ui') -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Packaged self-test failed: $($p.ExitCode)" }
           New-Item -ItemType Directory -Force release-win | Out-Null
@@ -55,5 +57,5 @@ jobs:
           Copy-Item installer/README.md release-win/
           $hash = (Get-FileHash release-win/NexeliaAX50.exe -Algorithm SHA256).Hash.ToLower()
           "$hash  NexeliaAX50.exe" | Out-File -Encoding ascii release-win/SHA256SUMS
-          Compress-Archive -Path release-win/* -DestinationPath NexeliaAX50-test-windows-x64.zip
-          gh release upload ax50-first-install-test-20261222-r3 NexeliaAX50-test-windows-x64.zip --repo ${{ github.repository }} --clobber
+          Compress-Archive -Path release-win/* -DestinationPath NexeliaAX50-0.2.0-windows-x64.zip
+          gh release upload ax50-rtm08-owc04-20261226 NexeliaAX50-0.2.0-windows-x64.zip --repo ${{ github.repository }}

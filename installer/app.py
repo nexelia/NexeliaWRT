@@ -280,9 +280,9 @@ class Window(QMainWindow):
         if not ip or (not password and not key):
             QMessageBox.critical(self, 'Brak danych', 'Podaj adres i hasło panelu stock albo klucz SSH.')
             return
-        warning = ('OWC.03 to obraz laboratoryjny. Zachowana konfiguracja routera może '
+        warning = ('OWC to obraz eksperymentalny. Zachowana konfiguracja routera może '
                    'zmienić DHCP, adres LAN i przypisanie portów. Sprawdź sieć po restarcie.\n\n') \
-                  if FIRMWARE[self.selected_index]['id'] == 'owc03' else ''
+                  if FIRMWARE[self.selected_index]['id'].startswith('owc') else ''
         text = (warning + 'Program zapisze nieaktywny bank AX50 i przełączy rozruch. '
                 'Podczas operacji nie odłączaj zasilania. Kontynuować?')
         if QMessageBox.question(self, 'Potwierdzenie zapisu', text) != QMessageBox.StandardButton.Yes:

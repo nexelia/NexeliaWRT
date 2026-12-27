@@ -1,41 +1,59 @@
-# AX50 first-install tester
+# Nexelia AX50 Installer 0.2.0
 
-Portable PyQt6 installer for TP-Link Archer AX50 v1 EU. Select NexeliaWRT
-RTM.03 or experimental OpenWrt OWC.03. The program downloads only the selected
-fullimage from the test release, checks SHA-256 and image structure, then offers
-installation to the inactive bank.
+Publiczny instalator do testów pierwszego wgrania **wyłącznie TP-Link Archer
+AX50 v1 EU**. Windows x64: rozpakuj ZIP i uruchom NexeliaAX50.exe. Debian 13
+amd64: zainstaluj lokalny DEB przez `sudo apt install ./nexelia-ax50-installer_0.2.0_amd64.deb`
+i uruchom program z menu. Dostępny jest również sam przenośny plik programu
+na Debiana. Nie trzeba instalować Pythona ani narzędzi SSH osobno.
 
-The installer displays a device damage and data loss warning at startup. A
-separate confirmation is required before writing. It preserves the other bank,
-U-Boot program, GPHY and calibration data. A failed installation can still
-require UART recovery. Use stable power and keep backups.
+## Wybór
 
-## Current validation
+- **NexeliaWRT RTM.08**, Intel-MIPS / Linux 7.3.7: panel Orbit po polsku,
+  identyfikacja urządzeń, DirectConnect, opcjonalne Home Assistant i podpisane OTA.
+- **OpenWrt OWC.04**, Lantiq / Linux 6.18.67: eksperymentalny port AX50,
+  standardowy LuCI, aktualizator Nexelii i opcjonalne Home Assistant.
+  To nie jest oficjalne wydanie projektu OpenWrt.
 
-The CLI engine has physically installed RTM.03 and OWC.03 from stock on one
-AX50. On 2026-12-22, the GUI worker from this source installed both images
-from stock B into inactive A; kernel and rootfs read-back hashes matched.
-RTM.03 booted. OWC.03 passed two clean boots with LAN DHCP at 192.168.1.1,
-10/10 then 5/5 wired pings, LuCI login page, and separate WAN. The earlier
-192.168.77.1 and disabled DHCP came from a preserved shared OpenWrt overlay.
-The packaged Debian and Windows GUIs passed image, hash, and simulated A/B
-tests. A full write using either packaged executable remains pending. OWC.03
-is experimental; full Wi-Fi and WAN service tests remain pending.
+Program pobiera tylko wybrany obraz z Nexelia Git i weryfikuje SHA-256 oraz
+jego strukturę. Obrazy nie są częścią pliku instalatora. Lista wydań i kopia
+zapasowa pobierania: https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226
 
-The stock router regenerates the temporary Dropbear host key after config
-restore. The installer does not pin that short-lived key as the OpenWrt host
-identity. Persistent SSH host checks remain in use for normal OpenWrt access.
+## Pierwsze wgranie
 
-## Build
+1. Sprawdź dokładny model i rewizję na obudowie. Zachowaj kopię ustawień
+   i zapewnij stabilne zasilanie. Podłącz komputer do LAN routera kablem.
+2. Wybierz system. Podaj adres fabrycznego panelu, zwykle 192.168.0.1,
+   i swoje hasło administratora. Fabryczny AX50 wymaga wcześniej ustawienia
+   własnego hasła. Hasła nie wysyłaj w raportach.
+3. Kliknij Sprawdź obraz. Po pobraniu i weryfikacji wybierz Wgraj do
+   nieaktywnego banku i przeczytaj potwierdzenie. Nie odłączaj zasilania.
+4. Po zapisie poczekaj na rozruch. Czysty OpenWrt zwykle używa 192.168.1.1;
+   istniejący overlay może zachować poprzednią konfigurację. Sprawdź LAN,
+   DHCP, WAN i Wi-Fi. Ustaw własne hasło administratora przed użytkowaniem.
+5. Następne aktualizacje wykonuj w panelu routera z właściwego kanału;
+   nie wgrywaj pliku first-install.img jako zwykłego sysupgrade.
 
-Use Python 3.13 and `requirements-build.txt`. Debian 13 amd64 builds with
-`PYTHON=.venv/bin/python bash installer/build_debian.sh /tmp/ax50-build`.
-Windows needs a native Windows build of `installer/app.py` using PyInstaller.
-Images are download assets and are excluded from the executable.
+Instalator zapisuje nieaktywny bank i przełącza rozruch. Nie zapisuje
+programu U-Boot, firmware PHY ani kalibracji. Ryzyko utraty konfiguracji
+lub uszkodzenia urządzenia nadal istnieje; naprawa może wymagać UART.
+Korzystasz na własne ryzyko, bez gwarancji zgodnie z odpowiednimi licencjami.
 
-## Attribution and notices
+## Uczciwy zakres testów
 
-The engine builds on Mateusz Przybylski's AX50 fullimage flasher, OpenWrt,
-and Nexelia changes. See `NOTICE.md` for authors, licenses, and the unresolved
-redistribution status of Wave600 and Ethernet PHY components. This test
-release is independent of TP-Link and the OpenWrt project.
+RTM.08 uruchomił się na fizycznym AX50 po aktualizacji z panelu. Nowe
+kontenery zawierają dokładnie to samo jądro i rootfs co sysupgrade.
+Testy instalatora obejmują weryfikację obu obrazów i symulacje A/B, odrzucenie
+niezapisywalnego środowiska oraz brak zapisu w dry-run. Mechanizm pierwszej
+instalacji wcześniej zainstalował fizycznie RTM.03 i OWC.03; nie jest to dowód
+sprzętowej próby nowymi aplikacjami 0.2.0. OWC.04 ma testy struktury i dodatku,
+lecz jego pełny rozruch oraz pełne testy Wi-Fi i WAN pozostają niepotwierdzone.
+
+## Źródła i autorstwo
+
+Silnik bazuje na flasherze Mateusza Przybylskiego, OpenWrt i poprawkach
+Nexelii. Zachowujemy autorów i licencje. Informacje o odrębnych blobach
+Wave600/PHY i niepotwierdzonych prawach dystrybucji są w NOTICE.md.
+
+Budowa Debian: Python 3.13, requirements-build.txt i build_debian.sh.
+Windows buduje natywny workflow ax50-installer-test.yml. Testy nie zapisują
+fizycznego routera; wszystkie operacje flash w testach A/B są atrapami.
