@@ -9,6 +9,27 @@ Nie scalać obu portów w jeden obraz i nie publikować cross-port OTA bez
 osobnego testu migracji. Kompilacja Intel-MIPS nadal trwa; ostatni etap
 to toolchain/gcc/final. Brak gotowych nowych obrazów i testu fizycznego.
 
+## Wynik kompilacji i nowe wymagania migracji
+
+Pełna kompilacja Intel-MIPS zakończyła się kodem 0; build-kernel-set.sh
+potwierdził wersję jądra i podpisy pakietów. Composer zatrzymał się przed
+utworzeniem wydania: kernel 3379591 B przekracza mniejszy bank 3174400 B
+o 205191 B. RTM.08 kernel ma 3067000 B, oba używają słownika LZMA 262144 B.
+Nie podnosić limitu ani nie publikować tego wyniku jako zgodnego z A i B.
+Log: compose-01.log w prywatnym katalogu roboczym. Katalog candidate-01
+istnieje po przerwanym składaniu; kolejną próbę wykonać do nowego katalogu.
+
+Użytkownik wymaga migracji obecnych użytkowników na nową linię. Zbadano
+RTM.08 nexelia-update: stały adres kanału, podpisany NEXELIA-1, target
+intel-mips/xrx500, produkt NexeliaWRT, numer RTM. Nowy kernel tej samej
+bazy nie wymaga poluzowania kontroli; zachować istniejący punkt wejścia
+OTA. Wymagania i macierz ścieżek: docs/AX50-MIGRATION-7311.md. Nie są
+jeszcze wdrożoną ani fizycznie przetestowaną migracją OWC/cross-port.
+
+Rozeznanie miejsc promocji i szkice PL/EN: publication/7311/OUTREACH.md.
+Nie wysłano zewnętrznych postów ani wiadomości. Użytkownik prosił o szukanie
+miejsc zwiększenia zasięgu; publikację konkretnych postów uzgodnić osobno.
+
 Użytkownik zlecił aktualizację jądra i projektu. Wydanie kernel.org 7.3.11
 z 23 grudnia 2026 potwierdzone w oficjalnym indeksie i ChangeLog.
 Izolowana gałąź codex/ax50-kernel-7.3.11 bazuje na źródłach rzeczywiście
