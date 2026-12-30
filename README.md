@@ -29,7 +29,21 @@ Do późniejszej aktualizacji użyj panelu lub właściwego podpisanego sysupgra
 [Instrukcja](installer/README.md) · [Testy i ograniczenia](publication/rtm08/TESTS.md) ·
 [Źródła](publication/rtm08/SOURCE.md) · [Licencje i odrębne bloby](publication/rtm08/NOTICE.md).
 RTM.08 działa po OTA na naszym AX50. Pierwsze wgranie nowych kontenerów aplikacją
-0.2.0 oraz pełny rozruch OWC.04 wymagają próby sprzętowej.
+0.2.1 oraz pełny rozruch OWC.04 wymagają próby sprzętowej.
+
+## Zobacz działający router i dołącz do testów
+
+![Panel NexeliaWRT na fizycznym Archer AX50 v1 EU](publication/rtm08/site/img/nexelia-rtm08-overview-ax50-20261227.jpg)
+
+Powyżej rzeczywisty RTM.08 na naszym AX50, z odczytami urządzenia.
+[Forum i pobieranie](https://nexelia.pl/index.php?threads/54/) ·
+[Zgłoś wynik testu](https://github.com/nexelia/NexeliaWRT/issues/new?template=firmware-test.yml) ·
+[Materiały PL/EN dla społeczności](publication/community/README.md).
+
+**W przygotowaniu:** cztery warianty na Linux 7.3.11 — Intel-MIPS i Lantiq,
+każdy jako NexeliaWRT lub OWC. Planujemy migrację obecnych użytkowników
+przez aktualizator, z kontrolą zgodności. To nie jest jeszcze gotowe wydanie;
+aktualne pliki i zakres testów znajdują się w sekcji pobierania powyżej.
 
 ## Intel-MIPS 7.3.7 · RC5 przyjęte jako lokalne RTM
 

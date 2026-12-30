@@ -61,3 +61,15 @@ ma puste pole hasła. Pierwsze logowanie WWW do czystego systemu: root,
 puste hasło; od razu ustawić własne w System → Administracja. Zachowana
 konfiguracja/overlay mogą zachować wcześniejsze hasło i adres. Fabryczny
 TP-Link ma własne hasło administratora ustawione przez właściciela.
+
+## Materiały społeczności i widoczność projektu
+
+Użytkownik zlecił zwiększenie zasięgu WRT/OWC; inne projekty pozostają
+po stronie Nexeliusza. Przed zmianami publicznego opisu: przygotować jasny
+punkt wejścia PL/EN, prawdziwy zrzut AX50, formularz wyników testów i media
+kit. Zachować obecne obrazy i ograniczenia; 7.3.11 nadal w przygotowaniu.
+Sprawdzono na żywo eko.one.pl, OpenLinksys i OpenWrt Forum: brak zalogowanej
+sesji. Eko zabrania reklam/spamu — nie wysyłać tam ogłoszenia reklamowego;
+pierwszy kontakt powinien dotyczyć zgody na techniczną prezentację projektu.
+OpenWrt Community Builds wprost przyjmuje takie projekty i wymaga wskazania
+miejsca dalszej dyskusji. Żaden post zewnętrzny nie został dotąd wysłany.

@@ -1,6 +1,9 @@
 ---
 blank_issues_enabled: true
 contact_links:
+  - name: Forum Nexelia — pomoc, testy i pobieranie / discussion
+    url: https://nexelia.pl/index.php?threads/54/
+    about: Dyskusja o NexeliaWRT i OWC, instrukcje i materiały z urządzenia.
   - name: Wydania NexeliaWRT
     url: https://github.com/nexelia/NexeliaWRT/releases
     about: Obrazy testowe, sumy SHA256 i wyniki testów.

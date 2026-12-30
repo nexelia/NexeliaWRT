@@ -33,6 +33,20 @@ Read the [test scope](publication/rtm08/TESTS.md),
 [licensing notice](publication/rtm08/NOTICE.md), including the unconfirmed
 redistribution scope for separate Wave600/PHY device firmware.
 
+## See the real router and join testing
+
+![NexeliaWRT running on a physical Archer AX50 v1 EU](publication/rtm08/site/img/nexelia-rtm08-overview-ax50-20261227.jpg)
+
+Actual RTM.08 on our AX50, with readings from the device.
+[Discussion and downloads](https://nexelia.pl/index.php?threads/54/) ·
+[Report a test result](https://github.com/nexelia/NexeliaWRT/issues/new?template=firmware-test.yml) ·
+[Community media kit, PL/EN](publication/community/README.md).
+
+**In development:** four Linux 7.3.11 variants — Intel-MIPS and Lantiq,
+each with NexeliaWRT or OWC. Existing-user migration through the updater
+is planned with compatibility checks. This is not a finished release;
+current downloads and validation limits are listed above.
+
 ## Intel-MIPS 7.3.7 · RC5 accepted as local RTM
 
 On 20 December we accepted **`2026.12.19-rc5`** for daily use on our AX50 v1 EU

@@ -1,0 +1,49 @@
+name: Wynik testu / Firmware test report
+description: Report a real AX50 test, including success, failure and untested areas.
+title: "[Test AX50] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing / Dziękujemy za test. Report only what you actually checked.
+        Remove passwords, keys, SSIDs, MAC addresses and private network information.
+        Do not attach configuration backups or calibration partitions.
+  - type: input
+    id: device
+    attributes:
+      label: Model, revision and region / model, rewizja i region
+      placeholder: Archer AX50 v1 EU
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Exact firmware version and base / wersja i baza
+      placeholder: NexeliaWRT RTM.08, Intel-MIPS 7.3.7
+    validations:
+      required: true
+  - type: dropdown
+    id: method
+    attributes:
+      label: Installation method / metoda instalacji
+      options:
+        - Existing installation, no flash in this test
+        - Router panel OTA
+        - Local sysupgrade
+        - Windows installer
+        - Debian installer
+        - Other (describe below)
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Results / wyniki
+      description: Describe LAN, WAN, Wi-Fi, AP or relayd, reboot, updater and HA only if tested. Mark untested items.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction and sanitized evidence / kroki i zanonimizowane informacje
+      description: Include the previous firmware and whether settings were kept, if this was an upgrade.
