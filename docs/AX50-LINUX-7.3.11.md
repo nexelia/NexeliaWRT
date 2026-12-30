@@ -37,3 +37,13 @@ RC5 i jego końcowe porównania nie są testem nowego wydania.
 
 Materiały podpisu i odrębne programy Wave600/PHY pozostają poza Git.
 Dotychczasowe noty i autorstwo pozostają obowiązujące.
+
+## Dostosowanie poprawek
+
+Usunięto przestarzały pending-7.3/791-tg3-Fix-DMA-allocations-on-57766-devices.patch.
+Od 7.3.8 kod upstream zawiera nowszą poprawkę tego samego problemu:
+3814dc660178b3629454a9f3321cb8f73d9e1e8d (upstream
+686b8dbcedf8773dc505f9f315a0551c0bca70a3), „tg3: Don't fail probe if 31-bit
+coherent DMA mask is unsupported”. Sprawdzono rzeczywisty kod 7.3.11:
+test_dma_mask dla BCM57766 i powrót do persist_dma_mask, gdy maska 31-bitowa
+nie jest obsługiwana. Starego obejścia nie należy wymuszać na nowym kodzie.
