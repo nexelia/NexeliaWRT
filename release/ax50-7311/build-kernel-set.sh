@@ -17,6 +17,11 @@ for key in key-build apk/private-key.pem; do
 done
 grep -q '^CONFIG_TARGET_intel_mips_xrx500_DEVICE_tplink_archer-ax50-v1=y$' .config
 grep -q '^LINUX_VERSION-7.3 = .11$' target/linux/generic/kernel-7.3
+# RC5 enabled KALLSYMS; production RTM disabled it to fit either bank.
+# Restore that production profile, preserving drivers and user-facing features.
+sed -i -e '/^CONFIG_KERNEL_KALLSYMS=/d' -e '/^# CONFIG_KERNEL_KALLSYMS is not set$/d' .config
+cat release/ax50-7311/kernel-profile.config >> .config
+make defconfig
 sha256sum --strict --quiet -c release/ax50-rc5/wave600.sha256
 if test ! -e public-key.pem; then
     install -m644 "$keydir/apk/public-key.pem" public-key.pem

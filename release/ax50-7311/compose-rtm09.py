@@ -37,7 +37,8 @@ with tempfile.TemporaryDirectory(prefix='.compose-',dir=dest) as tmp:
  verify(images[0],work,'new-build')
  prefix='sysupgrade-tplink_archer-ax50-v1'
  with tarfile.open(images[0]) as t:kernel=t.extractfile(prefix+'/kernel').read()
- assert b'7.3.11' in kernel[:64] and len(kernel)<=25*126976,'Kernel does not fit the smaller bank'
+ assert b'7.3.11' in kernel[:64],'Unexpected kernel version in uImage name'
+ assert len(kernel)<=25*126976,f'Kernel {len(kernel)} exceeds smaller-bank limit {25*126976}'
  (work/'kernel').write_bytes(kernel)
  with tarfile.open(base) as t:(work/'root.squashfs').write_bytes(t.extractfile(prefix+'/root').read())
  root=work/'root'

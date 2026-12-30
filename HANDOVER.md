@@ -65,3 +65,42 @@ Prywatne logi i dane robocze: ~/.local/share/nexelia-ax50/kernel-7311/.
 Sesja kompilacji: world.log; wyniki testu patchy: verify-refresh.log.
 Nie dodawać untracked firmware/*.bin, version, version.date ani __pycache__
 do Git. Publiczny stable i fizyczny router pozostają bez zmian.
+
+## Korekta konfiguracji przed kolejną kompilacją
+
+Porównanie pełnego .config z RTM.03 (bazą obecnego userspace) ujawniło
+jedną różnicę KERNEL/TARGET: CONFIG_KERNEL_KALLSYMS=y odziedziczone z RC5,
+podczas gdy RTM wyłącza tę opcję. Przywracamy konfigurację RTM bez zmiany
+funkcji i sterowników. Przebudować pełny spójny zestaw kernel/kmod, a nie
+sam nagłówek obrazu. Użytkownik rozszerzył zlecenie o przygotowanie kanałów
+promocji WRT/OWC; inne projekty przekazuje Nexeliuszowi.
+
+## Intel-MIPS RTM.09 — kandydat zbudowany
+
+Przywrócenie CONFIG_KERNEL_KALLSYMS=n z produkcyjnego RTM rozwiązało rozmiar.
+Nowy kernel 3074079 B mieści się w 25 LEB, zapas 100321 B. Porównanie
+wszystkich opcji KERNEL/TARGET z RTM.03 wykazało zero różnic. Nie wycięto
+funkcji ani sterowników. build-kernel-set.sh odtwarza tę korektę jawnie.
+
+compose-rtm09.py zakończył się poprawnie. Prywatne wyniki:
+~/.local/share/nexelia-ax50/kernel-7311/rtm09-candidate-02/:
+- NexeliaWRT-AX50-v1-EU-7.3.11-RTM.09-sysupgrade.bin, podpis sprawdzony.
+- odpowiadający first-install.img, identyczne komponenty/CRC/SHA-256.
+- validation.json: 49 pakietów kernel/kmod 7.3.11, spójny vermagic,
+  rootfs 9452806 B, brak prywatnych ustawień, physical_boot_tested=false.
+- profile-validation.json i fullimage-validation.json oraz SHA256SUMS.
+Nie opublikowano obrazów ani kanału OTA. To jeden z czterech wariantów.
+Lantiq: /home/nexelia/Projekty/ax50-lantiq-7311, gałąź codex/ax50-lantiq-7.3.11,
+commit d7b80ca82c. Przygotowanie 7.3.11 przeszło, kompilacja uruchomiona,
+log lantiq-compile.log w powyższym prywatnym katalogu. Zbieraj wynik przed
+kolejną kompilacją. Brak jeszcze Lantiq OWC/Nexelia i Intel-MIPS OWC.
+
+GitHub default branch i Nexelia Git mają media kit i formularz raportów,
+commit 7f36f69874. Ustawiono homepage do istniejącego wątku 54 i tematy
+repozytorium. Użytkownik ma konto na eko i GH; brak na pozostałych forach.
+Istniejący wątek eko: viewtopic.php?id=25466, autor zohan85, post 335768.
+Należy edytować ten wątek, nie tworzyć duplikatu. W listopadzie dotyczył
+starszego firmware Ultimate 1.1.3 bazującego na stock; nie utożsamiać jego
+instrukcji instalacji z nowymi obrazami OpenWrt. Logowanie w przeglądarce
+wymaga użytkownika; nie podano/nie pobierano hasła. Treść uzupełnienia w
+publication/community/EKO-UPDATE.bbcode w drzewie ax50-public-rtm08.
