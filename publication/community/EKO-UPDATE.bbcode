@@ -1,0 +1,35 @@
+[b]Aktualizacja projektu: NexeliaWRT RTM.08 i OWC.04[/b]
+
+Cześć! Odświeżam pierwszy wpis, żeby wszystkie aktualne informacje były w jednym wątku.
+
+[b]Ważne rozróżnienie wersji[/b]
+Opisane wcześniej Ultimate 1.1.3 bazowało na fabrycznym oprogramowaniu TP-Linka. Obecne NexeliaWRT i OWC rozwijamy na bazie OpenWrt oraz portu Mateusza „mordesku” Przybylskiego. To inna linia rozwoju i inne obrazy. Instrukcji wgrywania historycznego pliku Ultimate przez panel TP-Linka nie należy stosować do obecnych plików sysupgrade.
+
+[b]Co jest dostępne[/b]
+[list]
+[*]NexeliaWRT RTM.08: Intel-MIPS / Linux 7.3.7, panel Nexelia Orbit, podpisane aktualizacje z repozytorium i integracja Home Assistant. RTM.08 działa na naszym fizycznym AX50.
+[*]OWC.04: eksperymentalny Lantiq / Linux 6.18.67, standardowy LuCI. Pełny rozruch i Wi-Fi/WAN tego wydania nadal wymagają osobnego potwierdzenia na sprzęcie.
+[*]Instalator 0.2.1 dla Windows x64 i Debiana amd64. Pobiera wybrany obraz i sprawdza jego sumę. Zakres testów programu oraz ograniczenia prób fizycznych opisaliśmy przy wydaniu.
+[/list]
+
+[b]Pobieranie, instrukcje, porównanie i wyniki testów[/b]
+[url=https://nexelia.pl/index.php?threads/54/]Wątek wydania na forum Nexelia[/url]
+[url=https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226]Wydanie na GitHubie[/url]
+[url=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-rtm08-owc04-20261226]Wydanie w Nexelia Git[/url]
+
+Obsługiwany sprzęt: [b]TP-Link Archer AX50 v1 EU[/b]. Nie przedstawiamy tych plików jako zgodnych z innymi modelami lub rewizjami. Plik first-install.img jest przeznaczony do instalatora, a podpisany sysupgrade.bin do zgodnego systemu OpenWrt/NexeliaWRT. Nie wgrywaj ich przez fabryczny formularz TP-Linka. Nowa instalacja i aktualizacja już działającego systemu mają osobne instrukcje.
+
+[b]Tak wygląda RTM.08 na naszym działającym AX50[/b]
+[img]https://nexelia.pl/firmware/ax50/img/nexelia-rtm08-overview-ax50-20261227.jpg[/img]
+To rzeczywisty zrzut z urządzenia i jego odczyty, nie render ani puste dane emulatora.
+
+[b]Następna seria — w przygotowaniu[/b]
+Pracujemy nad Linux 7.3.11 dla Intel-MIPS i Lantiq, z profilami NexeliaWRT oraz OWC na każdej bazie: łącznie cztery warianty. W zakres wchodzi aktualizacja obecnych użytkowników i sprawdzenie zachowania ustawień. Nowej serii nie udostępniamy jeszcze jako gotowej — najpierw kompilacje i testy. Przejście między różnymi bazami wymaga oddzielnej walidacji konfiguracji sieci.
+
+[b]Źródła i autorzy[/b]
+[url=https://github.com/nexelia/NexeliaWRT]Repozytorium NexeliaWRT[/url]
+[url=https://github.com/mordesku/openwrt-tp-link-ax50]Port AX50 Mateusza Przybylskiego[/url]
+[url=https://openwrt.org/]OpenWrt[/url]
+Projekt korzysta z pracy tych autorów i społeczności; NexeliaWRT i OWC nie są oficjalnymi wydaniami OpenWrt ani TP-Linka. Noty licencyjne i informacje o odrębnych firmware urządzeń są przy wydaniu.
+
+Chętnie zbierzemy wyniki od właścicieli dokładnie tej rewizji AX50: LAN/WAN, Wi-Fi, AP/relayd, modem USB i aktualizacje. W raporcie proszę podać wersję obrazu, rewizję sprzętu, poprzedni system i faktycznie sprawdzone funkcje. Można odpowiadać tutaj albo użyć [url=https://github.com/nexelia/NexeliaWRT/issues/new?template=firmware-test.yml]formularza testu na GitHubie[/url]. Nie publikujcie haseł ani prywatnych kopii konfiguracji.

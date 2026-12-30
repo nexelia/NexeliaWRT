@@ -73,3 +73,17 @@ sesji. Eko zabrania reklam/spamu — nie wysyłać tam ogłoszenia reklamowego;
 pierwszy kontakt powinien dotyczyć zgody na techniczną prezentację projektu.
 OpenWrt Community Builds wprost przyjmuje takie projekty i wymaga wskazania
 miejsca dalszej dyskusji. Żaden post zewnętrzny nie został dotąd wysłany.
+
+## Eko — istniejący wątek zamiast duplikatu
+
+Znaleziono https://eko.one.pl/forum/viewtopic.php?id=25466, pierwszy post
+335768 autora zohan85. Użytkownik potwierdził konto tylko na eko i GH oraz
+zlecił edycję obecnego wpisu. Przygotowano publication/community/EKO-UPDATE.bbcode.
+To docelowy bieżący opis; przy edycji zachować prywatną kopię źródła starego
+postu i dodać rozróżnienie historycznego stock-based Ultimate 1.1.3 od RTM/OWC.
+Nie powielać starych twierdzeń o zgodności nowych obrazów z panelem stock.
+Konto w przeglądarce jest wylogowane. Wymagany ręczny login, bez haseł w czacie.
+Nie wysłano jeszcze edycji ani nowego postu na eko.
+
+GitHub default branch i mirror Nexelia Git potwierdziły commit 7f36f69874.
+Repo ma homepage do wątku 54 i rozszerzony zestaw trafnych tematów.
