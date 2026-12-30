@@ -59,6 +59,8 @@ sprawdź [informację o licencjach](https://git.nexelia.pl/nexelia/NexeliaWRT/sr
 
 [Wyniki i ograniczenia RC5](docs/nexelia/RTM.md) · [Pliki i sumy](docs/nexelia/DOWNLOADS.md) · [Budowanie z tagu Intel-MIPS](https://github.com/nexelia/NexeliaWRT/blob/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/BUILD.md)
 
+[Pierwsza instalacja i wyniki prób](docs/nexelia/FIRST-INSTALL.md) · [Sprawdź plik offline](docs/nexelia/ax50-check.html) — pobierz plik HTML i otwórz go w przeglądarce.
+
 ## Publiczne obrazy do testów
 
 **[Automatyczne kompilacje do RAM w Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT/builds/)** są dostępne bez logowania.

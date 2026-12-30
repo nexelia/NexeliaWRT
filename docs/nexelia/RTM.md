@@ -35,10 +35,10 @@ sieci nadrzędnej ani zachowania innych urządzeń.
   praw do dystrybucji firmware Wave600 i Ethernet PHY.
 - Dostępna publicznie **Beta 2** to osobna wersja Lantiq do testów w RAM.
   **Nie zapisuj jej do pamięci flash.** RC2 był wcześniejszym kandydatem.
-- **Nie potwierdziliśmy instalacji z fabrycznego panelu TP-Link.**
-  Plik `sysupgrade.bin` służy do aktualizacji zgodnej instalacji w banku A.
-  Bank B naszego egzemplarza zawiera zmodyfikowany system TP-Link.
-  Porównaliśmy jego kopię z oryginałem producenta bez uruchamiania aktualizacji.
+- W [emulowanym panelu TP-Link](FIRST-INSTALL.md) 1.1.2 obraz RC5
+  został odrzucony przy kontroli długości. Po uruchomieniu z B zaakceptowany
+  obraz producenta zastąpił A w emulatorze. Na sprzęcie nie podjęto tej próby.
+  RC3 w zgodnym A przyjęło RC5 w osobnym teście wirtualnym.
 
 ## English
 
@@ -69,10 +69,10 @@ and recovery, as well as other units, still need testing.
   Review [the notices](https://git.nexelia.pl/nexelia/NexeliaWRT/src/tag/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/NOTICE.md) before downloading.
 - The public **Beta 2** is a separate Lantiq build for RAM boot only.
   **Do not flash it.** RC2 was an earlier release candidate.
-- **Installation through the TP-Link web interface remains unverified.**
-  The `sysupgrade.bin` format requires a compatible bank-A installation.
-  Our bank B holds modified TP-Link firmware. We compared its backup
-  with the vendor image offline.
+- The [emulated TP-Link web interface](FIRST-INSTALL.md#english) 1.1.2
+  rejected RC5 during the length check. Starting from B, an accepted vendor
+  image replaced A in emulation. No hardware update was attempted.
+  In a separate virtual test, compatible RC3 in A accepted RC5.
 
 ## SHA-256 · 2026.12.19-rc5
 

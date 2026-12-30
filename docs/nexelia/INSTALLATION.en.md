@@ -17,8 +17,8 @@ for installations with the matching bank-A handler.
 `kernel.uImage` and `rootfs.squashfs` are separate recovery/development
 components, not individual LuCI upgrade files. The updater archive contains
 platform support files, not a firmware image. This release does not provide
-a stock-TP-Link factory-web image. The author-format fullimage container for [initial installation](FIRST-INSTALL.md)
-is a separate format and must not be used as sysupgrade tars.
+a stock-TP-Link factory-web image. Do not upload the archived fullimage container
+through TP-Link or sysupgrade. See [first installation](FIRST-INSTALL.md#english).
 
 ## Before flashing
 

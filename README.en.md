@@ -61,6 +61,8 @@ the [licensing notice](https://git.nexelia.pl/nexelia/NexeliaWRT/src/tag/ax50-v1
 
 [Results and limitations](docs/nexelia/RTM.md) · [Files and checksums](docs/nexelia/DOWNLOADS.md) · [Build from the Intel-MIPS tag](https://github.com/nexelia/NexeliaWRT/blob/ax50-v1-intel-mips-7.3.7-rc5/release/ax50-rc5/BUILD.md)
 
+[First installation and test results](docs/nexelia/FIRST-INSTALL.md#english) · [Check a file offline](docs/nexelia/ax50-check.html) — download the HTML file and open it locally.
+
 ## Public test images
 
 **[Automatic RAM builds on Nexelia Git](https://git.nexelia.pl/nexelia/NexeliaWRT/builds/)** are available without signing in.
