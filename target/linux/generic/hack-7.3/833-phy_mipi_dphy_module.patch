@@ -18,7 +18,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 
 --- a/drivers/gpu/drm/rockchip/Kconfig
 +++ b/drivers/gpu/drm/rockchip/Kconfig
-@@ -15,6 +15,7 @@
+@@ -15,6 +15,7 @@ config DRM_ROCKCHIP
  	select DRM_DW_DP if ROCKCHIP_DW_DP
  	select DRM_DW_HDMI if ROCKCHIP_DW_HDMI
  	select DRM_DW_HDMI_QP if ROCKCHIP_DW_HDMI_QP
@@ -26,7 +26,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  	select DRM_DW_MIPI_DSI if ROCKCHIP_DW_MIPI_DSI
  	select DRM_DW_MIPI_DSI2 if ROCKCHIP_DW_MIPI_DSI2
  	select DRM_INNO_HDMI if ROCKCHIP_INNO_HDMI
-@@ -93,7 +94,6 @@
+@@ -93,7 +94,6 @@ config ROCKCHIP_DW_HDMI_QP
  
  config ROCKCHIP_DW_MIPI_DSI
  	bool "Rockchip specific extensions for Synopsys DW MIPI DSI"
@@ -34,7 +34,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  	help
  	  This selects support for Rockchip SoC specific extensions
  	  for the Synopsys DesignWare dsi driver. If you want to
-@@ -102,7 +102,6 @@
+@@ -102,7 +102,6 @@ config ROCKCHIP_DW_MIPI_DSI
  
  config ROCKCHIP_DW_MIPI_DSI2
  	bool "Rockchip specific extensions for Synopsys DW MIPI DSI2"
@@ -44,7 +44,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  	  for the Synopsys DesignWare DSI2 driver. If you want to
 --- a/drivers/phy/Kconfig
 +++ b/drivers/phy/Kconfig
-@@ -38,7 +38,7 @@
+@@ -38,7 +38,7 @@ config GENERIC_PHY
  	  framework should select this config.
  
  config GENERIC_PHY_MIPI_DPHY
@@ -63,7 +63,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  #include <linux/time64.h>
  
  #include <linux/phy/phy.h>
-@@ -185,3 +186,6 @@
+@@ -185,3 +186,6 @@ int phy_mipi_dphy_config_validate(struct
  	return 0;
  }
  EXPORT_SYMBOL(phy_mipi_dphy_config_validate);

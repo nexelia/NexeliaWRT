@@ -1,5 +1,5 @@
 # Bank-A payload compatible with the deployed AX50 preflight/upgrade helper.
-define Build/ax50-a-sysupgrade
+define Build/ax50-ab-sysupgrade
 	$(STAGING_DIR_HOST)/bin/python3 $(TOPDIR)/scripts/ax50-pack-sysupgrade.py \
 		--kernel $(IMAGE_KERNEL) --rootfs $(IMAGE_ROOTFS) --output $@
 endef
@@ -15,16 +15,17 @@ define Device/tplink_archer-ax50-v1
   $(Device/NAND)
   FILESYSTEMS := squashfs
   IMAGES := sysupgrade.bin
-  IMAGE/sysupgrade.bin := ax50-a-sysupgrade | append-metadata
+  IMAGE/sysupgrade.bin := ax50-ab-sysupgrade | append-metadata
   DEVICE_VENDOR := TP-Link
   DEVICE_MODEL := Archer AX50
   DEVICE_VARIANT := v1
   DEVICE_DTS := grx500_tplink_archer-ax50-v1-slot-b
+  UIMAGE_NAME := MIPS OpenWrt Linux-$(LINUX_VERSION)
   KERNEL_INSTALL := 1
   KERNEL_LOADADDR := 0xa0020000
   KERNEL_ENTRY := 0xa0020000
-  # 64KiB dictionary keeps compressed input ahead of output at U-Boot 0x80800000.
-  KERNEL := kernel-bin | append-dtb | lzma -d16 | uImage lzma
+  # Production profile: 256KiB dictionary; packer verifies input/output overlap.
+  KERNEL := kernel-bin | append-dtb | lzma -d18 | uImage lzma
   # Keep the RAM image inside the GRX500 boot watchdog window.
   KERNEL_INITRAMFS := kernel-bin | append-dtb | uImage none
   DEVICE_PACKAGES := kmod-wave600-wifi wpad-basic-openssl iw wireless-regdb \

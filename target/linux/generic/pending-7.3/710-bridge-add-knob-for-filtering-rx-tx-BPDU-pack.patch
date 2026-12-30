@@ -14,7 +14,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
 
 --- a/include/linux/if_bridge.h
 +++ b/include/linux/if_bridge.h
-@@ -62,6 +62,7 @@
+@@ -62,6 +62,7 @@ enum bridge_flags_bit {
  	BR_PORT_MAB_BIT,
  	BR_NEIGH_VLAN_SUPPRESS_BIT,
  	BR_NEIGH_FORWARD_GRAT_BIT,
@@ -22,7 +22,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  };
  
  #define BR_HAIRPIN_MODE		BIT(BR_HAIRPIN_MODE_BIT)
-@@ -90,6 +91,7 @@
+@@ -90,6 +91,7 @@ enum bridge_flags_bit {
  #define BR_PORT_MAB		BIT(BR_PORT_MAB_BIT)
  #define BR_NEIGH_VLAN_SUPPRESS	BIT(BR_NEIGH_VLAN_SUPPRESS_BIT)
  #define BR_NEIGH_FORWARD_GRAT	BIT(BR_NEIGH_FORWARD_GRAT_BIT)
@@ -32,7 +32,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  
 --- a/net/bridge/br_forward.c
 +++ b/net/bridge/br_forward.c
-@@ -202,6 +202,7 @@
+@@ -202,6 +202,7 @@ void br_flood(struct net_bridge *br, str
  	      enum br_pkt_type pkt_type, bool local_rcv, bool local_orig,
  	      u16 vid)
  {
@@ -40,19 +40,19 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	enum skb_drop_reason reason = SKB_DROP_REASON_NO_TX_TARGET;
  	struct net_bridge_port *prev = NULL;
  	struct net_bridge_port *p;
-@@ -219,6 +220,9 @@
- 			break;
+@@ -220,6 +221,9 @@ void br_flood(struct net_bridge *br, str
  		case BR_PKT_MULTICAST:
  			if (!test_bit(BR_MCAST_FLOOD_BIT, &p->flags) && skb->dev != br->dev)
-+				continue;
+ 				continue;
 +			if (test_bit(BR_BPDU_FILTER_BIT, &p->flags) &&
 +			    unlikely(is_link_local_ether_addr(dest) && dest[5] == 0))
- 				continue;
++				continue;
  			break;
  		case BR_PKT_BROADCAST:
+ 			if (!test_bit(BR_BCAST_FLOOD_BIT, &p->flags) && skb->dev != br->dev)
 --- a/net/bridge/br_input.c
 +++ b/net/bridge/br_input.c
-@@ -392,6 +392,8 @@
+@@ -397,6 +397,8 @@ static rx_handler_result_t br_handle_fra
  		fwd_mask |= p->group_fwd_mask;
  		switch (dest[5]) {
  		case 0x00:	/* Bridge Group Address */
@@ -63,7 +63,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  			if (p->br->stp_enabled == BR_NO_STP ||
 --- a/net/bridge/br_sysfs_if.c
 +++ b/net/bridge/br_sysfs_if.c
-@@ -253,6 +253,7 @@
+@@ -253,6 +253,7 @@ static BRPORT_ATTR_RAW(backup_port, 0644
  
  BRPORT_ATTR_FLAG(hairpin_mode, BR_HAIRPIN_MODE_BIT);
  BRPORT_ATTR_FLAG(bpdu_guard, BR_BPDU_GUARD_BIT);
@@ -71,7 +71,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  BRPORT_ATTR_FLAG(root_block, BR_ROOT_BLOCK_BIT);
  BRPORT_ATTR_FLAG(learning, BR_LEARNING_BIT);
  BRPORT_ATTR_FLAG(unicast_flood, BR_FLOOD_BIT);
-@@ -314,6 +315,7 @@
+@@ -314,6 +315,7 @@ static const struct brport_attribute *br
  	&brport_attr_group_fwd_mask,
  	&brport_attr_neigh_suppress,
  	&brport_attr_isolated,
@@ -81,7 +81,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  };
 --- a/net/bridge/br_stp_bpdu.c
 +++ b/net/bridge/br_stp_bpdu.c
-@@ -83,7 +83,8 @@
+@@ -83,7 +83,8 @@ void br_send_config_bpdu(struct net_brid
  {
  	unsigned char buf[35];
  
@@ -91,7 +91,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  		return;
  
  	buf[0] = 0;
-@@ -130,7 +131,8 @@
+@@ -130,7 +131,8 @@ void br_send_tcn_bpdu(struct net_bridge_
  {
  	unsigned char buf[4];
  
@@ -101,19 +101,19 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  		return;
  
  	buf[0] = 0;
-@@ -173,6 +175,9 @@
+@@ -175,6 +177,9 @@ void br_stp_rcv(const struct stp_proto *
+ 	if (!(br->dev->flags & IFF_UP))
  		goto out;
  
- 	if (!(br->dev->flags & IFF_UP))
++	if (p->flags & BR_BPDU_FILTER)
 +		goto out;
 +
-+	if (p->flags & BR_BPDU_FILTER)
+ 	if (p->state == BR_STATE_DISABLED)
  		goto out;
  
- 	if (p->state == BR_STATE_DISABLED)
 --- a/include/uapi/linux/if_link.h
 +++ b/include/uapi/linux/if_link.h
-@@ -1154,6 +1154,7 @@
+@@ -1154,6 +1154,7 @@ enum {
  	IFLA_BRPORT_NEIGH_VLAN_SUPPRESS,
  	IFLA_BRPORT_BACKUP_NHID,
  	IFLA_BRPORT_NEIGH_FORWARD_GRAT,
@@ -123,7 +123,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  #define IFLA_BRPORT_MAX (__IFLA_BRPORT_MAX - 1)
 --- a/net/bridge/br_netlink.c
 +++ b/net/bridge/br_netlink.c
-@@ -190,6 +190,7 @@
+@@ -190,6 +190,7 @@ static inline size_t br_port_info_size(v
  		+ nla_total_size(1)	/* IFLA_BRPORT_LOCKED */
  		+ nla_total_size(1)	/* IFLA_BRPORT_MAB */
  		+ nla_total_size(1)	/* IFLA_BRPORT_NEIGH_VLAN_SUPPRESS */
@@ -131,17 +131,17 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  		+ nla_total_size(1)	/* IFLA_BRPORT_NEIGH_FORWARD_GRAT */
  		+ nla_total_size(sizeof(struct ifla_bridge_id))	/* IFLA_BRPORT_ROOT_ID */
  		+ nla_total_size(sizeof(struct ifla_bridge_id))	/* IFLA_BRPORT_BRIDGE_ID */
-@@ -238,6 +239,9 @@
- 	u8 mode = !!(flags & BR_HAIRPIN_MODE);
+@@ -239,6 +240,9 @@ static int br_port_fill_attrs(struct sk_
  	struct net_bridge_port *backup_p;
  	u64 timerval;
-+
+ 
 +	if (nla_put_u8(skb, IFLA_BRPORT_BPDU_FILTER, !!(flags & BR_BPDU_FILTER)))
 +		return -EMSGSIZE;
- 
++
  	if (nla_put_u8(skb, IFLA_BRPORT_STATE, p->state) ||
  	    nla_put_u16(skb, IFLA_BRPORT_PRIORITY, READ_ONCE(p->priority)) ||
-@@ -908,6 +912,7 @@
+ 	    nla_put_u32(skb, IFLA_BRPORT_COST, READ_ONCE(p->path_cost)) ||
+@@ -908,6 +912,7 @@ static const struct nla_policy br_port_p
  	[IFLA_BRPORT_MCAST_MAX_GROUPS] = { .type = NLA_U32 },
  	[IFLA_BRPORT_NEIGH_VLAN_SUPPRESS] = NLA_POLICY_MAX(NLA_U8, 1),
  	[IFLA_BRPORT_BACKUP_NHID] = { .type = NLA_U32 },
@@ -149,7 +149,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	[IFLA_BRPORT_NEIGH_FORWARD_GRAT] = NLA_POLICY_MAX(NLA_U8, 1),
  };
  
-@@ -984,6 +989,7 @@
+@@ -984,6 +989,7 @@ static int br_setport(struct net_bridge_
  	br_set_port_flag(&set, &clear, tb, IFLA_BRPORT_MAB, BR_PORT_MAB);
  	br_set_port_flag(&set, &clear, tb, IFLA_BRPORT_NEIGH_VLAN_SUPPRESS,
  			 BR_NEIGH_VLAN_SUPPRESS);
@@ -168,7 +168,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  
  struct rtnl_link {
  	rtnl_doit_func		doit;
-@@ -5484,7 +5484,9 @@
+@@ -5501,7 +5501,9 @@ int ndo_dflt_bridge_getlink(struct sk_bu
  	    brport_nla_put_flag(skb, flags, mask,
  				IFLA_BRPORT_MCAST_FLOOD, BR_MCAST_FLOOD) ||
  	    brport_nla_put_flag(skb, flags, mask,

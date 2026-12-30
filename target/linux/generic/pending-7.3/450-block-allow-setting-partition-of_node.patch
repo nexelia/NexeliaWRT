@@ -29,7 +29,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  #include "../blk.h"
  
  /*
-@@ -17,6 +18,9 @@
+@@ -17,6 +18,9 @@ struct parsed_partitions {
  		int flags;
  		bool has_info;
  		struct partition_meta_info info;
@@ -39,7 +39,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  	} *parts;
  	int next;
  	int limit;
-@@ -35,13 +39,23 @@
+@@ -35,15 +39,25 @@ static inline void put_dev_sector(Sector
  }
  
  static inline void
@@ -55,15 +55,17 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 +#endif
  		seq_buf_printf(&p->pp_buf, " %s%d", p->name, n);
  	}
-+}
-+
+ }
+ 
 +static inline void
 +put_partition(struct parsed_partitions *p, int n, sector_t from, sector_t size)
 +{
 +	of_put_partition(p, n, from, size, NULL);
- }
- 
++}
++
  /* detection routines go here in alphabetical order: */
+ int adfspart_check_ADFS(struct parsed_partitions *state);
+ int adfspart_check_CUMANA(struct parsed_partitions *state);
 --- a/block/partitions/core.c
 +++ b/block/partitions/core.c
 @@ -11,6 +11,7 @@
@@ -74,7 +76,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  #include <linux/raid/detect.h>
  #include "check.h"
  
-@@ -294,7 +295,8 @@
+@@ -294,7 +295,8 @@ static const DEVICE_ATTR(whole_disk, 044
   */
  static struct block_device *add_partition(struct gendisk *disk, int partno,
  				sector_t start, sector_t len, int flags,
@@ -84,7 +86,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  {
  	dev_t devt = MKDEV(0, 0);
  	struct device *ddev = disk_to_dev(disk);
-@@ -343,6 +345,7 @@
+@@ -343,6 +345,7 @@ static struct block_device *add_partitio
  	pdev->class = &block_class;
  	pdev->type = &part_type;
  	pdev->parent = ddev;
@@ -92,7 +94,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  
  	/* in consecutive minor range? */
  	if (bdev_partno(bdev) < disk->minors) {
-@@ -449,7 +452,7 @@
+@@ -449,7 +452,7 @@ int bdev_add_partition(struct gendisk *d
  	}
  
  	part = add_partition(disk, partno, start, length,
@@ -101,7 +103,7 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  	ret = PTR_ERR_OR_ZERO(part);
  out:
  	mutex_unlock(&disk->open_mutex);
-@@ -563,8 +566,13 @@
+@@ -563,8 +566,13 @@ static bool blk_add_partition(struct gen
  		size = get_capacity(disk) - from;
  	}
  
