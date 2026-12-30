@@ -1,0 +1,10 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Intel-MIPS is a downstream target; upstream publishes no packages for it.
+[ "$(cat /tmp/sysinfo/board_name 2>/dev/null)" = 'tplink,archer-ax50-v1' ] || exit 0
+. /etc/openwrt_release
+[ "$DISTRIB_TARGET" = intel-mips/xrx500 ] || exit 0
+file=/etc/apk/repositories.d/distfeeds.list
+[ -f "$file" ] || exit 0
+sed -i '\|^https://downloads\.openwrt\.org/snapshots/targets/intel-mips/xrx500/packages/packages\.adb$|d' "$file"
+exit 0

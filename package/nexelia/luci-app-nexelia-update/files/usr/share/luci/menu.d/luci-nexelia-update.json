@@ -1,0 +1,11 @@
+{
+  "admin/system/nexelia_update": {
+    "title": "Aktualizacje NexeliaWRT",
+    "order": 68,
+    "action": { "type": "view", "path": "system/nexelia_update" },
+    "depends": {
+      "acl": [ "luci-nexelia-update", "luci-mod-system-flash" ],
+      "fs": { "/usr/libexec/rpcd/nexelia.update": "executable" }
+    }
+  }
+}

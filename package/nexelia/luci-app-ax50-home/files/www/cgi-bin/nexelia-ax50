@@ -1,0 +1,111 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Only read kernel counters and radio statistics. No HTTP request data reaches iw.
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+export LC_ALL=C
+exec 2>/dev/null
+
+deny() {
+	printf 'Status: 403 Forbidden\r\nContent-Type: application/json\r\nCache-Control: no-store\r\n\r\n{}\n'
+	exit 0
+}
+
+[ "$REQUEST_METHOD" = GET ] && [ -z "$QUERY_STRING" ] || deny
+[ -z "$HTTP_X_FORWARDED_FOR$HTTP_FORWARDED$HTTP_X_REAL_IP$HTTP_ORIGIN" ] || deny
+[ "$(cat /tmp/sysinfo/board_name)" = 'tplink,archer-ax50-v1' ] || deny
+[ "$(uci -q get ax50_home.main.enabled)" = 1 ] || deny
+peer=$(uci -q get ax50_home.main.server) || deny
+[ -n "$peer" ] && [ "$peer" = "${REMOTE_ADDR#::ffff:}" ] || deny
+printf '%s\n' "$peer" | awk -F '[.]' '
+	NR != 1 || NF != 4 { exit 1 }
+	{
+		for (i=1; i<=4; i++) if ($i !~ /^[0-9]+$/ || $i ~ /^0[0-9]/ || $i>255) exit 1
+		if (!($1==10 || ($1==172 && $2>=16 && $2<=31) || ($1==192 && $2==168))) exit 1
+	}' || deny
+share=$(uci -q get ax50_home.main.clients)
+[ "$share" = 1 ] || share=0
+
+printf 'Content-Type: application/json\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\n\r\n'
+{
+	head -n 1 /proc/stat
+	awk '/^MemTotal:|^MemAvailable:/{print $1,$2}' /proc/meminfo
+	awk '{print "uptime",int($1)}' /proc/uptime
+	awk '{print "load",$1}' /proc/loadavg
+	for label in /sys/class/hwmon/hwmon*/temp*_label; do
+		[ -r "$label" ] || continue
+		echo "$(cat "$label") $(cat "${label%label}input")"
+	done
+
+	# Keep the original metric names for both wlanN and phyN-staN on radio 1.
+	for ifname in wlan1 phy1-sta0; do
+		[ -d "/sys/class/net/$ifname" ] || continue
+		link=$(iw dev "$ifname" link) || continue
+		printf '%s\n' "$link" | awk '
+			/signal:/{print "signal",$2}
+			/bitrate:/{print $1 "_rate",$3}'
+		for dir in rx tx; do
+			echo "${dir}_bytes $(cat "/sys/class/net/$ifname/statistics/${dir}_bytes")"
+		done
+		break
+	done
+	# A failed station dump is unknown. A successful empty dump means zero.
+	for ap in phy0-ap0 wlan0; do
+		[ -d "/sys/class/net/$ap" ] || continue
+		iw dev "$ap" info | grep -q '^[[:space:]]*type AP$' || continue
+		dump=$(iw dev "$ap" station dump) || continue
+		printf '%s\n' "$dump" | awk -v share="$share" '
+			function emit() {
+				if (mac == "") return
+				count++
+				if (share) print "station",mac,sig,rx,tx
+			}
+			$1=="Station" {emit(); mac=$2; sig=rx=tx="NA"}
+			$1=="signal:" {sig=$2}
+			$1=="rx" && $2=="bytes:" {rx=$3}
+			$1=="tx" && $2=="bytes:" {tx=$3}
+			END {emit(); print "clients",count+0}'
+		break
+	done
+	for port in lan1 lan2 lan3 lan4; do
+		case "$(cat /sys/class/net/$port/carrier)" in
+			1) echo "$port $(cat /sys/class/net/$port/speed)" ;;
+			0) echo "$port 0" ;;
+		esac
+	done
+	sleep 1
+	head -n 1 /proc/stat
+} | awk -v share="$share" '
+function numeric(n) {return n ~ /^-?[0-9]+([.][0-9]+)?$/}
+$1=="cpu" {
+	t=0; for(i=2;i<=9;i++) t+=$i
+	idle=$5+$6
+	if(prev && t>prev) v["cpu"]=100*(1-(idle-last)/(t-prev))
+	last=idle;prev=t;next
+}
+$1=="station" && share {
+	if (split($2,bytes,":")!=6) next
+	for(i=1;i<=6;i++) if (bytes[i] !~ /^[[:xdigit:]][[:xdigit:]]$/) next
+	s=s joiner "{\"mac\":\"" tolower($2) "\",\"band\":\"2,4 GHz\""
+	if (numeric($3)) s=s sprintf(",\"signal\":%d",$3)
+	if (numeric($4)) s=s sprintf(",\"rx\":%.0f",$4)
+	if (numeric($5)) s=s sprintf(",\"tx\":%.0f",$5)
+	s=s "}"; joiner=","; next
+}
+!numeric($2) {next}
+$1=="MemTotal:" {total=$2;next}
+$1=="MemAvailable:" {if(total>0)v["ram"]=100*(1-$2/total);next}
+$1~/^radio[01]_ant[0-9]+$/ {
+	radio=substr($1,1,6)
+	if(!(radio in v)||$2/1000>v[radio])v[radio]=$2/1000
+	next
+}
+$1~/^(uptime|load|signal|clients|[rt]x_(bytes|rate)|lan[1-4])$/ {
+	if ($2>=0 || $1=="signal") v[$1]=$2
+}
+END {
+	printf "{"
+	for(k in v){printf "%s\"%s\":%.2f",sep,k,v[k];sep=","}
+	if(share && "clients" in v)printf "%s\"stations\":[%s]",sep,s
+	print "}"
+}'

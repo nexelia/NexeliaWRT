@@ -1,0 +1,35 @@
+{
+  "luci-nexelia-dashboard": {
+    "description": "Read-only Nexelia WRT dashboard",
+    "read": {
+      "ubus": {
+        "nexelia.dashboard": [
+          "status"
+        ],
+        "system": [
+          "board",
+          "info"
+        ],
+        "luci-rpc": [
+          "getHostHints"
+        ],
+        "network.rrdns": [
+          "lookup"
+        ]
+      },
+      "uci": [
+        "nexelia_devices"
+      ]
+    },
+    "write": {
+      "ubus": {
+        "nexelia.dashboard": [
+          "setname"
+        ]
+      },
+      "uci": [
+        "nexelia_devices"
+      ]
+    }
+  }
+}

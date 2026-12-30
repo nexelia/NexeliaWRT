@@ -8,7 +8,7 @@
  #include <linux/pci_regs.h>
  #include <linux/phy/phy.h>
  #include <linux/platform_device.h>
-@@ -177,7 +178,20 @@
+@@ -177,7 +178,20 @@ static void intel_pcie_xrx500_write_dbi(
  	writel((readl(addr) & ~mask) | ((val << shift) & mask), addr);
  }
  
@@ -29,7 +29,7 @@
  	.read_dbi	= intel_pcie_xrx500_read_dbi,
  	.write_dbi	= intel_pcie_xrx500_write_dbi,
  };
-@@ -330,8 +344,11 @@
+@@ -330,8 +344,11 @@ static int intel_pcie_ep_rst_init(struct
  		return ret;
  	}
  
@@ -43,7 +43,7 @@
  
  	return 0;
  }
-@@ -509,6 +526,16 @@
+@@ -509,6 +526,16 @@ static int intel_pcie_start_link(struct
  
  	intel_pcie_device_rst_deassert(pcie);
  	intel_pcie_ltssm_enable(pcie);
@@ -60,7 +60,7 @@
  
  	return 0;
  }
-@@ -702,6 +729,16 @@
+@@ -702,6 +729,16 @@ static int intel_pcie_probe(struct platf
  		return ret;
  
  	pci->ops = pcie->soc->dw_pcie_ops;

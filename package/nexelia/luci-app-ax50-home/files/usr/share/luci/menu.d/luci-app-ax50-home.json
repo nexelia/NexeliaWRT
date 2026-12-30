@@ -1,0 +1,11 @@
+{
+	"admin/system/ax50_home": {
+		"title": "Home Assistant",
+		"order": 67,
+		"action": { "type": "view", "path": "system/ax50_home" },
+		"depends": {
+			"acl": [ "luci-app-ax50-home" ],
+			"fs": { "/www/cgi-bin/nexelia-ax50": "executable" }
+		}
+	}
+}

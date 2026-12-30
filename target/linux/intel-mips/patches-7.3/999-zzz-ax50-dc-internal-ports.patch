@@ -1,6 +1,6 @@
 --- a/drivers/net/dsa/lantiq/lantiq_gswip_common.c
 +++ b/drivers/net/dsa/lantiq/lantiq_gswip_common.c
-@@ -2004,13 +2004,33 @@
+@@ -2004,13 +2004,33 @@ static const struct phylink_mac_ops gswi
  	.mac_select_pcs		= gswip_phylink_mac_select_pcs,
  };
  

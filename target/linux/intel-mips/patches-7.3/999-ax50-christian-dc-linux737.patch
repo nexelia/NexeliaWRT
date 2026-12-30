@@ -45,11 +45,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +	};
 --- a/Documentation/devicetree/bindings/interrupt-controller/mti,gic.yaml
 +++ b/Documentation/devicetree/bindings/interrupt-controller/mti,gic.yaml
-@@ -62,6 +62,20 @@
-         maximum: 254
+@@ -63,6 +63,20 @@ properties:
        - minimum: 2
          maximum: 254
-+
+ 
 +  mti,reserved-list:
 +    description: |
 +      Specifies shared interrupts that a firmware owns and that Linux must not
@@ -63,9 +62,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +    items:
 +      minimum: 0
 +      maximum: 255
- 
++
    timer:
      type: object
+     description: |
 --- a/Documentation/devicetree/bindings/leds/leds-lgm.yaml
 +++ b/Documentation/devicetree/bindings/leds/leds-lgm.yaml
 @@ -4,15 +4,28 @@
@@ -99,7 +99,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
    reg:
      maxItems: 1
-@@ -40,7 +53,16 @@
+@@ -40,7 +53,16 @@ properties:
      description:
        Blink frequency for SOUTs in Hz.
  
@@ -117,7 +117,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
      type: object
      description:
        This sub-node must contain a sub-node for each leds.
-@@ -55,17 +77,17 @@
+@@ -55,17 +77,17 @@ properties:
          const: 0
  
      patternProperties:
@@ -139,7 +139,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
              maxItems: 1
  
            intel,sso-hw-trigger:
-@@ -103,7 +125,7 @@
+@@ -103,7 +125,7 @@ examples:
      #include <dt-bindings/leds/common.h>
  
      ssogpio: ssogpio@e0d40000 {
@@ -148,7 +148,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
        reg = <0xE0D40000 0x2E4>;
        gpio-controller;
        #gpio-cells = <2>;
-@@ -114,7 +136,7 @@
+@@ -114,7 +136,7 @@ examples:
        clock-names = "sso", "fpid";
        intel,sso-update-rate-hz = <250000>;
  
@@ -157,7 +157,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
          #address-cells = <1>;
          #size-cells = <0>;
  
-@@ -122,14 +144,14 @@
+@@ -122,14 +144,14 @@ examples:
            reg = <0>;
            function = "gphy";
            color = <LED_COLOR_ID_GREEN>;
@@ -176,11 +176,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
      };
 --- a/Documentation/devicetree/bindings/mips/cpus.yaml
 +++ b/Documentation/devicetree/bindings/mips/cpus.yaml
-@@ -49,6 +49,17 @@
-     maxItems: 1
+@@ -50,6 +50,17 @@ properties:
  
    device_type: true
-+
+ 
 +  vmb-fw-ipi:
 +    $ref: /schemas/types.yaml#/definitions/uint32
 +    description:
@@ -191,9 +190,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +      fixed by that firmware, and the same interrupts are normally listed in
 +      the GIC's mti,reserved-list so that Linux leaves them configured as the
 +      firmware left them.
- 
++
  allOf:
    - $ref: /schemas/opp/opp-v1.yaml#
+   - if:
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/mips/intel.txt
 @@ -0,0 +1,17 @@
@@ -238,7 +238,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  maintainers:
    - Hauke Mehrtens <hauke@hauke-m.de>
-@@ -19,16 +20,11 @@
+@@ -19,16 +20,11 @@ maintainers:
  properties:
    compatible:
      enum:
@@ -257,7 +257,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
    reg:
      minItems: 1
-@@ -40,6 +36,25 @@
+@@ -40,6 +36,25 @@ properties:
        - const: mdio
        - const: mii
  
@@ -283,7 +283,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
    mdio:
      $ref: /schemas/net/mdio.yaml#
      unevaluatedProperties: false
-@@ -58,19 +73,27 @@
+@@ -58,19 +73,27 @@ properties:
          const: 0
  
        compatible:
@@ -318,7 +318,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
          type: object
  
          additionalProperties: false
-@@ -78,9 +101,9 @@
+@@ -78,9 +101,9 @@ properties:
          properties:
            reg:
              minimum: 0
@@ -330,14 +330,14 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
            resets:
              items:
-@@ -95,68 +118,19 @@
+@@ -95,68 +118,19 @@ properties:
  
      required:
        - compatible
 -      - lantiq,rcu
  
      additionalProperties: false
--
+ 
 -patternProperties:
 -  "^(ethernet-)?ports$":
 -    type: object
@@ -390,7 +390,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
 -              The delay lines adjust the MII clock vs. data timing.
 -              If this property is not present the delay is determined by
 -              the interface mode.
- 
+-
  required:
    - compatible
    - reg
@@ -404,7 +404,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
    - if:
        properties:
          compatible:
-@@ -169,14 +143,77 @@
+@@ -169,14 +143,77 @@ allOf:
        properties:
          reg:
            minItems: 3
@@ -484,7 +484,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
          reg-names: false
          gphy-fw: false
  
-@@ -198,10 +235,8 @@
+@@ -198,10 +235,8 @@ examples:
                      port@0 {
                              reg = <0>;
                              label = "lan3";
@@ -496,7 +496,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
                      };
  
                      port@1 {
-@@ -289,90 +324,59 @@
+@@ -289,90 +324,59 @@ examples:
      };
  
    - |
@@ -523,7 +523,14 @@ See original patch headers in patches-6.18 for authorship and provenance.
              ports {
 -                #address-cells = <1>;
 -                #size-cells = <0>;
--
++                    #address-cells = <1>;
++                    #size-cells = <0>;
++
++                    port@0 {
++                            reg = <0>;
++                            phy-mode = "internal";
++                            ethernet = <&conduit>;
+ 
 -                port@0 {
 -                    reg = <0>;
 -                    label = "lan0";
@@ -556,16 +563,6 @@ See original patch headers in patches-6.18 for authorship and provenance.
 -                    fixed-link {
 -                        speed = <1000>;
 -                        full-duplex;
--                    };
--                };
-+                    #address-cells = <1>;
-+                    #size-cells = <0>;
-+
-+                    port@0 {
-+                            reg = <0>;
-+                            phy-mode = "internal";
-+                            ethernet = <&conduit>;
-+
 +                            fixed-link {
 +                                    speed = <1000>;
 +                                    full-duplex;
@@ -577,7 +574,8 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +                            label = "lan1";
 +                            phy-mode = "internal";
 +                            phy-handle = <&gphy5>;
-+                    };
+                     };
+-                };
              };
  
              mdio {
@@ -590,52 +588,45 @@ See original patch headers in patches-6.18 for authorship and provenance.
 -                    leds {
 -                        #address-cells = <1>;
 -                        #size-cells = <0>;
--
--                        led@0 {
--                            reg = <0>;
--                            color = <LED_COLOR_ID_GREEN>;
--                            function = LED_FUNCTION_LAN;
--                        };
--                    };
--                };
--
--                switchphy1: ethernet-phy@1 {
--                    reg = <1>;
--
--                    leds {
--                        #address-cells = <1>;
--                        #size-cells = <0>;
--
--                        led@0 {
--                            reg = <0>;
--                            color = <LED_COLOR_ID_GREEN>;
--                            function = LED_FUNCTION_LAN;
--                        };
--                    };
--                };
--            };
--        };
 +                    #address-cells = <1>;
 +                    #size-cells = <0>;
-+
+ 
+-                        led@0 {
+-                            reg = <0>;
+-                            color = <LED_COLOR_ID_GREEN>;
+-                            function = LED_FUNCTION_LAN;
+-                        };
 +                    gphy5: ethernet-phy@5 {
 +                            reg = <5>;
-+                    };
+                     };
+-                };
 +            };
-+
+ 
+-                switchphy1: ethernet-phy@1 {
+-                    reg = <1>;
 +            gphy-fw {
 +                    #address-cells = <1>;
 +                    #size-cells = <0>;
 +                    compatible = "lantiq,xrx500-gphy-fw";
 +                    firmware-name = "lantiq/xrx500-phy-fw.bin";
-+
+ 
+-                    leds {
+-                        #address-cells = <1>;
+-                        #size-cells = <0>;
 +                    gphy@f96 {
 +                            reg = <0xf96>;
-+
+ 
+-                        led@0 {
+-                            reg = <0>;
+-                            color = <LED_COLOR_ID_GREEN>;
+-                            function = LED_FUNCTION_LAN;
+-                        };
 +                            resets = <&rcu_reset0 25 25>;
 +                            reset-names = "gphy";
-+                    };
-+            };
+                     };
+-                };
+             };
+-        };
      };
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/net/lantiq,xrx500-cbm.yaml
@@ -1383,7 +1374,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  maintainers:
    - Rahul Tanwar <rahul.tanwar@linux.intel.com>
-@@ -15,7 +15,9 @@
+@@ -15,7 +15,9 @@ description: |
  
  properties:
    compatible:
@@ -1396,7 +1387,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
      maxItems: 1
 --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
 +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -217,6 +217,8 @@
+@@ -217,6 +217,8 @@ patternProperties:
      description: avia semiconductor
    "^avic,.*":
      description: Shanghai AVIC Optoelectronics Co., Ltd.
@@ -1407,7 +1398,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
    "^awinic,.*":
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -14730,6 +14730,7 @@
+@@ -14730,6 +14730,7 @@ F:	Documentation/devicetree/bindings/net
  F:	drivers/net/dsa/lantiq/*
  F:	drivers/net/ethernet/lantiq_xrx200.c
  F:	net/dsa/tag_gswip.c
@@ -1417,25 +1408,25 @@ See original patch headers in patches-6.18 for authorship and provenance.
  LANTIQ MIPS ARCHITECTURE
 --- a/arch/Kconfig
 +++ b/arch/Kconfig
-@@ -365,6 +365,15 @@
- # to remap the page tables in place.
+@@ -368,6 +368,15 @@ config ARCH_HAS_DMA_SET_UNCACHED
+ 	bool
+ 
  #
- config ARCH_HAS_DMA_SET_UNCACHED
-+	bool
-+
-+#
 +# Select if arch_dma_set_uncached can only alias part of memory, and the
 +# architecture has sized ZONE_DMA to describe that part. dma-direct then
 +# takes coherent allocations from ZONE_DMA, because anywhere else has no
 +# uncached alias to hand back.
 +#
 +config ARCH_DMA_SET_UNCACHED_ZONE_DMA_ONLY
- 	bool
- 
++	bool
++
++#
+ # Select if the architectures provides the arch_dma_clear_uncached symbol
+ # to undo an in-place page table remap for uncached access.
  #
 --- a/arch/mips/Kbuild.platforms
 +++ b/arch/mips/Kbuild.platforms
-@@ -13,6 +13,7 @@
+@@ -13,6 +13,7 @@ platform-$(CONFIG_MIPS_COBALT)		+= cobal
  platform-$(CONFIG_MACH_DECSTATION)	+= dec/
  platform-$(CONFIG_ECONET)		+= econet/
  platform-$(CONFIG_MIPS_GENERIC)		+= generic/
@@ -1445,7 +1436,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  platform-$(CONFIG_MACH_LOONGSON2EF)	+= loongson2ef/
 --- a/arch/mips/Kconfig
 +++ b/arch/mips/Kconfig
-@@ -467,7 +467,6 @@
+@@ -467,7 +467,6 @@ config LANTIQ
  	select SYS_SUPPORTS_VPE_LOADER
  	select SYS_HAS_EARLY_PRINTK
  	select GPIOLIB
@@ -1453,11 +1444,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	select BOOT_RAW
  	select HAVE_LEGACY_CLK
  	select USE_OF
-@@ -475,6 +474,37 @@
- 	select PINCTRL_LANTIQ
+@@ -476,6 +475,37 @@ config LANTIQ
  	select ARCH_HAS_RESET_CONTROLLER
  	select RESET_CONTROLLER
-+
+ 
 +config INTEL_MIPS
 +	bool "Intel MIPS interAptiv SoC based platforms"
 +	select ARCH_DMA_SET_UNCACHED_ZONE_DMA_ONLY
@@ -1488,10 +1478,11 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +	select SYS_SUPPORTS_ZBOOT
 +	select TIMER_OF
 +	select USE_OF
- 
++
  config MACH_LOONGSON32
  	bool "Loongson 32-bit family of machines"
-@@ -1057,6 +1087,7 @@
+ 	select MACH_GENERIC_CORE
+@@ -1057,6 +1087,7 @@ source "arch/mips/bmips/Kconfig"
  source "arch/mips/econet/Kconfig"
  source "arch/mips/generic/Kconfig"
  source "arch/mips/ingenic/Kconfig"
@@ -1501,7 +1492,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  source "arch/mips/mobileye/Kconfig"
 --- a/arch/mips/boot/dts/Makefile
 +++ b/arch/mips/boot/dts/Makefile
-@@ -5,6 +5,7 @@
+@@ -5,6 +5,7 @@ subdir-y	+= econet
  subdir-y	+= mobileye
  subdir-y	+= img
  subdir-y	+= ingenic
@@ -5156,11 +5147,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +#endif /* __ASM_INTEL_MIPS_SPACES_H */
 --- a/arch/mips/include/asm/mips-gic.h
 +++ b/arch/mips/include/asm/mips-gic.h
-@@ -284,6 +284,23 @@
- /* GIC_Vx_IDENT - Retrieve the local Virtual Processor's ID */
+@@ -285,6 +285,23 @@ GIC_VX_ACCESSOR_RW(32, 0x080, other)
  GIC_VX_ACCESSOR_RO(32, 0x088, ident)
  #define GIC_VX_IDENT_VPNUM		GENMASK(5, 0)
-+
+ 
 +/* GIC_Vx_WD_CONFIG0 - Configure the local Virtual Processor's watchdog */
 +GIC_VX_ACCESSOR_RW(32, 0x090, wd_config0)
 +#define GIC_VX_WD_CONFIG0_WDRESET	BIT(7)
@@ -5177,12 +5167,13 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +
 +/* GIC_Vx_WD_INITIAL0 - Value the local watchdog's countdown reloads from */
 +GIC_VX_ACCESSOR_RW(32, 0x098, wd_initial0)
- 
++
  /* GIC_Vx_COMPARE - Value to compare with GIC_SH_COUNTER */
  GIC_VX_ACCESSOR_RW(64, 0x0a0, compare)
+ 
 --- a/arch/mips/include/asm/uaccess.h
 +++ b/arch/mips/include/asm/uaccess.h
-@@ -207,7 +207,7 @@
+@@ -207,7 +207,7 @@ struct __large_struct { unsigned long bu
  	long __gu_tmp;							\
  									\
  	__asm__ __volatile__(						\
@@ -5191,7 +5182,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	"2:							\n"	\
  	"	.insn						\n"	\
  	"	.section .fixup,\"ax\"				\n"	\
-@@ -219,7 +219,8 @@
+@@ -219,7 +219,8 @@ struct __large_struct { unsigned long bu
  	"	"__UA_ADDR "\t1b, 3b				\n"	\
  	"	.previous					\n"	\
  	: "=r" (__gu_err), "=r" (__gu_tmp)				\
@@ -5201,7 +5192,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  									\
  	(val) = (__typeof__(*(addr))) __gu_tmp;				\
  }
-@@ -298,7 +299,7 @@
+@@ -298,7 +299,7 @@ do {									\
  #define __put_data_asm(insn, ptr)					\
  {									\
  	__asm__ __volatile__(						\
@@ -5210,7 +5201,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	"2:							\n"	\
  	"	.insn						\n"	\
  	"	.section	.fixup,\"ax\"			\n"	\
-@@ -309,8 +310,9 @@
+@@ -309,8 +310,9 @@ do {									\
  	"	" __UA_ADDR "	1b, 3b				\n"	\
  	"	.previous					\n"	\
  	: "=r" (__pu_err)						\
@@ -5957,7 +5948,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  #include "probes-common.h"
  
  /*
-@@ -848,7 +849,6 @@
+@@ -848,7 +849,6 @@ EXPORT_SYMBOL_GPL(__compute_return_epc_f
  
  int __compute_return_epc(struct pt_regs *regs)
  {
@@ -5965,7 +5956,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	long epc;
  	union mips_instruction insn;
  
-@@ -859,8 +859,7 @@
+@@ -859,8 +859,7 @@ int __compute_return_epc(struct pt_regs
  	/*
  	 * Read the instruction
  	 */
@@ -5977,7 +5968,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	}
 --- a/arch/mips/kernel/smp-cps.c
 +++ b/arch/mips/kernel/smp-cps.c
-@@ -154,9 +154,16 @@
+@@ -154,9 +154,16 @@ static bool __init check_64bit_reset(voi
  
  static int __init allocate_cps_vecs(void)
  {
@@ -5996,24 +5987,12 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	if (cps_vec_pa)
  		core_entry_reg = CKSEG1ADDR(cps_vec_pa) &
-@@ -259,20 +266,28 @@
+@@ -259,20 +266,28 @@ static void __init cps_smp_setup(void)
  		__cpu_logical_map[v] = v;
  	}
  
 -	/* Set a coherent default CCA (CWB) */
 -	change_c0_config(CONF_CM_CMASK, 0x5);
--
--	/* Initialise core 0 */
--	mips_cps_core_init();
--
--	/* Make core 0 coherent with everything */
--	write_gcr_cl_coherence(0xff);
--
--	if (allocate_cps_vecs())
--		pr_err("Failed to allocate CPS vectors\n");
--
--	if (core_entry_reg && mips_cm_revision() >= CM_REV_CM3)
--		write_gcr_bev_base(core_entry_reg);
 +	/*
 +	 * Skip the CPS fabric writes on intel-mips: the firmware boot chain
 +	 * establishes CM membership and the coherent CCA before the kernel is
@@ -6026,13 +6005,22 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +
 +		/* Initialise core 0 */
 +		mips_cps_core_init();
-+
+ 
+-	/* Initialise core 0 */
+-	mips_cps_core_init();
 +		/* Make core 0 coherent with everything */
 +		write_gcr_cl_coherence(0xff);
-+
+ 
+-	/* Make core 0 coherent with everything */
+-	write_gcr_cl_coherence(0xff);
 +		if (allocate_cps_vecs())
 +			pr_err("Failed to allocate CPS vectors\n");
-+
+ 
+-	if (allocate_cps_vecs())
+-		pr_err("Failed to allocate CPS vectors\n");
+-
+-	if (core_entry_reg && mips_cm_revision() >= CM_REV_CM3)
+-		write_gcr_bev_base(core_entry_reg);
 +		if (core_entry_reg && mips_cm_revision() >= CM_REV_CM3)
 +			write_gcr_bev_base(core_entry_reg);
 +	}
@@ -6049,7 +6037,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  #include <asm/cache.h>
  #include <asm/cpu-type.h>
-@@ -49,9 +50,56 @@
+@@ -49,9 +50,56 @@ void arch_dma_prep_coherent(struct page
  	dma_cache_wback_inv((unsigned long)page_address(page), size);
  }
  
@@ -6117,7 +6105,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  #include <linux/memblock.h>
  #include <linux/highmem.h>
  #include <linux/swap.h>
-@@ -399,6 +400,15 @@
+@@ -399,6 +400,15 @@ void __init arch_zone_limits_init(unsign
  {
  #ifdef CONFIG_ZONE_DMA
  	max_zone_pfns[ZONE_DMA] = MAX_DMA_PFN;
@@ -6135,7 +6123,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	max_zone_pfns[ZONE_DMA32] = MAX_DMA32_PFN;
 --- a/drivers/clk/Kconfig
 +++ b/drivers/clk/Kconfig
-@@ -515,6 +515,7 @@
+@@ -515,6 +515,7 @@ source "drivers/clk/hisilicon/Kconfig"
  source "drivers/clk/imgtec/Kconfig"
  source "drivers/clk/imx/Kconfig"
  source "drivers/clk/ingenic/Kconfig"
@@ -6145,7 +6133,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  source "drivers/clk/mmp/Kconfig"
 --- a/drivers/clk/Makefile
 +++ b/drivers/clk/Makefile
-@@ -138,6 +138,9 @@
+@@ -138,6 +138,9 @@ obj-$(CONFIG_COMMON_CLK_HISI)		+= hisili
  obj-y					+= imgtec/
  obj-y					+= imx/
  obj-y					+= ingenic/
@@ -7314,11 +7302,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +CLK_OF_DECLARE(intel_grx500_cgu, "intel,grx500-cgu", grx500_clk_init);
 --- a/drivers/irqchip/irq-mips-gic.c
 +++ b/drivers/irqchip/irq-mips-gic.c
-@@ -60,6 +60,15 @@
- static DECLARE_BITMAP(ipi_resrv, GIC_MAX_INTRS);
+@@ -61,6 +61,15 @@ static DECLARE_BITMAP(ipi_resrv, GIC_MAX
  static DECLARE_BITMAP(ipi_available, GIC_MAX_INTRS);
  #endif /* CONFIG_GENERIC_IRQ_IPI */
-+
+ 
 +/*
 + * Shared interrupts named by mti,reserved-list: lines that some firmware
 + * still owns, already configured before Linux was entered and expected to
@@ -7327,10 +7314,11 @@ See original patch headers in patches-6.18 for authorship and provenance.
 + * at probe, and handing the line to whichever device asks for it.
 + */
 +static DECLARE_BITMAP(fw_resrv, GIC_MAX_INTRS);
- 
++
  static struct gic_all_vpes_chip_data {
  	u32	map;
-@@ -525,9 +534,6 @@
+ 	bool	mask;
+@@ -525,9 +534,6 @@ static void gic_mask_local_irq_all_vpes(
  	struct gic_all_vpes_chip_data *cd;
  	int intr, cpu;
  
@@ -7340,17 +7328,17 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	intr = GIC_HWIRQ_TO_LOCAL(d->hwirq);
  	cd = irq_data_get_irq_chip_data(d);
  	cd->mask = false;
-@@ -540,9 +546,6 @@
- {
+@@ -541,9 +547,6 @@ static void gic_unmask_local_irq_all_vpe
  	struct gic_all_vpes_chip_data *cd;
  	int intr, cpu;
--
+ 
 -	if (!mips_cps_multicluster_cpus())
 -		return;
- 
+-
  	intr = GIC_HWIRQ_TO_LOCAL(d->hwirq);
  	cd = irq_data_get_irq_chip_data(d);
-@@ -653,6 +656,9 @@
+ 	cd->mask = true;
+@@ -653,6 +656,9 @@ static int gic_irq_domain_map(struct irq
  	u32 map;
  
  	if (hwirq >= GIC_SHARED_HWIRQ_BASE) {
@@ -7360,7 +7348,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  #ifdef CONFIG_GENERIC_IRQ_IPI
  		/* verify that shared irqs don't conflict with an IPI irq */
  		if (test_bit(GIC_HWIRQ_TO_SHARED(hwirq), ipi_resrv))
-@@ -711,10 +717,8 @@
+@@ -711,10 +717,8 @@ static int gic_irq_domain_map(struct irq
  	if (!gic_local_irq_is_routable(intr))
  		return -EPERM;
  
@@ -7373,7 +7361,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	return 0;
  }
-@@ -883,6 +887,13 @@
+@@ -883,6 +887,13 @@ static int gic_register_ipi_domain(struc
  
  	bitmap_copy(ipi_available, ipi_resrv, GIC_MAX_INTRS);
  
@@ -7387,11 +7375,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	return 0;
  }
  
-@@ -894,6 +905,22 @@
- }
+@@ -895,6 +906,22 @@ static inline int gic_register_ipi_domai
  
  #endif /* !CONFIG_GENERIC_IRQ_IPI */
-+
+ 
 +static void __init gic_reserve_fw_intrs(struct device_node *node)
 +{
 +	u32 intr;
@@ -7407,10 +7394,11 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +		pr_info("Shared interrupt %u left to the firmware\n", intr);
 +	}
 +}
- 
++
  static int gic_cpu_startup(unsigned int cpu)
  {
-@@ -969,6 +996,8 @@
+ 	/* Enable or disable EIC */
+@@ -969,6 +996,8 @@ static int __init gic_of_init(struct dev
  	gic_shared_intrs = FIELD_GET(GIC_CONFIG_NUMINTERRUPTS, gicconfig);
  	gic_shared_intrs = (gic_shared_intrs + 1) * 8;
  
@@ -7419,7 +7407,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	if (cpu_has_veic) {
  		/* Always use vector 1 in EIC mode */
  		gic_cpu_pin = 0;
-@@ -1005,6 +1034,8 @@
+@@ -1005,6 +1034,8 @@ static int __init gic_of_init(struct dev
  	for (cl = 0; cl < nclusters; cl++) {
  		if (cl == cpu_cluster(&current_cpu_data)) {
  			for (i = 0; i < gic_shared_intrs; i++) {
@@ -7428,7 +7416,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  				change_gic_pol(i, GIC_POL_ACTIVE_HIGH);
  				change_gic_trig(i, GIC_TRIG_LEVEL);
  				write_gic_rmask(i);
-@@ -1012,6 +1043,8 @@
+@@ -1012,6 +1043,8 @@ static int __init gic_of_init(struct dev
  		} else if (mips_cps_numcores(cl) != 0) {
  			mips_cm_lock_other(cl, 0, 0, CM_GCR_Cx_OTHER_BLOCK_GLOBAL);
  			for (i = 0; i < gic_shared_intrs; i++) {
@@ -7439,7 +7427,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  				write_gic_redir_rmask(i);
 --- a/drivers/leds/blink/Kconfig
 +++ b/drivers/leds/blink/Kconfig
-@@ -14,7 +14,7 @@
+@@ -14,7 +14,7 @@ config LEDS_BCM63138
  
  config LEDS_LGM
         tristate "LED support for LGM SoC series"
@@ -7475,7 +7463,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  static const u32 freq_div_tbl[] = {4000, 2000, 1000, 800};
  static const int freq_tbl[] = {2, 4, 8, 10, 50000, 100000, 200000, 250000};
-@@ -129,10 +138,21 @@
+@@ -129,10 +138,21 @@ struct sso_gpio {
  	u32 alloc_bitmap;
  };
  
@@ -7497,7 +7485,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	struct clk_bulk_data clocks[2];
  	u32 fpid_clkrate;
  	u32 gptc_clkrate;
-@@ -192,7 +212,7 @@
+@@ -192,7 +212,7 @@ static struct sso_led
  static void sso_led_freq_set(struct sso_led_priv *priv, u32 pin, int freq_idx)
  {
  	u32 reg, off, freq_src, val_freq;
@@ -7506,7 +7494,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	unsigned int group;
  
  	if (!freq_idx)
-@@ -217,16 +237,37 @@
+@@ -217,16 +237,37 @@ static void sso_led_freq_set(struct sso_
  	/* set blink rate idx */
  	if (freq_src != CLK_SRC_GPTC_HS) {
  		low = GET_FREQ_OFFSET(off, freq_src);
@@ -7550,7 +7538,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  }
  
  static void sso_led_brightness_set(struct led_classdev *led_cdev,
-@@ -236,13 +277,15 @@
+@@ -236,13 +277,15 @@ static void sso_led_brightness_set(struc
  	struct sso_led_desc *desc;
  	struct sso_led *led;
  	int val;
@@ -7567,7 +7555,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	if (brightness == LED_OFF)
  		val = 0;
-@@ -260,7 +303,7 @@
+@@ -260,7 +303,7 @@ static void sso_led_brightness_set(struc
  	}
  
  	if (!desc->hw_trig)
@@ -7576,11 +7564,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
  }
  
  static enum led_brightness sso_led_brightness_get(struct led_classdev *led_cdev)
-@@ -311,6 +354,26 @@
- 	led = cdev_to_sso_led_data(led_cdev);
+@@ -312,6 +355,26 @@ sso_led_blink_set(struct led_classdev *l
  	priv = led->priv;
  	freq_idx = delay_to_freq_idx(led, delay_on, delay_off);
-+
+ 
 +	/*
 +	 * Only a pin in one of the upper two groups has a rate field of its
 +	 * own. Pins 0..23 share one that sso_led_freq_set() does not write, so
@@ -7600,10 +7587,11 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +	 */
 +	if (!sso_led_duty(led, led->desc.brightness))
 +		return 1;
- 
++
  	sso_led_freq_set(priv, led->desc.pin, freq_idx);
  	regmap_update_bits(priv->mmap, SSO_CON2, BIT(led->desc.pin),
-@@ -319,18 +382,26 @@
+ 			   1 << led->desc.pin);
+@@ -319,18 +382,26 @@ sso_led_blink_set(struct led_classdev *l
  	led->desc.blink_rate = priv->freq[freq_idx];
  	led->desc.blinking = 1;
  
@@ -7632,18 +7620,17 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	}
  
  	if (desc->hw_trig)
-@@ -338,18 +409,24 @@
+@@ -338,18 +409,24 @@ static void sso_led_hw_cfg(struct sso_le
  				   1 << desc->pin);
  
  	/* set brightness */
 -	regmap_write(priv->mmap, DUTY_CYCLE(desc->pin), desc->brightness);
--
++	duty = sso_led_duty(led, desc->brightness);
++	regmap_write(priv->mmap, DUTY_CYCLE(desc->pin), duty);
+ 
 -	/* enable output */
 -	if (!desc->hw_trig && desc->brightness)
 -		gpiod_set_value(led->gpiod, 1);
-+	duty = sso_led_duty(led, desc->brightness);
-+	regmap_write(priv->mmap, DUTY_CYCLE(desc->pin), duty);
-+
 +	/*
 +	 * Enable output. Unconditionally, not only for a non-zero brightness:
 +	 * an active-low LED that starts out off needs the enable bit set, so
@@ -7663,7 +7650,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	int err;
  
  	init_data.fwnode = child;
-@@ -387,7 +464,13 @@
+@@ -387,7 +464,13 @@ static void sso_init_freq(struct sso_led
  {
  	int i;
  
@@ -7678,7 +7665,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	for (i = 1; i < MAX_FREQ_RANK; i++) {
  		if (i < MAX_FPID_FREQ_RANK) {
  			priv->freq[i] = priv->fpid_clkrate / freq_div_tbl[i - 1];
-@@ -754,8 +837,19 @@
+@@ -754,8 +837,19 @@ static int sso_probe_gpios(struct sso_le
  				     &priv->gpio.freq))
  		priv->gpio.freq = 0;
  
@@ -7700,7 +7687,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	ret = sso_gpio_hw_init(priv);
  	if (ret)
-@@ -783,6 +877,7 @@
+@@ -783,6 +877,7 @@ static int intel_sso_led_probe(struct pl
  
  	priv->pdev = pdev;
  	priv->dev = dev;
@@ -7708,7 +7695,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	/* gate clock */
  	priv->clocks[0].id = "sso";
-@@ -815,23 +910,19 @@
+@@ -815,23 +910,19 @@ static int intel_sso_led_probe(struct pl
  	}
  
  	ret = sso_probe_gpios(priv);
@@ -7721,11 +7708,11 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	INIT_LIST_HEAD(&priv->led_list);
  
  	platform_set_drvdata(pdev, priv);
-+	priv->gptc_clkrate = DEF_GPTC_CLK_RATE;
- 	sso_init_freq(priv);
- 
--	priv->gptc_clkrate = DEF_GPTC_CLK_RATE;
+-	sso_init_freq(priv);
 -
+ 	priv->gptc_clkrate = DEF_GPTC_CLK_RATE;
++	sso_init_freq(priv);
+ 
  	ret = sso_led_dt_parse(priv);
 -	if (ret) {
 -		regmap_exit(priv->mmap);
@@ -7736,15 +7723,14 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	dev_info(priv->dev, "sso LED init success!\n");
  
  	return 0;
-@@ -848,12 +939,19 @@
+@@ -848,12 +939,19 @@ static void intel_sso_led_remove(struct
  		list_del(&led->list);
  		sso_led_shutdown(led);
  	}
 -
 -	regmap_exit(priv->mmap);
--}
-+}
-+
+ }
+ 
 +static const struct sso_led_variant grx500_ssoled = {
 +	.data_clk_edge = DATA_CLK_EDGE_FALLING,
 +};
@@ -7752,7 +7738,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +static const struct sso_led_variant lgm_ssoled = {
 +	.data_clk_edge = DATA_CLK_EDGE_RISING,
 +};
- 
++
  static const struct of_device_id of_sso_led_match[] = {
 -	{ .compatible = "intel,lgm-ssoled" },
 +	{ .compatible = "intel,grx500-ssoled", .data = &grx500_ssoled },
@@ -7762,7 +7748,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
 --- a/drivers/mfd/syscon.c
 +++ b/drivers/mfd/syscon.c
-@@ -360,3 +360,26 @@
+@@ -360,3 +360,26 @@ struct regmap *syscon_regmap_lookup_by_p
  	return regmap;
  }
  EXPORT_SYMBOL_GPL(syscon_regmap_lookup_by_phandle_optional);
@@ -7791,11 +7777,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +EXPORT_SYMBOL_GPL(syscon_regmap_lookup_by_phandle_optional_args);
 --- a/drivers/mtd/nand/raw/Kconfig
 +++ b/drivers/mtd/nand/raw/Kconfig
-@@ -395,6 +395,15 @@
- 	help
+@@ -396,6 +396,15 @@ config MTD_NAND_INTEL_LGM
  	  Enables support for NAND Flash chips on Intel's LGM SoC.
  	  NAND flash controller interfaced through the External Bus Unit.
-+
+ 
 +config MTD_NAND_LANTIQ_XRX500
 +	bool "Lantiq xRX500 (GRX350) EBU NAND controller"
 +	depends on MIPS && OF && HAS_IOMEM
@@ -7804,12 +7789,13 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +	  (GRX350) family of SoCs, attached to the External Bus Unit (EBU)
 +	  in legacy NAND mode. Used by the AVM FRITZ!Box 7560 and similar
 +	  Lantiq-based boards. Uses the modern exec_op NAND API.
- 
++
  config MTD_NAND_ROCKCHIP
  	tristate "Rockchip NAND controller"
+ 	depends on ARCH_ROCKCHIP && HAS_IOMEM
 --- a/drivers/mtd/nand/raw/Makefile
 +++ b/drivers/mtd/nand/raw/Makefile
-@@ -54,6 +54,7 @@
+@@ -54,6 +54,7 @@ obj-$(CONFIG_MTD_NAND_MESON)		+= meson_n
  obj-$(CONFIG_MTD_NAND_CADENCE)		+= cadence-nand-controller.o
  obj-$(CONFIG_MTD_NAND_ARASAN)		+= arasan-nand-controller.o
  obj-$(CONFIG_MTD_NAND_INTEL_LGM)	+= intel-nand-controller.o
@@ -8287,11 +8273,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +MODULE_DESCRIPTION("Lantiq xRX500 (GRX350) EBU NAND controller driver");
 --- a/drivers/mtd/nand/raw/nand_macronix.c
 +++ b/drivers/mtd/nand/raw/nand_macronix.c
-@@ -9,6 +9,22 @@
- #include <linux/slab.h>
+@@ -10,6 +10,22 @@
  #include "linux/delay.h"
  #include "internals.h"
-+
+ 
 +/*
 + * On-die BCH ECC support for MX30LF[1/2/4]GE8AB parts. Bit 7 of ID byte 4
 + * indicates the chip has internal ECC. Ported from the AVM FRITZ!Box 7560
@@ -8307,10 +8292,11 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +#define MACRONIX_NAND_STATUS_ECC_2BIT		BIT(4)
 +#define MACRONIX_NAND_STATUS_ECC_3BIT		BIT(3)
 +#define MACRONIX_NAND_STATUS_ECC_4BIT		(BIT(3) | BIT(4))
- 
++
  #define MACRONIX_READ_RETRY_BIT BIT(0)
  #define MACRONIX_NUM_READ_RETRY_MODES 6
-@@ -481,6 +497,121 @@
+ 
+@@ -481,6 +497,121 @@ static void macronix_nand_setup_otp(stru
  	mtd->_lock_user_prot_reg = macronix_30lfxg18ac_lock_otp;
  }
  
@@ -8432,7 +8418,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  static int macronix_nand_init(struct nand_chip *chip)
  {
  	if (nand_is_slc(chip))
-@@ -492,6 +623,12 @@
+@@ -492,6 +623,12 @@ static int macronix_nand_init(struct nan
  	macronix_nand_deep_power_down_support(chip);
  	macronix_nand_setup_otp(chip);
  
@@ -8455,7 +8441,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  config NET_DSA_LANTIQ_GSWIP
  	tristate "Lantiq / Intel GSWIP"
-@@ -25,3 +26,29 @@
+@@ -25,3 +26,29 @@ config NET_DSA_MXL_GSW1XX
  	    GSW141 6 port, 4 PHYs, RGMII & SGMII
  	    GSW145 6 port, 4 PHYs, RGMII & SGMII/2500Base-X, industrial temperature
  	    GSW150 7 port, 5 PHYs, 1x GMII/RGMII, 1x RGMII
@@ -8494,7 +8480,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  obj-$(CONFIG_NET_DSA_MXL_GSW1XX) += mxl-gsw1xx.o
 --- a/drivers/net/dsa/lantiq/lantiq_gswip.c
 +++ b/drivers/net/dsa/lantiq/lantiq_gswip.c
-@@ -457,21 +457,21 @@
+@@ -457,21 +457,21 @@ static void gswip_shutdown(struct platfo
  }
  
  static const struct gswip_hw_info gswip_xrx200 = {
@@ -8519,7 +8505,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	},
  	.phylink_get_caps = gswip_xrx200_phylink_get_caps,
  	.pce_microcode = &gswip_pce_microcode,
-@@ -480,19 +480,19 @@
+@@ -480,19 +480,19 @@ static const struct gswip_hw_info gswip_
  };
  
  static const struct gswip_hw_info gswip_xrx300 = {
@@ -8651,7 +8637,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  struct gswip_pce_microcode {
  	u16 val_3;
-@@ -257,6 +319,16 @@
+@@ -257,6 +319,16 @@ struct gswip_hw_info {
  	unsigned int allowed_cpu_ports;
  	s16 mii_cfg[GSWIP_MAX_PORTS];
  	s16 mii_pcdu[GSWIP_MAX_PORTS];
@@ -8668,7 +8654,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	bool supports_2500m;
  	const struct gswip_pce_microcode (*pce_microcode)[];
  	size_t pce_microcode_size;
-@@ -266,6 +338,19 @@
+@@ -266,6 +338,19 @@ struct gswip_hw_info {
  	struct phylink_pcs *(*mac_select_pcs)(struct phylink_config *config,
  					      phy_interface_t interface);
  	int (*port_setup)(struct dsa_switch *ds, int port);
@@ -8688,7 +8674,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  };
  
  struct gswip_gphy_fw {
-@@ -286,6 +371,9 @@
+@@ -286,6 +371,9 @@ struct gswip_priv {
  	struct regmap *mdio;
  	struct regmap *mii;
  	const struct gswip_hw_info *hw_info;
@@ -8700,7 +8686,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	struct device *dev;
 --- a/drivers/net/dsa/lantiq/lantiq_gswip_common.c
 +++ b/drivers/net/dsa/lantiq/lantiq_gswip_common.c
-@@ -63,47 +63,92 @@
+@@ -63,47 +63,92 @@ struct gswip_rmon_cnt_desc {
  
  #define MIB_DESC(_size, _offset, _name) {.size = _size, .offset = _offset, .name = _name}
  
@@ -8830,7 +8816,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  };
  
  static u32 gswip_switch_r_timeout(struct gswip_priv *priv, u32 offset,
-@@ -126,12 +171,69 @@
+@@ -126,12 +171,69 @@ static void gswip_mii_mask_cfg(struct gs
  			  set);
  }
  
@@ -8902,7 +8888,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  }
  
  static int gswip_mdio_wr(struct mii_bus *bus, int addr, int reg, u16 val)
-@@ -145,11 +247,12 @@
+@@ -145,11 +247,12 @@ static int gswip_mdio_wr(struct mii_bus
  		return err;
  	}
  
@@ -8917,7 +8903,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	return 0;
  }
-@@ -166,10 +269,11 @@
+@@ -166,10 +269,11 @@ static int gswip_mdio_rd(struct mii_bus
  		return err;
  	}
  
@@ -8930,7 +8916,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	err = gswip_mdio_poll(priv);
  	if (err) {
-@@ -177,7 +281,7 @@
+@@ -177,7 +281,7 @@ static int gswip_mdio_rd(struct mii_bus
  		return err;
  	}
  
@@ -8939,7 +8925,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	if (err)
  		return err;
  
-@@ -387,6 +491,31 @@
+@@ -387,6 +491,31 @@ static int gswip_port_set_learning(struc
  				  enable ? 0 : GSWIP_PCE_PCTRL_3_LNDIS);
  }
  
@@ -8971,7 +8957,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  static int gswip_port_pre_bridge_flags(struct dsa_switch *ds, int port,
  				       struct switchdev_brport_flags flags,
  				       struct netlink_ext_ack *extack)
-@@ -431,6 +560,15 @@
+@@ -431,6 +560,15 @@ static int gswip_port_setup(struct dsa_s
  		err = gswip_add_single_port_br(priv, port, true);
  		if (err)
  			return err;
@@ -8987,7 +8973,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	}
  
  	return 0;
-@@ -447,9 +585,8 @@
+@@ -447,9 +585,8 @@ static int gswip_port_enable(struct dsa_
  		if (phydev)
  			mdio_phy = phydev->mdio.addr & GSWIP_MDIO_PHY_ADDR_MASK;
  
@@ -8999,7 +8985,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	}
  
  	/* RMON Counter Enable for port */
-@@ -562,6 +699,19 @@
+@@ -562,6 +699,19 @@ static void gswip_port_commit_pvid(struc
  	regmap_write(priv->gswip, GSWIP_PCE_DEFPVID(port), idx);
  }
  
@@ -9019,7 +9005,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  static int gswip_port_vlan_filtering(struct dsa_switch *ds, int port,
  				     bool vlan_filtering,
  				     struct netlink_ext_ack *extack)
-@@ -658,7 +808,8 @@
+@@ -658,7 +808,8 @@ static int gswip_setup(struct dsa_switch
  	}
  
  	/* enable Switch */
@@ -9029,16 +9015,15 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	err = gswip_pce_load_microcode(priv);
  	if (err) {
-@@ -687,10 +838,16 @@
+@@ -687,10 +838,16 @@ static int gswip_setup(struct dsa_switch
  	 * Testing shows that when PHY auto polling is disabled these problems
  	 * go away.
  	 */
 -	regmap_write(priv->mdio, GSWIP_MDIO_MDC_CFG0, 0x0);
--
++	regmap_write(priv->mdio, priv->mdio_layout->mdc_cfg0, 0x0);
+ 
 -	/* Configure the MDIO Clock 2.5 MHz */
 -	regmap_write_bits(priv->mdio, GSWIP_MDIO_MDC_CFG1, 0xff, 0x09);
-+	regmap_write(priv->mdio, priv->mdio_layout->mdc_cfg0, 0x0);
-+
 +	/* Configure the MDIO clock. On GSWIP-2.x the clock divider is the only
 +	 * field the driver owns in this register; later models also carry the
 +	 * MDIO master enable here, and it has to be set before the bus is
@@ -9050,7 +9035,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	/* bring up the mdio bus */
  	err = gswip_mdio(priv);
-@@ -736,6 +893,12 @@
+@@ -736,6 +893,12 @@ static int gswip_setup(struct dsa_switch
  
  	ds->mtu_enforcement_ingress = true;
  
@@ -9063,7 +9048,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	return 0;
  }
  
-@@ -743,7 +906,8 @@
+@@ -743,7 +906,8 @@ static void gswip_teardown(struct dsa_sw
  {
  	struct gswip_priv *priv = ds->priv;
  
@@ -9073,7 +9058,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  }
  
  static enum dsa_tag_protocol gswip_get_tag_protocol(struct dsa_switch *ds,
-@@ -944,6 +1108,11 @@
+@@ -944,6 +1108,11 @@ static int gswip_vlan_remove(struct gswi
  	return 0;
  }
  
@@ -9085,7 +9070,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  static int gswip_port_bridge_join(struct dsa_switch *ds, int port,
  				  struct dsa_bridge bridge,
  				  bool *tx_fwd_offload,
-@@ -962,7 +1131,28 @@
+@@ -962,7 +1131,28 @@ static int gswip_port_bridge_join(struct
  	if (err)
  		return err;
  
@@ -9115,7 +9100,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  }
  
  static void gswip_port_bridge_leave(struct dsa_switch *ds, int port,
-@@ -970,12 +1160,26 @@
+@@ -970,12 +1160,26 @@ static void gswip_port_bridge_leave(stru
  {
  	struct net_device *br = bridge.dev;
  	struct gswip_priv *priv = ds->priv;
@@ -9142,7 +9127,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  }
  
  static int gswip_port_vlan_prepare(struct dsa_switch *ds, int port,
-@@ -1154,10 +1358,20 @@
+@@ -1154,10 +1358,20 @@ static int gswip_port_fdb(struct dsa_swi
  	int i;
  	int err;
  
@@ -9167,7 +9152,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  		}
  	}
  
-@@ -1266,6 +1480,7 @@
+@@ -1266,6 +1480,7 @@ static int gswip_port_max_mtu(struct dsa
  static int gswip_port_change_mtu(struct dsa_switch *ds, int port, int new_mtu)
  {
  	struct gswip_priv *priv = ds->priv;
@@ -9175,7 +9160,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	/* CPU port always has maximum mtu of user ports, so use it to set
  	 * switch frame size, including 8 byte special header.
-@@ -1276,15 +1491,17 @@
+@@ -1276,15 +1491,17 @@ static int gswip_port_change_mtu(struct
  			     VLAN_ETH_HLEN + new_mtu + ETH_FCS_LEN);
  	}
  
@@ -9197,7 +9182,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	return 0;
  }
-@@ -1306,14 +1523,14 @@
+@@ -1306,14 +1523,14 @@ static void gswip_port_set_link(struct g
  	else
  		mdio_phy = GSWIP_MDIO_PHY_LINK_DOWN;
  
@@ -9214,7 +9199,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	switch (speed) {
  	case SPEED_10:
-@@ -1347,16 +1564,19 @@
+@@ -1347,16 +1564,19 @@ static void gswip_port_set_speed(struct
  		break;
  	}
  
@@ -9238,7 +9223,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	if (duplex == DUPLEX_FULL) {
  		mac_ctrl_0 = GSWIP_MAC_CTRL_0_FDUP_EN;
-@@ -1366,16 +1586,18 @@
+@@ -1366,16 +1586,18 @@ static void gswip_port_set_duplex(struct
  		mdio_phy = GSWIP_MDIO_PHY_FDUP_DIS;
  	}
  
@@ -9261,7 +9246,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	if (tx_pause && rx_pause) {
  		mac_ctrl_0 = GSWIP_MAC_CTRL_0_FCON_RXTX;
-@@ -1395,11 +1617,13 @@
+@@ -1395,11 +1617,13 @@ static void gswip_port_set_pause(struct
  			   GSWIP_MDIO_PHY_FCONRX_DIS;
  	}
  
@@ -9280,7 +9265,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  }
  
  static void gswip_phylink_mac_config(struct phylink_config *config,
-@@ -1532,16 +1756,20 @@
+@@ -1532,16 +1756,20 @@ static void gswip_get_ethtool_stats(stru
  {
  	struct gswip_priv *priv = ds->priv;
  	const struct gswip_rmon_cnt_desc *rmon_cnt;
@@ -9303,7 +9288,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  							rmon_cnt->offset + 1);
  			data[i] |= high << 32;
  		}
-@@ -1556,6 +1784,153 @@
+@@ -1556,6 +1784,153 @@ static int gswip_get_sset_count(struct d
  	return ARRAY_SIZE(gswip_rmon_cnt);
  }
  
@@ -9457,15 +9442,14 @@ See original patch headers in patches-6.18 for authorship and provenance.
  static int gswip_set_mac_eee(struct dsa_switch *ds, int port,
  			     struct ethtool_keee *e)
  {
-@@ -1569,9 +1944,13 @@
+@@ -1569,9 +1944,13 @@ static void gswip_phylink_mac_disable_tx
  {
  	struct dsa_port *dp = dsa_phylink_to_port(config);
  	struct gswip_priv *priv = dp->ds->priv;
--
++	int reg;
+ 
 -	regmap_clear_bits(priv->gswip, GSWIP_MAC_CTRL_4p(dp->index),
 -			  GSWIP_MAC_CTRL_4_LPIEN);
-+	int reg;
-+
 +	reg = gswip_mac_ctrl_reg(priv, dp->index, GSWIP_MAC_CTRL_4);
 +	if (reg < 0)
 +		return;
@@ -9474,23 +9458,22 @@ See original patch headers in patches-6.18 for authorship and provenance.
  }
  
  static int gswip_phylink_mac_enable_tx_lpi(struct phylink_config *config,
-@@ -1579,8 +1958,13 @@
+@@ -1579,8 +1958,13 @@ static int gswip_phylink_mac_enable_tx_l
  {
  	struct dsa_port *dp = dsa_phylink_to_port(config);
  	struct gswip_priv *priv = dp->ds->priv;
--
--	return regmap_update_bits(priv->gswip, GSWIP_MAC_CTRL_4p(dp->index),
 +	int reg;
 +
 +	reg = gswip_mac_ctrl_reg(priv, dp->index, GSWIP_MAC_CTRL_4);
 +	if (reg < 0)
 +		return -EOPNOTSUPP;
-+
+ 
+-	return regmap_update_bits(priv->gswip, GSWIP_MAC_CTRL_4p(dp->index),
 +	return regmap_update_bits(priv->gswip, reg,
  				  GSWIP_MAC_CTRL_4_LPIEN |
  				  GSWIP_MAC_CTRL_4_GWAIT_MASK |
  				  GSWIP_MAC_CTRL_4_WAIT_MASK,
-@@ -1645,6 +2029,10 @@
+@@ -1645,6 +2029,10 @@ static const struct dsa_switch_ops gswip
  	.get_strings		= gswip_get_strings,
  	.get_ethtool_stats	= gswip_get_ethtool_stats,
  	.get_sset_count		= gswip_get_sset_count,
@@ -9501,7 +9484,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	.set_mac_eee		= gswip_set_mac_eee,
  	.support_eee		= gswip_support_eee,
  	.port_hsr_join		= dsa_port_simple_hsr_join,
-@@ -1681,6 +2069,21 @@
+@@ -1681,6 +2069,21 @@ int gswip_probe_common(struct gswip_priv
  
  	mutex_init(&priv->pce_table_lock);
  
@@ -9523,11 +9506,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	priv->ds = devm_kzalloc(priv->dev, sizeof(*priv->ds), GFP_KERNEL);
  	if (!priv->ds)
  		return -ENOMEM;
-@@ -1690,6 +2093,14 @@
- 	priv->ds->ops = &gswip_switch_ops;
+@@ -1691,6 +2094,14 @@ int gswip_probe_common(struct gswip_priv
  	priv->ds->phylink_mac_ops = &gswip_phylink_mac_ops;
  	priv->ds->priv = priv;
-+
+ 
 +	/* One forwarding domain per bridge needs one number per bridge, which
 +	 * the core only hands out once it knows how many the switch can hold.
 +	 * The bound is the port count: every domain is anchored on a port, so
@@ -9535,9 +9517,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +	 */
 +	if (priv->hw_info->port_set_fid)
 +		priv->ds->max_num_bridges = priv->hw_info->max_ports;
- 
++
  	/* The hardware has the 'major/minor' version bytes in the wrong order
  	 * preventing numerical comparisons. Construct a 16-bit unsigned integer
+ 	 * having the REV field as most significant byte and the MOD field as
 --- /dev/null
 +++ b/drivers/net/dsa/lantiq/lantiq_gswip_xrx500.c
 @@ -0,0 +1,1292 @@
@@ -11191,7 +11174,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +
 --- a/drivers/net/ethernet/Kconfig
 +++ b/drivers/net/ethernet/Kconfig
-@@ -105,6 +105,7 @@
+@@ -105,6 +105,7 @@ config LANTIQ_XRX200
  	  Support for the PMAC of the Gigabit switch (GSWIP) inside the
  	  Lantiq / Intel VRX200 VDSL SoC
  
@@ -11201,7 +11184,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  source "drivers/net/ethernet/marvell/Kconfig"
 --- a/drivers/net/ethernet/Makefile
 +++ b/drivers/net/ethernet/Makefile
-@@ -54,6 +54,7 @@
+@@ -54,6 +54,7 @@ obj-$(CONFIG_JME) += jme.o
  obj-$(CONFIG_KORINA) += korina.o
  obj-$(CONFIG_LANTIQ_ETOP) += lantiq_etop.o
  obj-$(CONFIG_LANTIQ_XRX200) += lantiq_xrx200.o
@@ -22312,7 +22295,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  #
 --- a/drivers/pci/controller/dwc/Kconfig
 +++ b/drivers/pci/controller/dwc/Kconfig
-@@ -190,7 +190,7 @@
+@@ -190,7 +190,7 @@ config PCIE_HISI_STB
  
  config PCIE_INTEL_GW
  	bool "Intel Gateway PCIe controller "
@@ -22356,7 +22339,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +#define PCIE_XRX500_CFG_REG(x)		((x) & 0xffc)
  
  #define RESET_INTERVAL_MS		100
-+
+ 
 +/**
 + * struct intel_pcie_soc - Per-SoC quirks and hooks
 + * @dw_pcie_ops: DesignWare core accessor overrides for this SoC
@@ -22375,7 +22358,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +	bool				native_ecam;
 +	bool				needs_endian_syscon;
 +};
- 
++
  struct intel_pcie {
  	struct dw_pcie		pci;
 +	const struct intel_pcie_soc *soc;
@@ -22394,12 +22377,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
  };
  
  static void pcie_update_bits(void __iomem *base, u32 ofs, u32 mask, u32 val)
-@@ -103,6 +140,143 @@
- 				u32 mask, u32 val)
- {
+@@ -105,6 +142,143 @@ static void pcie_rc_cfg_wr_mask(struct i
  	pcie_update_bits(pcie->pci.dbi_base, ofs, mask, val);
-+}
-+
+ }
+ 
 +/*
 + * The xRX500 answers DBI and configuration reads with a numerically correct
 + * value in the wrong byte order, so every access through this window has to
@@ -22535,10 +22516,12 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +			 pcie->endian_off, val, pcie->inbound_shift,
 +			 pcie->inbound_swap, pcie->outbound_shift,
 +			 pcie->outbound_swap);
- }
- 
++}
++
  static void intel_pcie_ltssm_enable(struct intel_pcie *pcie)
-@@ -197,14 +371,14 @@
+ {
+ 	pcie_app_wr_mask(pcie, PCIE_APP_CCR, PCIE_APP_CCR_LTSSM_ENABLE,
+@@ -197,14 +371,14 @@ static void intel_pcie_device_rst_deasse
  static void intel_pcie_core_irq_enable(struct intel_pcie *pcie)
  {
  	pcie_app_wr(pcie, PCIE_APP_IRNEN, 0);
@@ -22556,7 +22539,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  }
  
  static int intel_pcie_get_resources(struct platform_device *pdev)
-@@ -222,7 +396,11 @@
+@@ -222,7 +396,11 @@ static int intel_pcie_get_resources(stru
  		return ret;
  	}
  
@@ -22569,7 +22552,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	if (IS_ERR(pcie->core_rst)) {
  		ret = PTR_ERR(pcie->core_rst);
  		if (ret != -EPROBE_DEFER)
-@@ -247,6 +425,48 @@
+@@ -247,6 +425,48 @@ static int intel_pcie_get_resources(stru
  		return ret;
  	}
  
@@ -22618,7 +22601,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	return 0;
  }
  
-@@ -298,6 +518,17 @@
+@@ -298,6 +518,17 @@ static int intel_pcie_host_setup(struct
  	int ret;
  	struct dw_pcie *pci = &pcie->pci;
  
@@ -22636,12 +22619,10 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	intel_pcie_core_rst_assert(pcie);
  	intel_pcie_device_rst_assert(pcie);
  	intel_pcie_core_rst_deassert(pcie);
-@@ -385,6 +616,58 @@
- 
- static const struct dw_pcie_host_ops intel_pcie_dw_ops = {
+@@ -387,6 +618,58 @@ static const struct dw_pcie_host_ops int
  	.init = intel_pcie_rc_init,
-+};
-+
+ };
+ 
 +/*
 + * INTx only: INTA-D reach the GIC over their own lines, and there is no MSI
 + * controller behind this root complex.
@@ -22692,10 +22673,12 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +	 * datapath left in an unknown endianness. See intel_pcie_get_resources().
 +	 */
 +	.needs_endian_syscon	= true,
- };
- 
++};
++
  static int intel_pcie_probe(struct platform_device *pdev)
-@@ -400,6 +683,10 @@
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -400,6 +683,10 @@ static int intel_pcie_probe(struct platf
  	if (!pcie)
  		return -ENOMEM;
  
@@ -22706,7 +22689,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	platform_set_drvdata(pdev, pcie);
  	pci = &pcie->pci;
  	pci->dev = dev;
-@@ -414,8 +701,9 @@
+@@ -414,8 +701,9 @@ static int intel_pcie_probe(struct platf
  	if (ret)
  		return ret;
  
@@ -22718,7 +22701,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  	/*
  	 * If the 'atu' region is not available in the devicetree, use the
-@@ -458,7 +746,8 @@
+@@ -458,7 +746,8 @@ static const struct dev_pm_ops intel_pci
  };
  
  static const struct of_device_id of_intel_pcie_match[] = {
@@ -23433,7 +23416,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +MODULE_LICENSE("GPL");
 --- a/drivers/pinctrl/Kconfig
 +++ b/drivers/pinctrl/Kconfig
-@@ -234,7 +234,7 @@
+@@ -234,7 +234,7 @@ config PINCTRL_EP93XX
  config PINCTRL_EQUILIBRIUM
  	tristate "Generic pinctrl and GPIO driver for Intel Lightning Mountain SoC"
  	depends on OF && HAS_IOMEM
@@ -23444,7 +23427,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	select GPIOLIB
 --- a/drivers/pinctrl/pinctrl-equilibrium.c
 +++ b/drivers/pinctrl/pinctrl-equilibrium.c
-@@ -952,6 +952,7 @@
+@@ -952,6 +952,7 @@ static int eqbr_pinctrl_probe(struct pla
  
  static const struct of_device_id eqbr_pinctrl_dt_match[] = {
  	{ .compatible = "intel,lgm-io" },
@@ -23454,7 +23437,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  MODULE_DEVICE_TABLE(of, eqbr_pinctrl_dt_match);
 --- a/drivers/tty/serial/Kconfig
 +++ b/drivers/tty/serial/Kconfig
-@@ -1002,7 +1002,7 @@
+@@ -1002,7 +1002,7 @@ config SERIAL_SIFIVE_CONSOLE
  
  config SERIAL_LANTIQ
  	tristate "Lantiq serial driver"
@@ -23465,7 +23448,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	  Support for UART on Lantiq and Intel SoCs.
 --- a/drivers/watchdog/Kconfig
 +++ b/drivers/watchdog/Kconfig
-@@ -1856,6 +1856,21 @@
+@@ -1856,6 +1856,21 @@ config INDYDOG
  	  timer expired and no process has written to /dev/watchdog during
  	  that time.
  
@@ -23489,7 +23472,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	depends on MIPS || COMPILE_TEST
 --- a/drivers/watchdog/Makefile
 +++ b/drivers/watchdog/Makefile
-@@ -171,6 +171,7 @@
+@@ -171,6 +171,7 @@ obj-$(CONFIG_ATH79_WDT) += ath79_wdt.o
  obj-$(CONFIG_BCM47XX_WDT) += bcm47xx_wdt.o
  obj-$(CONFIG_RC32434_WDT) += rc32434_wdt.o
  obj-$(CONFIG_INDYDOG) += indydog.o
@@ -24382,7 +24365,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +#endif /* __INTEL_GRX500_CLK_H */
 --- a/include/linux/mfd/syscon.h
 +++ b/include/linux/mfd/syscon.h
-@@ -28,6 +28,10 @@
+@@ -28,6 +28,10 @@ struct regmap *syscon_regmap_lookup_by_p
  						    unsigned int *out_args);
  struct regmap *syscon_regmap_lookup_by_phandle_optional(struct device_node *np,
  							const char *property);
@@ -24393,10 +24376,11 @@ See original patch headers in patches-6.18 for authorship and provenance.
  int of_syscon_register_regmap(struct device_node *np,
  			      struct regmap *regmap);
  #else
-@@ -69,6 +73,15 @@
+@@ -68,6 +72,15 @@ static inline struct regmap *syscon_regm
+ {
  	return NULL;
  }
- 
++
 +static inline struct regmap *syscon_regmap_lookup_by_phandle_optional_args(
 +					struct device_node *np,
 +					const char *property,
@@ -24405,13 +24389,12 @@ See original patch headers in patches-6.18 for authorship and provenance.
 +{
 +	return NULL;
 +}
-+
+ 
  static inline int of_syscon_register_regmap(struct device_node *np,
  					struct regmap *regmap)
- {
 --- a/include/net/dsa.h
 +++ b/include/net/dsa.h
-@@ -64,6 +64,7 @@
+@@ -64,6 +64,7 @@ struct tc_action;
  #define DSA_TAG_PROTO_NETC_VALUE		33
  #define DSA_TAG_PROTO_KSZ8463_VALUE		34
  #define DSA_TAG_PROTO_MT7628_VALUE		35
@@ -24419,7 +24402,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
  enum dsa_tag_protocol {
  	DSA_TAG_PROTO_NONE		= DSA_TAG_PROTO_NONE_VALUE,
-@@ -105,6 +106,7 @@
+@@ -105,6 +106,7 @@ enum dsa_tag_protocol {
  	DSA_TAG_PROTO_NETC		= DSA_TAG_PROTO_NETC_VALUE,
  	DSA_TAG_PROTO_KSZ8463		= DSA_TAG_PROTO_KSZ8463_VALUE,
  	DSA_TAG_PROTO_MT7628		= DSA_TAG_PROTO_MT7628_VALUE,
@@ -24429,7 +24412,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  struct dsa_switch;
 --- a/kernel/dma/direct.c
 +++ b/kernel/dma/direct.c
-@@ -270,6 +270,18 @@
+@@ -270,6 +270,18 @@ void *dma_direct_alloc(struct device *de
  			pr_warn_once("coherent DMA allocations not supported on this platform.\n");
  			return NULL;
  		}
@@ -24450,7 +24433,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  	/*
 --- a/net/dsa/Kconfig
 +++ b/net/dsa/Kconfig
-@@ -81,6 +81,17 @@
+@@ -81,6 +81,17 @@ config NET_DSA_TAG_GSWIP
  	  Say Y or M if you want to enable support for tagging frames for the
  	  Lantiq / Intel GSWIP switches.
  
@@ -24470,7 +24453,7 @@ See original patch headers in patches-6.18 for authorship and provenance.
  
 --- a/net/dsa/Makefile
 +++ b/net/dsa/Makefile
-@@ -24,6 +24,7 @@
+@@ -24,6 +24,7 @@ obj-$(CONFIG_NET_DSA_TAG_AR9331) += tag_
  obj-$(CONFIG_NET_DSA_TAG_BRCM_COMMON) += tag_brcm.o
  obj-$(CONFIG_NET_DSA_TAG_DSA_COMMON) += tag_dsa.o
  obj-$(CONFIG_NET_DSA_TAG_GSWIP) += tag_gswip.o

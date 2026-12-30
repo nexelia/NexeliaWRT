@@ -1,6 +1,6 @@
 --- a/arch/mips/intel-mips/Platform
 +++ b/arch/mips/intel-mips/Platform
-@@ -14,7 +14,7 @@
+@@ -14,7 +14,7 @@ ifdef CONFIG_EVA
  #	ifdef CONFIG_EVA_LEGACY
  #		load-$(CONFIG_LANTIQ)		= 0xffffffff80500000
  #	endif
@@ -11,7 +11,7 @@
  endif
 --- a/arch/mips/intel-mips/prom.c
 +++ b/arch/mips/intel-mips/prom.c
-@@ -126,7 +126,7 @@
+@@ -126,7 +126,7 @@ void __init plat_mem_setup(void)
  
  	set_io_port_base((unsigned long)KSEG1);
  

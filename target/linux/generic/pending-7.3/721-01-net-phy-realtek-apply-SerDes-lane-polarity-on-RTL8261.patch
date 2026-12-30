@@ -68,11 +68,10 @@ Signed-off-by: Simon Polack <spolack+git@mailbox.org>
  
  #define RTL822X_VND2_TO_PAGE(reg)		((reg) >> 4)
  #define RTL822X_VND2_TO_PAGE_REG(reg)		(16 + (((reg) & GENMASK(3, 0)) >> 1))
-@@ -275,6 +278,18 @@
- #define RTL8261X_INT_PME		BIT(7)
+@@ -276,6 +279,18 @@
  #define RTL8261X_INT_ALDPS_CHG		BIT(9)
  #define RTL8261X_INT_JABBER		BIT(10)
-+
+ 
 +/* SerDes lane polarity, behind the VEND1 SerDes command window. This is not
 + * the global inversion bit that other Realtek 10G PHYs use; the bit
 + * assignment below has only been verified on an RTL8261CE reporting PHY ID
@@ -84,10 +83,11 @@ Signed-off-by: Simon Polack <spolack+git@mailbox.org>
 +#define RTL8261X_SERDES_POL_REGC2	0x00c2
 +#define  RTL8261X_SERDES_POL_REGC2_TX	BIT(14)
 +#define  RTL8261X_SERDES_POL_REGC2_RX	BIT(13)
- 
++
  #define RTL8261X_INT_MASK_DEFAULT	(RTL8261X_INT_AUTONEG_DONE | \
  					 RTL8261X_INT_LINK_CHG | \
-@@ -704,18 +719,147 @@
+ 					 RTL8261X_INT_AUTONEG_ERROR | \
+@@ -704,18 +719,147 @@ static int rtl8261x_config_aneg(struct p
  	return 0;
  }
  
@@ -227,24 +227,21 @@ Signed-off-by: Simon Polack <spolack+git@mailbox.org>
  	 */
 -	if (priv->fw_name && !priv->fw_loaded)
 -		return rtl8261x_fw_load(phydev);
--
--	return 0;
 +	if (priv->fw_name && !priv->fw_loaded) {
 +		ret = rtl8261x_fw_load(phydev);
 +		if (ret)
 +			return ret;
 +	}
-+
+ 
+-	return 0;
 +	return rtl8261x_config_serdes_polarity(phydev);
  }
  
  static int rtl821x_probe(struct phy_device *phydev)
-@@ -2154,30 +2298,6 @@
- static int rtl822xb_config_init(struct phy_device *phydev)
- {
+@@ -2156,30 +2300,6 @@ static int rtl822xb_config_init(struct p
  	return rtl822x_set_serdes_option_mode(phydev, false);
--}
--
+ }
+ 
 -static int rtl822x_serdes_write(struct phy_device *phydev, u16 reg, u16 val)
 -{
 -	int ret, poll;
@@ -267,6 +264,8 @@ Signed-off-by: Simon Polack <spolack+git@mailbox.org>
 -					 RTL822X_VND1_SERDES_CMD, poll,
 -					 !(poll & RTL822X_VND1_SERDES_CMD_BUSY),
 -					 500, 100000, false);
- }
- 
+-}
+-
  static int rtl822x_config_inband(struct phy_device *phydev, unsigned int modes)
+ {
+ 	return rtl822x_serdes_write(phydev, RTL822X_VND1_SERDES_ADDR_AUTONEG,
