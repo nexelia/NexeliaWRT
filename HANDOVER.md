@@ -87,3 +87,15 @@ Nie wysłano jeszcze edycji ani nowego postu na eko.
 
 GitHub default branch i mirror Nexelia Git potwierdziły commit 7f36f69874.
 Repo ma homepage do wątku 54 i rozszerzony zestaw trafnych tematów.
+
+## Eko — edycja opublikowana
+
+Zalogowane konto zohan85; zaktualizowano pierwszy post 335768 w istniejącym
+wątku 25466. Nowy tytuł: NexeliaWRT / OWC — Archer AX50 v1 EU: RTM i instalator.
+Forum potwierdziło edycję 31.12.2026 00:59 czasu lokalnego. Dodano bezpośrednie
+pliki instalatora Windows/Debian, oba warianty fullimage/sysupgrade, pełne kroki,
+login czystego firmware, aktualizacje, tryby klienta i zrzut fizycznego AX50.
+Zachowano rozróżnienie historycznego Ultimate i aktualnej linii OpenWrt.
+Kopia oryginalnego tekstu pozostaje prywatnie w kernel-7311/eko-post-335768-before.txt.
+Nie powstał nowy wątek ani dodatkowy post. Podgląd i zapis wykonano klawiaturą,
+gdy CDP kliknięcia miały timeout. Sprawdzono stronę po zapisie.

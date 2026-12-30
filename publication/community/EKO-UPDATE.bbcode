@@ -19,6 +19,43 @@ Opisane wcześniej Ultimate 1.1.3 bazowało na fabrycznym oprogramowaniu TP-Link
 
 Obsługiwany sprzęt: [b]TP-Link Archer AX50 v1 EU[/b]. Nie przedstawiamy tych plików jako zgodnych z innymi modelami lub rewizjami. Plik first-install.img jest przeznaczony do instalatora, a podpisany sysupgrade.bin do zgodnego systemu OpenWrt/NexeliaWRT. Nie wgrywaj ich przez fabryczny formularz TP-Linka. Nowa instalacja i aktualizacja już działającego systemu mają osobne instrukcje.
 
+[b]Pobierz instalator 0.2.1[/b]
+[LIST]
+[*][URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/NexeliaAX50-0.2.1-windows-x64.zip][B]Windows x64 — pobierz ZIP[/B][/URL]. Rozpakuj i uruchom NexeliaAX50.exe.
+[*][URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/nexelia-ax50-installer_0.2.1_amd64.deb][B]Debian 13 amd64 — pobierz DEB[/B][/URL]. Zainstaluj lokalny pakiet i uruchom program z menu aplikacji.
+[*][URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/NexeliaAX50-0.2.1-debian13-amd64]Debian — program przenośny[/URL]. Nadaj plikowi prawo uruchamiania.
+[/LIST]
+Instalator pobiera tylko wybrany obraz. W 0.2.1 dodaliśmy kopię pobierania na GitHubie na wypadek timeoutu Nexelia Git. Każdy pobrany obraz nadal musi przejść kontrolę SHA-256. Program nie wysyła tokenów do publicznych serwerów pobierania.
+
+[b]Pełne obrazy firmware[/b]
+[LIST]
+[*][B]NexeliaWRT RTM.08:[/B] [URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/NexeliaWRT-AX50-v1-EU-7.3.7-RTM.08-first-install.img]fullimage do pierwszego wgrania[/URL] · [URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/NexeliaWRT-AX50-v1-EU-7.3.7-RTM.08-sysupgrade.bin]podpisany sysupgrade[/URL].
+[*][B]OWC.04, eksperymentalny:[/B] [URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/OpenWrt-AX50-v1-EU-6.18.67-OWC.04-first-install.img]fullimage do pierwszego wgrania[/URL] · [URL=https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-rtm08-owc04-20261226/OpenWrt-AX50-v1-EU-6.18.67-OWC.04-sysupgrade.bin]podpisany sysupgrade[/URL].
+[/LIST]
+Do pierwszej instalacji nie trzeba osobno pobierać obrazu — wybierasz go w programie. Pliki nie zawierają konfiguracji naszej sieci, haseł ani kluczy SSH.
+
+
+[b]Instrukcja uruchomienia — krok po kroku[/b]
+
+1. Sprawdź etykietę: Archer AX50 v1 EU. Zapisz kopię ustawień i zapewnij stabilne zasilanie. Podłącz komputer przewodem do portu LAN AX50. Upewnij się, że podany adres należy do tego routera.
+2. Windows x64: rozpakuj cały ZIP instalatora i uruchom NexeliaAX50.exe. Python i narzędzia SSH są dołączone; nie trzeba ich osobno instalować.
+3. Debian 13 amd64: pobierz DEB, otwórz terminal w katalogu pobrania i wykonaj:
+[code]sudo apt install ./nexelia-ax50-installer_0.2.1_amd64.deb[/code]
+Następnie uruchom instalator z menu aplikacji. Alternatywny program przenośny wymaga nadania prawa wykonywania.
+4. W programie wybierz NexeliaWRT RTM.08 lub eksperymentalny OWC.04. Program pobierze tylko wybrany obraz i sprawdzi SHA-256 — nie musisz pobierać go osobno.
+5. Przy pierwszym przejściu z fabrycznego systemu podaj adres panelu TP-Linka, zwykle 192.168.0.1, i własne hasło administratora TP-Linka. Jeśli router uruchamiasz pierwszy raz, wcześniej utwórz hasło w jego fabrycznym panelu.
+6. Kliknij „Sprawdź obraz”. Po pomyślnej weryfikacji wybierz „Wgraj do nieaktywnego banku”, przeczytaj potwierdzenie i rozpocznij zapis. Nie odłączaj kabla ani zasilania; poczekaj na restart.
+7. Po rozruchu odśwież połączenie sieciowe komputera (automatyczne DHCP). Czysty system zwykle udostępnia panel pod [url=http://192.168.1.1/]http://192.168.1.1/[/url]. Zachowana konfiguracja może pozostawić wcześniejszy adres.
+8. Pierwsze logowanie czystego RTM.08/OWC.04: [b]login root, hasło puste[/b]. Od razu ustaw własne hasło w „System → Administracja”. Przy zachowaniu konfiguracji obowiązuje dotychczasowe hasło.
+9. Skonfiguruj własne łącze WAN lub klienta Wi-Fi/relayd, a następnie sprawdź LAN, DHCP, Wi-Fi i dostęp do Internetu. [url=https://github.com/nexelia/NexeliaWRT/blob/nexelia-wrt/docs/nexelia/CLIENT-MODES.md]Opis trybów klienta i WAN/LAN[/url].
+
+[b]Aktualizacja istniejącego NexeliaWRT/OWC[/b]
+Zrób kopię ustawień. W panelu wybierz aktualizator Nexelii, „Sprawdź aktualizacje” i pobranie dostępnego wydania. Po weryfikacji przeczytaj potwierdzenie instalacji, uruchom zapis i poczekaj na restart. Jeśli bieżący panel rozdziela pobranie i instalację, po pobraniu kliknij „Zainstaluj aktualizację”. Alternatywnie użyj właściwego podpisanego sysupgrade.bin w zgodnym panelu aktualizacji firmware. [b]Nie używaj first-install.img jako sysupgrade, nie mieszaj baz Intel-MIPS/Lantiq i nie wymuszaj odrzuconego obrazu.[/b] Stare Ultimate 1.1.3 nie jest tą samą linią OTA; postępuj według instrukcji zgodnej z faktycznie zainstalowanym systemem.
+
+[b]Gdy coś nie działa[/b]
+Przy błędzie pobierania lub weryfikacji nie rozpoczynaj zapisu. Sprawdź połączenie i spróbuj ponownie; dostępny jest mirror GitHub. Jeżeli po restarcie nie ma panelu, najpierw sprawdź DHCP komputera i adres routera. Nie powtarzaj flashowania w ciemno — zapisz zanonimizowany komunikat i zgłoś go w tym wątku lub na GitHubie. Odzyskanie po nieudanym zapisie może wymagać UART, dlatego to wydanie kierujemy do świadomych testerów.
+Instalacja może usunąć ustawienia lub uszkodzić urządzenie. Korzystasz na własne ryzyko, bez gwarancji zgodnie z licencjami. Nie obiecujemy automatycznego powrotu do drugiego banku bez testu konkretnego scenariusza.
+
 [b]Tak wygląda RTM.08 na naszym działającym AX50[/b]
 [img]https://nexelia.pl/firmware/ax50/img/nexelia-rtm08-overview-ax50-20261227.jpg[/img]
 To rzeczywisty zrzut z urządzenia i jego odczyty, nie render ani puste dane emulatora.
