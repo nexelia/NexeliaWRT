@@ -14,3 +14,24 @@ Plan: docs/AX50-LINUX-7.3.11.md. Zachować panel Orbit, funkcje RTM.08,
 OTA i format A/B v2. Kernel oraz wszystkie moduły muszą pochodzić z tej
 samej nowej kompilacji; nie mieszać kmod z 7.3.7 i 7.3.11. Klucze istniejącej
 serii są poza repozytorium i nie mogą trafiać do źródeł ani logów.
+
+## Stan po odtworzeniu patchy
+
+Archiwum 7.3.11 pobrano i sprawdzono SHA-256. Po zastąpieniu starego obejścia
+tg3 pełne przygotowanie źródeł przeszło. Odświeżono 201 patchy narzędziem
+quilt 0.69. Test verify-refresh.py używa dokładnych preimages quilt i porównuje
+wyniki starych oraz nowych patchy; sprawdza identyczność wynikowych bajtów
+oraz nakładanie nowych patchy bez fuzz i przesunięć.
+
+Do profilu obrazu przeniesiono używane w wydaniu LZMA d18 i bieżący packer
+A/B v2. Źródła czterech składników Nexelii przeniesiono z a9d900fae6.
+Pełna kompilacja działa z istniejącymi kluczami serii poza repozytorium.
+Katalog wyników: bin/targets/intel-mips/xrx500. To zestaw bazowy; docelowy
+RTM.09 składa compose-rtm09.py z podpisanego RTM.08 i wszystkich 49 nowych
+pakietów kernel/kmod. Skrypt nie był jeszcze wykonany na gotowych wynikach.
+Nie publikować bazowego rootfs RC5 jako nowego RTM.09.
+
+Prywatne logi i dane robocze: ~/.local/share/nexelia-ax50/kernel-7311/.
+Sesja kompilacji: world.log; wyniki testu patchy: verify-refresh.log.
+Nie dodawać untracked firmware/*.bin, version, version.date ani __pycache__
+do Git. Publiczny stable i fizyczny router pozostają bez zmian.
