@@ -1,5 +1,14 @@
 # AX50 — aktualizacja Linux 7.3.11
 
+## Potwierdzony zakres: cztery warianty
+
+Użytkownik zastąpił plan ośmiu wariantów decyzją: rozwijać Intel-MIPS
+i Lantiq na 7.3.11, a następnie aktualizować obie bazy do nowszych jąder.
+Na każdej bazie utrzymujemy NexeliaWRT i OWC. Linia 6.18 jest archiwalna.
+Nie scalać obu portów w jeden obraz i nie publikować cross-port OTA bez
+osobnego testu migracji. Kompilacja Intel-MIPS nadal trwa; ostatni etap
+to toolchain/gcc/final. Brak gotowych nowych obrazów i testu fizycznego.
+
 Użytkownik zlecił aktualizację jądra i projektu. Wydanie kernel.org 7.3.11
 z 23 grudnia 2026 potwierdzone w oficjalnym indeksie i ChangeLog.
 Izolowana gałąź codex/ax50-kernel-7.3.11 bazuje na źródłach rzeczywiście

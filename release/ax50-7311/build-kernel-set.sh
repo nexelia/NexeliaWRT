@@ -32,8 +32,8 @@ make -j"$jobs" "${args[@]}" world
 test ! -e private-key.pem
 out=bin/targets/intel-mips/xrx500
 test -s "$out"/*ax50-v1-squashfs-sysupgrade.bin
-grep -q '^kernel - 7.3.11-' "$out"/*ax50-v1.manifest
-if grep -E '^kmod-.* - 7.3.7-' "$out"/*ax50-v1.manifest; then
+grep -Eq '^kernel - 7\.3\.11[~-]' "$out"/*ax50-v1.manifest
+if grep -E '^kmod-.* - 7\.3\.7[~-]' "$out"/*ax50-v1.manifest; then
     echo 'Stale kernel modules in the new build' >&2
     exit 1
 fi

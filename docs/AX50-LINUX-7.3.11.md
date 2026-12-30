@@ -3,8 +3,23 @@
 ## Zakres
 
 Następca NexeliaWRT RTM.08 zachowuje obecny panel i funkcje, a aktualizuje
-jądro Intel-MIPS, zgodne moduły i sterowniki. Wariant 6.18 pozostaje osobną
-linią. Archiwalne wydania oraz ich sumy nie są zmieniane.
+jądro Intel-MIPS, zgodne moduły i sterowniki. Zgodnie z decyzją użytkownika
+rozwijamy Intel-MIPS i Lantiq wyłącznie na bieżącej linii 7.3.11. Dla każdej
+bazy powstają dwa profile produktu: NexeliaWRT i OWC, łącznie cztery warianty.
+Linia 6.18 pozostaje archiwalna; nie usuwamy jej historii ani wydań.
+Archiwalne wydania oraz ich sumy nie są zmieniane.
+
+| Baza | NexeliaWRT | OWC |
+| --- | --- | --- |
+| Intel-MIPS | 7.3.11, panel Nexelia Orbit | 7.3.11, standardowy LuCI |
+| Lantiq | 7.3.11, panel Nexelia Orbit | 7.3.11, standardowy LuCI |
+
+Nowsze jądra wdrażamy w obu bazach po przebudowie i testach. Wspólne są
+funkcje instalatora, aktualizatora i format obrazu A/B. Każda baza wymaga
+własnego zestawu jądra, modułów i zgodnych pakietów; nie mieszamy ich
+między Intel-MIPS i Lantiq. Profil produktu nie zastępuje identyfikacji bazy.
+Kanał OTA i katalog instalatora muszą rozróżniać bazę oraz produkt.
+Przejście między bazami wymaga oddzielnej walidacji konfiguracji sieci.
 
 Linux 7.3.11: https://www.kernel.org/
 ChangeLog: https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.11
@@ -26,6 +41,9 @@ SHA-256 z oficjalnego sha256sums.asc:
    Rozruch Malta nie stanowi testu płyty AX50 ani jej Wi-Fi/PHY.
 7. Przygotować nową wersję kanału i katalogu instalatora. Publikować jako
    gotowe dopiero po odpowiednich testach; próbę fizyczną zaplanować osobno.
+8. Odtworzyć i dostosować bazę Lantiq do tej samej wersji jądra; powtórzyć
+   budowanie i walidację dla obu profili. Ukończenie Intel-MIPS nie jest
+   potwierdzeniem działania Lantiq.
 
 ## Odtworzenie bazy
 
