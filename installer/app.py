@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Nexelia AX50 first-install GUI for Windows and Debian."""
+from dataclasses import dataclass
 from pathlib import Path
 import contextlib
 import hashlib
@@ -7,6 +8,7 @@ import io
 import json
 import os
 import re
+import stat
 import sys
 import urllib.request
 
@@ -27,6 +29,51 @@ CATALOG = json.loads((HERE / 'catalog.json').read_text(encoding='utf-8'))
 FIRMWARE = CATALOG['images']
 cache_base = os.environ.get('LOCALAPPDATA') or os.environ.get('XDG_CACHE_HOME') or Path.home() / '.cache'
 IMAGE_CACHE = Path(cache_base) / 'nexelia-ax50' / 'images'
+
+
+@dataclass(frozen=True)
+class VerifiedImage:
+    path: Path
+    data: bytes
+    sha256: str
+    kernel_len: int
+    rootfs_len: int
+    title: str
+
+
+def prepare_image_cache():
+    IMAGE_CACHE.mkdir(parents=True, mode=0o700, exist_ok=True)
+    info = os.lstat(IMAGE_CACHE)
+    if stat.S_ISLNK(info.st_mode) or not stat.S_ISDIR(info.st_mode):
+        raise ValueError(f"Niedozwolony katalog obrazów: {IMAGE_CACHE}")
+    if os.name != 'nt':
+        if info.st_uid != os.geteuid():
+            raise ValueError(f"Katalog obrazów ma nieprawidłowego właściciela: {IMAGE_CACHE}")
+        if info.st_mode & 0o022:
+            raise ValueError(f"Katalog obrazów pozwala innym użytkownikom na zapis: {IMAGE_CACHE}")
+
+
+def read_image_snapshot(path, require_owner=False):
+    flags = os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0)
+    try:
+        descriptor = os.open(path, flags)
+    except OSError as exc:
+        raise ValueError(f"Nie można bezpiecznie otworzyć obrazu: {path}") from exc
+    try:
+        opened = os.fstat(descriptor)
+        linked = os.lstat(path)
+        if (not stat.S_ISREG(opened.st_mode) or stat.S_ISLNK(linked.st_mode)
+                or not stat.S_ISREG(linked.st_mode) or not os.path.samestat(opened, linked)):
+            raise ValueError(f"Obraz nie jest niezmienionym zwykłym plikiem: {path}")
+        if require_owner and os.name != 'nt' and opened.st_uid != os.geteuid():
+            raise ValueError(f"Obraz ma nieprawidłowego właściciela: {path}")
+        source = os.fdopen(descriptor, 'rb')
+        descriptor = -1
+        with source:
+            return source.read()
+    finally:
+        if descriptor >= 0:
+            os.close(descriptor)
 
 
 def download_image(item, temp):
@@ -57,21 +104,22 @@ def verify_image(item):
     if not path.is_file():
         path = IMAGE_CACHE / item['filename']
         if not path.is_file():
-            IMAGE_CACHE.mkdir(parents=True, exist_ok=True)
+            prepare_image_cache()
             temp = path.with_suffix('.download')
             try:
                 download_image(item, temp)
                 temp.replace(path)
             finally:
                 temp.unlink(missing_ok=True)
-    if path.is_symlink():
-        raise ValueError(f"Niedozwolony dowiązany obraz: {path}")
-    actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        else:
+            prepare_image_cache()
+    data = read_image_snapshot(path, require_owner=path.parent == IMAGE_CACHE)
+    actual = hashlib.sha256(data).hexdigest()
     if actual != item['sha256']:
         raise ValueError(f"Niezgodna suma SHA-256: {item['filename']}")
     with contextlib.redirect_stdout(io.StringIO()):
-        fs, kernel, _, title = engine.unpack_and_verify_fullimage(str(path))
-    return path, len(kernel), len(fs), title
+        fs, kernel, _, title = engine.unpack_and_verify_fullimage_bytes(data, str(path))
+    return VerifiedImage(path, data, actual, len(kernel), len(fs), title)
 
 
 class LogSink(io.TextIOBase):
@@ -96,22 +144,25 @@ class InstallWorker(QObject):
     line = pyqtSignal(str)
     done = pyqtSignal(bool, str)
 
-    def __init__(self, ip, item, password, key_path):
+    def __init__(self, ip, image, password, key_path):
         super().__init__()
-        self.ip, self.item, self.password, self.key_path = ip, item, password, key_path
+        self.ip, self.image, self.password, self.key_path = ip, image, password, key_path
 
     @pyqtSlot()
     def run(self):
         sink = LogSink(self.line.emit)
         try:
-            path, _, _, _ = verify_image(self.item)
-            args = [self.ip, str(path), '--slot', 'auto']
+            args = [self.ip, str(self.image.path), '--slot', 'auto']
             if self.password:
                 args += ['--password', self.password]
             if self.key_path:
                 args += ['--identity', self.key_path]
             with contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
-                code = engine.main(args)
+                code = engine.main(
+                    args,
+                    firmware_data=self.image.data,
+                    expected_sha256=self.image.sha256,
+                )
             sink.flush()
             self.done.emit(code == 0, 'Zapis zakończony. Sprawdź rzeczywisty rozruch routera.')
         except SystemExit as exc:
@@ -272,14 +323,17 @@ class Window(QMainWindow):
 
     def check_image(self):
         try:
-            path, kernel_len, root_len, title = verify_image(FIRMWARE[self.selected_index])
+            image = verify_image(FIRMWARE[self.selected_index])
         except (SystemExit, Exception) as exc:
             QMessageBox.critical(self, 'Błąd', str(exc))
             self.invalidate()
             return False
-        self.image = path
+        self.image = image
         self.install.setEnabled(self.thread is None)
-        self.log.appendPlainText(f"Obraz OK: {path.name}\n{title}; kernel {kernel_len} B, rootfs {root_len} B; SHA-256 {FIRMWARE[self.selected_index]['sha256']}")
+        self.log.appendPlainText(
+            f"Obraz OK: {image.path.name}\n{image.title}; kernel {image.kernel_len} B, "
+            f"rootfs {image.rootfs_len} B; SHA-256 {image.sha256}"
+        )
         self.status.setText('Obraz sprawdzony. Instalacja wymaga połączenia z routerem.')
         return True
 
@@ -301,7 +355,7 @@ class Window(QMainWindow):
         self.check.setEnabled(False)
         self.install.setEnabled(False)
         self.thread = QThread(self)
-        self.worker = InstallWorker(ip, FIRMWARE[self.selected_index], password, key)
+        self.worker = InstallWorker(ip, self.image, password, key)
         self.worker.moveToThread(self.thread)
         self.thread.started.connect(self.worker.run)
         self.worker.line.connect(self.on_line)
@@ -347,8 +401,11 @@ def self_test(include_ui=False):
         (target, flavour) for target in ('intel-mips', 'lantiq')
         for flavour in ('nexeliawrt', 'owc')}
     for item in FIRMWARE:
-        path, kernel_len, root_len, _ = verify_image(item)
-        print(f"PASS {item['id']} {path.stat().st_size} B kernel={kernel_len} rootfs={root_len}")
+        image = verify_image(item)
+        print(
+            f"PASS {item['id']} {len(image.data)} B "
+            f"kernel={image.kernel_len} rootfs={image.rootfs_len}"
+        )
     text = 'portable crypto check'
     cipher = portable.aes128_cbc_encrypt_b64(text, '0123456789abcdef', 'fedcba9876543210')
     assert portable.aes128_cbc_decrypt_b64(cipher, '0123456789abcdef', 'fedcba9876543210') == text

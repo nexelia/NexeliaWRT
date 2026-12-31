@@ -115,17 +115,16 @@ def parse_uimage_header(data: bytes, off: int = 0) -> dict | None:
     }
 
 
-def unpack_and_verify_fullimage(path: str) -> tuple[bytes, bytes, str, str]:
+def unpack_and_verify_fullimage_bytes(data: bytes, source: str = "<memory>") -> tuple[bytes, bytes, str, str]:
     """Parse a multi-uImage 'fullimage', reject U-Boot/GPHY sections, and return:
     (rootfs_squashfs_bytes, kernel_uimage_bytes, fw_type, kernel_name)."""
-    if not os.path.isfile(path):
-        sys.exit(f"[ERROR] File not found: {path}")
+    if not isinstance(data, bytes):
+        raise TypeError("Firmware snapshot must be immutable bytes")
 
-    data = open(path, "rb").read()
     outer = parse_uimage_header(data, 0)
     if not outer or outer["type"] != IH_TYPE_MULTI:
         sys.exit(
-            f"[ERROR] File {path} is not a valid IH_TYPE_MULTI uImage container "
+            f"[ERROR] File {source} is not a valid IH_TYPE_MULTI uImage container "
             "(or has a corrupted CRC32 checksum)."
         )
 
@@ -187,6 +186,14 @@ def unpack_and_verify_fullimage(path: str) -> tuple[bytes, bytes, str, str]:
         fw_type = "openwrt"
 
     return rootfs_blob, kernel_blob, fw_type, kernel_name
+
+
+def unpack_and_verify_fullimage(path: str) -> tuple[bytes, bytes, str, str]:
+    if not os.path.isfile(path):
+        sys.exit(f"[ERROR] File not found: {path}")
+    with open(path, "rb") as source:
+        data = source.read()
+    return unpack_and_verify_fullimage_bytes(data, path)
 
 
 # ---------------------------------------------------------------------------
@@ -843,7 +850,12 @@ def detect_running_slot(cmdline: str) -> str | None:
 PORTABLE_TRANSPORT = False
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(
+    argv: list[str] | None = None,
+    *,
+    firmware_data: bytes | None = None,
+    expected_sha256: str | None = None,
+) -> int:
     parser = argparse.ArgumentParser(
         description="Automated network installer for safe fullimage packages (no U-Boot) on TP-Link Archer AX50 v1"
     )
@@ -895,8 +907,19 @@ def main(argv: list[str] | None = None) -> int:
         except EOFError:
             sys.exit("[ERROR] No firmware file path provided.")
 
-    # 1. Verify fullimage locally (CRC32 + no U-Boot/GPHY)
-    rootfs_blob, kernel_blob, fw_type, kernel_name = unpack_and_verify_fullimage(fw_path)
+    # 1. Verify fullimage locally (catalog SHA-256 in GUI mode, CRC32 + no U-Boot/GPHY)
+    if firmware_data is None:
+        if expected_sha256 is not None:
+            sys.exit("[ERROR] Expected SHA-256 requires an in-memory firmware snapshot.")
+        rootfs_blob, kernel_blob, fw_type, kernel_name = unpack_and_verify_fullimage(fw_path)
+    else:
+        if expected_sha256 is None:
+            sys.exit("[ERROR] In-memory firmware requires an expected SHA-256.")
+        rootfs_blob, kernel_blob, fw_type, kernel_name = unpack_and_verify_fullimage_bytes(
+            firmware_data, fw_path
+        )
+        if hashlib.sha256(firmware_data).hexdigest() != expected_sha256:
+            sys.exit("[ERROR] In-memory firmware does not match the verified catalog SHA-256.")
 
     target_slot = args.slot
     target_desc = (

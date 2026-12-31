@@ -20,7 +20,15 @@ import portable
 portable.install(MOD)
 
 
-def run_case(image, running, dry=False, locked=False, env_writable=True):
+def run_case(
+    image,
+    running,
+    dry=False,
+    locked=False,
+    env_writable=True,
+    firmware_data=None,
+    expected_sha256=None,
+):
     volumes = {'kernelA': ('/dev/ubi0_0', 25 * 126976),
                'rootfsA': ('/dev/ubi0_1', 215 * 126976),
                'kernelB': ('/dev/ubi0_2', 25 * 126976),
@@ -30,7 +38,12 @@ def run_case(image, running, dry=False, locked=False, env_writable=True):
                                'bootcmd': 'run flash_flash'}, 1)
     store = {'ubootconfigA': env, 'ubootconfigB': env}
     writes = []
-    expected_root, expected_kernel, _, _ = MOD.unpack_and_verify_fullimage(str(image))
+    if firmware_data is None:
+        expected_root, expected_kernel, _, _ = MOD.unpack_and_verify_fullimage(str(image))
+    else:
+        expected_root, expected_kernel, _, _ = MOD.unpack_and_verify_fullimage_bytes(
+            firmware_data, str(image)
+        )
 
     class FakeSSH:
         def __init__(self, *args, **kwargs):
@@ -108,7 +121,10 @@ def run_case(image, running, dry=False, locked=False, env_writable=True):
         output = io.StringIO()
         with patch.object(MOD, 'RouterSSH', FakeSSH), patch.object(MOD, 'TPLinkWebClient', FakeWebClient), patch.object(MOD, 'private_backup_dir', lambda: str(private_backups)), patch.object(MOD, '_create_unlock_credentials', fake_credentials), patch.object(MOD, '_telnet_bootstrap_ssh', lambda *a, **k: False), patch.object(MOD, 'unlock_stock_ssh_via_webui', fake_unlock), patch.object(sys, 'argv', argv), contextlib.redirect_stdout(output):
             try:
-                status = MOD.main()
+                status = MOD.main(
+                    firmware_data=firmware_data,
+                    expected_sha256=expected_sha256,
+                )
                 error = None
             except SystemExit as exc:
                 status = exc.code
@@ -128,8 +144,8 @@ def run_case(image, running, dry=False, locked=False, env_writable=True):
 
 def main():
     all_results = []
-    images = json.loads((ROOT.parent / 'catalog.json').read_text())['images']
-    for item in images:
+    catalog = json.loads((ROOT.parent / 'catalog.json').read_text())['images']
+    for item in catalog:
         image = ROOT / item['filename']
         for running in ('A', 'B'):
             all_results.append(run_case(image, running, locked=False))
@@ -139,9 +155,39 @@ def main():
         assert blocked['chosen'] is None and not blocked['writes']
         assert 'read-only' in blocked['error']
         all_results.append(blocked)
-    assert len(all_results) == 5 * len(images), 'Expected five scenarios per image'
+    assert len(all_results) == 5 * len(catalog), 'Expected five scenarios per image'
+
+    image = ROOT / catalog[0]['filename']
+    snapshot = image.read_bytes()
+    with tempfile.TemporaryDirectory() as tmp:
+        candidate = Path(tmp) / image.name
+        candidate.write_bytes(snapshot)
+        replacement = Path(tmp) / 'attacker.img'
+        replacement.write_bytes(b'attacker-controlled replacement')
+        replacement.replace(candidate)
+        retained = run_case(
+            candidate,
+            'A',
+            firmware_data=snapshot,
+            expected_sha256=hashlib.sha256(snapshot).hexdigest(),
+        )
+    assert retained['result'] == 0 and retained['chosen'] == 'B'
+    assert any(write[:2] == ('ubi', '/dev/ubi0_2') for write in retained['writes'])
+
+    rejected = run_case(
+        image,
+        'A',
+        firmware_data=snapshot,
+        expected_sha256='0' * 64,
+    )
+    assert rejected['chosen'] is None and not rejected['writes']
+    assert 'verified catalog SHA-256' in rejected['error']
+
+
     for row in all_results:
         print(row['image'], row['running'], 'dry' if row['dry_run'] else 'write',
               row['result'], row['chosen'], row['env_active'], row['writes'])
+    print('snapshot replacement', retained['result'], retained['chosen'], retained['writes'])
+    print('digest mismatch rejected', rejected['error'])
 
 if __name__ == '__main__': main()
