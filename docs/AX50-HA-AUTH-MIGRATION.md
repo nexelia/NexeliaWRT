@@ -1,6 +1,6 @@
 # Uwierzytelnianie telemetrii AX50
 
-Następca RTM.09 wymaga HTTPS i tokenu integracji. Adres źródłowy HA nadal
+RTM.10 wymaga HTTPS i tokenu integracji. Adres źródłowy HA nadal
 jest dodatkowym ograniczeniem. HTTP, brak tokenu i nagłówki proxy są odrzucane.
 Domyślnie integracja pozostaje wyłączona. Nie ma automatycznego powrotu do HTTP.
 
@@ -24,10 +24,10 @@ tej zmiany samodzielnie na routerze użytkownika bez migracji konfiguracji HA.
    Brak danych po zmianie oznacza sprawdzenie zaufania TLS, adresu i tokenu;
    nie obchodź kontroli przez powrót do HTTP.
 
-Stan 2026-12-31: test CGI na izolowanym MIPS przechodzi dla wszystkich 16
-metryk, opcjonalnej listy stacji i odmów TLS/token/proxy/metoda/query/IP.
-Nie zmieniono działającego HA ani konfiguracji fizycznego AX50. Test rzeczywistej
-migracji TLS i przeładowania HA pozostaje bramką publikacji.
+Test CGI na izolowanym MIPS przechodzi dla wszystkich 16 metryk, opcjonalnej
+listy stacji i odmów TLS/token/proxy/metoda/query/IP. Następnie wykonano
+rzeczywistą migrację HA Core 2026.12.2, fizyczną OTA RTM.09 → RTM.10 i
+potwierdzono dalsze odświeżanie 16 encji. Raport: release/ax50-rtm10/TESTING.md.
 
 ## Lokalny certyfikat serwera i standardowy REST w HA
 

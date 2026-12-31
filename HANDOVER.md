@@ -497,3 +497,16 @@ Przygotowano 21 plików wydania (116.1 MiB) wraz ze źródłami obu portów,
 Publikacja: tylko NexeliaWRT Intel-MIPS może być aktywowane jako stable;
 pozostałe trzy warianty wyraźnie eksperymentalne, bez zmiany ich kanałów.
 Pełna niezwiązana z AX50 macierz pakietów x86/Malta nadal w toku.
+Publikacja zakończona: tag ax50-7311-rtm10-owc06-20261231, commit204753632f.
+GitHub i Nexelia Git mają 21 publicznych załączników. GH API digest/rozmiary
+21/21 zgodne, mirror odczytał i zweryfikował SHA wszystkich plików. Podpisany
+stable NexeliaWRT Intel-MIPS przełączony atomowo na RTM.10; pozostałe kanały
+bez zmian, poprzedni manifest zachowany. Anonimowy curl pobrał manifest i
+cały obraz, usign i SHA poprawne. Python-urllib bez UA dostaje CF1010, lecz
+istniejący UA instalatora Nexelia-AX50-Installer pobiera sumy HTTP200; nie
+osłabiano WAF. Router ze zwykłego kanału raportuje current=RTM.10. Panel
+po Sprawdź pokazuje najnowszą wersję i zachowuje nagłówek/listę.
+CI52979333240: oba toolchainy i GPG/SHA przeszły; obecnie oba zadania pobierają
+LLVM. Cała macierz nie jest jeszcze zakończona. Tymczasowe serwery parowania
+i monitor UART zatrzymano; probe CGI zniknął przy OTA. HA dostęp i migracja
+zapisane bez sekretów w lokalnej notatce zgodnie z żądaniem pamiętania dostępu.

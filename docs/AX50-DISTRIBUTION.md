@@ -30,9 +30,11 @@ instalacji. Starszą paczkę linux1 zachowano historycznie; zalecana jest linux2
 - Sonda/initramfs: tylko RAM, jeżeli jest osobno zbudowana i sprawdzona;
   nie traktować jej jako trwałego obrazu NAND.
 
-Następca RTM.09 ma cztery warianty NexeliaWRT/OWC × Intel-MIPS/Lantiq 7.3.11.
-Publiczny stable nie został przełączony. Kandydaci RTM.10/OWC.06 nadal
-wymagają sprzętowej weryfikacji i migracji HA przed publicznym OTA.
+RTM.10/OWC.06 obejmuje cztery warianty NexeliaWRT/OWC × Intel-MIPS/Lantiq
+7.3.11. NexeliaWRT Intel-MIPS RTM.10 jest opublikowane i aktywne w swoim
+kanale po fizycznej OTA i rzeczywistej migracji HA. Pozostałe trzy warianty
+są eksperymentalne; ich kanałów stable nie przełączono. Raport i instrukcja:
+`release/ax50-rtm10`. Pierwsza instalacja zachowanym 0.2.1/RTM.08, następnie OTA.
 
 ## UART
 
