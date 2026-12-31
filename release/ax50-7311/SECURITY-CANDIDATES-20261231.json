@@ -1,5 +1,5 @@
 {
-  "status": "private security candidates; not a public release",
+  "status": "Intel-MIPS NexeliaWRT RTM.10 physically validated; other three variants experimental",
   "images": [
     {
       "version": "2026.12.31-RTM.10",
@@ -16,10 +16,11 @@
         "size": 9453726,
         "sha256": "cf0c9225f50448a994bd81cc02353016dbb0b5638179515e9dea96e8530626ad"
       },
-      "physical_boot_tested": false,
+      "physical_boot_tested": true,
       "signature_negative_tests": "passed",
       "userspace_qemu": "passed",
-      "ha_live_migration": "pending"
+      "ha_live_migration": "passed on HA Core 2026.12.2, verified HTTPS/token, 16 entities",
+      "physical_test_report": "release/ax50-rtm10/TESTING.md"
     },
     {
       "version": "2026.12.31-OWC.06",

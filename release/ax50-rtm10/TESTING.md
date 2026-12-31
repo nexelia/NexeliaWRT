@@ -56,3 +56,11 @@ obejmują konsolę i wyodrębnianie komponentów, nie sprawdzony automatyczny fl
 Pełna macierz pakietów x86/Malta ma odrębny status w Actions, run 52979333240.
 Nie jest raportowana jako zielona przed zakończeniem. Test sprzętowy tego
 obrazu i testy aktualizatora są oddzielnymi wynikami.
+
+## Obserwacja po rozruchu
+
+10 kolejnych próbek co około 30 s: sieć 10/10, zero wyszukiwanych
+Kernel panic/Oops/BUG/APP_FATAL, uptime wzrósł 287 → 591 s. Po ponad
+10 minutach od rozruchu HA Core **2026.12.2** nadal miał 16 dostępnych
+encji; odczyt CGI uptime=604 s i późniejsza aktualizacja sensora uptime
+potwierdziły ciągłość. To krótka obserwacja, a nie wielogodzinny soak.

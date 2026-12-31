@@ -488,3 +488,12 @@ HA TLS ZIP i narzędzia konsoli/ekstrakcji; brak nowego first-install RTM.10.
 Pierwsza instalacja zachowanym 0.2.1/RTM.08, następnie OTA, bez zmiany silnika.
 CI run52979333240: Malta toolchain+GPG/SHA zakończone sukcesem, LLVM w toku;
 x86 toolchain w toku. Nie ogłaszać całej macierzy jako success.
+Brama sprzętowa RTM.10 Intel-MIPS zakończona: 10 próbek sieci 10/10, zero
+kernel faults, uptime rosnący 287→591 s. HA Core 2026.12.2 po >10 min nadal
+16 encji i świeży uptime=604 s z HTTPS. Strona aktualizacji po Sprawdź
+zachowała nagłówek/listę; po instalacji rozpoznała oczekiwane RTM.10.
+Przygotowano 21 plików wydania (116.1 MiB) wraz ze źródłami obu portów,
+4 OTA i 4 UART parts, HA TLS i narzędziami, instrukcjami i SHA256SUMS.
+Publikacja: tylko NexeliaWRT Intel-MIPS może być aktywowane jako stable;
+pozostałe trzy warianty wyraźnie eksperymentalne, bez zmiany ich kanałów.
+Pełna niezwiązana z AX50 macierz pakietów x86/Malta nadal w toku.
