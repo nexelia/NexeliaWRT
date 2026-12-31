@@ -145,3 +145,17 @@ obrazami, ponieważ nowe publiczne URL jeszcze nie istnieją.
 Kolejny krok: prerelease ax50-7311-rtm09-owc05-20261231, komplet obrazów,
 poprawka i źródła, następnie ręczny workflow Windows z dokładnego commita.
 Nie ustawiać prerelease jako latest/stable i nie zmieniać dotychczasowego OTA.
+
+## OTA obu produktów i Daybreak — 2026-12-31
+
+Użytkownik zatwierdził zachowanie instalatora 0.2.1 i prowadzenie własnych
+kanałów OTA również dla nieoficjalnego OWC. Kompilacje instalatora 0.3.0 są
+wyłącznie dodatkowym eksperymentem, nie wymaganym zamiennikiem dla OTA.
+Prerelease ax50-7311-rtm09-owc05-20261231 opublikowany na GitHub: cztery
+warianty, oba formaty, źródła i poprawka OWC04. Windows CI 52870751919
+zakończony sukcesem. Nowe firmware nie przeszło fizycznego rozruchu.
+Stable NexeliaWRT pozostaje RTM.08. Staging czterech kanałów OTA przeszedł
+podpisy obrazów/manifestów, po dodaniu katalogu usign do PATH ucert.
+Wynik prywatny kernel-7311/ota-stage-02; bez kluczy w repozytorium.
+Użytkownik zlecił skan publicznego NexeliaWRT w Daybreak, wybrał Xhigh.
+Zgłoszenie i wynik wymagają potwierdzenia narzędziem; jeszcze nie wykonane.

@@ -3,12 +3,13 @@
 Each tree contains the image under its SHA-256 name, signed manifest and notes.
 Keep the output private until a deliberate release-channel activation.
 """
-import argparse,hashlib,json,re,shutil,subprocess,tempfile
+import argparse,hashlib,json,os,re,shutil,subprocess,tempfile
 from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('--images',type=Path,required=True);p.add_argument('--tools',type=Path,required=True);p.add_argument('--intel-keys',type=Path,required=True);p.add_argument('--lantiq-keys',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
 assert not a.output.exists();a.output.mkdir(parents=True,mode=0o700)
 channels={('intel-mips/xrx500','NexeliaWRT'):'nexeliawrt',('lantiq/xrx500','OpenWrt'):'openwrt',('intel-mips/xrx500','OpenWrt'):'owc-intel-mips',('lantiq/xrx500','NexeliaWRT'):'nexeliawrt-lantiq'};seen=set()
-def run(cmd,**kwargs):return subprocess.run(list(map(str,cmd)),check=True,**kwargs)
+env=os.environ.copy();env['PATH']=str(a.tools.resolve())+os.pathsep+env.get('PATH','')
+def run(cmd,**kwargs):return subprocess.run(list(map(str,cmd)),check=True,env=env,**kwargs)
 for image in sorted(a.images.glob('*sysupgrade.bin')):
  with tempfile.TemporaryDirectory() as tmp:
   tmp=Path(tmp);run([a.tools/'fwtool','-i',tmp/'metadata',image]);metadata=json.loads((tmp/'metadata').read_text());v=metadata['version'];pair=(v['target'],v['dist']);channel=channels[pair]
