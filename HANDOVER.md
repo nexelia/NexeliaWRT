@@ -444,3 +444,13 @@ CI run 52974620367: Malta ponownie zatrzymała się przed kompilacją, gdy
 potwierdzają wznawianie. Nie obchodzono weryfikacji ani nie zmieniano hashy.
 Brak nowego potwierdzonego błędu działania firmware w tym zestawie testów;
 testy sprzętowe i migracja HA pozostają otwarte. Nie flashowano routera.
+
+Nowy etap RTM.10: użytkownik zlecił poprawienie pobierania CI, fizyczną OTA
+na AX50 i test działającej integracji HA przed publikacją. Stan routera:
+RTM.09 / 7.3.11 / bank A, uptime 4 h, MemAvailable 90240 KiB, SSH dostępne.
+HA 192.168.1.250:8123 odpowiada, przeglądarka wylogowana; poproszono tylko
+o zalogowanie w otwartej karcie, bez hasła w czacie. Nie zmieniono routera.
+CI: faktyczny transfer Malta 57 MB robi postęp, ale dotychczasowe 8×120 s
+kończy się za wcześnie przy zaobserwowanej przepustowości. Wprowadzam
+ograniczony całkowity budżet 45 min i do 32 prób z wznawianiem; zachowuję
+TLS/GPG/SHA i odrzucanie zmienionego zasobu. Rozszerzam test >8 przerwań.

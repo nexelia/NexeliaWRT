@@ -21,11 +21,17 @@ part=$work/part
 headers=$work/headers
 validator=''
 attempt=1
-while [ "$attempt" -le 8 ]; do
+deadline=$(( $(date +%s) + 2700 ))
+while [ "$attempt" -le 32 ]; do
+    remaining=$((deadline - $(date +%s)))
+    [ "$remaining" -gt 0 ] || break
+    timeout=300
+    [ "$remaining" -ge "$timeout" ] || timeout=$remaining
     endpoint=$url
     [ "$attempt" -le 2 ] || endpoint=$alternate
     set -- --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
-        --connect-timeout 20 --max-time 120 --max-filesize 2147483648 \
+        --connect-timeout 20 --max-time "$timeout" --max-filesize 2147483648 \
+        --speed-limit 1024 --speed-time 60 \
         --retry 0 --dump-header "$headers" --output "$part"
     if [ -s "$part" ] && [ -n "$validator" ]; then
         set -- "$@" --continue-at - --header "If-Range: $validator"
@@ -45,9 +51,11 @@ while [ "$attempt" -le 8 ]; do
       tolower($1)=="last-modified:" {$1=""; sub(/^ /, ""); gsub(/\r/, ""); modified=$0}
       END {if(tag!="" && tag !~ /^W\//) print tag; else print modified}' "$headers" 2>/dev/null || true)
     case "$rc" in 18|28|56) ;; *) rm -f "$part"; validator='' ;; esac
-    echo "Download interrupted (attempt $attempt/8, curl $rc); retrying verified HTTPS endpoint." >&2
+    retained=0
+    [ ! -s "$part" ] || retained=$(wc -c <"$part")
+    echo "Download interrupted (attempt $attempt/32, curl $rc, retained $retained bytes); retrying within 45-minute budget." >&2
     attempt=$((attempt + 1))
-    [ "$attempt" -gt 8 ] || sleep 1
+    [ "$attempt" -gt 32 ] || sleep 1
 done
 echo 'Download did not complete within bounded retries.' >&2
 exit 1

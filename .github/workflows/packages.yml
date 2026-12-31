@@ -4,6 +4,12 @@ on:
   pull_request:
     paths:
       - '.github/workflows/packages.yml'
+      - '.github/workflows/ci-build.yml'
+      - '.github/workflows/ci-packages.yml'
+      - 'scripts/ci-*.sh'
+      - 'scripts/ci-*.py'
+      - 'scripts/download.pl'
+      - 'scripts/fetch-openwrt-mirror.sh'
       - 'config/**'
       - 'include/**'
       - 'package/**'
@@ -12,6 +18,12 @@ on:
   push:
     paths:
       - '.github/workflows/packages.yml'
+      - '.github/workflows/ci-build.yml'
+      - '.github/workflows/ci-packages.yml'
+      - 'scripts/ci-*.sh'
+      - 'scripts/ci-*.py'
+      - 'scripts/download.pl'
+      - 'scripts/fetch-openwrt-mirror.sh'
       - 'config/**'
       - 'include/**'
       - 'package/**'

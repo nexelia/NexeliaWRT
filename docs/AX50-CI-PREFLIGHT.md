@@ -62,3 +62,11 @@ HTTP 500, zmianę ETag i odrzucenie mieszania odpowiedzi. Osobny test potwierdza
 że do potoku sprawdzającego SHA trafia tylko kompletna odpowiedź, jeden raz.
 Nowy push zastępuje nieaktualny run tej samej gałęzi, zamiast blokować kolejkę
 na starym kodzie. Wynik pełnej kompilacji nadal wymaga zakończenia nowego CI.
+
+Aktualizacja budżetu transportu: pobieranie toolchainu Malta 57 MB po ośmiu
+próbach nadal robiło postęp, lecz wyczerpało dawny limit. Helper ma teraz
+łączny budżet 45 minut, do 32 prób i do 300 s na transfer. Brak postępu
+przez 60 s poniżej 1 KiB/s powoduje ponowienie; postęp jest zachowywany
+wyłącznie z walidatorem serwera. Test 10 kolejnych zerwań, następnie pełna
+odpowiedź: identyczne bajty, prawidłowe kolejne Range, bez osłabienia TLS/SHA.
+Zmiany helperów i lokalnych workflow także wyzwalają macierz CI.
