@@ -91,6 +91,8 @@ metadata_json = \
 		} \
 	}'
 
+# AX50's mandatory signature policy applies to its production profiles.
+ifneq ($(filter y,$(CONFIG_TARGET_intel_mips_xrx500_DEVICE_tplink_archer-ax50-v1) $(CONFIG_TARGET_lantiq_xrx500_DEVICE_tplink_archer-ax50-v1)),)
 define Build/append-metadata
 	$(if $(SUPPORTED_DEVICES),-echo $(call metadata_json) | fwtool -I - $@)
 	test "$(CONFIG_SIGN_FIRMWARE)" = y && test -s "$(BUILD_KEY)" && test -s "$(BUILD_KEY).ucert"
@@ -101,6 +103,13 @@ define Build/append-metadata
 		fwtool -S "$@.ucert" "$@"
 	sha256sum "$@" | cut -d" " -f1 > "$@.sha256sum"
 endef
+else
+define Build/append-metadata
+	$(if $(SUPPORTED_DEVICES),-echo $(call metadata_json) | fwtool -I - $@)
+	$(if $(and $(CONFIG_SIGN_FIRMWARE),$(wildcard $(BUILD_KEY)), $(wildcard $(BUILD_KEY).ucert)),		cp $(BUILD_KEY).ucert $@.ucert; 		usign -S -m $@ -s $(BUILD_KEY) -x $@.sig; 		ucert -A -c $@.ucert -x $@.sig; 		fwtool -S $@.ucert $@)
+	sha256sum "$@" | cut -d" " -f1 > "$@.sha256sum"
+endef
+endif
 
 metadata_gl_json = \
 	'{ $(if $(IMAGE_METADATA),$(IMAGE_METADATA)$(comma)) \

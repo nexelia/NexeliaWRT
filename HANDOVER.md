@@ -360,3 +360,38 @@ reprodukowalny launcher Python/venv z instrukcją, bez zmian app/engine.
 Użytkownik wskazał failed packages run 52945184176 (1990db0): przejrzeć
 faktyczne błędy x86/malta i kontrolować je przed następnym pushem.
 Nie traktować końcowych błędów Check packages jako niezależnych przyczyn.
+
+CI 1990db0: artefakt x86 potwierdzał globalną blokadę EAD w base-files;
+poprawiono zakres wcześniej. Przegląd ujawnił też globalny wymóg kluczy AX50
+przy instalacji base-files i globalny rygor podpisu w append-metadata.
+Zawężono oba do produkcyjnych profili AX50, zachowując ich obowiązkowe
+podpisy i kontrole składu. X86/Malta odzyskują standardowe zachowanie upstream.
+Nowszy run e543004 x86 padł jeszcze przed budową (curl 18 przy manifestach
+z toolchainem). Przygotowano przypiętą lokalną kopię upstream workflow,
+jedno pobranie manifestu do pliku, TLS i ograniczone retry. Test z prawdziwym
+TLS i celowo urwanym pierwszym transferem przeszedł. Downloader źródeł
+ponawia każdy transfer z nowym plikiem i nowym SHA, nie dopisuje odpowiedzi.
+Oryginalne archiwa Cypress/Murata zweryfikowano z istniejącymi hashami.
+Dla Cypress tar po rozpakowaniu jest identyczny bajt w bajt; nowa kompresja
+zstd daje dokładnie sumę ea834f... widzianą w CI. Nie zmieniono MIRROR_HASH.
+
+Trzeci format instalatora 0.2.1: dodano odtwarzalne archiwum Linux x86_64
+Python/venv (glibc >=2.34, Python >=3.10). SHA
+6d8740ec6947aafc78dc2e95db89fdad8b5c1c7fc94caebee0d0483f0051881c.
+22 oryginalne pliki źródeł/licencji zachowane identycznie. Próba świeżego
+venv, importy i start okna Qt bez działań na routerze przeszły; dwukrotna
+budowa daje identyczne archiwum. GitHub upload zakończony. Nexelia Git:
+trzy nowe dodatki przesłano i każdy zweryfikowano przez pobranie; końcowe
+odczytanie status miało timeout API. Stare DEB/EXE/katalogi bez podmiany.
+
+Polityka wydania: źródła, gotowe OTA i osobne składniki/manual UART.
+Dodano klienta konsoli UART oraz weryfikowane wyodrębnianie kernel/rootfs
+z zaufanego SHA OTA. Testy konsoli na atrapach bez wysyłania komend przeszły.
+Nie nazywać tego automatycznym flasherem UART. Diagnostyka ESP nadal RX=0;
+fizyczna instalacja UART i instrukcja zapisu nowych kandydatów niepotwierdzone.
+
+Lokalna kompilacja package/base-files z produkcyjnymi kluczami zakończona
+kodem 0; przygotowanie obu pakietów firmware z oryginalnych archiwów także
+kodem 0. Preflight profili/podpisów/niepełnego pobierania/TLS przechodzi,
+actionlint nie zgłasza błędów. Do kosztownej macierzy CI dodano te kontrole
+jako wymagane needs. Natywny rezultat nie zastępuje nowego pełnego runu GH.

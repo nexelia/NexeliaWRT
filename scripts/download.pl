@@ -124,12 +124,12 @@ sub download_cmd {
 	my $filename = shift;
 
 	if ($download_tool eq "curl") {
-		return (qw(curl -f --connect-timeout 5 --retry 3 --location),
+		return (qw(curl -f --connect-timeout 15 --max-time 300 --retry 0 --location),
 			$check_certificate ? () : '--insecure',
 			shellwords($ENV{CURL_OPTIONS} || ''),
 			$url);
 	} elsif ($download_tool eq "wget") {
-		return (qw(wget --tries=3 --timeout=5 --output-document=-),
+		return (qw(wget --tries=1 --timeout=30 --output-document=-),
 			$check_certificate ? () : '--no-check-certificate',
 			shellwords($ENV{WGET_OPTIONS} || ''),
 			$url);
@@ -333,9 +333,16 @@ if ($mirror =~ /snapshot/) {
 while (!-f "$target/$filename") {
 	$mirror or die "No more mirrors to try - giving up.\n";
 
-	download($mirror, $url_filename, @mirrors);
-	if (!-f "$target/$filename" && $url_filename ne $filename) {
-		download($mirror, $filename, @mirrors);
+	# Retry a mirror with a fresh output and hash each time. Retrying a curl
+	# stdout stream after a partial transfer can concatenate two responses.
+	for my $attempt (1 .. 3) {
+		download($mirror, $url_filename, @mirrors);
+		if (!-f "$target/$filename" && $url_filename ne $filename) {
+			download($mirror, $filename, @mirrors);
+		}
+		last if -f "$target/$filename";
+		cleanup();
+		sleep($attempt) if $attempt < 3;
 	}
 
 	$mirror = shift @mirrors;
