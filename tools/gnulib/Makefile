@@ -28,7 +28,16 @@ define Host/Install
 	ln -sf ../share/gnulib/gnulib-tool $(STAGING_DIR_HOST)/bin/gnulib-tool
 endef
 
+# An OpenWrt main tools image installs gnulib macros without gl_. A newer
+# serial in that directory can override the macros imported by this branch.
+# Only remove matching copies from the previous gnulib installation.
 define Host/Uninstall
+	for macro in $(STAGING_DIR_HOST)/share/gnulib/m4/*.m4; do \
+		copy="$(STAGING_DIR_HOST)/share/aclocal/$$$${macro##*/}"; \
+		if [ -f "$$$$copy" ] && cmp -s "$$$$macro" "$$$$copy"; then \
+			rm -f "$$$$copy"; \
+		fi; \
+	done
 	rm -rf $(STAGING_DIR_HOST)/bin/gnulib-tool $(STAGING_DIR_HOST)/share/gnulib
 endef
 

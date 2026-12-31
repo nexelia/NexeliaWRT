@@ -11,7 +11,7 @@ Keep the original allocation geometry and reservation lifetime unchanged.
 
 --- a/drivers/of/of_reserved_mem.c
 +++ b/drivers/of/of_reserved_mem.c
-@@ -191,6 +191,14 @@ void __init fdt_scan_reserved_mem_reg_nodes(void)
+@@ -249,6 +249,14 @@ void __init fdt_scan_reserved_mem_reg_no
  	if (!fdt)
  		return;
  

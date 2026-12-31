@@ -1,6 +1,6 @@
 --- a/arch/mips/lantiq/clk.c
 +++ b/arch/mips/lantiq/clk.c
-@@ -117,19 +117,22 @@
+@@ -117,19 +117,22 @@ EXPORT_SYMBOL(clk_round_rate);
  
  int clk_enable(struct clk *clk)
  {
@@ -27,7 +27,7 @@
  		return;
  
  	if (clk->disable)
-@@ -139,19 +142,22 @@
+@@ -139,19 +142,22 @@ EXPORT_SYMBOL(clk_disable);
  
  int clk_activate(struct clk *clk)
  {

@@ -25,7 +25,7 @@ instead of causing a hard kernel lockup.
  #include <linux/io.h>
  #include <linux/ioport.h>
  #include <linux/lantiq.h>
-@@ -611,11 +612,16 @@
+@@ -580,11 +581,16 @@ static const struct uart_ops lqasc_pops
  static void
  lqasc_console_putchar(struct uart_port *port, unsigned char ch)
  {
