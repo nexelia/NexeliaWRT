@@ -104,3 +104,44 @@ starszego firmware Ultimate 1.1.3 bazującego na stock; nie utożsamiać jego
 instrukcji instalacji z nowymi obrazami OpenWrt. Logowanie w przeglądarce
 wymaga użytkownika; nie podano/nie pobierano hasła. Treść uzupełnienia w
 publication/community/EKO-UPDATE.bbcode w drzewie ax50-public-rtm08.
+
+## Cztery warianty i migracja — kandydaci
+
+compose-variants.py zbudował intel-nexeliawrt-02, intel-owc-02,
+lantiq-nexeliawrt-02 i lantiq-owc-02 w prywatnym katalogu kernel-7311.
+Każdy ma sysupgrade, first-install, validation.json i sumy. Wspólne noarch
+pakiety UI z obecnych źródeł; OWC używa Bootstrap, Nexelia Orbit. APK oraz
+FW podpisy zweryfikowane. Lantiq FW podpisany oryginalnym kluczem OWC
+(ecf211b8430a9f3c), kopia prywatna poza repo. APK ma dodatkowy aktualny
+klucz Nexelii; stare zaufanie nie jest usuwane.
+
+Cztery rootfs przeszły test-image-userspace.py (QEMU HA, UI, branding,
+kanał/target/klucz, czyste ustawienia). Wspólne backend/UI tests przeszły.
+Stary RTM.08: 4 testy migracji, oba banki i odrzucenia. OWC.04 ma brak
+oczekiwanej ścieżki klucza; naprawa podpisanym ax50-owc04-ota-compat APK
+(alias do jego istniejącego klucza). Strażnik sprawdza model i wersję;
+6 scenariuszy i instalacja APK w rootfs przeszły. Po poprawce 5 testów
+starego klienta OWC przeszło. Fizycznego flashowania nie wykonano.
+
+Normalny Lantiq kernel 2906510 B, zapas 267890 B; odtworzony skryptem
+build-lantiq-kernel-image.py i porównany bajtowo. Nie używać artefaktu
+initramfs jako kernela flash. target/linux/install przerwał brak root-lantiq;
+normalny snapshot został wcześniej prawidłowo skopiowany i wykorzystany.
+Nie przedstawiać tego jako udanego world build całego Lantiq.
+
+Instalator 0.3.0: katalog czterech obrazów, układ 2x2, self-test 4 profili,
+silnik bez zmian. Pakiet Debian budowany w installer-030, log
+installer-030-build-02.log. Workflow Windows tylko ręczny, checkout github.sha,
+nowy tag wydania ax50-7311-rtm09-owc05-20261231. Jeszcze nie uruchomiono CI
+Windows ani nie opublikowano tego zestawu. Stable nadal RTM.08/OWC.04.
+
+## Instalator Debian gotowy; publikacja testowa
+
+installer-030-build-03.log zakończony kodem 0: źródła, GUI, pobieranie,
+portable oraz skompilowany program przeszły testy wszystkich 4 obrazów.
+Gotowy DEB 0.3.0 i program przenośny w installer-030. Test skompilowanej
+aplikacji używał osobnego XDG_CACHE_HOME z rzeczywistymi zweryfikowanymi
+obrazami, ponieważ nowe publiczne URL jeszcze nie istnieją.
+Kolejny krok: prerelease ax50-7311-rtm09-owc05-20261231, komplet obrazów,
+poprawka i źródła, następnie ręczny workflow Windows z dokładnego commita.
+Nie ustawiać prerelease jako latest/stable i nie zmieniać dotychczasowego OTA.

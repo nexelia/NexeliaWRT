@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nexelia AX50 Installer
+Comment=Pierwsza instalacja NexeliaWRT lub OpenWrt na AX50 v1 EU
+Exec=/usr/bin/nexelia-ax50
+Icon=nexelia-ax50
+Terminal=false
+Categories=Network;System;

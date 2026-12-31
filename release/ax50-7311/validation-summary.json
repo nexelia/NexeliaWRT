@@ -1,0 +1,38 @@
+{
+  "intel-nexeliawrt-02": {
+    "kernel_bytes": 3074079,
+    "rootfs_bytes": 9452902,
+    "module_packages": 49,
+    "physical_boot_tested": false,
+    "target": "intel-mips",
+    "flavour": "nexeliawrt",
+    "image_sha256": "840fcc9638bfd8e0191b058062fba9944c23edb17723787895b60b28b32858da"
+  },
+  "intel-owc-02": {
+    "kernel_bytes": 3074079,
+    "rootfs_bytes": 6505066,
+    "module_packages": 49,
+    "physical_boot_tested": false,
+    "target": "intel-mips",
+    "flavour": "owc",
+    "image_sha256": "e3c897a5c2f7ed85a30e20bc17667cdb654b8f17de7afc53cd014f007bc8d5af"
+  },
+  "lantiq-nexeliawrt-02": {
+    "kernel_bytes": 2906510,
+    "rootfs_bytes": 9542286,
+    "module_packages": 53,
+    "physical_boot_tested": false,
+    "target": "lantiq",
+    "flavour": "nexeliawrt",
+    "image_sha256": "fbbef2ef91f2e2e2f2d1ced51eed5248e4059d244262e4ea21439afd27020100"
+  },
+  "lantiq-owc-02": {
+    "kernel_bytes": 2906510,
+    "rootfs_bytes": 6599746,
+    "module_packages": 53,
+    "physical_boot_tested": false,
+    "target": "lantiq",
+    "flavour": "owc",
+    "image_sha256": "5fe9057db68d857d90faf08a058103a64e93901a92e850eed2d1673be6a14b74"
+  }
+}

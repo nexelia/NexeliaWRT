@@ -1,0 +1,79 @@
+name: AX50 public installer build
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Dependencies
+        run: python -m pip install -r installer/requirements-build.txt
+      - name: Source and image tests
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force installer/images | Out-Null
+          gh release download ax50-7311-rtm09-owc05-20261231 --repo ${{ github.repository }} --pattern '*first-install.img' --dir installer/images
+          $env:QT_QPA_PLATFORM = 'offscreen'
+          python installer/test_engine_sim.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python installer/app.py --self-test --smoke-ui
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python installer/test_download.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python installer/test_app.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python installer/test_portable.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build Windows executable
+        shell: pwsh
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed `
+            --name NexeliaAX50 --icon installer/nexelia-wrt.ico `
+            --add-data 'installer/catalog.json;.' `
+            --add-data 'installer/nexelia-wrt.png;.' installer/app.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Package and upload
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $env:QT_QPA_PLATFORM = 'offscreen'
+          New-Item -ItemType Directory -Force "$env:LOCALAPPDATA/nexelia-ax50/images" | Out-Null
+          Copy-Item installer/images/*.img "$env:LOCALAPPDATA/nexelia-ax50/images/"
+          $p = Start-Process -FilePath (Resolve-Path dist/NexeliaAX50.exe) -ArgumentList @('--self-test','--smoke-ui') -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Packaged self-test failed: $($p.ExitCode)" }
+          New-Item -ItemType Directory -Force release-win | Out-Null
+          Copy-Item dist/NexeliaAX50.exe release-win/
+          Copy-Item installer/README.md release-win/
+          $hash = (Get-FileHash release-win/NexeliaAX50.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  NexeliaAX50.exe" | Out-File -Encoding ascii release-win/SHA256SUMS
+          $version = '0.3.0'
+          $assetName = "NexeliaAX50-$version-windows-x64.zip"
+          $releaseTag = 'ax50-7311-rtm09-owc05-20261231'
+          Compress-Archive -Path release-win/* -DestinationPath $assetName
+          $publishedAssets = @(gh release view $releaseTag --repo ${{ github.repository }} --json assets --jq '.assets[].name')
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect published release assets' }
+          if ($publishedAssets -contains $assetName) {
+            # A rerun must preserve immutable release bytes and their published hashes.
+            # Reuse is allowed only for the already tagged application source.
+            $sourceTag = "ax50-installer-$version"
+            git fetch --depth=1 origin "refs/tags/${sourceTag}:refs/tags/${sourceTag}"
+            if ($LASTEXITCODE -ne 0) { throw "Cannot verify release source tag $sourceTag" }
+            git diff --exit-code $sourceTag HEAD -- installer/app.py installer/engine.py installer/portable.py installer/catalog.json installer/requirements-build.txt installer/nexelia-wrt.ico installer/nexelia-wrt.png
+            if ($LASTEXITCODE -ne 0) { throw "Installer source changed; bump version before publishing another $assetName" }
+            Write-Output "::notice::Published $assetName already exists with the same tagged application source; preserving the existing asset. Build and tests passed."
+          } else {
+            gh release upload $releaseTag $assetName --repo ${{ github.repository }}
+            if ($LASTEXITCODE -ne 0) { throw 'Release asset upload failed' }
+          }

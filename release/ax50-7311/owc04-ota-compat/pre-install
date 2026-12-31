@@ -1,0 +1,13 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Reuse OWC.04's existing trusted public key under its legacy updater name.
+set -eu
+[ "$(cat /tmp/sysinfo/board_name)" = 'tplink,archer-ax50-v1' ] || exit 1
+[ "$(cat /etc/ax50-release)" = '2026.12.24-OWC.04' ] || exit 1
+key=/etc/ax50/keys/ecf211b8430a9f3c
+alias=/etc/ax50/keys/cccb68627c66a05a
+[ -s "$key" ] && [ "$(usign -F -p "$key")" = ecf211b8430a9f3c ] || exit 1
+if [ -e "$alias" ] || [ -L "$alias" ]; then
+    [ -s "$alias" ] && cmp -s "$key" "$alias" || exit 1
+fi
+exit 0

@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "device": "TP-Link Archer AX50 v1 EU",
+  "images": [
+    {
+      "id": "nexeliawrt-intel-mips-7311",
+      "title": "NexeliaWRT RTM.09 · intel-mips",
+      "platform": "intel-mips · Linux 7.3.11",
+      "description": "Panel Nexelia Orbit. Wersja testowa; brak potwierdzonego rozruchu tego obrazu na sprzęcie.",
+      "status": "Kandydat do testów · 7.3.11",
+      "filename": "NexeliaWRT-AX50-v1-EU-intel-mips-7.3.11-RTM.09-first-install.img",
+      "sha256": "8bdafe2a661b0f99d4700bcce92139f5d149327aba4d7e7dcb569c3a55d9bc38",
+      "url": "https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-7311-rtm09-owc05-20261231/NexeliaWRT-AX50-v1-EU-intel-mips-7.3.11-RTM.09-first-install.img",
+      "fallback_urls": [
+        "https://github.com/nexelia/NexeliaWRT/releases/download/ax50-7311-rtm09-owc05-20261231/NexeliaWRT-AX50-v1-EU-intel-mips-7.3.11-RTM.09-first-install.img"
+      ],
+      "target": "intel-mips",
+      "flavour": "nexeliawrt"
+    },
+    {
+      "id": "owc-intel-mips-7311",
+      "title": "OWC.05 · intel-mips",
+      "platform": "intel-mips · Linux 7.3.11",
+      "description": "Standardowy LuCI. Wersja testowa; brak potwierdzonego rozruchu tego obrazu na sprzęcie.",
+      "status": "Kandydat do testów · 7.3.11",
+      "filename": "OpenWrt-AX50-v1-EU-intel-mips-7.3.11-OWC.05-first-install.img",
+      "sha256": "4e4cdd03739e459042f3a38cfd9f6c66fff6cdd15e0acf78f4d62a3ff06796ed",
+      "url": "https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-7311-rtm09-owc05-20261231/OpenWrt-AX50-v1-EU-intel-mips-7.3.11-OWC.05-first-install.img",
+      "fallback_urls": [
+        "https://github.com/nexelia/NexeliaWRT/releases/download/ax50-7311-rtm09-owc05-20261231/OpenWrt-AX50-v1-EU-intel-mips-7.3.11-OWC.05-first-install.img"
+      ],
+      "target": "intel-mips",
+      "flavour": "owc"
+    },
+    {
+      "id": "nexeliawrt-lantiq-7311",
+      "title": "NexeliaWRT RTM.09 · lantiq",
+      "platform": "lantiq · Linux 7.3.11",
+      "description": "Panel Nexelia Orbit. Wersja testowa; brak potwierdzonego rozruchu tego obrazu na sprzęcie.",
+      "status": "Kandydat do testów · 7.3.11",
+      "filename": "NexeliaWRT-AX50-v1-EU-lantiq-7.3.11-RTM.09-first-install.img",
+      "sha256": "f4be7b3049ed3b1ede1fb9ecfae46b435d4fd1ab9b55852e616e7446077c1d17",
+      "url": "https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-7311-rtm09-owc05-20261231/NexeliaWRT-AX50-v1-EU-lantiq-7.3.11-RTM.09-first-install.img",
+      "fallback_urls": [
+        "https://github.com/nexelia/NexeliaWRT/releases/download/ax50-7311-rtm09-owc05-20261231/NexeliaWRT-AX50-v1-EU-lantiq-7.3.11-RTM.09-first-install.img"
+      ],
+      "target": "lantiq",
+      "flavour": "nexeliawrt"
+    },
+    {
+      "id": "owc-lantiq-7311",
+      "title": "OWC.05 · lantiq",
+      "platform": "lantiq · Linux 7.3.11",
+      "description": "Standardowy LuCI. Wersja testowa; brak potwierdzonego rozruchu tego obrazu na sprzęcie.",
+      "status": "Kandydat do testów · 7.3.11",
+      "filename": "OpenWrt-AX50-v1-EU-lantiq-7.3.11-OWC.05-first-install.img",
+      "sha256": "00dd84987955298935b4baf83a61879647362a51e0014cc21204d603b9e560c6",
+      "url": "https://git.nexelia.pl/nexelia/NexeliaWRT/releases/download/ax50-7311-rtm09-owc05-20261231/OpenWrt-AX50-v1-EU-lantiq-7.3.11-OWC.05-first-install.img",
+      "fallback_urls": [
+        "https://github.com/nexelia/NexeliaWRT/releases/download/ax50-7311-rtm09-owc05-20261231/OpenWrt-AX50-v1-EU-lantiq-7.3.11-OWC.05-first-install.img"
+      ],
+      "target": "lantiq",
+      "flavour": "owc"
+    }
+  ]
+}

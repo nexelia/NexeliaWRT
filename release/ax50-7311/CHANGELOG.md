@@ -1,0 +1,15 @@
+# RTM.09 / OWC.05 — Linux 7.3.11 (kandydaci)
+
+- Wspólna aktualna seria jądra dla Intel-MIPS i Lantiq, po dwa profile.
+- Cały zgodny zestaw kernel/kmod przebudowany na 7.3.11.
+- Oba jądra mieszczą się w mniejszych wolumenach fabrycznego układu A/B.
+- NexeliaWRT zachowuje Orbit, OWC standardowy LuCI; wspólne poprawki panelu,
+  identyfikacji urządzeń, aktualizatora i HA są utrzymywane z jednego źródła.
+- Dwa dotychczasowe adresy OTA i ich zaufane podpisy zachowane. Dwa nowe
+  profile mają odrębne nazwy kanałów, aby nie pomylić produktu i portu.
+- OWC.04: podpisany pakiet zgodności naprawia brakującą ścieżkę klucza
+  przez alias istniejącego zaufanego klucza. Nowe obrazy mają prawidłową ścieżkę.
+- Instalator 0.3.0: cztery warianty w układzie 2×2, pobieranie wybranego
+  pliku i weryfikacja SHA-256, zachowany silnik i autorstwo.
+
+To nie jest raport testu fizycznego ani deklaracja poprawy wydajności.
