@@ -64,6 +64,23 @@ return view.extend({
         var writable = !!L.hasViewPermission();
         var body = E('div', { 'class': 'cbi-section', 'id': 'nx-updater' });
         var busy = false, last = null, reconnecting = false;
+        // Keep the release header mounted across RPC responses. Replacing the
+        // whole card invalidates every painted region and resets open details.
+        var badge = E('span', {'class':'nx-release-badge'});
+        var releaseTitle = E('h3');
+        var installed = E('p');
+        var releaseSize = E('strong', {'class':'nx-release-size'});
+        var heading = E('div', {'class':'nx-release-heading'}, [
+            E('span', {'class':'nx-release-symbol','aria-hidden':'true'}, [E('img', {src:L.env.media+'/icons/update.svg',alt:''})]),
+            E('div', {}, [badge, releaseTitle, installed]), releaseSize
+        ]);
+        var statusLine = E('p', {'role':'status','aria-live':'polite','id':'nx-state'});
+        var errorSlot = E('div'), notesSlot = E('div'), actionsSlot = E('div');
+        var progressSlot = E('div'), detailsSlot = E('div'), notesKey = null;
+        body.replaceChildren(heading, statusLine, errorSlot, notesSlot, actionsSlot, progressSlot, detailsSlot);
+        function text(node, value) {
+            if (node.textContent !== value) node.replaceChildren(value);
+        }
         function error() {
             ui.addNotification(null, E('p', {}, tr('Panel nie otrzymał odpowiedzi routera.', 'The router did not respond.')), 'danger');
         }
@@ -104,21 +121,19 @@ return view.extend({
             last = data;
             var state = data.state;
             var hasRelease = /^[0-9a-f]{64}$/.test(data.digest || '') && !!data.version && data.size > 0;
-            var content = [];
+            var content = [], nextNotes = [];
             var title = hasRelease ? distribution + ' ' + data.version : distribution;
-            content.push(E('div', {'class':'nx-release-heading'}, [
-                E('span', {'class':'nx-release-symbol','aria-hidden':'true'}, [E('img', {src:L.env.media+'/icons/update.svg',alt:''})]),
-                E('div', {}, [E('span', {'class':'nx-release-badge'}, state === 'current' ? tr('Aktualna wersja','Up to date') : tr('Aktualizacje systemu','System updates')),
-                    E('h3', {}, title), E('p', {}, tr('Zainstalowano ', 'Installed ') + (data.current || '—'))]),
-                E('strong', {'class':'nx-release-size'}, hasRelease ? displaySize(data.size) : '')
-            ]));
-            content.push(E('p', { 'role':'status', 'aria-live':'polite', 'id':'nx-state' }, states[state] || states.error));
-            if (state === 'error') content.push(E('div', {'class':'alert-message error'}, errors[data.error] || states.error));
+            text(badge, state === 'current' ? tr('Aktualna wersja','Up to date') : tr('Aktualizacje systemu','System updates'));
+            text(releaseTitle, title);
+            text(installed, tr('Zainstalowano ', 'Installed ') + (data.current || '—'));
+            text(releaseSize, hasRelease ? displaySize(data.size) : '');
+            text(statusLine, states[state] || states.error);
+            errorSlot.replaceChildren.apply(errorSlot, state === 'error' ? [E('div', {'class':'alert-message error'}, errors[data.error] || states.error)] : []);
             if (hasRelease) {
                 var notes = data.changelog || tr('Brak podpisanego opisu zmian dla tej wersji.', 'No signed release notes for this version.');
                 var bullets = notes.split('\n').filter(function(line) { return /^[•*−-]\s/.test(line.trim()); }).slice(0, 4);
                 if (!bullets.length) bullets = notes.split('\n').filter(function(line) { return line.trim(); }).slice(0, 4);
-                content.push(E('section', {'class':'nx-release-notes'}, [
+                nextNotes.push(E('section', {'class':'nx-release-notes'}, [
                     E('h4', {}, tr('Co nowego', 'What is new')),
                     E('ul', {}, bullets.map(function(line) { return E('li', {}, line.replace(/^\s*[•*−-]\s*/, '')); })),
                     E('details', {}, [E('summary', {}, tr('Pełna lista zmian', 'Full release notes')), E('div', {'class':'nx-full-notes'}, notes)])
@@ -137,7 +152,8 @@ return view.extend({
                 }
                 buttons.forEach(function(button) { button.disabled = waiting(state); });
             }
-            if (buttons.length) content.push(E('div', {'class':'nx-update-actions'}, buttons));
+            actionsSlot.replaceChildren.apply(actionsSlot, buttons.length ? [E('div', {'class':'nx-update-actions'}, buttons)] : []);
+            var nextProgress = [];
             if (waiting(state) || state === 'ready' || state === 'complete') {
                 var stage = state === 'downloading' ? 0 : ['verifying','rechecking','ready'].indexOf(state) >= 0 ? 1 : state === 'installing' ? 2 : state === 'restarting' ? 3 : state === 'complete' ? 4 : -1;
                 var labels = [tr('Pobieranie','Download'), tr('Weryfikacja','Verification'), tr('Instalacja','Installation'), tr('Restart','Restart')];
@@ -147,7 +163,7 @@ return view.extend({
                 if (state === 'downloading') attrs.value = percent;
                 if (state === 'ready' || state === 'complete') attrs.value = 100;
                 var caption = state === 'complete' ? tr('Aktualizacja zakończona','Update complete') : state === 'restarting' ? tr('Oczekiwanie na router','Waiting for router') : state === 'ready' ? tr('Obraz zweryfikowany', 'Image verified') : state === 'checking' ? tr('Sprawdzanie aktualizacji','Checking for updates') : labels[Math.max(0,stage)];
-                content.push(E('section', {'class':'nx-progress-card'}, [
+                nextProgress.push(E('section', {'class':'nx-progress-card'}, [
                     E('div', {'class':'nx-progress-heading'}, [E('strong', {}, [E('img', {'class':'nx-icon',src:L.env.media+'/icons/update.svg',alt:''}),caption]), E('span', {}, state === 'downloading' ? displaySize(downloaded) + ' / ' + displaySize(data.size) + ' · ' + percent + '%' : state === 'ready' ? tr('Gotowy do instalacji','Ready to install') : state === 'complete' ? data.current : tr('W toku…','In progress…'))]),
                     E('progress', attrs),
                     E('ol', {'class':'nx-update-steps'}, labels.map(function(label,index) {
@@ -161,7 +177,15 @@ return view.extend({
             if (hasRelease) rows.push(row('SHA-256', E('code', {'style':'overflow-wrap:anywhere;white-space:normal'}, data.digest)));
             content.push(E('details', {'class':'nx-update-details'}, [E('summary', {}, tr('Szczegóły wydania','Release details')), E('div', {'class':'table'}, rows)]));
             if (!writable) content.push(E('p', {}, tr('Do instalacji potrzebne są uprawnienia administratora.', 'Administrator privileges are required.')));
-            body.replaceChildren.apply(body, content);
+            // Notes do not change between progress polls. Retain the mounted
+            // section so expanded release notes and its heading stay visible.
+            var key = hasRelease ? data.digest + '\n' + (data.changelog || '') : '';
+            if (key !== notesKey) {
+                notesSlot.replaceChildren.apply(notesSlot, nextNotes);
+                notesKey = key;
+            }
+            progressSlot.replaceChildren.apply(progressSlot, nextProgress);
+            detailsSlot.replaceChildren.apply(detailsSlot, content);
             if (state === 'installing' && !reconnecting) {
                 reconnecting = true;
                 try { window.sessionStorage.setItem('nx-update-pending', JSON.stringify({version:data.version, time:Date.now()})); } catch (_) {}

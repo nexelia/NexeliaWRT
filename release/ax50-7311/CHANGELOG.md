@@ -18,3 +18,10 @@ To nie jest raport testu fizycznego ani deklaracja poprawy wydajności.
 - Przygotowano własny podpisany kanał OWC, oddzielony od NexeliaWRT.
 - Naprawiono PATH narzędzi podczas weryfikacji stagingu OTA.
 - Zlecono audyt publicznego kodu Daybreak Xhigh, bez prywatnych konfiguracji.
+
+## Następne RTM — zmiany źródłowe, jeszcze niewydane
+
+- Karta OTA zachowuje nagłówek i opis przy odpowiedziach RPC, zamiast usuwać
+  i tworzyć całą zawartość karty. Rozwinięta lista zmian zachowuje swój stan.
+- Poprawka UI przeszła test automatyczny i lokalny podgląd Chrome z atrapą
+  aktualizatora. Nie zmienia bajtów RTM.09 ani działającego routera.

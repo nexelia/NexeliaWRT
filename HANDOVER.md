@@ -222,3 +222,30 @@ Chrome tab164485584: http://192.168.1.231/cgi-bin/luci/admin/system/nexelia_upda
 formularz logowania; potrzebne zalogowanie użytkownika. Nie wysłano jeszcze
 polecenia instalacji ani restartu. Dalszy etap: potwierdzić UART, panel,
 pobrać przez UI, zweryfikować gotowość, zainstalować i sprawdzić sprzęt.
+
+## OTA: brak pamięci i poprawka widoku do kolejnego RTM
+
+Użytkownik zalogował się w Chrome i sam rozpoczął próbę OTA RTM.09.
+Backend dotarł do verifying, po czym zwrócił error=space przed zapisem.
+RTM.08 / 7.3.7 nadal działał. W /tmp została moja ręcznie przesłana kopia
+nexelia-7311-sysupgrade.bin (12244 KiB); OTA tworzy drugą własną kopię.
+Po sprawdzeniu jej SHA256 usunięto tylko tę zbędną kopię. MemAvailable
+wzrósł 73356->86136 KiB, /tmp Available 82368->94612 KiB. Nie zmieniano
+progów bezpieczeństwa ani nie zatrzymywano usług. Check ponownie available.
+Użytkownik poinformowany, że może ponowić próbę przez panel. Sam nie klikam
+instalacji równolegle z użytkownikiem. Monitoring tylko odczyt przez SSH
+co15s, session39226, do15min. UART session38307 wciąż 0 bajtów.
+
+Użytkownik zgłosił znikający nagłówek karty po sprawdzaniu aktualizacji;
+przeznaczył poprawkę do następnego RTM. Browser miał treść w DOM/AX,
+widoczne computed style i brak JS errors, lecz screenshot górę pustą.
+Zmieniono źródło UI (nie router i nie artefakty RTM.09): nagłówek/status
+pozostają zamontowane, lista zmian wymieniana tylko przy zmianie podpisanych
+danych, reszta odświeżana w oddzielnych slotach. PKG_RELEASE update=2.
+Test UI sprawdza zachowanie nagłówka i rozwiniętej listy przez10polli,
+obsługę potwierdzenia, download-only i prawidłowe etapy paska; passed.
+Lokalny podgląd w rzeczywistym Chrome z tym samym CSS i atrapą RPC:
+po Check i sekwencji Download->Ready nagłówek, opis i rozwinięte details
+pozostały widoczne na screenshotach. To test lokalny, nie wdrożenie.
+Preview tab zamknięty. Serwer127.0.0.1:18094 session32242 można zatrzymać.
+Nie budowano nowego RTM ani nie nadpisano istniejących obrazów.

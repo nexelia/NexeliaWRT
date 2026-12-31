@@ -21,7 +21,13 @@ async function main(){
  const confirm=flat.find(b=>b.children[0]==='Pobierz i zaktualizuj');assert(confirm.disabled);
  let ack=modal.flatMap(n=>all(n,'input'))[0];ack.checked=true;ack.attrs.change();assert(!confirm.disabled);
  await confirm.attrs.click();assert.deepEqual(calls,[['upgrade','a'.repeat(64)]]);
- calls=[];const second=view.render(data);await all(second,'button').find(b=>b.children[0]==='Pobierz').attrs.click();assert.equal(calls[0][0],'download');
+ calls=[];const second=view.render(data), secondPoll=task;
+ const headingBefore=all(second,'h3')[0], notesBefore=all(second,'details')[0];notesBefore.open=true;
+ await all(second,'button').find(b=>b.children[0]==='Pobierz').attrs.click();assert.equal(calls[0][0],'download');
+ for(let i=0;i<10;i++) await secondPoll();
+ assert.strictEqual(all(second,'h3')[0],headingBefore,'release heading stays mounted during progress');
+ assert.strictEqual(all(second,'details')[0],notesBefore,'signed notes stay mounted during progress');
+ assert.equal(notesBefore.open,true,'expanded changelog stays open');
  const third=view.render({...data,state:'ready',progress:85});assert(all(third,'button').some(b=>b.children[0]==='Sprawdź aktualizacje'));
  const fourth=view.render({...data,state:'installing',progress:-1});assert(!('value' in all(fourth,'progress')[0].attrs));
  const downloading=view.render({...data,state:'downloading',received:4500000});assert.equal(all(downloading,'progress')[0].attrs.value,50);
