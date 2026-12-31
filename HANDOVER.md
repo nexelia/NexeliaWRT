@@ -180,3 +180,45 @@ wysyłania dev02 na pobranie publicznych załączników GitHuba przez OVH,
 wyłącznie po dokładnym rozmiarze/SHA256 i z ograniczeniem hostów przekierowań.
 Stare załączniki i instalator 0.2.1 pozostają bez zmian. Daybreak przy ostatnim
 odczycie nadal running, brak raportu. Nowych obrazów nie flashowano.
+
+## Wstrzymanie publikacji i przygotowanie testu fizycznego — 2026-12-31
+
+Po zgłoszeniu czerwonego CI cofnięto RTM.09/OWC.05 do draft na GitHub
+oraz Nexelia Git (release 123), zachowano 21 plików. Stable RTM.08/OWC.04
+pozostały bez zmian. CI nie jest zielone: Lantiq all-kmods pyta o nowy
+NXPWIFI_SDIO; package/base-files ma globalny guard AX50 psujący all-packages
+na innych targetach; ath11k mirror hash mismatch; osobne pobrania toolchaina
+zrywały się curl18. Nie naprawiono jeszcze tych problemów.
+
+Użytkownik następnie zlecił wgranie na fizyczny AX50 i test funkcji,
+z korektą: instalacja przez repo i menu routera; UART wyłącznie do obserwacji.
+Aktualny AX50: 192.168.1.231, NexeliaWRT RTM.08 Intel-MIPS / 7.3.7, bank A.
+Komputer niezależnie przez ASUS AiMesh eno1 192.168.1.249; eno2 bez linku.
+Kopia prywatna: kernel-7311/physical-20261231-105059 pod local share.
+Cztery pełne UBI banków A/B porównane z SHA256 routera, plus config backup.
+Rootfs B ma 27299840 B; pierwszy skrypt zgłosił assertion zbyt małego limitu
+20 MB po zapisaniu całego pliku. Niezależna kontrola wszystkich czterech
+pełnych plików potwierdziła zgodność, niczego nie flashowano.
+
+Obraz intel-nexeliawrt-02/RTM.09 sysupgrade SHA256
+840fcc9638bfd8e0191b058062fba9944c23edb17723787895b60b28b32858da
+przesłano do /tmp/nexelia-7311-sysupgrade.bin. Rzeczywisty validator routera:
+valid=true, podpis i device match true, allow_backup=true; sysupgrade -T exit0.
+Nie używać instalatora fabrycznego ani Lantiq do tej aktualizacji.
+
+Udostępniono wydzielony /nexeliawrt/testing-7311/stable.txt i związane pliki
+na Nexelia Git; oficjalny stable nie został zmieniony. Na samym AX50 zmieniono
+wyłącznie base URL w /usr/libexec/nexelia-update na testing-7311; oryginał
+w prywatnej kopii. Weryfikacji podpisów/modelu nie zmieniono. Po flashu
+nowy plik z obrazu ma standardowy stable URL. Check na routerze pokazał
+available RTM.09, właściwy digest i rozmiar 12534601 B.
+
+UART /dev/ttyUSB0 CP2102, 115200 8N1, user potwierdził podłączenie AX50,
+ale nasłuch odebrał 0 bajtów, także po kontrolnym wyjściu konsoli routera.
+Proces uart-monitor.py tylko zapisuje prywatny log; 20 minut, session38307.
+Nie deklarować potwierdzonego UART dopóki rzeczywiście nie przyjdą dane.
+Zadano pytanie o TX routera -> RX adaptera i GND, odpowiedź oczekiwana.
+Chrome tab164485584: http://192.168.1.231/cgi-bin/luci/admin/system/nexelia_update,
+formularz logowania; potrzebne zalogowanie użytkownika. Nie wysłano jeszcze
+polecenia instalacji ani restartu. Dalszy etap: potwierdzić UART, panel,
+pobrać przez UI, zweryfikować gotowość, zainstalować i sprawdzić sprzęt.
