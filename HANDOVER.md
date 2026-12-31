@@ -474,3 +474,17 @@ Cztery pełne woluminy A/B zapisano prywatnie i porównano SHA z urządzeniem.
 UART monitor działa, RX nadal 0; nie deklarować śladu rozruchu. Testowy kanał
 RTM.10 jest wdrażany osobno od stable, przed fizyczną OTA. Żadnego flashowania
 w tym etapie jeszcze nie wykonano.
+RTM.10 zainstalowany przez widoczny panel LuCI z kanału testowego repo.
+Po powrocie: 7.3.11, RTM.10, NAND bank A. Odczyty kernel/root zgodne z obrazem
+SHA a494ad4b...; pełne bank B unchanged. Network/wireless/HA/uhttpd i oba
+pliki TLS mają te same sumy. ECC=0 na 7 MTD, bad PEB=0, UBI ro_mode=0.
+HA po OTA: HTTPS 16 pól; HTTP/brak tokenu/zły token 403; 16 encji dostępnych
+z uptime nowego rozruchu. SAE+PMF/HE80 na 5GHz, AP 2.4GHz na phy0-ap0,
+DNS/HTTPS repo i brama ping 3/3 poprawne. Trwa 10 próbek obserwacji po 30s.
+Stary klient RTM.08 → RTM.10: 4 testy passed i 1 nie dotyczy, oba banki
+w symulacji. UART RX0, bez potwierdzonego logu. Publiczny stable nadal RTM.08.
+Zestaw wydania ma 4 signed OTA, 4 paczki surowych komponentów UART, raporty,
+HA TLS ZIP i narzędzia konsoli/ekstrakcji; brak nowego first-install RTM.10.
+Pierwsza instalacja zachowanym 0.2.1/RTM.08, następnie OTA, bez zmiany silnika.
+CI run52979333240: Malta toolchain+GPG/SHA zakończone sukcesem, LLVM w toku;
+x86 toolchain w toku. Nie ogłaszać całej macierzy jako success.
