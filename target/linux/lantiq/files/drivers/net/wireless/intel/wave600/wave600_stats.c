@@ -27,6 +27,7 @@
  */
 
 #include <linux/device.h>
+#include <linux/capability.h>
 #include <linux/delay.h>
 #include <linux/dma-mapping.h>
 #include <linux/mutex.h>
@@ -1291,12 +1292,16 @@ static ssize_t cal_dump_show(struct device *dev,
 	struct pci_dev *pdev = to_pci_dev(dev);
 	struct wave600_dev *wdev = pci_get_drvdata(pdev);
 
+	/* Calibration buffers and device addresses are privileged diagnostics. */
+	if (!capable(CAP_SYS_RAWIO))
+		return -EPERM;
+
 	if (!wdev)
 		return -ENODEV;
 
 	return wave600_cal_dump(wdev, buf, PAGE_SIZE);
 }
-static DEVICE_ATTR_RO(cal_dump);
+static DEVICE_ATTR(cal_dump, 0400, cal_dump_show, NULL);
 
 /* Gen6 UMI_HDK_USER_DEMAND, vendor mhi_umi.h/core.c. Read only:
  * calibrateMask remains zero; never run on an idle radio or during DFS CAC.
