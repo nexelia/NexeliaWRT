@@ -249,3 +249,34 @@ po Check i sekwencji Download->Ready nagłówek, opis i rozwinięte details
 pozostały widoczne na screenshotach. To test lokalny, nie wdrożenie.
 Preview tab zamknięty. Serwer127.0.0.1:18094 session32242 można zatrzymać.
 Nie budowano nowego RTM ani nie nadpisano istniejących obrazów.
+
+## Fizyczne RTM.09 uruchomione — 2026-12-31
+
+Użytkownik ponowił OTA po zwolnieniu /tmp. Read-only watcher zarejestrował
+verifying 11:04:58, rechecking 11:05:14, installing 11:05:30, offline11:05:55,
+RTM.09/7.3.11 online11:09:16. Bank A, rootfsA, config zachowany.
+physical-verification.json: readback kernel/root z NAND zgodny z obrazem,
+pełny bank B niezmieniony; network/wireless/ax50_home identyczne SHA256.
+Raport publiczny PHYSICAL-RTM09-20261231.md zawiera zakres i ograniczenia.
+SAE+PMF klient5GHz, AP2.4aktywny, DNS/HTTPS,4CPU, brak błędów ECC/UBI,
+backendpanelu i16metrykCGI potwierdzone. Nie potwierdzono jeszcze HA entities.
+HA Chrome tab164485595 na192.168.1.250:8123 pokazuje login. Nie czytać tokenów
+z profilu przeglądarki/Kiosku. Potrzebne logowanie użytkownika do dalszego
+sprawdzenia odbioru. Użytkownik wyjaśnił, że komputer nie korzysta z LAN
+AX50: nie zmieniać mu sieci i nie twierdzić, że przetestowano Ethernet.
+
+Most UART: dokumentacja Nexelia-UART-LAN wyjaśniła ESPHome API/state na
+192.168.1.220. API/diag działa, UART2ok115201baud, lecz RX=0 i historia pusta.
+Surowy portUSB także0B. Nie mam logu rozruchu. Monitor38307 zakończył się
+po20min. Watcher39226 zakończył się po rozpoznaniu7.3.11. Preview32242
+zakończony i tablokalny zamknięty. Nie wykonywano instalacji przez UART.
+
+Daybreak runwfr_4c9181bf4700792a3f624259d106efa4fcfab9cbe38c707dbe8e6880bab38b0d
+jest completed, zakończony00:51:56UTC na commicieaaf6100c04, warning=null.
+Findingslist:5, next_cursor=null (3high,1medium,1low). Nie oznaczano fixed.
+High: uwierzytelnianie klucza HTTP przy stocklogin, TOCTOUcacheobrazu,
+nieautoryzowana powłoka LAN w pierwszej instalacji. Medium: HAtelemetria
+polega wyłącznie naIPźródła. Low: nieograniczone parsowanie stockbackup.
+To raport skanera do weryfikacji, nie potwierdzona czystość wydania.
+Wydania testowe nadal draft, stablestare. UIzmianyźródłowe1990db0546pushed;
+CIzostajeosobnąotwartąpracą, nie deklarować zielonego.
