@@ -280,3 +280,13 @@ polega wyłącznie naIPźródła. Low: nieograniczone parsowanie stockbackup.
 To raport skanera do weryfikacji, nie potwierdzona czystość wydania.
 Wydania testowe nadal draft, stablestare. UIzmianyźródłowe1990db0546pushed;
 CIzostajeosobnąotwartąpracą, nie deklarować zielonego.
+
+## Audyt wszystkich zgłoszeń — 2026-12-31
+Sprawdzono komplet 18 zgłoszeń Daybreak względem czterech rozpakowanych
+obrazów RTM.09/OWC.05. EAD, unetmsg, RADIUS i DEU są nieobecne.
+Lantiq zawiera cal_dump (DEVICE_ATTR_RO); wymaga ograniczenia diagnostyki.
+Instalator wymaga trwałej kopii zweryfikowanych bajtów, ograniczeń parsera
+oraz usunięcia niezaufanego logowania i nieuwierzytelnionej konsoli.
+HA wymaga skoordynowanego uwierzytelniania po obu stronach; nie zmieniać
+obecnej działającej konfiguracji urządzenia. Publikacja następcy zablokowana
+przed testami poprawek. RTM.09 na fizycznym AX50 pozostaje bez zmian.
