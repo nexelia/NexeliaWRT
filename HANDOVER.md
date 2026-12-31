@@ -341,3 +341,13 @@ raportu i testów. Manifest 4 kandydatów: release/ax50-7311/SECURITY-CANDIDATES
 Publicznego stable i routera RTM.09 nie zmieniono. Przed publicznym wydaniem:
 rzeczywista migracja HA/TLS, fizyczne sprawdzenie nowych kandydatów, domknięcie
 pełnego CI i podmiana katalogu instalatora na zatwierdzone finalne obrazy.
+
+## Korekta zakresu instalatora od użytkownika
+Użytkownik nie akceptuje zastąpienia instalatora stock → NexeliaWRT wersją
+wymagającą gotowego SSH. Kandydat 0.3.1 nie jest zatwierdzonym następcą
+publicznego 0.2.1. Nie podmieniać publicznego instalatora ani usuwać
+pozostałych funkcji. Poprawki cache/SHA i testy zachować osobno od zmiany
+sposobu uzyskiwania dostępu. Docelową obsługę stock trzeba zweryfikować
+przez autoryzowaną metodę instalacji. W tym kroku nie zmieniono silnika.
+Pokazano rzeczywisty interfejs Qt z taga ax50-installer-0.2.1; sam podgląd
+nie ładuje silnika dostępu do routera i nie łączy się z urządzeniem.
