@@ -375,11 +375,7 @@ jobs:
           # Fetch once. grep -q on curl's stdout can close the pipe early;
           # interrupted HTTP transfers must be retried before parsing anything.
           manifest="$RUNNER_TEMP/toolchain.sha256sums"
-          curl --fail --silent --show-error --location \
-            --proto '=https' --proto-redir '=https' \
-            --retry 5 --retry-all-errors --retry-delay 2 --retry-max-time 360 \
-            --connect-timeout 20 --max-time 120 \
-            --output "$manifest" "${{ env.SUMS_FILE }}"
+          ./openwrt/scripts/ci-fetch.sh "${{ env.SUMS_FILE }}" "$manifest"
           test -s "$manifest"
           if grep -qP ".*openwrt-toolchain.*tar.(xz|zst)" "$manifest"; then
             TOOLCHAIN_STRING="$(grep -m1 -P ".*openwrt-toolchain.*tar.(xz|zst)" "$manifest")"
@@ -401,11 +397,7 @@ jobs:
         id: parse-prebuilt-llvm
         run: |
           if [ ! -s "$RUNNER_TEMP/toolchain.sha256sums" ]; then
-            curl --fail --silent --show-error --location \
-              --proto '=https' --proto-redir '=https' \
-              --retry 5 --retry-all-errors --retry-delay 2 --retry-max-time 360 \
-              --connect-timeout 20 --max-time 120 \
-              --output "$RUNNER_TEMP/toolchain.sha256sums" "${{ env.SUMS_FILE }}"
+            ./openwrt/scripts/ci-fetch.sh "${{ env.SUMS_FILE }}" "$RUNNER_TEMP/toolchain.sha256sums"
             test -s "$RUNNER_TEMP/toolchain.sha256sums"
           fi
           if grep -qP ".*llvm-bpf.*tar.(xz|zst)" "$RUNNER_TEMP/toolchain.sha256sums"; then
@@ -489,9 +481,9 @@ jobs:
         shell: su buildbot -c "sh -e {0}"
         working-directory: openwrt
         run: |
-          wget https://downloads.cdn.openwrt.org/${{ env.TOOLCHAIN_PATH }}/targets/${{ inputs.target }}/${{ inputs.subtarget }}/${{ env.TOOLCHAIN_FILE }}
-          wget https://downloads.cdn.openwrt.org/${{ env.TOOLCHAIN_PATH }}/targets/${{ inputs.target }}/${{ inputs.subtarget }}/sha256sums.asc
-          wget https://downloads.cdn.openwrt.org/${{ env.TOOLCHAIN_PATH }}/targets/${{ inputs.target }}/${{ inputs.subtarget }}/sha256sums
+          ./scripts/ci-fetch.sh "https://downloads.cdn.openwrt.org/${{ env.TOOLCHAIN_PATH }}/targets/${{ inputs.target }}/${{ inputs.subtarget }}/${{ env.TOOLCHAIN_FILE }}" "${{ env.TOOLCHAIN_FILE }}"
+          ./scripts/ci-fetch.sh "https://downloads.cdn.openwrt.org/${{ env.TOOLCHAIN_PATH }}/targets/${{ inputs.target }}/${{ inputs.subtarget }}/sha256sums.asc" sha256sums.asc
+          ./scripts/ci-fetch.sh "https://downloads.cdn.openwrt.org/${{ env.TOOLCHAIN_PATH }}/targets/${{ inputs.target }}/${{ inputs.subtarget }}/sha256sums" sha256sums
           gpg --with-fingerprint --verify sha256sums.asc
           sha256sum --check --ignore-missing sha256sums
           tar -xf ${{ env.TOOLCHAIN_FILE }}
@@ -502,9 +494,9 @@ jobs:
         shell: su buildbot -c "sh -e {0}"
         working-directory: openwrt
         run: |
-          wget https://downloads.cdn.openwrt.org/${{ env.TOOLCHAIN_PATH }}/targets/${{ inputs.target }}/${{ inputs.subtarget }}/${{ env.LLVM_FILE }}
-          wget https://downloads.cdn.openwrt.org/${{ env.TOOLCHAIN_PATH }}/targets/${{ inputs.target }}/${{ inputs.subtarget }}/sha256sums.asc
-          wget https://downloads.cdn.openwrt.org/${{ env.TOOLCHAIN_PATH }}/targets/${{ inputs.target }}/${{ inputs.subtarget }}/sha256sums
+          ./scripts/ci-fetch.sh "https://downloads.cdn.openwrt.org/${{ env.TOOLCHAIN_PATH }}/targets/${{ inputs.target }}/${{ inputs.subtarget }}/${{ env.LLVM_FILE }}" "${{ env.LLVM_FILE }}"
+          ./scripts/ci-fetch.sh "https://downloads.cdn.openwrt.org/${{ env.TOOLCHAIN_PATH }}/targets/${{ inputs.target }}/${{ inputs.subtarget }}/sha256sums.asc" sha256sums.asc
+          ./scripts/ci-fetch.sh "https://downloads.cdn.openwrt.org/${{ env.TOOLCHAIN_PATH }}/targets/${{ inputs.target }}/${{ inputs.subtarget }}/sha256sums" sha256sums
           gpg --with-fingerprint --verify sha256sums.asc
           sha256sum --check --ignore-missing sha256sums
           tar -xf ${{ env.LLVM_FILE }}

@@ -124,6 +124,10 @@ sub download_cmd {
 	my $filename = shift;
 
 	if ($download_tool eq "curl") {
+		if ($check_certificate && !($ENV{CURL_OPTIONS} || '') &&
+		    $url =~ m{^https://sources(?:\.cdn)?\.openwrt\.org/}) {
+			return ("sh", "$scriptdir/fetch-openwrt-mirror.sh", $url);
+		}
 		return (qw(curl -f --connect-timeout 15 --max-time 300 --retry 0 --location),
 			$check_certificate ? () : '--insecure',
 			shellwords($ENV{CURL_OPTIONS} || ''),

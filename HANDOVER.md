@@ -413,3 +413,14 @@ przez odczyt i SHA-256. Wydanie Forgejo id 120 ma 38 załączników. Wolny odczy
 listy wydań i Basic Auth powodował timeouty helpera; nie restartowano usług,
 nie tworzono nowych poświadczeń i nie zmieniano uprawnień. GitHub ma opis
 trzech formatów i bezpośrednie linki. Stare DEB, EXE z ZIP-a i obrazy zachowane.
+
+CI po publikacji: run 52969967012 nie dotarł do kompilacji. x86 przerywał
+pobieranie manifestu 10 140 505 B (curl 18/28); Malta dostała HTTP 500 przy
+pobieraniu SDK. Dodano ograniczone próby HTTPS z wznawianiem związanym
+z silnym ETag/Last-Modified i alternatywnym oficjalnym endpointem OpenWrt.
+Kontrole GPG/SHA-256 pozostają wymagane. Lokalne testy rzeczywistego kroku
+CI przez TLS: zerwany transfer, HTTP 500, zmiana ETag i wrapper mirror PASS.
+Pełny preflight i actionlint PASS. Rzeczywisty transfer manifestu x86 po
+120 s przerwał się przy 6 454 774 B, następnie wznowił i zakończył kodem 0,
+plik ma 10 140 505 B. Nie jest to jeszcze potwierdzenie pełnej macierzy GH.
+Nowy push zastępuje nieaktualny run; cancel-in-progress nie wyłącza testów.

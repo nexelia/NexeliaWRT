@@ -43,3 +43,22 @@ Nie wyłączono wadliwych jobów ani kontroli integralności.
 
 Pełna kompilacja nadal wymaga zakończenia GitHub Actions. Lokalne testy
 nie gwarantują dostępności zewnętrznych usług ani wykrycia każdej regresji.
+
+## Dalsze awarie transportu i wznowienie
+
+Run 52969967012 przeszedł preflight i konfigurację, lecz x86 zatrzymał się na
+wielokrotnie przerywanym pobieraniu 10 MB manifestu, a Malta otrzymała HTTP 500
+podczas pobierania SDK. Te próby nie doszły do kompilacji.
+
+`ci-fetch.sh` wznawia transfer tylko z walidatorem ETag/Last-Modified oraz
+If-Range, restartuje po zmianie zasobu i po błędzie zakresu, a po dwóch
+próbach dopuszcza drugi oficjalny adres OpenWrt. Po ośmiu próbach kończy
+się błędem. HTTPS i kontrole podpisów GPG/SHA-256 pozostają wymagane.
+Downloader źródeł używa tej ścieżki dla oficjalnych serwerów źródeł OpenWrt;
+pozostałe protokoły i niestandardowe opcje zachowują poprzednią obsługę.
+
+Testy rzeczywistego kroku CI przez lokalny HTTPS obejmują przerwany transfer,
+HTTP 500, zmianę ETag i odrzucenie mieszania odpowiedzi. Osobny test potwierdza,
+że do potoku sprawdzającego SHA trafia tylko kompletna odpowiedź, jeden raz.
+Nowy push zastępuje nieaktualny run tej samej gałęzi, zamiast blokować kolejkę
+na starym kodzie. Wynik pełnej kompilacji nadal wymaga zakończenia nowego CI.
