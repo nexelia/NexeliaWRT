@@ -1,4 +1,4 @@
-"""Check temporary stock SSH keys do not inherit a stale pinned host key."""
+"""Check portable installs use an existing SSH identity and normal host-key handling."""
 
 import tempfile
 from pathlib import Path
@@ -43,24 +43,17 @@ class FakeClient:
 def main():
     portable.install(engine)
     with tempfile.TemporaryDirectory() as tmp:
-        temporary_key = Path(tmp) / "ax50-unlock-test" / "id_rsa"
-        temporary_key.parent.mkdir()
-        with patch.object(portable.paramiko, "SSHClient", FakeClient), \
-             patch.object(portable.paramiko.RSAKey, "from_private_key_file", return_value=object()):
+        identity = Path(tmp) / "router-key"
+        with patch.object(portable.paramiko, "SSHClient", FakeClient):
             with patch.dict("os.environ", {"XDG_STATE_HOME": tmp}):
-                stock = engine.RouterSSH("192.0.2.1", identity_file=str(temporary_key))
-                assert stock.try_open_master(batch_mode=True)
-                assert not FakeClient.instances[-1].loaded
-                assert FakeClient.instances[-1].options["disabled_algorithms"]["pubkeys"] == [
-                    "rsa-sha2-256", "rsa-sha2-512"
-                ]
-                stock.close_master()
-
-                regular = engine.RouterSSH("192.0.2.2", identity_file=str(Path(tmp) / "my-key"))
-                assert regular.try_open_master(batch_mode=True)
+                ssh = engine.RouterSSH("192.0.2.1", identity_file=str(identity))
+                assert ssh.try_open_master(batch_mode=True)
+                options = FakeClient.instances[-1].options
                 assert FakeClient.instances[-1].loaded
-                regular.close_master()
-    print("PASS temporary stock host key is not pinned")
+                assert options["key_filename"] == str(identity)
+                assert "password" not in options
+                ssh.close_master()
+    print("PASS portable SSH uses an existing identity")
 
 
 if __name__ == "__main__":

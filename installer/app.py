@@ -144,17 +144,15 @@ class InstallWorker(QObject):
     line = pyqtSignal(str)
     done = pyqtSignal(bool, str)
 
-    def __init__(self, ip, image, password, key_path):
+    def __init__(self, ip, image, key_path):
         super().__init__()
-        self.ip, self.image, self.password, self.key_path = ip, image, password, key_path
+        self.ip, self.image, self.key_path = ip, image, key_path
 
     @pyqtSlot()
     def run(self):
         sink = LogSink(self.line.emit)
         try:
             args = [self.ip, str(self.image.path), '--slot', 'auto']
-            if self.password:
-                args += ['--password', self.password]
             if self.key_path:
                 args += ['--identity', self.key_path]
             with contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
@@ -171,9 +169,7 @@ class InstallWorker(QObject):
         except Exception as exc:
             sink.flush()
             self.done.emit(False, f'{type(exc).__name__}: {exc}')
-        finally:
-            self.password = ''
-            portable.cleanup_temp_dirs()
+
 
 class Window(QMainWindow):
     def __init__(self):
@@ -240,13 +236,9 @@ class Window(QMainWindow):
         form = QFormLayout()
         self.ip = QLineEdit('192.168.0.1')
         form.addRow('Adres routera', self.ip)
-        self.password = QLineEdit()
-        self.password.setEchoMode(QLineEdit.EchoMode.Password)
-        self.password.setPlaceholderText('Hasło panelu TP-Link, jeśli SSH jest zamknięte')
-        form.addRow('Hasło panelu', self.password)
         key_row = QHBoxLayout()
         self.key = QLineEdit()
-        self.key.setPlaceholderText('Opcjonalny klucz SSH dla działającego OpenWrt')
+        self.key.setPlaceholderText('Klucz SSH dla wcześniej autoryzowanego dostępu root')
         key_row.addWidget(self.key)
         browse = QPushButton('Wybierz…')
         browse.clicked.connect(self.choose_key)
@@ -340,9 +332,14 @@ class Window(QMainWindow):
     def start_install(self):
         if not self.image or self.thread is not None:
             return
-        ip, password, key = self.ip.text().strip(), self.password.text(), self.key.text().strip()
-        if not ip or (not password and not key):
-            QMessageBox.critical(self, 'Brak danych', 'Podaj adres i hasło panelu stock albo klucz SSH.')
+        ip, key = self.ip.text().strip(), self.key.text().strip()
+        if not ip or not key:
+            QMessageBox.critical(
+                self,
+                'Brak danych',
+                'Podaj adres i klucz prywatny dla wcześniej autoryzowanego dostępu SSH root. '
+                'Niezmodyfikowany firmware TP-Link nie jest obsługiwany.',
+            )
             return
         warning = ('OWC to obraz eksperymentalny. Zachowana konfiguracja routera może '
                    'zmienić DHCP, adres LAN i przypisanie portów. Sprawdź sieć po restarcie.\n\n') \
@@ -351,11 +348,10 @@ class Window(QMainWindow):
                 'Podczas operacji nie odłączaj zasilania. Kontynuować?')
         if QMessageBox.question(self, 'Potwierdzenie zapisu', text) != QMessageBox.StandardButton.Yes:
             return
-        self.password.clear()
         self.check.setEnabled(False)
         self.install.setEnabled(False)
         self.thread = QThread(self)
-        self.worker = InstallWorker(ip, self.image, password, key)
+        self.worker = InstallWorker(ip, self.image, key)
         self.worker.moveToThread(self.thread)
         self.thread.started.connect(self.worker.run)
         self.worker.line.connect(self.on_line)
@@ -406,12 +402,8 @@ def self_test(include_ui=False):
             f"PASS {item['id']} {len(image.data)} B "
             f"kernel={image.kernel_len} rootfs={image.rootfs_len}"
         )
-    text = 'portable crypto check'
-    cipher = portable.aes128_cbc_encrypt_b64(text, '0123456789abcdef', 'fedcba9876543210')
-    assert portable.aes128_cbc_decrypt_b64(cipher, '0123456789abcdef', 'fedcba9876543210') == text
-    key_dir, key_file, public, _ = portable.create_unlock_credentials()
-    assert Path(key_file).is_file() and public.startswith('ssh-rsa ')
-    portable.cleanup_temp_dirs()
+    for removed_name in ('patch_tplink_backup_bin', '_telnet_bootstrap_ssh', 'unlock_stock_ssh_via_webui'):
+        assert not hasattr(engine, removed_name)
     if include_ui:
         app = QApplication.instance() or QApplication(sys.argv)
         window = Window()

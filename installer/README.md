@@ -13,7 +13,8 @@ Publiczny instalator do testów pierwszego wgrania **wyłącznie TP-Link Archer
 AX50 v1 EU**. Windows x64: rozpakuj ZIP i uruchom NexeliaAX50.exe. Debian 13
 amd64: zainstaluj lokalny DEB przez `sudo apt install ./nexelia-ax50-installer_0.3.0_amd64.deb`
 i uruchom program z menu. Dostępny jest również sam przenośny plik programu
-na Debiana. Nie trzeba instalować Pythona ani narzędzi SSH osobno.
+na Debiana. Nie trzeba instalować Pythona ani narzędzi SSH osobno. Router musi
+już udostępniać autoryzowany dostęp SSH do konta `root`.
 
 ## Wybór
 
@@ -31,9 +32,9 @@ zapasowa pobierania: https://github.com/nexelia/NexeliaWRT/releases/tag/ax50-731
 
 1. Sprawdź dokładny model i rewizję na obudowie. Zachowaj kopię ustawień
    i zapewnij stabilne zasilanie. Podłącz komputer do LAN routera kablem.
-2. Wybierz system. Podaj adres fabrycznego panelu, zwykle 192.168.0.1,
-   i swoje hasło administratora. Fabryczny AX50 wymaga wcześniej ustawienia
-   własnego hasła. Hasła nie wysyłaj w raportach.
+2. Wybierz system. Podaj adres routera i plik klucza prywatnego, który jest już
+   autoryzowany dla konta `root` w działającym firmware. Niezmodyfikowany
+   fabryczny AX50 z zablokowanym SSH nie jest obsługiwany.
 3. Kliknij Sprawdź obraz. Po pobraniu i weryfikacji wybierz Wgraj do
    nieaktywnego banku i przeczytaj potwierdzenie. Nie odłączaj zasilania.
 4. Po zapisie poczekaj na rozruch. Czysty OpenWrt zwykle używa 192.168.1.1;
@@ -47,24 +48,32 @@ programu U-Boot, firmware PHY ani kalibracji. Ryzyko utraty konfiguracji
 lub uszkodzenia urządzenia nadal istnieje; naprawa może wymagać UART.
 Korzystasz na własne ryzyko, bez gwarancji zgodnie z odpowiednimi licencjami.
 
+Instalator nie przyjmuje hasła panelu TP-Link, nie odszyfrowuje ani nie
+odtwarza konfiguracji fabrycznej i nie uruchamia tymczasowego telnetu. Jeśli
+istniejącego dostępu SSH nie da się uwierzytelnić, kończy działanie przed
+jakimkolwiek zapisem na routerze. Pierwsza instalacja z niezmodyfikowanego
+firmware wymaga oddzielnej, bezpiecznej i uwierzytelnionej metody dostępu,
+której ten projekt obecnie nie dostarcza.
+
 ## Pierwsze logowanie do firmware
 
 W czystych obrazach tej serii login panelu WWW to `root`,
 a hasło jest puste: pozostaw pole hasła niewypełnione. Panel zwykle działa
 pod http://192.168.1.1/ po podłączeniu do LAN. Od razu ustaw własne hasło
 w System → Administracja. Zachowana konfiguracja/overlay mogą pozostawić
-wcześniejsze hasło i adres. Instalator na fabrycznym TP-Linku używa hasła,
-które właściciel wcześniej ustawił w panelu TP-Linka.
+wcześniejsze hasło i adres.
 
 ## Uczciwy zakres testów
 
 RTM.08 uruchomił się na fizycznym AX50 po aktualizacji z panelu. Nowe
 kontenery zawierają dokładnie to samo jądro i rootfs co sysupgrade.
 Testy instalatora obejmują weryfikację obu obrazów i symulacje A/B, odrzucenie
-niezapisywalnego środowiska oraz brak zapisu w dry-run. Mechanizm pierwszej
-instalacji wcześniej zainstalował fizycznie RTM.03 i OWC.03; nie jest to dowód
-sprzętowej próby nowymi aplikacjami 0.2.1. OWC.04 ma testy struktury i dodatku,
-lecz jego pełny rozruch oraz pełne testy Wi-Fi i WAN pozostają niepotwierdzone.
+niezapisywalnego środowiska, zamknięcie sesji SSH po błędzie oraz brak zapisu,
+gdy uwierzytelniony SSH jest niedostępny. Wcześniejszy mechanizm pierwszej
+instalacji fizycznie zainstalował RTM.03 i OWC.03, ale został usunięty z powodu
+niebezpiecznego tymczasowego dostępu. Nie jest to dowód sprzętowej próby nowymi
+aplikacjami 0.2.1. OWC.04 ma testy struktury i dodatku, lecz jego pełny rozruch
+oraz pełne testy Wi-Fi i WAN pozostają niepotwierdzone.
 
 ## Źródła i autorstwo
 

@@ -4,13 +4,8 @@
 Performs the entire flashing procedure automatically over the network:
   1. Verifies the 'fullimage' container and sub-image CRC32 checksums locally, and hard-blocks
      any 'totalimage' containing U-Boot (IH_TYPE_UBOOT) or GPHY firmware (IH_TYPE_FIRMWARE).
-  2. Checks if root SSH (port 22) is open on the router.
-     - If the router is running Stock TP-Link firmware (SSH shell locked), automatically logs in
-       to the TP-Link Web UI HTTP API (RSA + AES-128-CBC), downloads the configuration backup
-       ('config_multipart' backup), decrypts it (AES-256-CBC + zlib), injects an ephemeral SSH key
-       and 'dropbear -p 22 -L' startup hook into <openvpn> and <autoreboot>, re-encrypts and uploads
-       the modified config ('config_multipart' restore), and waits for the router to reboot with
-       root SSH open on port 22.
+  2. Requires pre-existing, authenticated root SSH access to the router. Stock TP-Link firmware
+     with a locked shell is rejected without changing its configuration or starting a listener.
   3. Inspects /proc/mtd and /sys/class/ubi/ubi0_* on the router.
      - Automatically creates kernelB/rootfsB (or kernelA/rootfsA) via 'ubimkvol' if missing.
      - Automatically resizes the target UBI volume via 'ubirsvol' (or 'ubirmvol'+'ubimkvol') if
@@ -23,13 +18,7 @@ Performs the entire flashing procedure automatically over the network:
 """
 from __future__ import annotations
 import argparse
-import atexit
-import base64
-import getpass
 import hashlib
-import http.cookiejar
-import io
-import json
 import os
 import re
 import shutil
@@ -39,12 +28,7 @@ import stat
 import struct
 import subprocess
 import sys
-import tarfile
-import tempfile
 import time
-import urllib.error
-import urllib.parse
-import urllib.request
 import zlib
 
 UIMAGE_MAGIC = 0x27051956
@@ -78,10 +62,6 @@ def save_private_backup(folder: str, name: str, data: bytes) -> str:
     with os.fdopen(fd, "wb") as stream:
         stream.write(data)
     return path
-
-# Archer AX50 v1 Stock TP-Link config encryption constants (verified on rootfs default-config/profile)
-TPLINK_CFG_KEY_HEX = "2EB38F7EC41D4B8E1422805BCD5F740BC3B95BE163E39D67579EB344427F7836"
-TPLINK_CFG_IV_HEX = "360028C9064242F81074F4C127D299F6"
 
 
 def parse_uimage_header(data: bytes, off: int = 0) -> dict | None:
@@ -197,341 +177,6 @@ def unpack_and_verify_fullimage(path: str) -> tuple[bytes, bytes, str, str]:
 
 
 # ---------------------------------------------------------------------------
-# Stock TP-Link Web UI Crypto & Config-Restore SSH Unlock
-# ---------------------------------------------------------------------------
-
-def rsa_pkcs1_encrypt_hex(text: str, n_hex: str, e_hex: str) -> str:
-    """Encrypt UTF-8 string with RSA PKCS#1 v1.5 type 2 padding (matching tpEncrypt.js)."""
-    n_int = int(n_hex, 16)
-    e_int = int(e_hex, 16)
-    key_len = (n_int.bit_length() + 7) // 8
-    msg = text.encode("utf-8")
-    if key_len < len(msg) + 11:
-        raise ValueError("Message too long for RSA key")
-    pad_len = key_len - len(msg) - 3
-    pad = bytearray()
-    while len(pad) < pad_len:
-        b = os.urandom(1)
-        if b != b"\x00":
-            pad.extend(b)
-    block = b"\x00\x02" + bytes(pad) + b"\x00" + msg
-    m_int = int.from_bytes(block, "big")
-    c_int = pow(m_int, e_int, n_int)
-    hex_str = f"{c_int:x}"
-    target_hex_len = len(n_hex) if len(n_hex) else 256
-    return hex_str.zfill(target_hex_len)
-
-
-def aes128_cbc_encrypt_b64(plaintext: str, key_ascii: str, iv_ascii: str) -> str:
-    key_hex = key_ascii.encode("utf-8").hex()
-    iv_hex = iv_ascii.encode("utf-8").hex()
-    res = subprocess.run(
-        ["openssl", "enc", "-e", "-aes-128-cbc", "-K", key_hex, "-iv", iv_hex, "-nosalt", "-a", "-A"],
-        input=plaintext.encode("utf-8"),
-        capture_output=True,
-        check=True,
-    )
-    return res.stdout.decode("ascii").strip()
-
-
-def aes128_cbc_decrypt_b64(cipher_b64: str, key_ascii: str, iv_ascii: str) -> str:
-    key_hex = key_ascii.encode("utf-8").hex()
-    iv_hex = iv_ascii.encode("utf-8").hex()
-    raw_cipher = base64.b64decode(cipher_b64)
-    res = subprocess.run(
-        ["openssl", "enc", "-d", "-aes-128-cbc", "-K", key_hex, "-iv", iv_hex, "-nosalt"],
-        input=raw_cipher,
-        capture_output=True,
-        check=True,
-    )
-    return res.stdout.decode("utf-8", "replace")
-
-
-def aes256_cbc_decrypt(data: bytes) -> bytes:
-    res = subprocess.run(
-        ["openssl", "enc", "-d", "-aes-256-cbc", "-K", TPLINK_CFG_KEY_HEX, "-iv", TPLINK_CFG_IV_HEX, "-nosalt"],
-        input=data,
-        capture_output=True,
-    )
-    if res.returncode != 0:
-        res = subprocess.run(
-            ["openssl", "enc", "-d", "-aes-256-cbc", "-K", TPLINK_CFG_KEY_HEX, "-iv", TPLINK_CFG_IV_HEX, "-nosalt", "-nopad"],
-            input=data,
-            capture_output=True,
-            check=True,
-        )
-    return res.stdout
-
-
-def aes256_cbc_encrypt(data: bytes) -> bytes:
-    res = subprocess.run(
-        ["openssl", "enc", "-e", "-aes-256-cbc", "-K", TPLINK_CFG_KEY_HEX, "-iv", TPLINK_CFG_IV_HEX, "-nosalt"],
-        input=data,
-        capture_output=True,
-        check=True,
-    )
-    return res.stdout
-
-
-def inject_ssh_unlock_into_xml(xml_text: str, pubkey_line: str = "") -> str:
-    """Inject quote-free, newline-free root shell unlock into TP-Link Archer AX50 v1 XML config.
-
-    Uses top-level <syslog> (<mail name="mail">): in /etc/init.d/logmail-auto (S99logmail-auto),
-    hour=${every_day_time%%:*} and min=${every_day_time##*:} are expanded into a single-line
-    root crontab entry ('echo " $min $hour *   *   *     $LOGMAIL"'). Setting
-    <every_day_time>* * * * /usr/sbin/telnetd -l /bin/ash #:*</every_day_time> installs
-    '* * * * * /usr/sbin/telnetd -l /bin/ash # *   *   *     logmail' into root's crontab
-    without any quotes, subshells, or newlines, opening a temporary root ash shell on port 23.
-    """
-    _ = pubkey_line
-
-    # Update <mail name="mail">...</mail> inside top-level <syslog>
-    syslog_mail_replacement = (
-        '<mail name="mail">\n'
-        "<every_hours>24</every_hours>\n"
-        "<auto_mail>on</auto_mail>\n"
-        "<every_day_time>* * * * /usr/sbin/telnetd -l /bin/ash #:*</every_day_time>\n"
-        "<auth>off</auth>\n"
-        "<auto_mail_type>day_time</auto_mail_type>\n"
-        "</mail>"
-    )
-    xml_text = re.sub(
-        r"<mail\s+name=\"mail\">.*?</mail>",
-        lambda _: syslog_mail_replacement,
-        xml_text,
-        count=1,
-        flags=re.DOTALL,
-    )
-
-    # Clean up any leftover <openvpn name="sshunlock"> from earlier attempts
-    xml_text = re.sub(
-        r"<openvpn\s+name=\"sshunlock\">.*?</openvpn>\n?",
-        "",
-        xml_text,
-        flags=re.DOTALL,
-    )
-
-    return xml_text
-
-
-def _decompress_zlib_stream(buf: bytes) -> bytes:
-    d = zlib.decompressobj()
-    return d.decompress(buf)
-
-
-def patch_tplink_backup_bin(raw_bin: bytes, pubkey_line: str = "") -> bytes:
-    """Decrypt a TP-Link Archer AX50 v1 config backup (.bin), inject SSH unlock hooks into
-    its XML configuration, and re-pack it in the exact wrapper structure received."""
-    outer_dec = aes256_cbc_decrypt(raw_bin)
-
-    pre_zlib_hdr = b""
-    if len(outer_dec) > 2 and outer_dec[0] == 0x78 and outer_dec[1] in (0x01, 0x5E, 0x9C, 0xDA):
-        inner1 = _decompress_zlib_stream(outer_dec)
-    elif len(outer_dec) > 18 and outer_dec[16] == 0x78 and outer_dec[17] in (0x01, 0x5E, 0x9C, 0xDA):
-        pre_zlib_hdr = outer_dec[:16]
-        inner1 = _decompress_zlib_stream(outer_dec[16:])
-    else:
-        raise ValueError("Unrecognized outer format in TP-Link backup (.bin)")
-
-    # Case A: inner1 is directly XML
-    if inner1.lstrip().startswith(b"<?xml") or b"<config" in inner1[:512]:
-        xml_str = inner1.decode("utf-8", "surrogateescape")
-        patched_xml = inject_ssh_unlock_into_xml(xml_str, pubkey_line).encode("utf-8", "surrogateescape")
-        comp = zlib.compress(patched_xml)
-        return aes256_cbc_encrypt(pre_zlib_hdr + comp)
-
-    # Check if inner1 starts with a 16-byte product MD5 header (e.g. md5("Archer AX50"))
-    for hdr_len in (16, 0):
-        payload = inner1[hdr_len:]
-        hdr_bytes = inner1[:hdr_len]
-
-        # Case B: payload is XML after 16-byte MD5 header
-        if payload.lstrip().startswith(b"<?xml") or b"<config" in payload[:512]:
-            xml_str = payload.decode("utf-8", "surrogateescape")
-            patched_xml = inject_ssh_unlock_into_xml(xml_str, pubkey_line).encode("utf-8", "surrogateescape")
-            comp = zlib.compress(hdr_bytes + patched_xml)
-            return aes256_cbc_encrypt(pre_zlib_hdr + comp)
-
-        # Case C: payload is a tar archive (or zlib-compressed tar archive)
-        for is_z_tar in (False, True):
-            try:
-                tar_bytes = _decompress_zlib_stream(payload) if is_z_tar else payload
-                bio = io.BytesIO(tar_bytes)
-                with tarfile.open(fileobj=bio, mode="r:*") as tf:
-                    members = tf.getmembers()
-                    out_tar_io = io.BytesIO()
-                    patched_any = False
-                    with tarfile.open(fileobj=out_tar_io, mode="w", format=tarfile.GNU_FORMAT) as out_tf:
-                        for m in members:
-                            fobj = tf.extractfile(m)
-                            m_data = fobj.read() if fobj else b""
-                            if m.isfile() and ("config" in m.name or m_data.startswith(b"<?xml") or len(m_data) > 1024):
-                                try:
-                                    m_data = patch_tplink_backup_bin(m_data, pubkey_line)
-                                    patched_any = True
-                                except Exception:
-                                    if b"<config" in m_data[:512]:
-                                        xml_s = m_data.decode("utf-8", "surrogateescape")
-                                        m_data = inject_ssh_unlock_into_xml(xml_s, pubkey_line).encode("utf-8", "surrogateescape")
-                                        patched_any = True
-                            new_info = m
-                            new_info.size = len(m_data)
-                            out_tf.addfile(new_info, io.BytesIO(m_data))
-                    if patched_any:
-                        rebuilt_tar = out_tar_io.getvalue()
-                        if is_z_tar:
-                            rebuilt_tar = zlib.compress(rebuilt_tar)
-                        comp = zlib.compress(hdr_bytes + rebuilt_tar)
-                        return aes256_cbc_encrypt(pre_zlib_hdr + comp)
-            except Exception:
-                pass
-
-        # Case D: payload is nested AES-256-CBC(zlib(XML)) after 16-byte MD5 header
-        if len(payload) >= 32 and len(payload) % 16 == 0:
-            try:
-                nested_patched = patch_tplink_backup_bin(payload, pubkey_line)
-                comp = zlib.compress(hdr_bytes + nested_patched)
-                return aes256_cbc_encrypt(pre_zlib_hdr + comp)
-            except Exception:
-                pass
-
-    raise ValueError("Could not locate XML configuration inside TP-Link backup (.bin)")
-
-
-class TPLinkWebClient:
-    """HTTP client for Stock TP-Link Archer AX50 v1 LuCI Web UI."""
-
-    def __init__(self, ip: str):
-        self.ip = ip
-        self.base_url = f"http://{ip}"
-        self.cj = http.cookiejar.CookieJar()
-        self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.cj))
-        self.aes_key = "1527039873676296"
-        self.aes_iv = "1527039905151470"
-        self.stok = ""
-
-    def _post_form(self, path: str, form_dict: dict[str, str]) -> dict:
-        body = urllib.parse.urlencode(form_dict).encode("utf-8")
-        req = urllib.request.Request(
-            self.base_url + path,
-            data=body,
-            headers={
-                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-                "X-Requested-With": "XMLHttpRequest",
-                "Referer": f"http://{self.ip}/",
-                "User-Agent": "Mozilla/5.0",
-            },
-        )
-        with self.opener.open(req, timeout=15) as resp:
-            raw = resp.read().decode("utf-8", "replace")
-            return json.loads(raw)
-
-    def login(self, password: str) -> str:
-        # 1. Read password RSA key
-        r_keys = self._post_form("/cgi-bin/luci/;stok=/login?form=keys", {"operation": "read"})
-        if not r_keys.get("success") or "password" not in r_keys.get("data", {}):
-            raise RuntimeError(f"Failed to retrieve RSA key (form=keys): {r_keys}")
-        pwd_n, pwd_e = r_keys["data"]["password"][0], r_keys["data"]["password"][1]
-
-        # 2. Attempt login (with automatic retry on 'user conflict')
-        for confirm in (False, True):
-            r_auth = self._post_form("/cgi-bin/luci/;stok=/login?form=auth", {"operation": "read"})
-            if not r_auth.get("success") or "key" not in r_auth.get("data", {}):
-                raise RuntimeError(f"Failed to retrieve auth session key (form=auth): {r_auth}")
-            auth_n, auth_e = r_auth["data"]["key"][0], r_auth["data"]["key"][1]
-            seq = int(r_auth["data"]["seq"])
-
-            enc_pwd = rsa_pkcs1_encrypt_hex(password, pwd_n, pwd_e)
-            plain_params = f"operation=login&password={enc_pwd}"
-            if confirm:
-                plain_params += "&confirm=true"
-
-            enc_data_b64 = aes128_cbc_encrypt_b64(plain_params, self.aes_key, self.aes_iv)
-            pwd_hash = hashlib.md5(("admin" + password).encode("utf-8")).hexdigest()
-            sig_plain = f"k={self.aes_key}&i={self.aes_iv}&h={pwd_hash}&s={seq + len(enc_data_b64)}"
-
-            sig_chunks = []
-            for pos in range(0, len(sig_plain), 53):
-                sig_chunks.append(rsa_pkcs1_encrypt_hex(sig_plain[pos : pos + 53], auth_n, auth_e))
-            sign_hex = "".join(sig_chunks)
-
-            r_login = self._post_form(
-                "/cgi-bin/luci/;stok=/login?form=login",
-                {"sign": sign_hex, "data": enc_data_b64},
-            )
-            if "data" not in r_login or not isinstance(r_login["data"], str):
-                raise RuntimeError(f"Unexpected login response: {r_login}")
-
-            dec_json = json.loads(aes128_cbc_decrypt_b64(r_login["data"], self.aes_key, self.aes_iv))
-            if dec_json.get("success") and "stok" in dec_json.get("data", {}):
-                self.stok = dec_json["data"]["stok"]
-                return self.stok
-
-            if dec_json.get("errorcode") == "user conflict" and not confirm:
-                continue
-            raise RuntimeError(f"TP-Link Web UI login failed: {dec_json}")
-
-        raise RuntimeError("TP-Link Web UI login failed after retry.")
-
-    def download_config_backup(self) -> bytes:
-        boundary = f"----WebKitFormBoundary{os.urandom(8).hex()}"
-        body = (
-            f"--{boundary}\r\n"
-            'Content-Disposition: form-data; name="operation"\r\n\r\n'
-            "backup\r\n"
-            f"--{boundary}--\r\n"
-        ).encode("utf-8")
-        url = f"{self.base_url}/cgi-bin/luci/;stok={self.stok}/admin/firmware?form=config_multipart"
-        req = urllib.request.Request(
-            url,
-            data=body,
-            headers={
-                "Content-Type": f"multipart/form-data; boundary={boundary}",
-                "Referer": f"http://{self.ip}/",
-                "User-Agent": "Mozilla/5.0",
-            },
-        )
-        with self.opener.open(req, timeout=30) as resp:
-            return resp.read()
-
-    def upload_config_restore(self, backup_bin: bytes) -> str:
-        boundary = f"----WebKitFormBoundary{os.urandom(8).hex()}"
-        head = (
-            f"--{boundary}\r\n"
-            'Content-Disposition: form-data; name="archive"; filename="backup-Archer_AX50.bin"\r\n'
-            "Content-Type: application/octet-stream\r\n\r\n"
-        ).encode("utf-8")
-        tail = (
-            f"\r\n--{boundary}\r\n"
-            'Content-Disposition: form-data; name="operation"\r\n\r\n'
-            "restore\r\n"
-            f"--{boundary}--\r\n"
-        ).encode("utf-8")
-        url = f"{self.base_url}/cgi-bin/luci/;stok={self.stok}/admin/firmware?form=config_multipart"
-        req = urllib.request.Request(
-            url,
-            data=head + backup_bin + tail,
-            headers={
-                "Content-Type": f"multipart/form-data; boundary={boundary}",
-                "Referer": f"http://{self.ip}/",
-                "User-Agent": "Mozilla/5.0",
-            },
-        )
-        with self.opener.open(req, timeout=30) as resp:
-            body = resp.read().decode("utf-8", "replace")
-            if resp.status not in (200, 204):
-                raise RuntimeError(f"Config restore rejected (HTTP {resp.status}): {body[:200]}")
-            try:
-                status = json.loads(body)
-            except ValueError:
-                status = None
-            if isinstance(status, dict):
-                if status.get("success") is False or status.get("error_code", 0) not in (0, "0"):
-                    raise RuntimeError(f"Config restore rejected by router: {body[:200]}")
-            return body
-
-
-# ---------------------------------------------------------------------------
 # U-Boot Environment Parsing & Building
 # ---------------------------------------------------------------------------
 
@@ -571,7 +216,7 @@ def build_uboot_env(env: dict[str, str], flags: int, part_size: int = 0x40000) -
 
 
 # ---------------------------------------------------------------------------
-# SSH Transport & Stock Unlock Orchestration
+# SSH Transport
 # ---------------------------------------------------------------------------
 
 class RouterSSH:
@@ -580,7 +225,6 @@ class RouterSSH:
         self.user = user
         self.port = port
         self.identity_file = identity_file
-        self.askpass_script: str | None = None
         self.ctrl_path = f"/tmp/ax50-ssh-{os.getpid()}"
 
     @property
@@ -599,15 +243,6 @@ class RouterSSH:
             opts.extend(["-i", self.identity_file])
         return opts
 
-    def _ssh_env(self) -> dict[str, str] | None:
-        if not self.askpass_script:
-            return None
-        env = dict(os.environ)
-        env["SSH_ASKPASS"] = self.askpass_script
-        env["SSH_ASKPASS_REQUIRE"] = "force"
-        env.setdefault("DISPLAY", ":0")
-        return env
-
     def is_port_open(self, timeout: float = 3.0) -> bool:
         try:
             with socket.create_connection((self.ip, self.port), timeout=timeout):
@@ -616,7 +251,7 @@ class RouterSSH:
             return False
 
     def try_open_master(self, batch_mode: bool = False) -> bool:
-        extra = ["-o", "BatchMode=yes"] if (batch_mode and not self.askpass_script) else []
+        extra = ["-o", "BatchMode=yes"] if batch_mode else []
         cmd = [
             "ssh",
             *self.base_opts,
@@ -628,18 +263,14 @@ class RouterSSH:
         ]
         res = subprocess.run(
             cmd,
-            stdin=subprocess.DEVNULL if self.askpass_script else None,
             stderr=subprocess.DEVNULL if batch_mode else None,
-            env=self._ssh_env(),
         )
         if res.returncode != 0:
             return False
-        # Verify shell execution works (Stock dropbear without -L rejects shell commands)
+        # Verify that the authenticated SSH account can execute shell commands.
         test = subprocess.run(
             ["ssh", *self.base_opts, f"{self.user}@{self.ip}", "echo AX50_OK"],
-            stdin=subprocess.DEVNULL,
             capture_output=True,
-            env=self._ssh_env(),
         )
         if b"AX50_OK" not in test.stdout:
             self.close_master()
@@ -656,7 +287,7 @@ class RouterSSH:
     def run(self, remote_cmd: str, input_bytes: bytes | None = None, check: bool = True) -> subprocess.CompletedProcess:
         wrapped_cmd = f"PATH=/usr/sbin:/usr/bin:/sbin:/bin:$PATH; {remote_cmd}"
         cmd = ["ssh", *self.base_opts, f"{self.user}@{self.ip}", wrapped_cmd]
-        res = subprocess.run(cmd, input=input_bytes, capture_output=True, env=self._ssh_env())
+        res = subprocess.run(cmd, input=input_bytes, capture_output=True)
         if check and res.returncode != 0:
             err = res.stderr.decode("utf-8", "replace").strip()
             out = res.stdout.decode("utf-8", "replace").strip()
@@ -665,174 +296,6 @@ class RouterSSH:
                 f"  CMD: {remote_cmd}\n  OUT: {out}\n  ERR: {err}"
             )
         return res
-
-
-def _telnet_bootstrap_ssh(ip: str, port: int = 23, timeout: float = 3.0, pubkey_line: str = "") -> bool:
-    """Connect to temporary BusyBox telnetd (-l /bin/ash), install SSH key, unlock root, and start dropbear on port 22."""
-    try:
-        sock = socket.create_connection((ip, port), timeout=timeout)
-    except OSError:
-        return False
-
-    def _strip_and_reply_iac(chunk: bytes) -> bytes:
-        out = bytearray()
-        replies = bytearray()
-        i = 0
-        n = len(chunk)
-        while i < n:
-            if chunk[i] == 0xFF and i + 2 < n:
-                cmd, opt = chunk[i + 1], chunk[i + 2]
-                if cmd == 0xFD:  # DO -> WONT
-                    replies.extend((0xFF, 0xFC, opt))
-                elif cmd == 0xFB:  # WILL -> DONT
-                    replies.extend((0xFF, 0xFE, opt))
-                i += 3
-            else:
-                out.append(chunk[i])
-                i += 1
-        if replies:
-            try:
-                sock.sendall(bytes(replies))
-            except OSError:
-                pass
-        return bytes(out)
-
-    try:
-        sock.settimeout(0.5)
-        buf = b""
-        t_end = time.time() + 3.0
-        while time.time() < t_end:
-            try:
-                data = sock.recv(4096)
-                if not data:
-                    break
-                buf += _strip_and_reply_iac(data)
-                if b"~ #" in buf or b"# " in buf:
-                    break
-            except socket.timeout:
-                if buf:
-                    break
-
-        # Send short lines (< 120 bytes each) so Linux PTY canonical buffer (MAX_CANON=255) never truncates
-        cmds: list[str] = [
-            "passwd -d root >/dev/null 2>&1",
-            "mkdir -p /etc/dropbear /root/.ssh",
-        ]
-        if pubkey_line:
-            safe_pub = pubkey_line.strip().replace("'", "")
-            cmds.append(": > /etc/dropbear/authorized_keys")
-            for idx in range(0, len(safe_pub), 80):
-                chunk = safe_pub[idx : idx + 80]
-                cmds.append(f"printf '%s' '{chunk}' >> /etc/dropbear/authorized_keys")
-            cmds.extend([
-                "echo '' >> /etc/dropbear/authorized_keys",
-                "cp /etc/dropbear/authorized_keys /root/.ssh/authorized_keys",
-                "chmod 700 /etc/dropbear /root/.ssh",
-                "chmod 600 /etc/dropbear/authorized_keys /root/.ssh/authorized_keys",
-            ])
-        cmds.extend([
-            "(/usr/sbin/dropbear -p 22 -L -B || /usr/sbin/dropbear -p 22 -B) >/dev/null 2>&1",
-            "printf 'AX50_TELNET_%s\\n' OK",
-        ])
-
-        for line in cmds:
-            sock.sendall((line + "\n").encode("utf-8"))
-            time.sleep(0.05)
-
-        out_buf = b""
-        t_end = time.time() + 6.0
-        while time.time() < t_end:
-            try:
-                data = sock.recv(4096)
-                if not data:
-                    break
-                out_buf += _strip_and_reply_iac(data)
-                if b"AX50_TELNET_OK" in out_buf:
-                    return True
-            except socket.timeout:
-                continue
-        return b"AX50_TELNET_OK" in out_buf
-    except OSError:
-        return False
-    finally:
-        try:
-            sock.close()
-        except OSError:
-            pass
-
-
-def _create_unlock_credentials() -> tuple[str, str, str, str]:
-    """Create temporary directory with ephemeral RSA keypair and empty-password askpass helper."""
-    tmp_dir = tempfile.mkdtemp(prefix="ax50-unlock-")
-    atexit.register(shutil.rmtree, tmp_dir, ignore_errors=True)
-    priv_key = os.path.join(tmp_dir, "id_rsa")
-    subprocess.run(
-        ["ssh-keygen", "-t", "rsa", "-b", "2048", "-N", "", "-f", priv_key, "-q"],
-        check=True,
-    )
-    pubkey_line = open(priv_key + ".pub", "r", encoding="utf-8").read().strip()
-
-    askpass_path = os.path.join(tmp_dir, "askpass.sh")
-    with open(askpass_path, "w", encoding="utf-8") as af:
-        af.write("#!/bin/sh\necho ''\n")
-    os.chmod(askpass_path, 0o700)
-    return tmp_dir, priv_key, pubkey_line, askpass_path
-
-
-def unlock_stock_ssh_via_webui(router_ip: str, web_password: str | None, ssh: RouterSSH) -> tuple[str, str, str]:
-    """Unlock root SSH on Stock TP-Link firmware via Web UI Config Backup -> Patch -> Restore."""
-    print(
-        "\n[2a/5] SSH port (22) is closed — detected Stock TP-Link firmware.\n"
-        "       Starting automatic SSH unlock via Web UI Config Backup & Restore..."
-    )
-    if not web_password:
-        try:
-            web_password = getpass.getpass(f"Enter TP-Link Web UI admin password ({router_ip}): ").strip()
-        except EOFError:
-            pass
-    if not web_password:
-        sys.exit("[ERROR] TP-Link Web UI admin password is required to unlock SSH on stock firmware.")
-
-    tmp_dir, priv_key, pubkey_line, askpass_path = _create_unlock_credentials()
-
-    client = TPLinkWebClient(router_ip)
-    print(f"       -> Logging into TP-Link Web UI (http://{router_ip})...")
-    stok = client.login(web_password)
-    print("       -> Login successful. Downloading config backup...")
-
-    raw_backup = client.download_config_backup()
-    backups = private_backup_dir()
-    ts_str = time.strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
-    orig_bak_path = save_private_backup(backups, f"tplink_config_orig_{ts_str}.bin", raw_backup)
-    print(f"       -> Downloaded config backup ({len(raw_backup):,} B, saved: {orig_bak_path}).")
-
-    print("       -> Decrypting (AES-256-CBC + zlib) and injecting '<syslog>' telnetd unlock...")
-    patched_backup = patch_tplink_backup_bin(raw_backup)
-    patched_bak_path = save_private_backup(backups, f"tplink_config_ssh_unlocked_{ts_str}.bin", patched_backup)
-
-    print("       -> Uploading modified configuration (restore config) to router...")
-    client.upload_config_restore(patched_backup)
-
-    print("       -> Config restore accepted! Polling every 10s for telnet (23) / SSH (22)...")
-    ssh.identity_file = priv_key
-    ssh.askpass_script = askpass_path
-
-    start_ts = time.time()
-    deadline = start_ts + 420
-    telnet_bootstrapped = False
-    while time.time() < deadline:
-        time.sleep(10)
-        elapsed = int(time.time() - start_ts)
-        if not telnet_bootstrapped and _telnet_bootstrap_ssh(router_ip, port=23, timeout=3.0, pubkey_line=pubkey_line):
-            print(f"       -> [+{elapsed}s] Temporary telnetd (port 23) opened root shell — installed SSH key & started dropbear on port 22.")
-            telnet_bootstrapped = True
-        if ssh.is_port_open(timeout=2.0):
-            if ssh.try_open_master(batch_mode=True):
-                print(f"       -> [+{elapsed}s] Connected to unlocked SSH server (root@port 22)!")
-                return tmp_dir, orig_bak_path, web_password
-        print(f"       -> [+{elapsed}s] Waiting for router reboot / crond telnetd...")
-
-    sys.exit("[ERROR] Timed out (420s) waiting for telnet/SSH after config restore.")
 
 
 def detect_running_slot(cmdline: str) -> str | None:
@@ -862,33 +325,16 @@ def main(
     parser.add_argument("ip", nargs="?", help="Router IP address (e.g. 192.168.0.1 or 192.168.1.1)")
     parser.add_argument("firmware", nargs="?", help="Path to fullimage file (e.g. out/openwrt-ax50-fullimage.img)")
     parser.add_argument("--slot", choices=["A", "B", "auto"], default="auto", help="Target UBI bank (A, B, or auto)")
-    parser.add_argument("--password", help="TP-Link Web UI admin password (for automatic SSH unlock on stock firmware)")
-    parser.add_argument("--password-stdin", action="store_true", help="Read TP-Link Web UI password from stdin without command-line exposure")
     parser.add_argument("--user", default="root", help="SSH username (default: root)")
     parser.add_argument("--identity", help="Existing SSH private key for a router that already allows shell access")
     parser.add_argument("--port", type=int, default=22, help="SSH port (default: 22)")
     parser.add_argument("--no-reboot", action="store_true", help="Do not reboot the router after flashing")
-    parser.add_argument("--skip-config-unlock", action="store_true", help="Skip Web UI config backup/restore unlock (use already-open telnet/SSH)")
     parser.add_argument("--dry-run", action="store_true", help="Only verify the image and router state without writing")
-    parser.add_argument(
-        "--patch-config-only",
-        nargs=2,
-        metavar=("IN_BIN", "OUT_BIN"),
-        help="Offline mode: decrypt, inject SSH unlock, and re-encrypt a TP-Link config backup (.bin)",
-    )
     args = parser.parse_args(argv)
 
-    missing = [] if PORTABLE_TRANSPORT else [tool for tool in ("ssh", "ssh-keygen", "openssl") if shutil.which(tool) is None]
+    missing = [] if PORTABLE_TRANSPORT else [tool for tool in ("ssh",) if shutil.which(tool) is None]
     if missing:
         sys.exit("[ERROR] Missing host tools: " + ", ".join(missing))
-
-    if args.patch_config_only:
-        in_bin, out_bin = args.patch_config_only
-        raw_cfg = open(in_bin, "rb").read()
-        patched_cfg = patch_tplink_backup_bin(raw_cfg)
-        open(out_bin, "wb").write(patched_cfg)
-        print(f"[OK] Saved SSH-unlocked TP-Link config backup: {out_bin} ({len(patched_cfg):,} B)")
-        return 0
 
     print("=== TP-Link Archer AX50 v1 — Automated Firmware Installer (Fullimage, NO U-Boot) ===\n")
 
@@ -935,45 +381,26 @@ def main(
         f"      RootFS size            : {len(rootfs_blob):,} B\n"
     )
 
-    # 2. Connect to router over SSH (or auto-unlock Stock SSH via telnet / Web UI config restore)
+    # 2. Require an existing authenticated SSH session. Never modify stock configuration to gain access.
     print(f"[2/5] Checking SSH access ({args.user}@{router_ip}:{args.port})...")
     if args.identity and (not os.path.isfile(args.identity) or os.path.islink(args.identity)):
         sys.exit("[ERROR] SSH identity must be a regular file")
     ssh = RouterSSH(router_ip, user=args.user, port=args.port, identity_file=args.identity)
-    stock_backup_path: str | None = None
-    stock_web_password: str | None = None
     connected = False
-    port22_open = ssh.is_port_open(timeout=3.0)
-    if port22_open:
-        print("      TCP port 22 is open — trying non-interactive SSH...")
+    ssh_port_open = ssh.is_port_open(timeout=3.0)
+    if ssh_port_open:
+        print(f"      TCP port {args.port} is open — trying authenticated SSH...")
         connected = ssh.try_open_master(batch_mode=True)
 
-    if not connected:
-        if args.dry_run:
-            sys.exit("[DRY-RUN] SSH is unavailable. No telnet or config restore attempted.")
-        # Check if temporary telnetd (port 23) is already open before prompting or triggering Web UI restore
-        _, priv_key, pubkey_line, askpass_path = _create_unlock_credentials()
-        if _telnet_bootstrap_ssh(router_ip, port=23, timeout=2.0, pubkey_line=pubkey_line):
-            print("      Temporary telnetd (port 23) is already open — installed SSH key & started dropbear on port 22.")
-            ssh.identity_file = priv_key
-            ssh.askpass_script = askpass_path
-            if ssh.is_port_open(timeout=2.0) and ssh.try_open_master(batch_mode=True):
-                print("      Connected to unlocked SSH server (root@port 22)!")
-                connected = True
-
-    if not connected and port22_open:
-        print("      Trying interactive SSH login on port 22...")
+    if not connected and ssh_port_open:
+        print(f"      Trying interactive SSH login on port {args.port}...")
         connected = ssh.try_open_master(batch_mode=False)
 
     if not connected:
-        if args.dry_run:
-            sys.exit("[DRY-RUN] SSH is unavailable. Refusing config restore because dry-run must not change router state.")
-        if args.skip_config_unlock:
-            sys.exit("[ERROR] Could not connect via SSH (port 22) or telnet (port 23), and --skip-config-unlock was specified.")
-        web_password = sys.stdin.readline().rstrip("\r\n") if args.password_stdin else args.password
-        if args.password_stdin and not web_password:
-            sys.exit("[ERROR] TP-Link Web UI password is required when SSH is closed.")
-        _, stock_backup_path, stock_web_password = unlock_stock_ssh_via_webui(router_ip, web_password, ssh)
+        sys.exit(
+            "[ERROR] Authenticated SSH access is required before installation. "
+            "Unmodified stock TP-Link firmware is unsupported; no configuration was changed."
+        )
 
     try:
         info_script = (
@@ -1236,22 +663,10 @@ def main(
             return 0
 
         if not args.no_reboot:
-            if stock_backup_path:
-                # The temporary telnet hook must not remain in the fallback stock bank.
-                # Restoring the original backup also reboots into the newly selected bank.
-                print("\n[FINAL] Restoring the original stock configuration and rebooting...")
-                stock_client = TPLinkWebClient(router_ip)
-                stock_client.login(stock_web_password)
-                original_backup = open(stock_backup_path, "rb").read()
-                stock_client.upload_config_restore(original_backup)
-                print("[SUCCESS] Original stock configuration restore accepted; booting the new bank.")
-            else:
-                print("\n[SUCCESS] Firmware and U-Boot environment written and verified. Rebooting router...")
-                ssh.run("sync; (sleep 1; reboot) >/dev/null 2>&1 &", check=False)
+            print("\n[SUCCESS] Firmware and U-Boot environment written and verified. Rebooting router...")
+            ssh.run("sync; (sleep 1; reboot) >/dev/null 2>&1 &", check=False)
         else:
             print("\n[SUCCESS] Firmware and U-Boot environment written and verified (--no-reboot).")
-            if stock_backup_path:
-                print("[ACTION REQUIRED] Before using stock as a fallback, restore the saved original TP-Link configuration. Temporary telnet is still enabled.")
 
     finally:
         ssh.close_master()
