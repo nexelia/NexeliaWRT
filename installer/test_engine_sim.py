@@ -128,7 +128,8 @@ def run_case(image, running, dry=False, locked=False, env_writable=True):
 
 def main():
     all_results = []
-    for item in json.loads((ROOT.parent / 'catalog.json').read_text())['images']:
+    images = json.loads((ROOT.parent / 'catalog.json').read_text())['images']
+    for item in images:
         image = ROOT / item['filename']
         for running in ('A', 'B'):
             all_results.append(run_case(image, running, locked=False))
@@ -138,7 +139,7 @@ def main():
         assert blocked['chosen'] is None and not blocked['writes']
         assert 'read-only' in blocked['error']
         all_results.append(blocked)
-    assert len(all_results) == 10, 'Expected five scenarios for each of two images'
+    assert len(all_results) == 5 * len(images), 'Expected five scenarios per image'
     for row in all_results:
         print(row['image'], row['running'], 'dry' if row['dry_run'] else 'write',
               row['result'], row['chosen'], row['env_active'], row['writes'])
