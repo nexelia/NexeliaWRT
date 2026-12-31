@@ -13,7 +13,7 @@ wykluczenie składnika i test gotowego obrazu.
 | [First-install workflow opens an unauthenticated root shell to LAN peers](https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/acf_fa36a73716d03d6409430c6133c16d8c) | high | Instalator stock | Usunięto config restore/Telnet i usuwanie hasła root. Test odmowy bez SSH, bez zapisów. |
 | [Tampering with Lantiq AES-GCM ESP traffic reports authentication failure as success](https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/acf_49f2b8ef423dc4922d130230ab6759d1) | high | Poza czterema obrazami | Brak modułów DEU w pakietach i rootfs; produkcyjna blokada składu. |
 | [Sending ESP traffic to Lantiq AES-GCM corrupts kernel memory](https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/acf_083ef7e294d71ce39dcc8c3d83dff0f5) | high | Poza czterema obrazami | Brak modułów DEU; nie oznacza naprawienia opcjonalnego sterownika w całym upstream. |
-| [Pre-creating sysupgrade temp files replaces validated firmware or restored configuration](https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/acf_09a14772d7d024e7ff84cbc27c3d4498) | high | Aktualizacja obrazów | Normalne OTA używa prywatnego katalogu już w RTM.09. Dodatkowo zabezpieczono wyłączne tworzenie failsafe handoff; pozostały legacy stage2/preinit wymaga osobnej oceny. |
+| [Pre-creating sysupgrade temp files replaces validated firmware or restored configuration](https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/acf_09a14772d7d024e7ff84cbc27c3d4498) | high | Aktualizacja obrazów | Normalne OTA używa prywatnego katalogu już w RTM.09. Dodatkowo zabezpieczono wyłączne tworzenie failsafe handoff; CONFFILES w stage2 nie ma odbiorcy w ścieżce AX50; restore w preinit zachodzi przed startem usług w nowym tmpfs. Nie deklarujemy testu sprzętowego failsafe. |
 | [Supplying unsigned firmware installs persistent attacker-controlled OpenWrt images](https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/acf_e786809f9f57a4cc40854a4ffe38c900) | high | Cztery obrazy | Polityka obowiązkowych podpisów obecna. Dla każdego obrazu: poprawny przyjęty, bez podpisu i zmieniony odrzucony. |
 | [A crafted RAM image passes offline validation and gains AX50 kernel control](https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/acf_28c156e049393e3dfb6ee6c8015f1a01) | high | Prywatne narzędzia RAM | Już poprawione w b364d04: SHA z niezależnego rekordu przed parsowaniem tych samych bajtów. Test brak/poprawny/błędny SHA. |
 | [Home Assistant telemetry trusts only a spoofable LAN source address](https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/acf_2c7e2076eeabadf0c25db6055f15f549) | medium | HA we wszystkich czterech | Poprawiono źródła: TLS i token, test CGI na 4 rootfs. Prawdziwa migracja HA/TLS pozostaje bramką publikacji. |
@@ -25,7 +25,7 @@ wykluczenie składnika i test gotowego obrazu.
 | [Unbounded stock backup parsing lets a hostile endpoint exhaust installer resources](https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/acf_89456326964ee1b9b3d5cda949421ef2) | low | Instalator stock | Usunięto cały nieograniczony parser kopii stock wraz z niebezpieczną ścieżką bootstrap. |
 | [Naming a valid EAD account crashes the daemon through a read-only storage write](https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/acf_f99a3279fd379bbe0bb088a705396679) | low | Poza czterema obrazami | Brak EAD; kontrola składu. |
 | [Sending EAD username frames terminates active management sessions](https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/acf_a860268db950f5bf7bbf004dc103da8d) | low | Poza czterema obrazami | Brak EAD; kontrola składu. |
-| [An unprivileged router process can read private Wave600 calibration bytes](https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/acf_620c5a39291e1c3d2ab095fcb8010901) | low | Oba Lantiq; Intel bez interfejsu | Potwierdzono 0444. Źródło ograniczono do 0400 + CAP_SYS_RAWIO. Przebudowa i test artefaktu w toku. |
+| [An unprivileged router process can read private Wave600 calibration bytes](https://chatgpt.com/mcp-app/connector_openai_defense_factory/open_defense_factory#/findings/acf_620c5a39291e1c3d2ab095fcb8010901) | low | Oba Lantiq; Intel bez interfejsu | Potwierdzono 0444. Źródło ograniczono do 0400 + CAP_SYS_RAWIO. Przebudowano jądro i APK; test ELF potwierdza 0400 i capable, porównanie kodu/danych potwierdza nowy pakiet w obu kandydatach Lantiq. |
 
 ## Wyniki i ograniczenia
 
@@ -44,5 +44,24 @@ wykluczenie składnika i test gotowego obrazu.
 - CI: naprawiono zbyt szeroki guard base-files i dodano wyłączenie nowej
   opcji NXPWIFI_SDIO. Pełne CI nadal wymaga sprawdzenia; problemy pobierania
   toolchain/firmware nie są rozwiązane przez zmianę zaufanych hashy.
-- Nie przygotowano jeszcze podpisanych finalnych RTM.10/OWC.06. Stable nie zmieniono.
+- Zbudowano i podpisano czterech kandydatów RTM.10/OWC.06. Kontrole struktury, składu, podpisów i userspace/QEMU przeszły. Stable nie zmieniono.
   Publikacja wymaga zamknięcia powyższych bramek i testów nowych artefaktów.
+
+## Dodatkowe ustalenie przeglądu SSH
+
+Oba transporty instalatora wymagały uzupełnienia weryfikacji hosta. Zmieniono
+natywny SSH na StrictHostKeyChecking=yes z prywatnym katalogiem control socket;
+Paramiko na RejectPolicy i wcześniej znane klucze. Nieznany klucz nie jest
+samoczynnie dodawany. Test transportu potwierdza tę politykę. Nie rozszerzono
+pierwszej instalacji z czystego stock o nowy mechanizm uzyskiwania dostępu.
+
+## Kandydaci po poprawkach
+
+Prywatne katalogi `kernel-7311/next-*-01` zawierają cztery nowe podpisane
+sysupgrade i kontenery first-install. Test `test-image-userspace.py` przeszedł
+4/4: rzeczywisty nowy CGI w QEMU/MIPS, 16 metryk, opt-in stacji, odmowy
+TLS/token, UI aktualizatora, profile, kanały, klucze i czyste ustawienia.
+Backend aktualizatora: 10 testów przeszło. Dotychczasowy fizyczny RTM.09
+nie został zmieniony. Instalator 0.3.1 jest kandydatem z katalogiem obrazów
+poprzednich kandydatów; finalny katalog i migracja HA wymagają przygotowania
+przed publikacją. Windows jest weryfikowany osobnym natywnym workflow.

@@ -318,3 +318,8 @@ workflow Windows zachowuje artefakt Actions, nie publikuje go w wydaniu.
 Push GitHub obu gałęzi potwierdzony. Nexelia Git ls-remote wskazuje e54300408c
 oraz 1a737b1afe; ręczny helper mirror miał timeout lokalnego API OVH mimo
 obecności obu gałęzi. Nie wymuszać push ani restartu usługi.
+
+Aktualizator: 10 testów backendu i test UI po zmianie źródeł przeszły.
+Instalator 0.3.1: budowa DEB oraz natywny workflow Windows 52950367126
+uruchomione. Ten workflow nie publikuje pliku wydania. Nie deklarować
+zakończenia Windows ani faktycznego flashowania nowymi kandydatami.

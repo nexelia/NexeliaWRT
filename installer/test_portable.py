@@ -1,6 +1,7 @@
 """Check portable installs use an existing SSH identity and normal host-key handling."""
 
 import tempfile
+import os
 from pathlib import Path
 from unittest.mock import patch
 
@@ -47,7 +48,8 @@ def main():
     native = engine.RouterSSH("192.0.2.1")
     assert "StrictHostKeyChecking=yes" in native.base_opts
     assert "UserKnownHostsFile=/dev/null" not in native.base_opts
-    assert Path(native.ctrl_path).parent.stat().st_mode & 0o777 == 0o700
+    if os.name != "nt":
+        assert Path(native.ctrl_path).parent.stat().st_mode & 0o777 == 0o700
     portable.install(engine)
     with tempfile.TemporaryDirectory() as tmp:
         identity = Path(tmp) / "router-key"

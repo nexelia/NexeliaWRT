@@ -10,10 +10,11 @@ def check(root, apk, arch):
         '--no-network', '--repositories-file', '/dev/null', 'info'], text=True).splitlines())
     denied = {'ead', 'unetmsg', 'freeradius', 'freeradius3', 'radius',
               'kmod-ltq-deu-vr9', 'kmod-ltq-deu-ar9', 'kmod-ltq-deu-danube'}
-    assert not packages & denied, f'Unreviewed packages: {packages & denied}'
+    blocked = packages & denied | {name for name in packages if name.startswith('freeradius') or name == 'hostapd-radius'}
+    assert not blocked, f'Unreviewed packages: {blocked}'
     assert {'ucert', 'usign'} <= packages, 'Mandatory signature verifier missing'
     for path in ('usr/sbin/ead','usr/bin/unetmsg','usr/sbin/unetmsgd',
-                 'etc/radius.clients','etc/radius.config','etc/init.d/radius'):
+                 'etc/radius.clients','etc/radius.config','etc/init.d/radius','usr/sbin/hostapd-radius'):
         assert not (root/path).exists(), f'Unexpected service: {path}'
     assert not list((root/'lib/modules').rglob('*deu*.ko')), 'DEU accelerator is excluded'
     assert list((root/'etc/ax50/keys').iterdir()), 'Firmware trust missing'
