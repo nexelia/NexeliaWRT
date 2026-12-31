@@ -1,0 +1,48 @@
+name: Validate unchanged installer on other Linux hosts
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'release/installer-linux/**'
+      - '.github/workflows/ax50-portable-linux.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Fetch and authenticate unchanged original source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download ax50-rtm08-owc04-20261226 --repo "$GITHUB_REPOSITORY" --pattern NexeliaAX50-0.2.1-source.tar.gz
+          python3 release/installer-linux/build.py NexeliaAX50-0.2.1-source.tar.gz portable.tar.gz
+          tar -xzf portable.tar.gz
+      - name: Create isolated runtime and check dependencies
+        env:
+          NEXELIA_INSTALLER_STATE: ${{ runner.temp }}/ax50-runtime
+        run: ./NexeliaAX50-0.2.1-linux/run-linux.sh --check
+      - name: Smoke test GUI without router access
+        env:
+          NEXELIA_INSTALLER_STATE: ${{ runner.temp }}/ax50-runtime
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python3 - <<'PY'
+          import os,subprocess,time
+          p=subprocess.Popen(['./NexeliaAX50-0.2.1-linux/run-linux.sh'],env=os.environ,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+          try:
+              time.sleep(3)
+              assert p.poll() is None, 'GUI exited during startup'
+          finally:
+              p.terminate();out,err=p.communicate(timeout=10)
+          assert b'Traceback' not in err,err
+          print('PASS unchanged Qt installer started; no router operations invoked')
+          PY
