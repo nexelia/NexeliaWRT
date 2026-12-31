@@ -323,3 +323,21 @@ Aktualizator: 10 testów backendu i test UI po zmianie źródeł przeszły.
 Instalator 0.3.1: budowa DEB oraz natywny workflow Windows 52950367126
 uruchomione. Ten workflow nie publikuje pliku wydania. Nie deklarować
 zakończenia Windows ani faktycznego flashowania nowymi kandydatami.
+
+## Wynik etapu audytu i kandydatów
+18/18 zgłoszeń sklasyfikowano: 7 dotyczy nieobecnych składników, 6 wymagało
+zmian w instalatorze/HA/diagnostyce Lantiq, 5 ma już zabezpieczenia lub
+wcześniejsze poprawki narzędzi/ścieżki wydania. Nie zamknięto zgłoszeń Daybreak.
+
+Windows 0.3.1: workflow 52950889306 zakończył się SUCCESS; source tests,
+PyInstaller, test gotowego EXE i zapis ZIP w Actions przeszły. Pierwszy run
+52950367126 wykazał wyłącznie nieprzenośny test uprawnień POSIX na Windows;
+poprawiono test i ponownie zweryfikowano całość. Debian 0.3.1: pakiet zbudowany,
+test gotowego programu ze zweryfikowanym cache lokalnym przeszedł. Artefakty
+prywatne w security-review-20261231, bez instalowania do systemu użytkownika.
+
+Źródła firmware kandydatów e54300408c; późniejsze commity dotyczą instalatora,
+raportu i testów. Manifest 4 kandydatów: release/ax50-7311/SECURITY-CANDIDATES-20261231.json.
+Publicznego stable i routera RTM.09 nie zmieniono. Przed publicznym wydaniem:
+rzeczywista migracja HA/TLS, fizyczne sprawdzenie nowych kandydatów, domknięcie
+pełnego CI i podmiana katalogu instalatora na zatwierdzone finalne obrazy.

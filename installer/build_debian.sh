@@ -15,7 +15,20 @@ QT_QPA_PLATFORM=offscreen "$python" "$repo/installer/test_app.py"
   --add-data "$repo/installer/nexelia-wrt.png:." \
   --distpath "$out/dist" --workpath "$out/work" --specpath "$out" \
   "$repo/installer/app.py"
-QT_QPA_PLATFORM=offscreen "$out/dist/NexeliaAX50" --self-test --smoke-ui
+# Test the packaged executable against already verified local fixtures. Draft
+# release URLs are not a build input and must not trigger network downloads.
+cache="$out/self-test-cache"
+install -d -m700 "$cache/nexelia-ax50/images"
+"$python" - "$repo/installer" "$cache/nexelia-ax50/images" <<'PYTEST'
+import hashlib,json,shutil,sys
+from pathlib import Path
+source,dest=map(Path,sys.argv[1:])
+for item in json.loads((source/'catalog.json').read_text())['images']:
+    image=source/'images'/item['filename']
+    assert hashlib.sha256(image.read_bytes()).hexdigest()==item['sha256']
+    shutil.copyfile(image,dest/item['filename'])
+PYTEST
+XDG_CACHE_HOME="$cache" QT_QPA_PLATFORM=offscreen "$out/dist/NexeliaAX50" --self-test --smoke-ui
 
 stage="$out/debroot"
 rm -rf "$stage"

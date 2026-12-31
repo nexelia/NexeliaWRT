@@ -1,0 +1,85 @@
+{
+  "status": "private security candidates; not a public release",
+  "images": [
+    {
+      "version": "2026.12.31-RTM.10",
+      "target": "intel-mips",
+      "flavour": "nexeliawrt",
+      "channel": "nexeliawrt",
+      "image": "NexeliaWRT-AX50-v1-EU-intel-mips-7.3.11-RTM.10-sysupgrade.bin",
+      "sha256": "a494ad4bf2438e293b25d37ea516783be810a3f54f811bbb313af3d70dbd8632",
+      "kernel": {
+        "size": 3074079,
+        "sha256": "7abbf6947706d80a418d9f908d6452d7ca8206b313af27834105321ba2af279f"
+      },
+      "root": {
+        "size": 9453726,
+        "sha256": "cf0c9225f50448a994bd81cc02353016dbb0b5638179515e9dea96e8530626ad"
+      },
+      "physical_boot_tested": false,
+      "signature_negative_tests": "passed",
+      "userspace_qemu": "passed",
+      "ha_live_migration": "pending"
+    },
+    {
+      "version": "2026.12.31-OWC.06",
+      "target": "intel-mips",
+      "flavour": "owc",
+      "channel": "owc-intel-mips",
+      "image": "OpenWrt-AX50-v1-EU-intel-mips-7.3.11-OWC.06-sysupgrade.bin",
+      "sha256": "cf4ef326448e606cfbaa547125a35cedf37b0f16818de018d29aae852efb9456",
+      "kernel": {
+        "size": 3074079,
+        "sha256": "7abbf6947706d80a418d9f908d6452d7ca8206b313af27834105321ba2af279f"
+      },
+      "root": {
+        "size": 6505930,
+        "sha256": "c512355d442df5297d030e8c45b3cdf91036f722ee428e524db7bfe9a195297a"
+      },
+      "physical_boot_tested": false,
+      "signature_negative_tests": "passed",
+      "userspace_qemu": "passed",
+      "ha_live_migration": "pending"
+    },
+    {
+      "version": "2026.12.31-RTM.10",
+      "target": "lantiq",
+      "flavour": "nexeliawrt",
+      "channel": "nexeliawrt-lantiq",
+      "image": "NexeliaWRT-AX50-v1-EU-lantiq-7.3.11-RTM.10-sysupgrade.bin",
+      "sha256": "b9448a80bc87e3545494907e8646c8c7bc08fa6b2e70c29b591405aea12c8141",
+      "kernel": {
+        "size": 2906510,
+        "sha256": "19638e2413455678094ea746bee6a0a23c8e433772f9dae56983730cfa8198e2"
+      },
+      "root": {
+        "size": 9543338,
+        "sha256": "a0e5e95f86bca9c1c96f3d7b67d537f4b1800d3c49f55de3f178e81ccaec4a20"
+      },
+      "physical_boot_tested": false,
+      "signature_negative_tests": "passed",
+      "userspace_qemu": "passed",
+      "ha_live_migration": "pending"
+    },
+    {
+      "version": "2026.12.31-OWC.06",
+      "target": "lantiq",
+      "flavour": "owc",
+      "channel": "openwrt",
+      "image": "OpenWrt-AX50-v1-EU-lantiq-7.3.11-OWC.06-sysupgrade.bin",
+      "sha256": "93b70a95da6c7cd01d9b6feacfc034aff772b1a9736f63e375b43b0a5d63fdf2",
+      "kernel": {
+        "size": 2906510,
+        "sha256": "19638e2413455678094ea746bee6a0a23c8e433772f9dae56983730cfa8198e2"
+      },
+      "root": {
+        "size": 6600722,
+        "sha256": "223d65a94f01746e8b542847ccc56cb3473cc30c02b17fce741abaa6afc19e25"
+      },
+      "physical_boot_tested": false,
+      "signature_negative_tests": "passed",
+      "userspace_qemu": "passed",
+      "ha_live_migration": "pending"
+    }
+  ]
+}

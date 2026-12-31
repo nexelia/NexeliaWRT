@@ -65,3 +65,11 @@ Backend aktualizatora: 10 testów przeszło. Dotychczasowy fizyczny RTM.09
 nie został zmieniony. Instalator 0.3.1 jest kandydatem z katalogiem obrazów
 poprzednich kandydatów; finalny katalog i migracja HA wymagają przygotowania
 przed publikacją. Windows jest weryfikowany osobnym natywnym workflow.
+
+Instalator 0.3.1: Debian zbudowany i przetestowany jako gotowy program; natywny
+Windows [workflow 52950889306](https://github.com/nexelia/NexeliaWRT/actions/runs/52950889306)
+zakończył testy źródeł i gotowego EXE wynikiem success. Artefakt jest kandydatem
+Actions, bez publicznego wydania. Cache migracji ma 0700, pliki pobierane są
+wyłącznie przez exclusive create, z nieprzewidywalną nazwą; dowiązania i pliki
+powyżej limitu są odrzucane. Test pobierania artefaktów potwierdził HTTPS,
+przypięty SHA, brak nadpisania pliku i sprzątanie workspace.
