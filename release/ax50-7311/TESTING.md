@@ -21,3 +21,8 @@ Odtworzenie testów: AX50_HOST_TOOLS wskazuje staging_dir/host/bin;
 python3 test-image-userspace.py OBRAZ...; python3 test-legacy-migration.py
 STARY_SYSUPGRADE NOWY_SYSUPGRADE; python3 test-owc04-ota-compat.py
 OWC04_SYSUPGRADE POPRAWKA_APK. Testy źródeł panelu/aktualizatora w scripts/.
+
+Cztery stagingi OTA: weryfikacja rzeczywistych certyfikatów obrazów,
+podpisów manifestów i not przeszła (ota-stage-02). Ucert musi mieć usign
+w PATH. Bankowe symulacje instalatora: 5 scenariuszy na obraz, 20 łącznie.
+Windows EXE: natywne CI 52870751919 success. Fizycznego flashowania nie było.

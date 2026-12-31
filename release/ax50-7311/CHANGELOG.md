@@ -13,3 +13,8 @@
   pliku i weryfikacja SHA-256, zachowany silnik i autorstwo.
 
 To nie jest raport testu fizycznego ani deklaracja poprawy wydajności.
+
+- Zachowano instalator 0.2.1 jako obecny; nowe OTA nie wymaga jego wymiany.
+- Przygotowano własny podpisany kanał OWC, oddzielony od NexeliaWRT.
+- Naprawiono PATH narzędzi podczas weryfikacji stagingu OTA.
+- Zlecono audyt publicznego kodu Daybreak Xhigh, bez prywatnych konfiguracji.

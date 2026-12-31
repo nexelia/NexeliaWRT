@@ -159,3 +159,14 @@ podpisy obrazów/manifestów, po dodaniu katalogu usign do PATH ucert.
 Wynik prywatny kernel-7311/ota-stage-02; bez kluczy w repozytorium.
 Użytkownik zlecił skan publicznego NexeliaWRT w Daybreak, wybrał Xhigh.
 Zgłoszenie i wynik wymagają potwierdzenia narzędziem; jeszcze nie wykonane.
+
+Kanał OWC /openwrt/stable.txt wdrożony atomowo w wcześniej pustym katalogu
+serwera. Zawiera istniejący OWC.04 z oryginalnym podpisem; publiczny HTTPS,
+podpis manifestu, rozmiar i SHA256 obrazu sprawdzone. Manifest Nexelia
+pozostał RTM.08, kontrola przed/po i odczyt publiczny zgodne.
+Daybreak Xhigh uruchomiony: wfr_4c9181bf4700792a3f624259d106efa4fcfab9cbe38c707dbe8e6880bab38b0d,
+commit aaf6100c04943761c3dd056b1f1832ae12aed0d2, status running.
+To skan publicznego repozytorium, nie binarnego firmware ani fizycznego sprzętu.
+GitHub prerelease ma 21 załączników (w tym Windows ZIP i osobną sumę ZIP).
+Nexelia Git: trwa kopiowanie do draft release 123, log forge-release/stage.log.
+Nie deklarować kopii opublikowanej przed zakończeniem check/publish.
