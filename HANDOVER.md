@@ -395,3 +395,13 @@ kodem 0; przygotowanie obu pakietów firmware z oryginalnych archiwów także
 kodem 0. Preflight profili/podpisów/niepełnego pobierania/TLS przechodzi,
 actionlint nie zgłasza błędów. Do kosztownej macierzy CI dodano te kontrole
 jako wymagane needs. Natywny rezultat nie zastępuje nowego pełnego runu GH.
+
+Linux2: po teście Ubuntu zidentyfikowano zależność pycparser 3.12 od Pythona
+>=3.11; dla Pythona 3.10 launcher wybiera 3.11. Dodano wymagane biblioteki
+Qt do testu CI i rozszerzono --check o QtWidgets/QtGui. Obie macierze Python
+3.10/3.13 na Ubuntu 22.04 przeszły, run 52970379289 SUCCESS. Linux2 źródła
+instalatora nadal 22/22 niezmienione; SHA paczki ce8328ba...; publikacja GH
+zakończona, Nexelia Git przyjąła i zweryfikowała trzy pliki (id 120, 36 assets).
+Przygotowano też identyczny EXE z oryginalnego ZIP-a (SHA f1ac864b...), bez
+przebudowy; upload GH i mirror w toku. Nowy packages run 52969967012:
+preflight i setup x86/Malta SUCCESS, build/check obu platform w toku.
