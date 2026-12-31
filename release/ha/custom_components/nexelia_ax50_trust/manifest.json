@@ -1,0 +1,9 @@
+{
+  "domain": "nexelia_ax50_trust",
+  "name": "Nexelia AX50 certificate trust",
+  "version": "0.1.0",
+  "documentation": "https://github.com/nexelia/NexeliaWRT/blob/codex/ax50-kernel-7.3.11/docs/AX50-HA-AUTH-MIGRATION.md",
+  "codeowners": ["@nexelia"],
+  "requirements": [],
+  "iot_class": "local_polling"
+}

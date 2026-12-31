@@ -454,3 +454,23 @@ CI: faktyczny transfer Malta 57 MB robi postęp, ale dotychczasowe 8×120 s
 kończy się za wcześnie przy zaobserwowanej przepustowości. Wprowadzam
 ograniczony całkowity budżet 45 min i do 32 prób z wznawianiem; zachowuję
 TLS/GPG/SHA i odrzucanie zmienionego zasobu. Rozszerzam test >8 przerwań.
+HA dostęp odzyskany bez użytkownika: Chrome ma sesję pod homeassistant.local,
+nie IP. W istniejącym File editor można wykonać polecenia w kontenerze.
+Odczyt Core API potwierdził 16 encji AX50 z aktualnymi danymi. Nie odczytano
+ani nie kopiowano tokenów przeglądarki. Standardowy REST nie ma per-endpoint
+CA: potrzebny jawnie przypięty certyfikat serwera. Przygotowuję mały komponent
+HA dodający wyłącznie wskazany nie-CA certyfikat o zgodnym SHA do domyślnego
+kontekstu TLS (weryfikacja nazwy i CERT_REQUIRED pozostają). To zachowuje
+istniejący REST i identyfikatory encji; nie wyłącza TLS. Pierwszy test będzie
+na osobnym CGI-probe, przed flashowaniem i zmianą publicznego stable.
+Migracja HA przed flashowaniem: przygotowano indywidualny leaf (CA:FALSE,
+SAN IP routera) i token wewnątrz HA; token przekazano na dev02 wyłącznie
+przez TLS z niezależnie przypiętym odciskiem serwera tymczasowego. Sekrety
+nie były wypisywane. Certyfikat i token skonfigurowano na routerze, nowy
+CGI uruchomiono jako osobny probe. Próba z HA: 16 pól po weryfikowanym TLS,
+brak/zły token 403. Core HA zrestartowany po uprzedzeniu; komponent zaufania
+załadowany, 16 istniejących sensorów ma dane. Docelowy HTTPS REST reload 200.
+Cztery pełne woluminy A/B zapisano prywatnie i porównano SHA z urządzeniem.
+UART monitor działa, RX nadal 0; nie deklarować śladu rozruchu. Testowy kanał
+RTM.10 jest wdrażany osobno od stable, przed fizyczną OTA. Żadnego flashowania
+w tym etapie jeszcze nie wykonano.
