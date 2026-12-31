@@ -351,3 +351,12 @@ sposobu uzyskiwania dostępu. Docelową obsługę stock trzeba zweryfikować
 przez autoryzowaną metodę instalacji. W tym kroku nie zmieniono silnika.
 Pokazano rzeczywisty interfejs Qt z taga ax50-installer-0.2.1; sam podgląd
 nie ładuje silnika dostępu do routera i nie łączy się z urządzeniem.
+
+## Dystrybucja bez zmiany instalatora + CI 1990db0
+Użytkownik polecił zachować istniejące instalatory i dodać trzeci format
+uruchamiany na pozostałych Linuksach z terminala. Pakowanie dotyczy
+niezmienionego publicznego 0.2.1, nie kandydata SSH-only. Przygotować
+reprodukowalny launcher Python/venv z instrukcją, bez zmian app/engine.
+Użytkownik wskazał failed packages run 52945184176 (1990db0): przejrzeć
+faktyczne błędy x86/malta i kontrolować je przed następnym pushem.
+Nie traktować końcowych błędów Check packages jako niezależnych przyczyn.
