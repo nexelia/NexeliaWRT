@@ -56,6 +56,32 @@ def main():
         assert firmware_data == trusted
         assert hashlib.sha256(firmware_data).hexdigest() == expected_sha256 == item["sha256"]
         print("PASS cache replacement cannot change GUI snapshot")
+        if app.os.name != 'nt':
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                cache = root/'nexelia-ax50'/'images'
+                cache.mkdir(parents=True, mode=0o775)
+                cache.chmod(0o775)
+                with patch.object(app, 'IMAGE_CACHE', cache):
+                    app.prepare_image_cache()
+                    assert cache.stat().st_mode & 0o777 == 0o700
+                huge = root/'large-image'
+                with huge.open('wb') as f:
+                    f.truncate(65 * 1024 * 1024)
+                try:
+                    app.read_image_snapshot(huge)
+                    raise AssertionError('Oversized image accepted')
+                except ValueError:
+                    pass
+                alias = root/'image-link'
+                alias.symlink_to(huge)
+                try:
+                    app.read_image_snapshot(alias)
+                    raise AssertionError('Symlink image accepted')
+                except ValueError:
+                    pass
+            print('PASS cache permission migration and oversized/symlink images rejected')
+
     finally:
         app.engine.main = original
 

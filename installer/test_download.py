@@ -32,3 +32,14 @@ with tempfile.TemporaryDirectory() as tmp:
             except RuntimeError:
                 assert not good and not dest.exists()
     print('PASS corrupt downloads rejected and temporary files removed')
+
+    if os.name != 'nt':
+        dest.unlink(missing_ok=True)
+        victim = Path(tmp) / 'unrelated-file'
+        victim.write_bytes(b'preserve me')
+        dest.symlink_to(victim)
+        with patch.object(app.urllib.request, 'urlopen', side_effect=[io.BytesIO(payload), io.BytesIO(payload)]):
+            app.download_image(item, dest)
+        assert victim.read_bytes() == b'preserve me'
+        assert dest.read_bytes() == payload and not dest.is_symlink()
+        print('PASS pre-created download symlink cannot overwrite another file')

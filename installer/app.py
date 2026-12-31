@@ -9,6 +9,7 @@ import json
 import os
 import re
 import stat
+import uuid
 import sys
 import urllib.request
 
@@ -42,15 +43,21 @@ class VerifiedImage:
 
 
 def prepare_image_cache():
-    IMAGE_CACHE.mkdir(parents=True, mode=0o700, exist_ok=True)
-    info = os.lstat(IMAGE_CACHE)
-    if stat.S_ISLNK(info.st_mode) or not stat.S_ISDIR(info.st_mode):
-        raise ValueError(f"Niedozwolony katalog obrazów: {IMAGE_CACHE}")
-    if os.name != 'nt':
-        if info.st_uid != os.geteuid():
-            raise ValueError(f"Katalog obrazów ma nieprawidłowego właściciela: {IMAGE_CACHE}")
-        if info.st_mode & 0o022:
-            raise ValueError(f"Katalog obrazów pozwala innym użytkownikom na zapis: {IMAGE_CACHE}")
+    for directory in (IMAGE_CACHE.parent, IMAGE_CACHE):
+        directory.mkdir(parents=True, mode=0o700, exist_ok=True)
+        info = os.lstat(directory)
+        if stat.S_ISLNK(info.st_mode) or not stat.S_ISDIR(info.st_mode):
+            raise ValueError(f"Niedozwolony katalog obrazów: {directory}")
+        if os.name != 'nt':
+            descriptor = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            try:
+                opened = os.fstat(descriptor)
+                if opened.st_uid != os.geteuid() or not os.path.samestat(info, opened):
+                    raise ValueError(f"Katalog obrazów ma nieprawidłowego właściciela: {directory}")
+                # Safely migrate this application's legacy cache permissions.
+                os.fchmod(descriptor, 0o700)
+            finally:
+                os.close(descriptor)
 
 
 def read_image_snapshot(path, require_owner=False):
@@ -70,7 +77,12 @@ def read_image_snapshot(path, require_owner=False):
         source = os.fdopen(descriptor, 'rb')
         descriptor = -1
         with source:
-            return source.read()
+            if opened.st_size > 64 * 1024 * 1024:
+                raise ValueError('Obraz przekracza dozwolony rozmiar')
+            data = source.read(64 * 1024 * 1024 + 1)
+            if len(data) > 64 * 1024 * 1024:
+                raise ValueError('Obraz przekracza dozwolony rozmiar')
+            return data
     finally:
         if descriptor >= 0:
             os.close(descriptor)
@@ -84,7 +96,7 @@ def download_image(item, temp):
             'Accept': 'application/octet-stream', 'User-Agent': 'Nexelia-AX50-Installer'})
         digest = hashlib.sha256()
         try:
-            with urllib.request.urlopen(request, timeout=30) as source, temp.open('wb') as output:
+            with urllib.request.urlopen(request, timeout=30) as source, temp.open('xb') as output:
                 while chunk := source.read(1024 * 1024):
                     output.write(chunk)
                     digest.update(chunk)
@@ -105,7 +117,7 @@ def verify_image(item):
         path = IMAGE_CACHE / item['filename']
         if not path.is_file():
             prepare_image_cache()
-            temp = path.with_suffix('.download')
+            temp = path.with_name('.' + uuid.uuid4().hex + '.download')
             try:
                 download_image(item, temp)
                 temp.replace(path)
