@@ -8,9 +8,12 @@
 
 include $(TOPDIR)/rules.mk
 
-# AX50 profile excludes services and accelerators outside its security review.
-ifneq ($(filter y m,$(CONFIG_PACKAGE_ead) $(CONFIG_PACKAGE_unetmsg) $(CONFIG_PACKAGE_kmod-ltq-deu-vr9) $(CONFIG_PACKAGE_kmod-ltq-deu-ar9) $(CONFIG_PACKAGE_kmod-ltq-deu-danube)),)
+# Production AX50 images exclude services and accelerators outside the review.
+# Build unrelated targets/all-package CI normally; compose-time checks also apply.
+ifneq ($(filter y,$(CONFIG_TARGET_intel_mips_xrx500_DEVICE_tplink_archer-ax50-v1) $(CONFIG_TARGET_lantiq_xrx500_DEVICE_tplink_archer-ax50-v1)),)
+ifneq ($(filter y,$(CONFIG_PACKAGE_ead) $(CONFIG_PACKAGE_unetmsg) $(CONFIG_PACKAGE_kmod-ltq-deu-vr9) $(CONFIG_PACKAGE_kmod-ltq-deu-ar9) $(CONFIG_PACKAGE_kmod-ltq-deu-danube)),)
   $(error Unsupported package in AX50 profile)
+endif
 endif
 include $(INCLUDE_DIR)/kernel.mk
 include $(INCLUDE_DIR)/version.mk

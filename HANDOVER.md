@@ -298,3 +298,12 @@ Testy GUI oraz 20 scenariuszy A/B i odmów, podmiany pliku i błędnego SHA prze
 HA: token Bearer przez rzeczywisty HTTPS, bez fallbacku, zachowane 16 encji.
 Test izolowanego CGI MIPS przeszedł; prawdziwa migracja HA nadal niewykonana.
 Procedura: docs/AX50-HA-AUTH-MIGRATION.md. Nie publikować przed migracją/testem.
+
+Dodatkowe bramki wydania: kontrola faktycznej listy APK/rootfs, obowiązkowy
+podpis sprawdzony przeciw poprawnemu, niepodpisanemu i zmienionemu obrazowi
+(dla 4/4 starych kandydatów). Composer następcy RTM.10/OWC.06 wykonuje te
+kontrole oraz porównuje kod/dane pakietu Lantiq z przebudowanym modułem,
+który ma cal_dump 0400 i wywołanie kontroli capability. Normalne OTA ma
+prywatny staging; zabezpieczono też atomowe tworzenie pliku failsafe handoff.
+Nie zamknięto legacy stage2/preinit bez osobnej oceny. Pełna macierz 18
+zgłoszeń: docs/AX50-SECURITY-REVIEW-20261231.md.

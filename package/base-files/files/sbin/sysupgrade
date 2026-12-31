@@ -434,7 +434,8 @@ install_bin /sbin/upgraded
 v "Commencing upgrade. Closing all shell sessions."
 
 if [ -n "$FAILSAFE" ]; then
-	printf '%s\x00%s\x00%s' "$RAM_ROOT" "$IMAGE" "$COMMAND" >/tmp/sysupgrade
+	# Refuse pre-created files and links; create the root-owned handoff atomically.
+	(umask 077; set -C; printf '%s\x00%s\x00%s' "$RAM_ROOT" "$IMAGE" "$COMMAND" >/tmp/sysupgrade) || exit 1
 	lock -u /tmp/.failsafe
 else
 	json_init

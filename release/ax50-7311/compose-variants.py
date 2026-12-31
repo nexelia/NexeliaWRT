@@ -14,7 +14,7 @@ parser.add_argument('--target',choices=('intel-mips','lantiq'),required=True)
 parser.add_argument('--flavour',choices=('nexeliawrt','owc'),required=True)
 parser.add_argument('--kernel-file',type=Path,help='Locally built uImage; normal kernel, never initramfs')
 a=parser.parse_args()
-prefix_version='RTM.09' if a.flavour=='nexeliawrt' else 'OWC.05'
+prefix_version='RTM.10' if a.flavour=='nexeliawrt' else 'OWC.06'
 assert re.fullmatch(r'20\d\d\.\d\d\.\d\d-'+re.escape(prefix_version),a.version)
 arch='mips_24kc' if a.target=='intel-mips' else 'mips_interaptiv'
 dist='NexeliaWRT' if a.flavour=='nexeliawrt' else 'OpenWrt'
@@ -90,6 +90,9 @@ with tempfile.TemporaryDirectory(prefix='.compose-',dir=dest) as tmp:
   assert match[1].startswith(b'7.3.11 '),p
   vermagic.add(match[1].decode())
  assert len(vermagic)==1,vermagic
+ if a.target=='lantiq':
+  reviewed,=list((build/'build_dir').glob('target-*/linux-lantiq_xrx500/linux-7.3.11/drivers/net/wireless/intel/wave600/wave600_wifi.ko'))
+  run(['python3',repo/'scripts/ax50-calibration-security.py',reviewed,root/'lib/modules/7.3.11/wave600_wifi.ko'])
  # Build noarch UI packages from the common current source. Drivers stay
  # specific to the selected base; no binary packages cross architectures.
  def ui_package(name,version,license,depends,conffile=None):
@@ -152,6 +155,9 @@ with tempfile.TemporaryDirectory(prefix='.compose-',dir=dest) as tmp:
  if feeds.exists():feeds.write_text(''.join(line for line in feeds.read_text().splitlines(True) if '/snapshots/targets/'+a.target+'/xrx500/' not in line))
  assert next(x for x in (root/'etc/shadow').read_text().splitlines() if x.startswith('root:'))==root_shadow
  assert 'ax50-ab-v2' in (root/'usr/libexec/ax50-image-check').read_text()
+ run(['python3',repo/'scripts/ax50-image-security.py',root,'--apk',tools/'apk','--arch',arch])
+ shutil.copy2(repo/'package/base-files/files/sbin/sysupgrade',root/'sbin/sysupgrade')
+ (root/'sbin/sysupgrade').chmod(0o755)
  fs=work/'rootfs.squashfs'
  run([tools/'mksquashfs4',root,fs,'-nopad','-noappend','-root-owned','-comp','xz','-Xpreset','9','-Xe','-Xlc','0','-Xlp','2','-Xpb','2','-b','256k','-p','/dev/console c 600 0 0 5 1','-no-xattrs','-block-readers','4','-small-readers','4','-processors','4','-no-progress'])
  assert fs.stat().st_size<=119*126976,'Rootfs does not fit the smaller bank'
@@ -166,6 +172,7 @@ with tempfile.TemporaryDirectory(prefix='.compose-',dir=dest) as tmp:
  run([tools/'usign','-S','-m',image,'-s',keys/'key-build','-x',work/'sig'])
  r=subprocess.run([str(tools/'ucert'),'-A','-c',str(work/'sign'),'-x',str(work/'sig')],env=env);assert r.returncode in (0,1)
  run([tools/'fwtool','-S',work/'sign',image]);verify(image,work,'final')
+ run(['python3',repo/'scripts/ax50-signature-security.py',image,root,'--tools',tools])
  with tarfile.open(image) as t:
   assert hashlib.sha256(t.extractfile(prefix+'/kernel').read()).hexdigest()==sha(work/'kernel')
   assert hashlib.sha256(t.extractfile(prefix+'/root').read()).hexdigest()==sha(fs)
