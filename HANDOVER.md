@@ -307,3 +307,14 @@ który ma cal_dump 0400 i wywołanie kontroli capability. Normalne OTA ma
 prywatny staging; zabezpieczono też atomowe tworzenie pliku failsafe handoff.
 Nie zamknięto legacy stage2/preinit bez osobnej oceny. Pełna macierz 18
 zgłoszeń: docs/AX50-SECURITY-REVIEW-20261231.md.
+
+Cztery kandydaty RTM.10/OWC.06 skomponowane do prywatnych katalogów
+kernel-7311/next-*-01. Każdy przeszedł signature valid/unsigned/modified,
+QEMU MIPS HA (16 odczytów), UI aktualizatora i kontrole profilu/kanału.
+Lantiq: sprawdzono 0400+capable w ELF i identyczność .text/.data nowego APK.
+Dodatkowo usunięto AutoAddPolicy i StrictHostKeyChecking=no z instalatora;
+wymagany znany wcześniej klucz hosta. Instalator 0.3.1 ma status kandydata;
+workflow Windows zachowuje artefakt Actions, nie publikuje go w wydaniu.
+Push GitHub obu gałęzi potwierdzony. Nexelia Git ls-remote wskazuje e54300408c
+oraz 1a737b1afe; ręczny helper mirror miał timeout lokalnego API OVH mimo
+obecności obu gałęzi. Nie wymuszać push ani restartu usługi.

@@ -18,6 +18,7 @@ Performs the entire flashing procedure automatically over the network:
 """
 from __future__ import annotations
 import argparse
+import tempfile
 import hashlib
 import os
 import re
@@ -225,13 +226,13 @@ class RouterSSH:
         self.user = user
         self.port = port
         self.identity_file = identity_file
-        self.ctrl_path = f"/tmp/ax50-ssh-{os.getpid()}"
+        self._control_dir = tempfile.TemporaryDirectory(prefix="ax50-ssh-")
+        self.ctrl_path = os.path.join(self._control_dir.name, "control")
 
     @property
     def base_opts(self) -> list[str]:
         opts = [
-            "-o", "StrictHostKeyChecking=no",
-            "-o", "UserKnownHostsFile=/dev/null",
+            "-o", "StrictHostKeyChecking=yes",
             "-o", "ConnectTimeout=8",
             "-o", "LogLevel=ERROR",
             "-o", "HostKeyAlgorithms=+ssh-rsa",

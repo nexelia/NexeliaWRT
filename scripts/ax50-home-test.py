@@ -46,8 +46,9 @@ iw() {
 }
 . /www/cgi-bin/nexelia-ax50
 """)
-    # Always exercise the new source, not a stale image copy.
-    shutil.copyfile(Path(__file__).resolve().parents[1]/'package/nexelia/luci-app-ax50-home/files/www/cgi-bin/nexelia-ax50', root/'www/cgi-bin/nexelia-ax50')
+    # Optional source test is explicit; by default exercise the shipped image.
+    if os.environ.get('AX50_HOME_SOURCE'):
+        shutil.copyfile(os.environ['AX50_HOME_SOURCE'], root/'www/cgi-bin/nexelia-ax50')
     token = 'a' * 64
     peer = '10.23.45.6'
     def read(**changes):

@@ -41,13 +41,11 @@ class RouterSSH:
         if not base:
             base = os.path.join(os.path.expanduser("~"), ".local", "state")
         host_file = Path(base) / "nexelia-ax50" / "known_hosts"
-        host_file.parent.mkdir(parents=True, exist_ok=True)
-        if not host_file.exists():
-            host_file.touch(mode=0o600)
-        if os.name != "nt":
-            os.chmod(host_file, 0o600)
-        client.load_host_keys(str(host_file))
-        client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+        # Trust must be provisioned independently before any client authentication.
+        client.load_system_host_keys()
+        if host_file.exists():
+            client.load_host_keys(str(host_file))
+        client.set_missing_host_key_policy(paramiko.RejectPolicy())
         opts = dict(hostname=self.ip, port=self.port, username=self.user,
                     timeout=15, banner_timeout=15, auth_timeout=15,
                     allow_agent=True, look_for_keys=self.identity_file is None)

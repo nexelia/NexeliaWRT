@@ -23,11 +23,14 @@ class FakeClient:
         self.options = None
         self.instances.append(self)
 
+    def load_system_host_keys(self):
+        self.loaded = True
+
     def load_host_keys(self, path):
         self.loaded = True
 
     def set_missing_host_key_policy(self, policy):
-        pass
+        assert isinstance(policy, portable.paramiko.RejectPolicy)
 
     def connect(self, **options):
         self.options = options
@@ -41,6 +44,10 @@ class FakeClient:
 
 
 def main():
+    native = engine.RouterSSH("192.0.2.1")
+    assert "StrictHostKeyChecking=yes" in native.base_opts
+    assert "UserKnownHostsFile=/dev/null" not in native.base_opts
+    assert Path(native.ctrl_path).parent.stat().st_mode & 0o777 == 0o700
     portable.install(engine)
     with tempfile.TemporaryDirectory() as tmp:
         identity = Path(tmp) / "router-key"

@@ -55,6 +55,16 @@ jakimkolwiek zapisem na routerze. Pierwsza instalacja z niezmodyfikowanego
 firmware wymaga oddzielnej, bezpiecznej i uwierzytelnionej metody dostępu,
 której ten projekt obecnie nie dostarcza.
 
+## Zaufanie do SSH
+
+Obie wersje wymagają wcześniej zweryfikowanego klucza hosta routera.
+Natywny SSH używa istniejącego `known_hosts`; aplikacja przenośna czyta
+`~/.ssh/known_hosts` oraz swój plik `nexelia-ax50/known_hosts` w katalogu
+stanu użytkownika (LOCALAPPDATA w Windows, XDG_STATE_HOME w Linuksie).
+Nieznany lub zmieniony klucz jest odrzucany przed uwierzytelnieniem klienta.
+Przygotuj wpis na podstawie niezależnie zweryfikowanego klucza urządzenia;
+samo pobranie klucza przez sieć nie potwierdza jego tożsamości.
+
 ## Pierwsze logowanie do firmware
 
 W czystych obrazach tej serii login panelu WWW to `root`,
