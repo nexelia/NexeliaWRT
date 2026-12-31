@@ -405,3 +405,11 @@ zakończona, Nexelia Git przyjąła i zweryfikowała trzy pliki (id 120, 36 asse
 Przygotowano też identyczny EXE z oryginalnego ZIP-a (SHA f1ac864b...), bez
 przebudowy; upload GH i mirror w toku. Nowy packages run 52969967012:
 preflight i setup x86/Malta SUCCESS, build/check obu platform w toku.
+
+Domknięcie publikacji: Linux2 i osobny EXE są na GitHubie oraz Nexelia Git.
+EXE na Nexelia Git przesłano istniejącym ograniczonym do NexeliaWRT tokenem
+serwera; poświadczenie nie opuszczało OVH. Każdy nowy załącznik zweryfikowano
+przez odczyt i SHA-256. Wydanie Forgejo id 120 ma 38 załączników. Wolny odczyt
+listy wydań i Basic Auth powodował timeouty helpera; nie restartowano usług,
+nie tworzono nowych poświadczeń i nie zmieniano uprawnień. GitHub ma opis
+trzech formatów i bezpośrednie linki. Stare DEB, EXE z ZIP-a i obrazy zachowane.
