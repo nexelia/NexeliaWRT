@@ -1,5 +1,20 @@
 # Przegląd Daybreak przed kolejnym RTM — 2026-12-31
 
+## Aktualny status dystrybucji
+
+Opis zmian instalatora poniżej dotyczy **roboczego kandydata 0.3.1**,
+który nie zastępuje udostępnionego instalatora 0.2.1. Użytkownik zachował
+wymaganie pierwszej instalacji z fabrycznego firmware i nie zaakceptował
+zastąpienia jej ścieżką wymagającą gotowego SSH. Publiczne DEB/EXE 0.2.1
+pozostają niezmienione; launcher Linux2 zachowuje jego oryginalne źródła.
+Nie należy przedstawiać zgłoszeń dotyczących instalatora stock jako
+naprawionych w publicznym 0.2.1 na podstawie testów kandydata 0.3.1.
+
+RTM.09 Intel-MIPS przeszedł fizyczną aktualizację opisaną w raporcie
+`release/ax50-7311/PHYSICAL-RTM09-20261231.md`. Cztery nowe obrazy
+RTM.10/OWC.06 nadal są prywatnymi kandydatami. Testy źródeł i QEMU nie
+zastępują ich rozruchu na sprzęcie ani migracji działającej integracji HA.
+
 Zakres: 18 zgłoszeń z NexeliaWRT, fork OpenWrt i historycznego laboratorium.
 Kontrola czterech rzeczywistych rootfs RTM.09/OWC.05: NexeliaWRT/OWC ×
 Intel-MIPS/Lantiq 7.3.11. Liczba zgłoszeń dashboardu obejmuje różne repozytoria.

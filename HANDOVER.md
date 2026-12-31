@@ -424,3 +424,23 @@ Pełny preflight i actionlint PASS. Rzeczywisty transfer manifestu x86 po
 120 s przerwał się przy 6 454 774 B, następnie wznowił i zakończył kodem 0,
 plik ma 10 140 505 B. Nie jest to jeszcze potwierdzenie pełnej macierzy GH.
 Nowy push zastępuje nieaktualny run; cancel-in-progress nie wyłącza testów.
+
+Aktualizacja korespondencji 31.12: odpowiedź w istniejącym wątku NAND/Wave600
+wysłana do Johna, Aleksandra i Davida, CC Christian i Martin; osobna odpowiedź
+w istniejącym wątku do Mateusza. Zawierają źródła, raport fizycznego RTM.09,
+publiczne RTM.08/OWC.04 i instalator 0.2.1 w trzech formatach, prośbę o testy
+oraz życzenia noworoczne. Nagłówki SENT/thread/In-Reply-To potwierdzone.
+Nie podano roboczego 7.3.11 jako publicznego pliku do pobrania.
+Przegląd wykrył przestarzałe stwierdzenia dokumentacji o publikacji 7.3.11
+i statusie kandydata instalatora. Aktualizuję opisy bez zmiany obrazów,
+dotychczasowego instalatora ani kanałów OTA.
+Ponowna kontrola w tym etapie: updater backend 10/10 PASS; cztery gotowe
+RTM.10/OWC.06 userspace 4/4 PASS (QEMU MIPS HA, 16 metryk, opt-in, TLS/token,
+UI aktualizatora, profile/kanały/klucze, menu/ACL i czyste ustawienia).
+Pierwsze wywołanie userspace nie miało projektowego QEMU w PATH; po wczytaniu
+istniejącego ~/Projekty/env.sh kontrola przeszła dla wszystkich czterech.
+CI run 52974620367: Malta ponownie zatrzymała się przed kompilacją, gdy
+57 MB toolchain nie ukończył pobierania w ośmiu próbach; zachowane logi
+potwierdzają wznawianie. Nie obchodzono weryfikacji ani nie zmieniano hashy.
+Brak nowego potwierdzonego błędu działania firmware w tym zestawie testów;
+testy sprzętowe i migracja HA pozostają otwarte. Nie flashowano routera.
