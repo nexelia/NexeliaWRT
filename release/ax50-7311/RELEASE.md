@@ -36,3 +36,8 @@ commit aaf6100c04943761c3dd056b1f1832ae12aed0d2.
 Run: wfr_4c9181bf4700792a3f624259d106efa4fcfab9cbe38c707dbe8e6880bab38b0d.
 Stan przy zgłoszeniu running; nie ma jeszcze ukończonego raportu.
 Skan repozytorium nie zastępuje testu rozruchu ani audytu binarnych blobów.
+
+Identyczna kopia 21 plików jest opublikowana także na Nexelia Git:
+https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-7311-rtm09-owc05-20261231
+Weryfikacja obejmuje SHA256 wszystkich plików po stronie serwera oraz
+publiczną listę załączników i pobranie poprawki OWC.04 przez HTTPS.

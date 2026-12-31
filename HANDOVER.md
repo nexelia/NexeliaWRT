@@ -170,3 +170,13 @@ To skan publicznego repozytorium, nie binarnego firmware ani fizycznego sprzętu
 GitHub prerelease ma 21 załączników (w tym Windows ZIP i osobną sumę ZIP).
 Nexelia Git: trwa kopiowanie do draft release 123, log forge-release/stage.log.
 Nie deklarować kopii opublikowanej przed zakończeniem check/publish.
+
+Publikacja zakończona: Nexelia Git release 123 live, prerelease, 21 plików.
+https://git.nexelia.pl/nexelia/NexeliaWRT/releases/tag/ax50-7311-rtm09-owc05-20261231
+Wszystkie załączniki pobrano i porównano SHA256 po stronie serwera. Publiczne
+API potwierdziło komplet nazw/rozmiarów i brak draft; pobrany przez publiczny
+HTTPS pakiet kompatybilności ma właściwy SHA256. Zmieniono transport z wolnego
+wysyłania dev02 na pobranie publicznych załączników GitHuba przez OVH,
+wyłącznie po dokładnym rozmiarze/SHA256 i z ograniczeniem hostów przekierowań.
+Stare załączniki i instalator 0.2.1 pozostają bez zmian. Daybreak przy ostatnim
+odczycie nadal running, brak raportu. Nowych obrazów nie flashowano.
