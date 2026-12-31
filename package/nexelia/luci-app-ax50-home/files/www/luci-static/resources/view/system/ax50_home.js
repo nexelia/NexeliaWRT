@@ -25,7 +25,7 @@ function yaml(host, stations) {
 		load: '', signal: 'dBm', rx_rate: 'Mbit/s', tx_rate: 'Mbit/s', rx_bytes: 'B', tx_bytes: 'B',
 		lan1: 'Mbit/s', lan2: 'Mbit/s', lan3: 'Mbit/s', lan4: 'Mbit/s'
 	};
-	var lines = ['resource: "http://' + host + '/cgi-bin/nexelia-ax50"', 'scan_interval: 30', 'timeout: 6', 'sensor:'];
+	var lines = ['resource: "https://' + host + '/cgi-bin/nexelia-ax50"', 'verify_ssl: true', 'headers:', '  Authorization: !secret nexelia_ax50_authorization', 'scan_interval: 30', 'timeout: 6', 'sensor:'];
 	Object.keys(units).forEach(function(k) {
 		var field = 'value_json.' + k;
 		var valid = 'value_json is mapping and ' + field + ' is number and ' + field + ' is not boolean';
@@ -48,8 +48,8 @@ return view.extend({
 			return E('p', {}, tr('Wymagany Archer AX50 v1.', 'Archer AX50 v1 required.'));
 
 		var m = new form.Map('ax50_home', 'Home Assistant',
-			tr('Udostępnia pomiary jednemu serwerowi HA w zaufanej sieci lokalnej. Odczyt przez HTTP bez szyfrowania. Nie przekierowuj portu do internetu.',
-				'Share readings with one HA server on a trusted LAN over unencrypted HTTP. Do not forward the port to the internet.'));
+			tr('Udostępnia pomiary jednemu serwerowi HA przez HTTPS i token. HA musi ufać certyfikatowi routera. Nie przekierowuj portu do internetu.',
+				'Share readings with one HA server over HTTPS with a token. HA must trust the router certificate. Do not forward the port to the internet.'));
 		var s = m.section(form.NamedSection, 'main', 'telemetry', tr('Pomiary routera', 'Router telemetry'));
 		s.addremove = false;
 		var enabled = s.option(form.Flag, 'enabled', tr('Włącz integrację', 'Enable integration'),
@@ -65,6 +65,16 @@ return view.extend({
 		server.validate = function(section, value) {
 			return privateIPv4(value) && value !== window.location.hostname ||
 				tr('Podaj prywatny adres serwera HA inny niż adres routera.', 'Enter a private address for HA different from the router address.');
+		};
+		var token = s.option(form.Value, 'token', tr('Token integracji', 'Integration token'),
+			tr('Wygeneruj 32 losowe bajty zapisane jako 64 znaki hex. W secrets.yaml HA ustaw nexelia_ax50_authorization na „Bearer TOKEN”. Bez tokenu odczyt jest blokowany.',
+				'Generate 32 random bytes as 64 hex characters. Set nexelia_ax50_authorization in HA secrets.yaml to “Bearer TOKEN”. Readings require a token.'));
+		token.password = true;
+		token.depends('enabled', '1');
+		token.rmempty = false;
+		token.retain = true;
+		token.validate = function(section, value) {
+			return /^[0-9a-f]{64}$/.test(value) || tr('Wymagany token: 64 małe znaki hex.', 'Required token: 64 lowercase hex characters.');
 		};
 		var clients = s.option(form.Flag, 'clients', tr('Lista klientów Wi-Fi', 'Wi-Fi client list'),
 			tr('Opcjonalnie udostępnia adresy MAC, sygnał i liczniki stacji 2,4 GHz. Bez tej opcji HA dostaje tylko liczbę klientów.',

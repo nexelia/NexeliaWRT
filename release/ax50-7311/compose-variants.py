@@ -112,7 +112,7 @@ with tempfile.TemporaryDirectory(prefix='.compose-',dir=dest) as tmp:
   run([tools/'apk','--keys-dir',root/'etc/apk/keys','verify',package])
   run([tools/'fakeroot','--',*apk,'--no-scripts','--no-logfile','add',package])
   world.write_text(re.sub(r'^'+re.escape(name)+r'><[^\n]+$',name,world.read_text(),flags=re.M))
- ui_package('luci-app-ax50-home','1.0.0-r3','GPL-2.0-only','luci-base uhttpd uci iw','/etc/config/ax50_home')
+ ui_package('luci-app-ax50-home','1.0.0-r4','GPL-2.0-only','luci-base uhttpd uci iw','/etc/config/ax50_home')
  if a.flavour=='nexeliawrt':
   ui_package('luci-theme-nexelia','1.0.0-r4','Apache-2.0','luci-theme-bootstrap luci-base','/etc/config/nexelia_devices')
  elif 'luci-theme-nexelia' in output([*apk,'info']).decode().splitlines():

@@ -290,3 +290,11 @@ oraz usunięcia niezaufanego logowania i nieuwierzytelnionej konsoli.
 HA wymaga skoordynowanego uwierzytelniania po obu stronach; nie zmieniać
 obecnej działającej konfiguracji urządzenia. Publikacja następcy zablokowana
 przed testami poprawek. RTM.09 na fizycznym AX50 pozostaje bez zmian.
+
+Poprawki instalatora: 5f6b7156ef (niezmienna kopia obrazu) i 079883f5ca
+(wymagane istniejące uwierzytelnione SSH; usunięto stock crypto/config/Telnet).
+Usunięcie parsera eliminuje również nieograniczone rozpakowywanie kopii stock.
+Testy GUI oraz 20 scenariuszy A/B i odmów, podmiany pliku i błędnego SHA przeszły.
+HA: token Bearer przez rzeczywisty HTTPS, bez fallbacku, zachowane 16 encji.
+Test izolowanego CGI MIPS przeszedł; prawdziwa migracja HA nadal niewykonana.
+Procedura: docs/AX50-HA-AUTH-MIGRATION.md. Nie publikować przed migracją/testem.

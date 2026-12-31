@@ -46,10 +46,13 @@ iw() {
 }
 . /www/cgi-bin/nexelia-ax50
 """)
+    # Always exercise the new source, not a stale image copy.
+    shutil.copyfile(Path(__file__).resolve().parents[1]/'package/nexelia/luci-app-ax50-home/files/www/cgi-bin/nexelia-ax50', root/'www/cgi-bin/nexelia-ax50')
+    token = 'a' * 64
     peer = '10.23.45.6'
     def read(**changes):
         write('proc/stat', 'cpu 100 0 0 100')
-        env = dict(REMOTE_ADDR=peer, REQUEST_METHOD='GET')
+        env = dict(REMOTE_ADDR=peer, REQUEST_METHOD='GET', HTTPS='on', HTTP_AUTHORIZATION='Bearer '+token)
         env.update(changes)
         result = subprocess.check_output(['/usr/bin/unshare','-Ur','/usr/sbin/chroot',root,
                                          '/q','/bin/sh','/test'], env=env, timeout=20)
@@ -61,9 +64,15 @@ iw() {
 
     def config(enabled, clients, server=peer):
         write('etc/config/ax50_home', f"config telemetry 'main'\n option enabled '{enabled}'\n"
-              f" option server '{server}'\n option clients '{clients}'")
+              f" option server '{server}'\n option clients '{clients}'\n option token '{token}'")
     assert read() is None
     config(1,0)
+    assert read(HTTPS='') is None
+    assert read(HTTP_AUTHORIZATION='') is None
+    assert read(HTTP_AUTHORIZATION='Bearer '+'b'*64) is None
+    assert read(HTTPS='', HTTP_X_FORWARDED_PROTO='https') is None
+    assert read(REQUEST_METHOD='POST') is None
+    assert read(QUERY_STRING='token='+token) is None
     assert read(REMOTE_ADDR='10.23.45.7') is None
     assert read(HTTP_X_FORWARDED_FOR=peer) is None
     expected = dict(cpu=20, ram=40, uptime=700, load=0.4, radio0=49, radio1=50,
@@ -76,4 +85,4 @@ iw() {
     assert read(REMOTE_ADDR='::ffff:'+peer) == expected
     config(0,1)
     assert read() is None
-    print('OK: MIPS, UCI, 16 readings, station opt-in, source filtering and disable')
+    print('OK: MIPS, UCI, 16 readings, station opt-in, TLS/token authentication, source filtering and disable')

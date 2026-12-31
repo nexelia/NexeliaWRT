@@ -23,6 +23,13 @@ printf '%s\n' "$peer" | awk -F '[.]' '
 		for (i=1; i<=4; i++) if ($i !~ /^[0-9]+$/ || $i ~ /^0[0-9]/ || $i>255) exit 1
 		if (!($1==10 || ($1==172 && $2>=16 && $2<=31) || ($1==192 && $2==168))) exit 1
 	}' || deny
+# uhttpd sets HTTPS from the actual TLS connection, never from client headers.
+[ "$HTTPS" = on ] || deny
+token=$(uci -q get ax50_home.main.token) || deny
+case "$token" in ''|*[!0-9a-f]*) deny ;; esac
+[ "${#token}" = 64 ] || deny
+[ "$HTTP_AUTHORIZATION" = "Bearer $token" ] || deny
+unset token HTTP_AUTHORIZATION
 share=$(uci -q get ax50_home.main.clients)
 [ "$share" = 1 ] || share=0
 
