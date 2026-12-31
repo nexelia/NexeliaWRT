@@ -5,7 +5,7 @@ from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('output',type=Path);a=p.parse_args()
 expected='e531a5c01dca059608e2ba3ed15f114bc2d26d941a677fb29597a0f5c63ee64d'
 assert hashlib.sha256(a.source.read_bytes()).hexdigest()==expected,'Original source SHA-256 mismatch'
-base=Path(__file__).parent;prefix='NexeliaAX50-0.2.1-linux';files={};modes={}
+base=Path(__file__).parent;prefix='NexeliaAX50-0.2.1-linux2';files={};modes={}
 with tarfile.open(a.source) as old:
     for member in old:
         parts=Path(member.name).parts

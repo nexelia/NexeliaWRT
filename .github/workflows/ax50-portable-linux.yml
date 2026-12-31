@@ -26,10 +26,14 @@ jobs:
           gh release download ax50-rtm08-owc04-20261226 --repo "$GITHUB_REPOSITORY" --pattern NexeliaAX50-0.2.1-source.tar.gz
           python3 release/installer-linux/build.py NexeliaAX50-0.2.1-source.tar.gz portable.tar.gz
           tar -xzf portable.tar.gz
+      - name: Install Qt desktop runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon0 libdbus-1-3 libfontconfig1 libxcb-cursor0
       - name: Create isolated runtime and check dependencies
         env:
           NEXELIA_INSTALLER_STATE: ${{ runner.temp }}/ax50-runtime
-        run: ./NexeliaAX50-0.2.1-linux/run-linux.sh --check
+        run: ./NexeliaAX50-0.2.1-linux2/run-linux.sh --check
       - name: Smoke test GUI without router access
         env:
           NEXELIA_INSTALLER_STATE: ${{ runner.temp }}/ax50-runtime
@@ -37,12 +41,13 @@ jobs:
         run: |
           python3 - <<'PY'
           import os,subprocess,time
-          p=subprocess.Popen(['./NexeliaAX50-0.2.1-linux/run-linux.sh'],env=os.environ,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+          p=subprocess.Popen(['./NexeliaAX50-0.2.1-linux2/run-linux.sh'],env=os.environ,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
           try:
               time.sleep(3)
-              assert p.poll() is None, 'GUI exited during startup'
+              code=p.poll()
           finally:
               p.terminate();out,err=p.communicate(timeout=10)
+          assert code is None, ('GUI exited during startup',out.decode(errors='replace'),err.decode(errors='replace'))
           assert b'Traceback' not in err,err
           print('PASS unchanged Qt installer started; no router operations invoked')
           PY

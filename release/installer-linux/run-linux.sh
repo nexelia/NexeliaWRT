@@ -20,7 +20,7 @@ libc,version=platform.libc_ver()
 if libc!='glibc' or tuple(map(int,version.split('.')[:2]))<(2,34):
     raise SystemExit('Biblioteki Qt tej paczki wymagają glibc >= 2.34; musl/Alpine nie są obsługiwane.')
 PY
-state=${NEXELIA_INSTALLER_STATE:-${XDG_DATA_HOME:-"$HOME/.local/share"}/nexelia-ax50-linux/0.2.1-linux1}
+state=${NEXELIA_INSTALLER_STATE:-${XDG_DATA_HOME:-"$HOME/.local/share"}/nexelia-ax50-linux/0.2.1-linux2}
 umask 077
 mkdir -p "$state"
 if [ ! -x "$state/venv/bin/python" ]; then
@@ -37,6 +37,8 @@ fi
 if [ "${1:-}" = --check ]; then
     "$state/venv/bin/python" - <<'PY'
 from PyQt6.QtCore import QT_VERSION_STR
+from PyQt6.QtWidgets import QApplication
+from PyQt6.QtGui import QIcon
 import paramiko,cryptography
 print('OK: Qt',QT_VERSION_STR,'Paramiko',paramiko.__version__,'cryptography',cryptography.__version__)
 print('Sprawdzono biblioteki. Nie połączono z routerem.')
